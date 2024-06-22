@@ -1,17 +1,18 @@
 <!--
  * @Author: Xujianchen
- * @Date: 2024-04-10 08:52:20
+ * @Date: 2024-06-22 08:52:20
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-06-22 17:00:48
- * @FilePath: \oa-system-manage\src\components\wrapper\index.vue
+ * @LastEditTime: 2024-06-22 17:03:36
  * @Description: 全局包裹页面组件
 -->
 <template>
-  <el-main class="main-container" :style="{ padding }">
+  <el-main class="main-container">
     <el-page-header
       v-show="$route.meta.showTitle"
       :icon="isShowBack"
       :content="title || $route.meta.title"
+      :style="headerStyle"
+      @back="$router.go(-1)"
     >
       <template #content>
         <slot name="title" />
@@ -22,14 +23,9 @@
 </template>
 
 <script setup>
-import { cssVars } from '@/const'
 import { isBoolean } from '@/utils/type'
 
 const props = defineProps({
-  padding: {
-    type: String,
-    default: cssVars.spaceMedium,
-  },
   title: {
     type: String,
     default: '',
@@ -37,6 +33,10 @@ const props = defineProps({
   showBack: {
     type: [Boolean, Object, String],
     default: false,
+  },
+  headerStyle: {
+    type: Object,
+    default: () => ({}),
   },
 })
 

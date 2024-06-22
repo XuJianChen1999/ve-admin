@@ -1,0 +1,163 @@
+<template>
+  <el-drawer
+    :model-value="modelValue"
+    :show-close="false"
+    :size="isMobile ? '80%' : ''"
+    @close="updateModelValue({ emit })"
+  >
+    <template #header>
+      <span>{{ title }}</span>
+      <el-button @click="updateModelValue({ emit })">关闭</el-button>
+    </template>
+    <el-form>
+      <el-divider>
+        <div class="flex">
+          <icon :name="Brush" />
+          <span class="subtitle">全局主题</span>
+        </div>
+      </el-divider>
+      <el-form-item label="主题颜色">
+        <el-color-picker
+          v-model="globalConfig.primaryColor"
+          @change="(value) => configStore.setConfig(PRIMARY_COLOR_KEY, value)"
+        />
+      </el-form-item>
+      <el-form-item label="暗黑模式">
+        <div @click="(e) => configStore.setConfig(THEME_KEY, globalConfig.theme, e)">
+          <el-switch
+            v-model="globalConfig.theme"
+            inline-prompt
+            :active-icon="Moon"
+            :inactive-icon="Sunny"
+            :active-value="DARK_THEME"
+            :inactive-value="LIGHT_THEME"
+          />
+        </div>
+      </el-form-item>
+      <el-form-item label="灰色模式">
+        <el-switch
+          v-model="globalConfig.isWeakMode"
+          inline-prompt
+          :active-icon="MoonNight"
+          :inactive-icon="Sunrise"
+          @change="(value) => changeWeakOrGreyMode('grey', value)"
+        />
+      </el-form-item>
+      <el-form-item label="色弱模式">
+        <el-switch
+          v-model="globalConfig.isGreyMode"
+          inline-prompt
+          :active-icon="View"
+          :inactive-icon="Hide"
+          @change="(value) => changeWeakOrGreyMode('weak', value)"
+        />
+      </el-form-item>
+      <el-divider style="margin-top: 40px; margin-bottom: 30px">
+        <div class="flex">
+          <icon :name="Setting" />
+          <span class="subtitle">界面设置</span>
+        </div>
+      </el-divider>
+      <el-form-item label="控件大小">
+        <el-radio-group
+          v-model="globalConfig.size"
+          @change="(value) => configStore.setConfig('size', value)"
+        >
+          <el-radio-button label="大" value="large" />
+          <el-radio-button label="中" value="default" />
+          <el-radio-button label="小" value="small" />
+        </el-radio-group>
+      </el-form-item>
+      <el-form-item label="菜单logo">
+        <el-radio-group
+          v-model="globalConfig.type"
+          @change="(value) => configStore.setConfig('type', value)"
+        >
+          <el-radio-button label="图片" value="image" />
+          <el-radio-button label="文字" value="text" />
+        </el-radio-group>
+      </el-form-item>
+      <el-form-item label="菜单折叠">
+        <el-switch
+          v-model="globalConfig.isCollapse"
+          inline-prompt
+          active-text="是"
+          inactive-text="否"
+          @change="(value) => configStore.setConfig('isCollapse', value)"
+        />
+      </el-form-item>
+      <el-form-item label="菜单宽度">
+        <el-input-number
+          v-model.number="globalConfig.asideWidth"
+          :min="configStore.dftConfig.asideWidth"
+          @change="(value) => configStore.setConfig('asideWidth', value)"
+        />
+      </el-form-item>
+      <el-form-item label="展示页脚">
+        <el-switch
+          v-model="globalConfig.isShowFooter"
+          inline-prompt
+          active-text="是"
+          inactive-text="否"
+          :active-value="true"
+          :inactive-value="false"
+          @change="(value) => configStore.setConfig('isShowFooter', value)"
+        />
+      </el-form-item>
+    </el-form>
+
+    <template #footer>
+      <el-button type="primary" @click="(event) => configStore.resetConfig(event)">重置</el-button>
+    </template>
+  </el-drawer>
+</template>
+
+<script setup>
+import {
+  Sunny,
+  Moon,
+  Brush,
+  Setting,
+  View,
+  Hide,
+  MoonNight,
+  Sunrise,
+} from '@element-plus/icons-vue'
+import { changeWeakOrGreyMode } from '@/app/style'
+import { updateModelValue } from '@/utils/utils'
+import { PRIMARY_COLOR_KEY, THEME_KEY, LIGHT_THEME, DARK_THEME } from '@/const/theme'
+import { ModalProps, ModalEmits } from '@/const/modal'
+import useConfigStore from '@/store/config'
+import Icon from '@/components/icon'
+
+defineProps({
+  ...ModalProps,
+  title: {
+    type: String,
+    default: '系统配置',
+  },
+  isMobile: Boolean,
+})
+const emit = defineEmits(ModalEmits)
+
+const configStore = useConfigStore()
+
+const globalConfig = computed(() => configStore.globalConfig)
+</script>
+
+<style lang="scss" scoped>
+:deep(.el-form-item) {
+  align-items: center;
+  justify-content: space-between;
+}
+:deep(.el-form-item__content) {
+  flex: none;
+}
+:deep(.el-drawer__header) {
+  margin-bottom: 0;
+}
+
+.subtitle {
+  margin-left: $space-small-s;
+}
+</style>
