@@ -62,7 +62,8 @@ function isMobileDevice() {
   -o-transition: width 0.5s;
   -ms-transition: width 0.5s;
   background-color: var(--el-menu-bg-color);
-  border-right: 1px solid var(--el-menu-border-color);
+  box-shadow: 0 0 18px 0 var(--el-color-primary-light-8);
+  z-index: 1;
 }
 :deep(.el-scrollbar) {
   height: auto;
@@ -71,13 +72,14 @@ function isMobileDevice() {
   border-right: none;
 }
 :deep(.el-menu-item.is-active) {
-  color: var(--el-color-white);
-  background-color: var(--el-color-primary);
+  color: var(--el-menu-active-color);
+  background-color: var(--el-color-primary-light-9);
 }
 :deep(.el-menu-item) {
-  padding-left: calc(
-    var(--el-menu-base-level-padding) + var(--el-menu-level) * var(--el-menu-level-padding)
-  );
+  height: 40px;
+  line-height: 40px;
+  margin: 8px;
+  border-radius: 8px;
 }
 :deep(.el-menu--collapse) {
   width: 100%;

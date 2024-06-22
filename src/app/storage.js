@@ -4,12 +4,11 @@ import { isObject, isArray } from '@/utils/type'
 // 统一
 export function setStorage(key, value, type = 'localStorage') {
   if (!key) return
-  if (!value) throw new Error('value is required')
   if (isObject(value) || isArray(value)) {
     value = JSON.stringify(value)
   }
 
-  return window[type].setItem(key, value)
+  window[type].setItem(key, value)
 }
 
 export function getStorage(key, type = 'localStorage', initValue = null) {

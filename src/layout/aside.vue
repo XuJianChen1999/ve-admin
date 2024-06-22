@@ -1,7 +1,8 @@
 <template>
+  <!-- FIXME:  -->
   <el-aside
     v-show="!isMobile"
-    :width="`${!globalConfig.isCollapse ? globalConfig.asideWidth : 68}px`"
+    :width="`${!globalConfig.isCollapse ? globalConfig.asideWidth : 82}px`"
   >
     <!-- <div v-show="!globalConfig.isCollapse" class="aside-logo">
       <transition name="el-zoom-in-top" mode="out-in">
