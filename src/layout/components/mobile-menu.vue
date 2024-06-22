@@ -1,0 +1,51 @@
+<template>
+  <div class="mobile">
+    <div class="mobile-nav flex" @click="visible = !visible">
+      <icon :name="Menu" :color="getCssPropertyValue('--el-color-white')" size="26" />
+    </div>
+
+    <el-drawer
+      v-model="visible"
+      direction="ltr"
+      size="50%"
+      :show-close="false"
+      :with-header="false"
+    >
+      <el-scrollbar>
+        <el-menu router :default-active="$route.path" unique-opened @select="visible = false">
+          <aside-menu :menus="menus" />
+        </el-menu>
+      </el-scrollbar>
+    </el-drawer>
+  </div>
+</template>
+
+<script setup>
+import { Menu } from '@element-plus/icons-vue'
+import { getCssPropertyValue } from '@/app/style'
+import Icon from '@/components/icon'
+import AsideMenu from './aside-menu'
+
+defineProps({ menus: Array })
+
+const visible = ref(false)
+</script>
+
+<style lang="scss" scoped>
+:deep(.el-drawer__body) {
+  padding: 0 !important;
+}
+
+.mobile-nav {
+  position: fixed;
+  bottom: $space-large;
+  left: $space-medium-s;
+  z-index: 10;
+  width: 50px;
+  height: 50px;
+  justify-content: center;
+  background-color: var(--el-color-primary);
+  box-shadow: 0 2px 12px 0 var(--el-color-primary);
+  border-radius: 50%;
+}
+</style>

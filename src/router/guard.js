@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 10:59:06
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-06-22 11:02:59
+ * @LastEditTime: 2024-06-22 15:03:36
  * @Description: 路由守卫
  */
 import { REDIRECT_PATH } from '@/const'
@@ -54,10 +54,10 @@ export default function createRouterGuard(router) {
     }
 
     // 未登录拦截
-    if (!token) {
-      next({ path: '/login' })
-      return false
-    }
+    // if (!token) {
+    //   next({ path: '/login' })
+    //   return false
+    // }
 
     // 整页路由处理
     if (to.meta.fullPage) {

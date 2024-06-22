@@ -1,0 +1,7 @@
+@import './var.scss';
+
+:export {
+  colorDanger: var(--el-color-danger);
+  spaceMedium: $space-medium-s;
+  spaceMediumS: $space-medium-s;
+}

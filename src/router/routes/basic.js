@@ -17,3 +17,10 @@ export const basicRoutes = [
     },
   },
 ]
+
+export const notfoundRoute = {
+  path: '/:pathMatch(.*)*',
+  name: 'notfound',
+  meta: { hidden: true },
+  component: () => import('@/views/exception/notfound.vue'),
+}

@@ -1,0 +1,46 @@
+.el-container {
+  height: 100%;
+  transition: all 0.5s;
+}
+
+.el-main {
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 1px;
+  }
+  &::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    width: 9px;
+    height: 3px;
+    border-radius: 10px;
+    background-color: #ccc;
+  }
+}
+
+.el-date-editor.el-input,
+.el-select,
+.el-cascader,
+.el-input-number {
+  width: 100% !important;
+}
+
+.el-pagination .el-select {
+  width: 128px !important;
+}
+
+.el-table .el-table__header th {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--el-text-color-primary);
+  background-color: var(--el-fill-color-light) !important;
+}
+
+.el-table__cell {
+  padding: 18px 0 !important;
+}
+
+.el-table {
+  --el-table-row-hover-bg-color: var(--el-fill-color-light) !important;
+}

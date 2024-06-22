@@ -9,7 +9,7 @@ export default [
     name: moduleName,
     meta: {
       title: '首页',
-      icon: Monitor,
+      icon: shallowRef(Monitor),
       moduleName,
     },
   },

@@ -1,0 +1,116 @@
+import { GLOBAL_CONFIG } from '@/const/storage'
+import { DARK_THEME } from '@/const/theme'
+import { isString } from '@/utils/type'
+import { isHexColor } from '@/utils/regexp'
+import { isPrefersReducedMotion } from '@/utils/utils'
+import { getStorage, setStorage } from './storage'
+
+// hex颜色转rgb颜色
+export function hexToRgb(str) {
+  str = str.replace('#', '')
+  let hxs = str.match(/../g)
+  for (let i = 0; i < 3; i++) hxs[i] = parseInt(hxs[i], 16)
+  return hxs
+}
+
+// rgb颜色转hex颜色
+export function rgbToHex(a, b, c) {
+  let hex = [a.toString(16), b.toString(16), c.toString(16)]
+  for (let i = 0; i < 3; i++) {
+    if (hex[i].length === 1) hex[i] = '0' + hex[i]
+  }
+  return '#' + hex.join('')
+}
+
+// 变淡
+export function lighten(color, level) {
+  let rgba = hexToRgb(color)
+  for (let i = 0; i < 3; i++) rgba[i] = Math.floor((255 - rgba[i]) * level + rgba[i])
+  return rgbToHex(rgba[0], rgba[1], rgba[2])
+}
+
+// 加深
+export function darken(color, level) {
+  let rgba = hexToRgb(color)
+  for (let i = 0; i < 3; i++) rgba[i] = Math.floor(rgba[i] * (1 - level))
+  return rgbToHex(rgba[0], rgba[1], rgba[2])
+}
+
+// 添加暗黑样式
+export function addThemeClass(mode) {
+  if (!isString(mode)) throw new Error(`必须传入一个字符串类型的参数，而不是${typeof mode}`)
+
+  setStorage(GLOBAL_CONFIG, { ...getStorage(GLOBAL_CONFIG), theme: mode })
+  if (mode === DARK_THEME) {
+    document.documentElement.classList.add(DARK_THEME)
+  } else {
+    document.documentElement.classList.remove(DARK_THEME)
+  }
+}
+
+// 切换暗黑主题, 添加动画
+export function changeThemeTransition(event, mode, callback) {
+  if (!document.startViewTransition || isPrefersReducedMotion()) {
+    addThemeClass(mode)
+    console.log('该浏览器不支持新特性或者开启了动画减弱')
+    return
+  }
+
+  const transition = document.startViewTransition(() => addThemeClass(mode))
+  const x = event.clientX
+  const y = event.clientY
+  const targetRadius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y),
+  )
+  const clipPath = [`circle(0px at ${x}px ${y}px)`, `circle(${targetRadius}px at ${x}px ${y}px)`]
+  const isDark = mode === DARK_THEME
+
+  transition.ready.then(() => {
+    document.documentElement.animate(
+      { clipPath: isDark ? clipPath : [...clipPath].reverse() },
+      {
+        duration: 500,
+        easing: 'ease-in',
+        pseudoElement: isDark ? '::view-transition-new(root)' : '::view-transition-old(root)',
+      },
+    )
+  })
+
+  transition.finished.then(() => callback && callback())
+}
+
+// 切换主题色
+export function changePrimaryColor(color) {
+  if (!isHexColor(color)) throw new Error('你必须传入一个16进制的color值')
+
+  const namespace = '--el-color-primary'
+  document.documentElement.style.setProperty(namespace, color)
+  for (let i = 1; i <= 9; i++) {
+    document.documentElement.style.setProperty(`${namespace}-light-${i}`, lighten(color, i / 10))
+  }
+  for (let i = 1; i <= 9; i++) {
+    document.documentElement.style.setProperty(`${namespace}-darken-${i}`, darken(color, i / 10))
+  }
+  setStorage(GLOBAL_CONFIG, {
+    ...getStorage(GLOBAL_CONFIG),
+    primaryColor: color,
+  })
+}
+
+// 切换灰色、弱色
+export function changeWeakOrGreyMode(type = 'weak', value) {
+  const body = document.body
+  if (!value) return body.removeAttribute('style')
+
+  const stylesMap = {
+    grey: 'filter: grayscale(1)',
+    weak: 'filter: invert(80%)',
+  }
+  body.setAttribute('style', stylesMap[type])
+}
+
+// 获取单个css变量值
+export function getCssPropertyValue(namespace) {
+  return getComputedStyle(document.documentElement).getPropertyValue(namespace)
+}

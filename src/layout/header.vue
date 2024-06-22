@@ -1,14 +1,94 @@
-<!--
- * @Author: Xujianchen
- * @Date: 2024-06-22 10:48:24
- * @LastEditors: xujianchen
- * @LastEditTime: 2024-06-22 10:48:32
- * @Description: 
--->
 <template>
-  <div>header</div>
+  <el-header class="app-header flex">
+    <div class="left flex">
+      <template v-if="!isMobile">
+        <icon
+          :name="!globalConfig.isCollapse ? Fold : Expand"
+          size="24"
+          color="#404040"
+          @click="configStore.setConfig('isCollapse', !globalConfig.isCollapse)"
+        />
+        <!-- <breadcrumb /> -->
+      </template>
+      <span v-else>登录用户名</span>
+    </div>
+    <div class="right flex">
+      <span class="text" style="margin-top: 4px" @click="isShowSetting = true">
+        <icon :name="Setting" size="24" />
+      </span>
+      <span v-show="!isMobile" class="text"> 用户名-1212121212 </span>
+      <el-dropdown @command="handleCommand">
+        <el-space style="cursor: pointer; height: var(--el-header-height)">
+          <span>系统管理员</span>
+          <icon :name="CaretBottom" />
+        </el-space>
+        <template #dropdown>
+          <el-dropdown-menu>
+            <el-dropdown-item class="flex" command="update-password">
+              <icon :name="Lock" size="18" />
+              <span class="text">修改密码</span>
+            </el-dropdown-item>
+            <el-dropdown-item class="flex" command="logout">
+              <icon size="18" :name="SwitchButton" :color="cssVars.colorDanger" />
+              <span class="text" :style="{ color: cssVars.colorDanger }">退出登录</span>
+            </el-dropdown-item>
+          </el-dropdown-menu>
+        </template>
+      </el-dropdown>
+    </div>
+
+    <!-- <setting-modal v-model="isShowSetting" :is-mobile="isMobile" /> -->
+  </el-header>
 </template>
 
-<script></script>
+<script setup>
+import { Fold, Expand, Lock, SwitchButton, Setting, CaretBottom } from '@element-plus/icons-vue'
+import { cssVars } from '@/const'
+import useConfigStore from '@/store/config'
+import useUserStore from '@/store/user'
+import Icon from '@/components/icon'
+// import SettingModal from './components/setting'
+// import Breadcrumb from './components/breadcrumb'
 
-<style lang="scss" scoped></style>
+const configStore = useConfigStore()
+const userStore = useUserStore()
+
+const globalConfig = computed(() => configStore.globalConfig)
+const isMobile = computed(() => configStore.isMobile)
+
+const isShowSetting = ref(false)
+
+function handleCommand(key) {
+  if (key === 'logout') {
+    userStore.logout()
+    return
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+:deep(.el-dropdown) {
+  font-size: $font-size-medium-x;
+}
+
+:focus-visible {
+  outline: none;
+}
+
+.app-header {
+  justify-content: space-between;
+  width: 100%;
+  background-color: var(--el-bg-color);
+  border-bottom: 1px solid var(--el-menu-border-color);
+}
+
+.left .el-icon {
+  margin-right: $space-medium-s;
+}
+
+.text {
+  font-size: $font-size-medium;
+  cursor: pointer;
+  margin-right: $space-medium-s;
+}
+</style>
