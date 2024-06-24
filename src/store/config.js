@@ -4,14 +4,14 @@ import { PRIMARY_COLOR, LIGHT_THEME, DARK_THEME, THEME_KEY, PRIMARY_COLOR_KEY } 
 import { GLOBAL_CONFIG } from '@/const/storage'
 import { isMobileDev } from '@/utils/regexp'
 import { getStorage, setStorage } from '@/app/storage'
-import { changePrimaryColor, addThemeClass } from '@/app/style'
+import { changePrimaryColor, changeThemeTransition } from '@/app/style'
 
 const dftConfig = {
   primaryColor: PRIMARY_COLOR,
   theme: LIGHT_THEME,
-  size: 'large',
+  size: 'default',
   type: 'image',
-  asideWidth: 210,
+  asideWidth: 200,
   isCollapse: false,
   isWeakMode: false,
   isGreyMode: false,
@@ -24,21 +24,21 @@ export default defineStore(`${baseName}__config`, () => {
 
   const isDark = computed(() => globalConfig.value.theme === DARK_THEME)
 
-  function setConfig(key, value) {
+  function setConfig(key, value, event) {
     globalConfig.value[key] = value
     setStorage(GLOBAL_CONFIG, globalConfig.value)
 
     if (key === PRIMARY_COLOR_KEY) {
       changePrimaryColor(value)
     } else if (key === THEME_KEY) {
-      addThemeClass(value)
+      changeThemeTransition(event, value)
     }
   }
 
-  function resetConfig() {
+  function resetConfig(event) {
     setStorage(GLOBAL_CONFIG, dftConfig)
     changePrimaryColor(dftConfig.primaryColor)
-    addThemeClass(dftConfig.theme)
+    changeThemeTransition(event, dftConfig.theme)
     globalConfig.value = dftConfig
   }
 

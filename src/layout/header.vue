@@ -37,7 +37,7 @@
       </el-dropdown>
     </div>
 
-    <!-- <setting-modal v-model="isShowSetting" :is-mobile="isMobile" /> -->
+    <setting-modal v-model="isShowSetting" :is-mobile="isMobile" />
   </el-header>
 </template>
 
@@ -47,7 +47,7 @@ import { cssVars } from '@/const'
 import useConfigStore from '@/store/config'
 import useUserStore from '@/store/user'
 import Icon from '@/components/icon'
-// import SettingModal from './components/setting'
+import SettingModal from './components/setting'
 // import Breadcrumb from './components/breadcrumb'
 
 const configStore = useConfigStore()
