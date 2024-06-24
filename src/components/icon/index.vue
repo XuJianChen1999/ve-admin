@@ -2,9 +2,7 @@
   <el-icon v-if="type === 'el-icon'" :style="customStyle" @click="emit('click')">
     <component :is="name" />
   </el-icon>
-  <template v-else>
-    <svg-icon :style="customStyle" :name="name" @click="emit('click')" />
-  </template>
+  <svg-icon v-else :style="customStyle" :name="name" @click="emit('click')" />
 </template>
 
 <script setup>
@@ -33,13 +31,11 @@ const emit = defineEmits(['click'])
 
 const customStyle = computed(() => {
   const p = props
+  const size = p.size
   const typeStyle =
-    p.type === 'el-icon'
-      ? { fontSize: `${p.size}px` }
-      : { width: `${p.size}px`, height: `${p.size}px` }
+    p.type === 'el-icon' ? { fontSize: `${size}px` } : { width: `${size}px`, height: `${size}px` }
   return {
     color: p.color || (p.isFollowTheme ? useConfigStore().globalConfig.primaryColor : ''),
-    fontSize: `${p.size}px`,
     ...typeStyle,
     ...p.style,
   }
