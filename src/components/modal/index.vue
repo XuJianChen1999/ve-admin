@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-24 15:26:44
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-06-24 15:47:30
+ * @LastEditTime: 2024-06-24 17:07:47
 -->
 <template>
   <el-dialog
@@ -20,17 +20,17 @@
       </slot>
       <div class="header-btn">
         <icon
-          v-if="fullscreen"
+          v-if="showFullscreen"
           :name="isFullscreen ? BottomRight : FullScreen"
           @click="isFullscreen = !isFullscreen"
         />
-        <icon v-if="showClose" :name="Close" @click="close" />
+        <icon v-if="showClose" :name="Close" @click="updateModelValue({ emit })" />
       </div>
     </template>
     <slot />
     <template #footer>
       <slot name="footer">
-        <el-button>{{ cancelText }}</el-button>
+        <el-button @click="updateModelValue({ emit })">{{ cancelText }}</el-button>
       </slot>
     </template>
   </el-dialog>
@@ -41,10 +41,23 @@ import { BottomRight, FullScreen, Close } from '@element-plus/icons-vue'
 import { ModalProps, ModalEmits } from '@/const/modal'
 import { updateModelValue } from '@/utils/utils'
 import useConfigStore from '@/store/config'
-import Icon from '@/component/icon'
+import Icon from '../icon'
 
-defineProps({
+const props = defineProps({
   ...ModalProps,
+  title: String,
+  fullscreen: {
+    type: Boolean,
+    default: false,
+  },
+  showFullscreen: {
+    type: Boolean,
+    default: true,
+  },
+  showClose: {
+    type: Boolean,
+    default: true,
+  },
   cancelText: {
     type: String,
     default: '关闭',
@@ -52,7 +65,7 @@ defineProps({
 })
 const emit = defineEmits(ModalEmits)
 
-const isFullscreen = ref(false)
+const isFullscreen = ref(props.fullscreen)
 
 const dialogWidth = computed(() => `${useConfigStore().isMobile ? 90 : 50}%`)
 </script>

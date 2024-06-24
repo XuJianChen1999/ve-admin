@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 08:52:20
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-06-22 17:03:36
+ * @LastEditTime: 2024-06-24 17:01:28
  * @Description: 全局包裹页面组件
 -->
 <template>
