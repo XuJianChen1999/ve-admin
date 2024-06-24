@@ -5,6 +5,7 @@ import { setupRouter } from './router'
 import Wrapper from './components/wrapper'
 
 import './assets/styles/index.scss'
+import 'virtual:svg-icons-register'
 
 import App from './App.vue'
 

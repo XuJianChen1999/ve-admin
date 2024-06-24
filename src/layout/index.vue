@@ -62,7 +62,7 @@ function isMobileDevice() {
   -o-transition: width 0.5s;
   -ms-transition: width 0.5s;
   background-color: var(--el-menu-bg-color);
-  box-shadow: 0 0 18px 0 var(--el-color-primary-light-8);
+  box-shadow: 0 0 18px 0 var(--el-color-primary-light-9);
   z-index: 1;
 }
 :deep(.el-scrollbar) {

@@ -1,5 +1,5 @@
 <template>
-  <svg v-bind="$attrs" class="svg-icon" :style="getStyle" aria-hidden="true">
+  <svg aria-hidden="true" class="svg-icon" :style="style">
     <use :xlink:href="symbolId" />
   </svg>
 </template>
@@ -12,33 +12,28 @@ const props = defineProps({
     default: 'svg-icon',
   },
   name: {
-    type: String,
+    type: [Object, Function, String],
     required: true,
   },
   size: {
     type: [Number, String],
-    default: 16,
+    default: 20,
   },
+  style: Object,
 })
 
 const symbolId = computed(() => {
   const p = props
   return `#${p.prefix}-${p.name}`
 })
-const getStyle = computed(() => {
-  const size = props.size
-  const s = `${size}`.replace('px', '').concat('px')
-  return {
-    width: s,
-    height: s,
-  }
-})
 </script>
 
 <style>
 .svg-icon {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
   overflow: hidden;
-  fill: currentcolor;
-  vertical-align: -0.15em;
+  cursor: pointer;
 }
 </style>
