@@ -11,7 +11,7 @@ const dftConfig = {
   theme: LIGHT_THEME,
   size: 'default',
   type: 'svg',
-  asideWidth: 200,
+  asideWidth: 210,
   isCollapse: false,
   isWeakMode: false,
   isGreyMode: false,

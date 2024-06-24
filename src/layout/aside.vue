@@ -3,12 +3,18 @@
     v-show="!isMobile"
     :width="`${!globalConfig.isCollapse ? globalConfig.asideWidth : 82}px`"
   >
-    <div v-show="!globalConfig.isCollapse" class="aside-logo flex">
-      <transition name="el-zoom-in-top" mode="out-in">
-        <p v-show="globalConfig.type === 'text'" class="app-title">物业管理系统</p>
+    <div v-show="!globalConfig.isCollapse" class="aside-logo">
+      <transition name="el-zoom-in-top">
+        <p v-show="globalConfig.type === 'text'" class="app-title">Vue Admin</p>
       </transition>
-      <transition name="el-zoom-in-bottom" mode="out-in">
-        <icon v-show="globalConfig.type === 'svg'" type="svg" name="logo" isFollowTheme size="50" />
+      <transition name="el-zoom-in-bottom">
+        <icon
+          v-show="globalConfig.type === 'svg'"
+          type="svg"
+          name="logo"
+          size="50"
+          is-follow-theme
+        />
       </transition>
     </div>
     <el-scrollbar>
@@ -50,13 +56,11 @@ const isMobile = computed(() => configStore.isMobile)
   font-weight: bold;
 }
 .aside-logo {
-  // padding-left: var(--el-menu-base-level-padding);
   padding-top: $space-small-s;
-  transition: all 0.5s;
   height: 50px;
   overflow: hidden;
   margin-bottom: $space-small;
-  justify-content: center;
+  text-align: center;
   img {
     width: 150px;
     height: 60px;

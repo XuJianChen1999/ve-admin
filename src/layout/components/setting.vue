@@ -73,7 +73,7 @@
           v-model="globalConfig.type"
           @change="(value) => configStore.setConfig('type', value)"
         >
-          <el-radio-button label="图片" value="image" />
+          <el-radio-button label="svg" value="svg" />
           <el-radio-button label="文字" value="text" />
         </el-radio-group>
       </el-form-item>

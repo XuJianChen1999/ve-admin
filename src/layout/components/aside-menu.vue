@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 11:15:25
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-06-22 14:47:34
+ * @LastEditTime: 2024-06-24 16:42:41
  * @Description: pc、移动端菜单
 -->
 <template>
@@ -14,16 +14,12 @@
         target="_blank"
         @click.stop="() => {}"
       />
-      <el-icon v-if="item.meta && item.meta.icon">
-        <component :is="item.meta.icon" />
-      </el-icon>
+      <menu-icon :meta="item.meta" />
       <template #title>{{ item.meta.title }}</template>
     </el-menu-item>
     <el-sub-menu v-else :index="index + 1 + ''">
       <template #title>
-        <el-icon v-if="item.meta && item.meta.icon">
-          <component :is="item.meta.icon" />
-        </el-icon>
+        <menu-icon :meta="item.meta" />
         <span>{{ item.meta.title }}</span>
       </template>
       <aside-menu :menus="item.children" />
@@ -33,6 +29,8 @@
 
 <script setup>
 defineProps({ menus: Array })
+
+const MenuIcon = defineAsyncComponent(() => import('./menu-icon'))
 
 function hasChildren(item) {
   return item.children && !item.children.every((item) => item.meta.hidden)

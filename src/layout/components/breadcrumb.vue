@@ -7,10 +7,7 @@
           class="breadcrumb-item flex"
         >
           <div class="flex">
-            <el-icon v-show="item.meta.icon" class="breadcrumb-icon">
-              <!-- FIXME: icon使用了shadowRef包裹处理，需要.value -->
-              <component :is="item.meta.icon.value" />
-            </el-icon>
+            <menu-icon :meta="item.meta" />
             <span>{{ item.meta.title }}</span>
           </div>
         </el-breadcrumb-item>
@@ -21,6 +18,7 @@
 
 <script setup>
 import { ArrowRight } from '@element-plus/icons-vue'
+import MenuIcon from './menu-icon'
 </script>
 
 <style lang="scss" scoped>

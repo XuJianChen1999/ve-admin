@@ -54,40 +54,7 @@ function isMobileDevice() {
 </script>
 
 <style lang="scss" scoped>
-:deep(.el-aside) {
-  height: 100%;
-  transition: width 0.5s;
-  -webkit-transition: width 0.5s;
-  -moz-transition: width 0.5s;
-  -o-transition: width 0.5s;
-  -ms-transition: width 0.5s;
-  background-color: var(--el-menu-bg-color);
-  box-shadow: 0 0 18px 0 var(--el-color-primary-light-9);
-  z-index: 1;
-}
-:deep(.el-scrollbar) {
-  height: auto;
-}
-:deep(.el-menu) {
-  border-right: none;
-}
-:deep(.el-menu-item.is-active) {
-  color: var(--el-menu-active-color);
-  background-color: var(--el-color-primary-light-9);
-}
-:deep(.el-menu-item) {
-  height: 40px;
-  line-height: 40px;
-  margin: 8px;
-  border-radius: 8px;
-}
-:deep(.el-menu--collapse) {
-  width: 100%;
-}
-:deep(.el-menu--collapse .el-sub-menu.is-active .el-sub-menu__title) {
-  color: var(--el-color-white);
-  background-color: var(--el-color-primary);
-}
+@import './fix.scss';
 
 .footer {
   height: 30px;

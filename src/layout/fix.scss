@@ -1,0 +1,49 @@
+$menu-base-margin: 8px;
+$menu-base-radius: 8px;
+$menu-base-height: 40px;
+
+:deep(.el-aside) {
+  height: 100%;
+  transition: width 0.5s;
+  -webkit-transition: width 0.5s;
+  -moz-transition: width 0.5s;
+  -o-transition: width 0.5s;
+  -ms-transition: width 0.5s;
+  background-color: var(--el-menu-bg-color);
+  box-shadow: 0 0 18px 0 var(--el-color-primary-light-9);
+  z-index: 1;
+}
+:deep(.el-scrollbar) {
+  height: auto;
+}
+:deep(.el-menu) {
+  border-right: none;
+  margin: 0 $menu-base-margin;
+}
+:deep(.el-menu-item.is-active) {
+  color: var(--el-menu-active-color);
+  background-color: var(--el-color-primary-light-9);
+}
+:deep(.el-menu-item) {
+  height: $menu-base-height;
+  line-height: $menu-base-height;
+  border-radius: $menu-base-radius;
+  margin-bottom: calc($menu-base-margin / 2);
+}
+:deep(.el-sub-menu .el-menu) {
+  margin: 0 !important;
+}
+:deep(.el-menu--collapse .el-sub-menu.is-active .el-sub-menu__title) {
+  color: var(--el-color-white);
+  background-color: var(--el-color-primary);
+}
+:deep(.el-sub-menu__title) {
+  height: $menu-base-height;
+  line-height: $menu-base-height;
+  border-radius: $menu-base-radius;
+  margin-bottom: calc($menu-base-margin / 2);
+  padding-left: calc(var(--el-menu-base-level-padding) + $menu-base-margin / 4) !important;
+}
+:deep(.el-sub-menu .el-menu--inline .el-menu-item) {
+  padding-left: calc(var(--el-menu-base-level-padding) + var(--el-menu-level) * var(--el-menu-level-padding) + var(--el-menu-base-level-padding) / 2);
+}
