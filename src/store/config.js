@@ -10,7 +10,7 @@ const dftConfig = {
   primaryColor: PRIMARY_COLOR,
   theme: LIGHT_THEME,
   size: 'default',
-  type: 'image',
+  type: 'svg',
   asideWidth: 200,
   isCollapse: false,
   isWeakMode: false,

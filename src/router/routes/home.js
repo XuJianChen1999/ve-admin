@@ -9,6 +9,7 @@ export default [
     name: moduleName,
     meta: {
       title: '首页',
+      // FIXME: [Vue Warn]: Vue received a Component that was made a reactive object
       icon: shallowRef(Monitor),
       moduleName,
     },

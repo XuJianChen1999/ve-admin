@@ -8,18 +8,18 @@
           color="#404040"
           @click="configStore.setConfig('isCollapse', !globalConfig.isCollapse)"
         />
-        <!-- <breadcrumb /> -->
+        <breadcrumb />
       </template>
       <span v-else>登录用户名</span>
     </div>
     <div class="right flex">
       <span class="text" style="margin-top: 4px" @click="isShowSetting = true">
-        <icon :name="Setting" size="24" />
+        <icon :name="Setting" size="20" />
       </span>
       <span v-show="!isMobile" class="text"> 用户名-1212121212 </span>
       <el-dropdown @command="handleCommand">
         <el-space style="cursor: pointer; height: var(--el-header-height)">
-          <span>系统管理员</span>
+          <span class="username">系统管理员</span>
           <icon :name="CaretBottom" />
         </el-space>
         <template #dropdown>
@@ -48,7 +48,7 @@ import useConfigStore from '@/store/config'
 import useUserStore from '@/store/user'
 import Icon from '@/components/icon'
 import SettingModal from './components/setting'
-// import Breadcrumb from './components/breadcrumb'
+import Breadcrumb from './components/breadcrumb'
 
 const configStore = useConfigStore()
 const userStore = useUserStore()
@@ -90,5 +90,9 @@ function handleCommand(key) {
   font-size: $font-size-medium;
   cursor: pointer;
   margin-right: $space-medium-s;
+}
+
+.username {
+  font-size: $font-size-medium;
 }
 </style>

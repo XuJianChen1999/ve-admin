@@ -8,9 +8,8 @@
         <p v-show="globalConfig.type === 'text'" class="app-title">物业管理系统</p>
       </transition>
       <transition name="el-zoom-in-bottom" mode="out-in">
-        <icon type="svg" name="logo" isFollowTheme size="50" />
+        <icon v-show="globalConfig.type === 'svg'" type="svg" name="logo" isFollowTheme size="50" />
       </transition>
-      <!-- <icon type="svg" name="logo" isFollowTheme size="50" /> -->
     </div>
     <el-scrollbar>
       <el-menu
