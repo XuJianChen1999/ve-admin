@@ -22,8 +22,9 @@
 .el-date-editor.el-input,
 .el-select,
 .el-cascader,
-.el-input-number {
-  width: 100% !important;
+.el-input-number,
+.el-input {
+  width: 100%;
 }
 
 .el-pagination .el-select {

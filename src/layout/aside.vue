@@ -49,11 +49,13 @@ const isMobile = computed(() => configStore.isMobile)
 
 <style lang="scss" scoped>
 .app-title {
-  font-size: $font-size-large-x;
-  color: #333;
+  font-size: 36px;
+  color: var(--el-color-primary);
   height: var(--el-menu-item-height);
   line-height: var(--el-menu-item-height);
   font-weight: bold;
+  text-shadow: 0 8px 10px var(--el-color-primary);
+  animation: flicker 2s infinite;
 }
 .aside-logo {
   padding-top: $space-small-s;
@@ -67,4 +69,16 @@ const isMobile = computed(() => configStore.isMobile)
     cursor: pointer;
   }
 }
+
+// @keyframes flicker {
+//   0% {
+//     opacity: 1;
+//   }
+//   50% {
+//     opacity: 0.5;
+//   }
+//   100% {
+//     opacity: 1;
+//   }
+// }
 </style>

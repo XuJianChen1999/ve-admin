@@ -79,7 +79,7 @@ function handleCommand(key) {
   justify-content: space-between;
   width: 100%;
   background-color: var(--el-bg-color);
-  border-bottom: 1px solid var(--el-menu-border-color);
+  border-bottom: 1px solid var(--el-border-color);
 }
 
 .left .el-icon {

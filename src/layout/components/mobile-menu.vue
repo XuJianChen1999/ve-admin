@@ -7,7 +7,7 @@
     <el-drawer
       v-model="visible"
       direction="ltr"
-      size="50%"
+      size="60%"
       :show-close="false"
       :with-header="false"
     >
@@ -33,7 +33,7 @@ const visible = ref(false)
 
 <style lang="scss" scoped>
 :deep(.el-drawer__body) {
-  padding: 0 !important;
+  padding: $space-medium-s 0 !important;
 }
 
 .mobile-nav {

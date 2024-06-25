@@ -12,7 +12,7 @@
           </transition>
         </router-view>
       </div>
-      <div v-show="isShowFooter" class="footer">版权所有</div>
+      <footer v-show="isShowFooter" class="footer">xxx版权所有</footer>
     </el-container>
   </el-container>
 </template>
@@ -54,7 +54,7 @@ function isMobileDevice() {
 </script>
 
 <style lang="scss" scoped>
-@import './fix.scss';
+@import '@/assets/styles/fix-layout.scss';
 
 .footer {
   height: 30px;

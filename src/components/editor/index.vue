@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-24 11:54:21
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-06-25 09:15:03
+ * @LastEditTime: 2024-06-25 10:22:28
  * @Description: 富文本编辑器组件
 -->
 <template>
@@ -106,7 +106,6 @@ defineExpose({ editorRef })
 .editor-box {
   /* FIXME: 防止富文本编辑器全屏时 tabs组件 在其层级之上 */
   z-index: 2;
-  width: 100%;
   border: 1px solid var(--el-border-color);
   margin-top: $space-medium-s;
   .editor-toolbar {

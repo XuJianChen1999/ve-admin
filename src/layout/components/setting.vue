@@ -2,7 +2,7 @@
   <el-drawer
     :model-value="modelValue"
     :show-close="false"
-    :size="isMobile ? '80%' : ''"
+    size="330px"
     @close="updateModelValue({ emit })"
   >
     <template #header>
@@ -90,6 +90,7 @@
         <el-input-number
           v-model.number="globalConfig.asideWidth"
           :min="configStore.dftConfig.asideWidth"
+          style="width: 140px"
           @change="(value) => configStore.setConfig('asideWidth', value)"
         />
       </el-form-item>
@@ -149,6 +150,7 @@ const globalConfig = computed(() => configStore.globalConfig)
 :deep(.el-form-item) {
   align-items: center;
   justify-content: space-between;
+  // width: 360px;
 }
 :deep(.el-form-item__content) {
   flex: none;
