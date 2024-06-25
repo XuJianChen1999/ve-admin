@@ -1,3 +1,10 @@
+<!--
+ * @Author: Xujianchen
+ * @Date: 2024-06-24 15:13:07
+ * @LastEditors: xujianchen
+ * @LastEditTime: 2024-06-25 14:47:40
+ * @Description: 
+-->
 <template>
   <el-breadcrumb :separator-icon="ArrowRight">
     <transition-group name="breadcrumb">
@@ -20,20 +27,3 @@
 import { ArrowRight } from '@element-plus/icons-vue'
 import MenuIcon from './menu-icon'
 </script>
-
-<style lang="scss" scoped>
-:deep(.el-breadcrumb) {
-  line-height: inherit;
-}
-:deep(.el-breadcrumb__inner) {
-  cursor: pointer;
-  color: var(--el-header-text-color);
-  line-height: var(--el-header-height);
-  &:hover {
-    color: var(--el-color-primary);
-  }
-}
-.breadcrumb-title {
-  margin-left: calc($space-small-s / 2);
-}
-</style>

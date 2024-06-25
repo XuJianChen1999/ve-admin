@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 11:15:25
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-06-24 16:42:41
+ * @LastEditTime: 2024-06-25 14:47:16
  * @Description: pc、移动端菜单
 -->
 <template>
@@ -14,7 +14,7 @@
         target="_blank"
         @click.stop="() => {}"
       />
-      <menu-icon :meta="item.meta" />
+      <menu-icon :meta="item.meta" :insert-space="false" />
       <template #title>{{ item.meta.title }}</template>
     </el-menu-item>
     <el-sub-menu v-else :index="index + 1 + ''">

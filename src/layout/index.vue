@@ -6,9 +6,9 @@
       <div class="admin-body el-container">
         <router-view v-slot="{ Component }">
           <transition name="fade-transform" mode="out-in">
-            <!-- <keep-alive :include="getKeepAliveRoutes()"> -->
-            <component :is="Component" :key="$route.fullPath" />
-            <!-- </keep-alive> -->
+            <keep-alive :include="keepAliveList">
+              <component :is="Component" v-if="isShowRoute" :key="$route.fullPath" />
+            </keep-alive>
           </transition>
         </router-view>
       </div>
@@ -21,12 +21,16 @@
 import { getDynamicMenus, filterUrl } from '@/router/utils'
 import { isMobileDev } from '@/utils/regexp'
 import useConfigStore from '@/store/config'
+import useKeepAliveStore from '@/store/keep-alive'
 import HeaderBar from './header'
 import AsideBar from './aside'
 
 const configStore = useConfigStore()
+const keepAliveStore = useKeepAliveStore()
 
 const isShowFooter = computed(() => configStore.globalConfig.isShowFooter)
+const keepAliveList = computed(() => keepAliveStore.keepAliveList)
+const isShowRoute = computed(() => keepAliveStore.isShowRoute)
 
 const menuList = ref([])
 
