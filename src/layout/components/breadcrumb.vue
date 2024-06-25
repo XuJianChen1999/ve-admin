@@ -8,7 +8,7 @@
         >
           <div class="flex">
             <menu-icon :meta="item.meta" />
-            <span>{{ item.meta.title }}</span>
+            <span class="breadcrumb-title">{{ item.meta.title }}</span>
           </div>
         </el-breadcrumb-item>
       </template>
@@ -33,8 +33,7 @@ import MenuIcon from './menu-icon'
     color: var(--el-color-primary);
   }
 }
-.breadcrumb-icon {
-  margin-right: calc($space-small-s / 2);
-  font-size: $font-size-medium-x;
+.breadcrumb-title {
+  margin-left: calc($space-small-s / 2);
 }
 </style>

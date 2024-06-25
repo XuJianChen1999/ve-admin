@@ -3,10 +3,12 @@ import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
+import { createHtmlPlugin } from 'vite-plugin-html'
 import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
+import ExternalGlobals from 'rollup-plugin-external-globals'
 
 export default defineConfig({
   plugins: [
@@ -24,6 +26,15 @@ export default defineConfig({
       iconDirs: [resolve(process.cwd(), 'src/assets/svg')],
       symbolId: 'svg-icon-[dir]-[name]',
     }),
+    createHtmlPlugin({
+      minify: true,
+      inject: {
+        data: {
+          wangEditor:
+            '<script src="https://cdn.bootcdn.net/ajax/libs/wangeditor5/5.1.23/index.min.js"></script>',
+        },
+      },
+    }),
   ],
   resolve: {
     alias: {
@@ -38,6 +49,34 @@ export default defineConfig({
           @import '@/assets/styles/var.scss';
         `,
       },
+    },
+  },
+  build: {
+    emptyOutDir: true,
+    minify: 'terser',
+    terserOptions: {
+      compress: {
+        drop_console: true,
+        drop_debugger: true,
+      },
+    },
+    rollupOptions: {
+      output: {
+        chunkFileNames: 'js/[name]-[hash].js',
+        entryFileNames: 'js/[name]-[hash].js',
+        assetFileNames: '[ext]/[name]-[hash].[ext]',
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            return id.toString().split('node_modules/')[1].split('/')[0].toString()
+          }
+        },
+      },
+      external: ['@wangeditor/editor'],
+      plugins: [
+        ExternalGlobals({
+          '@wangeditor/editor': 'wangEditor',
+        }),
+      ],
     },
   },
 })
