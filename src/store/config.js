@@ -12,6 +12,7 @@ const dftConfig = {
   size: 'default',
   type: 'svg',
   asideWidth: 210,
+  accordionMode: true,
   isCollapse: false,
   isWeakMode: false,
   isGreyMode: false,

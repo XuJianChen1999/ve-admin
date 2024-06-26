@@ -116,6 +116,17 @@
           @change="(value) => configStore.setConfig('isShowBreadcrumb', value)"
         />
       </el-form-item>
+      <el-form-item label="手风琴">
+        <el-switch
+          v-model="globalConfig.accordionMode"
+          inline-prompt
+          active-text="是"
+          inactive-text="否"
+          :active-value="true"
+          :inactive-value="false"
+          @change="(value) => configStore.setConfig('accordionMode', value)"
+        />
+      </el-form-item>
       <el-form-item label="展示页脚">
         <el-switch
           v-model="globalConfig.isShowFooter"

@@ -22,9 +22,9 @@
         :default-active="$route.path"
         :collapse="globalConfig.isCollapse"
         :collapse-transition="false"
-        unique-opened
+        :unique-opened="globalConfig.accordionMode"
       >
-        <aside-menu :menus="menus" :collapse="globalConfig.isCollapse" />
+        <aside-menu :menus="menus" />
       </el-menu>
     </el-scrollbar>
   </el-aside>

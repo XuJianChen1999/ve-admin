@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 11:15:25
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-06-26 17:35:10
+ * @LastEditTime: 2024-06-26 17:56:34
  * @Description: pc、移动端菜单
 -->
 <template>
@@ -22,10 +22,7 @@
 </template>
 
 <script setup>
-defineProps({
-  menus: Array,
-  collapse: Boolean,
-})
+defineProps({ menus: Array })
 
 const MenuIcon = defineAsyncComponent(() => import('./menu-icon'))
 

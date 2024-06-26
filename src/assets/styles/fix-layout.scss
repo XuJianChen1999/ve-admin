@@ -44,6 +44,7 @@ $menu-base-height: 40px;
     color: var(--el-color-primary)
   }
 }
+// FIXME: el-aside收起、展开icon图标不对齐
 :deep(.el-menu--vertical .el-sub-menu .el-icon),
 :deep(.el-menu--collapse>.el-menu-item [class^=el-icon]),
 :deep(.el-menu-item [class^=el-icon]) {
