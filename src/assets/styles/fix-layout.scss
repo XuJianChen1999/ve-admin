@@ -41,6 +41,9 @@ $menu-base-height: 40px;
 :deep(.el-sub-menu .el-menu) {
   margin: 0 !important;
 }
+:deep(.el-sub-menu .el-icon) {
+  width: auto;
+}
 :deep(.el-menu--collapse .el-sub-menu.is-active .el-sub-menu__title) {
   color: var(--el-color-white);
   background-color: var(--el-color-primary);
