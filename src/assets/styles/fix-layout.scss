@@ -28,6 +28,9 @@ $menu-base-height: 40px;
   border-right: none;
   margin: 0 $menu-base-margin;
 }
+:deep(.el-sub-menu .el-menu) {
+  margin: 0 !important;
+}
 :deep(.el-menu-item.is-active) {
   color: var(--el-menu-active-color);
   background-color: var(--el-color-primary-light-9);
@@ -37,9 +40,9 @@ $menu-base-height: 40px;
   line-height: $menu-base-height;
   border-radius: $menu-base-radius;
   margin-bottom: calc($menu-base-margin / 2);
-}
-:deep(.el-sub-menu .el-menu) {
-  margin: 0 !important;
+  &:hover {
+    color: var(--el-color-primary)
+  }
 }
 :deep(.el-menu--vertical .el-sub-menu .el-icon),
 :deep(.el-menu--collapse>.el-menu-item [class^=el-icon]),
@@ -58,6 +61,9 @@ $menu-base-height: 40px;
   line-height: $menu-base-height;
   border-radius: $menu-base-radius;
   margin-bottom: calc($menu-base-margin / 2);
+  &:hover {
+    color: var(--el-color-primary)
+  }
 }
 :deep(.el-sub-menu .el-menu--inline .el-menu-item) {
   padding-left: calc(var(--el-menu-base-level-padding) + var(--el-menu-level) * var(--el-menu-level-padding) + var(--el-menu-base-level-padding) / 2);
