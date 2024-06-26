@@ -2,13 +2,13 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 11:15:25
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-06-26 15:51:28
+ * @LastEditTime: 2024-06-26 17:35:10
  * @Description: pc、移动端菜单
 -->
 <template>
   <template v-for="(item, index) in menus" :key="item.path">
     <el-menu-item v-if="!hasChildren(item)" :index="item.path" @click="handleClickMenu(item)">
-      <menu-icon :meta="item.meta" :insert-space="false" />
+      <menu-icon :meta="item.meta" />
       <template #title>{{ item.meta.title }}</template>
     </el-menu-item>
     <el-sub-menu v-else :index="index + 1 + ''">
@@ -22,7 +22,10 @@
 </template>
 
 <script setup>
-defineProps({ menus: Array })
+defineProps({
+  menus: Array,
+  collapse: Boolean,
+})
 
 const MenuIcon = defineAsyncComponent(() => import('./menu-icon'))
 

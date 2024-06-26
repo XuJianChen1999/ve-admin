@@ -41,19 +41,23 @@ $menu-base-height: 40px;
 :deep(.el-sub-menu .el-menu) {
   margin: 0 !important;
 }
-:deep(.el-sub-menu .el-icon) {
-  width: auto;
+:deep(.el-menu--vertical .el-sub-menu .el-icon),
+:deep(.el-menu--collapse>.el-menu-item [class^=el-icon]),
+:deep(.el-menu-item [class^=el-icon]) {
+  width: calc(var(--el-menu-icon-width) - $menu-base-margin / 2);
 }
 :deep(.el-menu--collapse .el-sub-menu.is-active .el-sub-menu__title) {
   color: var(--el-color-white);
   background-color: var(--el-color-primary);
+}
+:deep(.el-menu--collapse > .el-sub-menu > .el-sub-menu__title) {
+  justify-content: center;
 }
 :deep(.el-sub-menu__title) {
   height: $menu-base-height;
   line-height: $menu-base-height;
   border-radius: $menu-base-radius;
   margin-bottom: calc($menu-base-margin / 2);
-  padding-left: calc(var(--el-menu-base-level-padding) + $menu-base-margin / 4) !important;
 }
 :deep(.el-sub-menu .el-menu--inline .el-menu-item) {
   padding-left: calc(var(--el-menu-base-level-padding) + var(--el-menu-level) * var(--el-menu-level-padding) + var(--el-menu-base-level-padding) / 2);

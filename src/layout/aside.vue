@@ -3,7 +3,7 @@
     v-show="!isMobile"
     :width="`${!globalConfig.isCollapse ? globalConfig.asideWidth : 82}px`"
   >
-    <div v-show="!globalConfig.isCollapse" class="aside-logo">
+    <div v-show="!globalConfig.isCollapse" class="app-logo">
       <transition name="el-zoom-in-top">
         <p v-show="globalConfig.type === 'text'" class="app-title">Vue Admin</p>
       </transition>
@@ -17,14 +17,14 @@
         />
       </transition>
     </div>
-    <el-scrollbar>
+    <el-scrollbar class="scrollbar">
       <el-menu
         :default-active="$route.path"
         :collapse="globalConfig.isCollapse"
         :collapse-transition="false"
         unique-opened
       >
-        <aside-menu :menus="menus" />
+        <aside-menu :menus="menus" :collapse="globalConfig.isCollapse" />
       </el-menu>
     </el-scrollbar>
   </el-aside>
@@ -56,17 +56,20 @@ const isMobile = computed(() => configStore.isMobile)
   text-shadow: 0 8px 10px var(--el-color-primary);
   animation: flicker 2s infinite;
 }
-.aside-logo {
+.app-logo {
   padding-top: $space-small-s;
   height: 50px;
   overflow: hidden;
-  margin-bottom: $space-small;
+
   text-align: center;
   img {
     width: 150px;
     height: 60px;
     cursor: pointer;
   }
+}
+.scrollbar {
+  margin-bottom: $space-small;
 }
 
 // @keyframes flicker {
