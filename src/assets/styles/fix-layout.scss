@@ -65,6 +65,8 @@ $menu-base-height: 40px;
   padding: 0 $space-small-s;
 }
 :deep(.el-tabs--card>.el-tabs__header) {
+  display: flex;
+  align-items: flex-end;
   border-bottom: none !important;
 }
 :deep(.el-tabs--card>.el-tabs__header .el-tabs__nav) {
@@ -81,6 +83,8 @@ $menu-base-height: 40px;
 :deep(.el-tabs--card>.el-tabs__header .el-tabs__item) {
   border-left: none;
   transition: none;
+  height: 36px;
+  line-height: 36px;
 }
 /* breadcrumb */
 :deep(.el-breadcrumb) {

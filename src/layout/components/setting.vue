@@ -12,7 +12,7 @@
     <el-form>
       <el-divider>
         <div class="flex">
-          <icon :name="Brush" />
+          <icon name="Brush" />
           <span class="subtitle">全局主题</span>
         </div>
       </el-divider>
@@ -27,8 +27,8 @@
           <el-switch
             v-model="globalConfig.theme"
             inline-prompt
-            :active-icon="Moon"
-            :inactive-icon="Sunny"
+            active-icon="Moon"
+            inactive-icon="Sunny"
             :active-value="DARK_THEME"
             :inactive-value="LIGHT_THEME"
           />
@@ -38,8 +38,8 @@
         <el-switch
           v-model="globalConfig.isWeakMode"
           inline-prompt
-          :active-icon="MoonNight"
-          :inactive-icon="Sunrise"
+          active-icon="MoonNight"
+          inactive-icon="Sunrise"
           @change="(value) => changeWeakOrGreyMode('grey', value)"
         />
       </el-form-item>
@@ -47,14 +47,14 @@
         <el-switch
           v-model="globalConfig.isGreyMode"
           inline-prompt
-          :active-icon="View"
-          :inactive-icon="Hide"
+          active-icon="View"
+          inactive-icon="Hide"
           @change="(value) => changeWeakOrGreyMode('weak', value)"
         />
       </el-form-item>
       <el-divider style="margin-top: 40px; margin-bottom: 30px">
         <div class="flex">
-          <icon :name="Setting" />
+          <icon name="Setting" />
           <span class="subtitle">界面设置</span>
         </div>
       </el-divider>
@@ -114,16 +114,6 @@
 </template>
 
 <script setup>
-import {
-  Sunny,
-  Moon,
-  Brush,
-  Setting,
-  View,
-  Hide,
-  MoonNight,
-  Sunrise,
-} from '@element-plus/icons-vue'
 import { changeWeakOrGreyMode } from '@/app/style'
 import { updateModelValue } from '@/utils/utils'
 import { PRIMARY_COLOR_KEY, THEME_KEY, LIGHT_THEME, DARK_THEME } from '@/const/theme'

@@ -4,7 +4,7 @@
       <div class="left flex">
         <template v-if="!isMobile">
           <icon
-            :name="!globalConfig.isCollapse ? Fold : Expand"
+            :name="!globalConfig.isCollapse ? 'Fold' : 'Expand'"
             size="24"
             color="#404040"
             @click="configStore.setConfig('isCollapse', !globalConfig.isCollapse)"
@@ -15,22 +15,19 @@
       </div>
       <div class="right flex">
         <span class="text" style="margin-top: 4px" @click="isShowSetting = true">
-          <icon :name="Setting" size="20" />
+          <icon name="Setting" size="20" />
         </span>
         <span v-show="!isMobile" class="text"> 用户名-1212121212 </span>
         <el-dropdown @command="handleCommand">
-          <el-space style="cursor: pointer; height: var(--el-header-height)">
-            <span class="username">系统管理员</span>
-            <icon :name="CaretBottom" />
-          </el-space>
+          <div class="user">系统管理员</div>
           <template #dropdown>
             <el-dropdown-menu>
               <el-dropdown-item class="flex" command="update-password">
-                <icon :name="Lock" size="18" />
+                <icon name="Lock" size="18" />
                 <span class="text">修改密码</span>
               </el-dropdown-item>
               <el-dropdown-item class="flex" command="logout">
-                <icon size="18" :name="SwitchButton" :color="cssVars.colorDanger" />
+                <icon size="18" name="SwitchButton" :color="cssVars.colorDanger" />
                 <span class="text" :style="{ color: cssVars.colorDanger }">退出登录</span>
               </el-dropdown-item>
             </el-dropdown-menu>
@@ -45,7 +42,6 @@
 </template>
 
 <script setup>
-import { Fold, Expand, Lock, SwitchButton, Setting, CaretBottom } from '@element-plus/icons-vue'
 import { cssVars } from '@/const'
 import useConfigStore from '@/store/config'
 import useUserStore from '@/store/user'
@@ -85,18 +81,23 @@ function handleCommand(key) {
     padding: var(--el-header-padding);
   }
 }
-
 .left .el-icon {
   margin-right: $space-medium-s;
 }
-
 .text {
   font-size: $font-size-medium;
   cursor: pointer;
-  margin-right: $space-medium-s;
+  margin-right: $space-small;
 }
-
-.username {
+.user {
+  cursor: pointer;
+  height: var(--el-header-height);
+  line-height: var(--el-header-height);
+  padding: 0 6px;
   font-size: $font-size-medium;
+  &:hover {
+    background-color: var(--el-color-primary-light-9);
+    color: var(--el-color-primary);
+  }
 }
 </style>

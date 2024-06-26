@@ -1,12 +1,5 @@
-<!--
- * @Author: Xujianchen
- * @Date: 2024-06-24 15:13:07
- * @LastEditors: xujianchen
- * @LastEditTime: 2024-06-25 14:47:40
- * @Description: 
--->
 <template>
-  <el-breadcrumb :separator-icon="ArrowRight">
+  <el-breadcrumb separator-icon="ArrowRight">
     <transition-group name="breadcrumb">
       <template v-for="item in $route.meta.breadcrumb" :key="item.path">
         <el-breadcrumb-item
@@ -24,6 +17,5 @@
 </template>
 
 <script setup>
-import { ArrowRight } from '@element-plus/icons-vue'
 import MenuIcon from './menu-icon'
 </script>

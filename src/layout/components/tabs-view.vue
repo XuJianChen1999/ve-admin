@@ -1,24 +1,54 @@
 <template>
-  <div class="tabs-view">
-    <el-tabs v-model="activeKey" type="card">
+  <div class="tabs-view flex">
+    <el-tabs
+      :model-value="$route.fullPath"
+      type="card"
+      @tab-click="(item) => router.push(item.props.name)"
+    >
       <template #add-icon>
-        <icon :name="Select" />
+        <icon name="Select" />
       </template>
       <el-tab-pane v-for="item in tabsList" :key="item.name" :name="item.fullPath">
         <template #label>
-          <menu-icon :meta="item.meta" class="label-icon" />
-          <span class="label-text">{{ item.meta.title }}</span>
+          <menu-icon :meta="{ icon: item.icon, iconType: item.iconType }" class="label-icon" />
+          <span class="tab-label-text">{{ item.title }}</span>
+          <icon
+            v-show="item.close && $route.fullPath === item.fullPath"
+            name="Close"
+            size="14"
+            :style="{ 'margin-left': '5px' }"
+            @click="closeTab(route.fullPath)"
+          />
         </template>
       </el-tab-pane>
     </el-tabs>
+    <el-dropdown trigger="click" @command="handleCommand">
+      <div class="tab-more-action flex">
+        <icon name="CaretBottom" />
+      </div>
+      <template #dropdown>
+        <el-dropdown-menu>
+          <el-dropdown-item icon="Refresh" command="refresh">刷新</el-dropdown-item>
+          <el-dropdown-item divided icon="FullScreen" command="toggleFullScreen"
+            >全屏</el-dropdown-item
+          >
+          <el-dropdown-item icon="Remove" command="closeTab">关闭当前</el-dropdown-item>
+          <el-dropdown-item icon="DArrowLeft" command="closeLeftTabs">关闭左侧</el-dropdown-item>
+          <el-dropdown-item icon="DArrowRight" command="closeRightTabs">关闭右侧</el-dropdown-item>
+          <el-dropdown-item icon="CircleClose" command="closeOtherTabs">关闭其他</el-dropdown-item>
+          <el-dropdown-item icon="Delete" command="closeAllTabs">关闭全部</el-dropdown-item>
+        </el-dropdown-menu>
+      </template>
+    </el-dropdown>
   </div>
 </template>
 
 <script setup>
-import { Select } from '@element-plus/icons-vue'
+import { toggleFullScreen } from '@/utils/utils'
 import useTabsViewStore from '@/store/tabs-view'
 import useKeepAliveStore from '@/store/keep-alive'
 
+const Icon = defineAsyncComponent(() => import('@/components/icon'))
 const MenuIcon = defineAsyncComponent(() => import('./menu-icon'))
 
 const route = useRoute()
@@ -27,60 +57,97 @@ const tabsViewStore = useTabsViewStore()
 const keepAliveStore = useKeepAliveStore()
 
 const tabsList = computed(() => tabsViewStore.tabsList)
-const activeKey = computed(() => route?.fullPath)
-console.log(activeKey.value)
 
-onMounted(() => addTabView({ ...route }))
+const active = ref(route.fullPath)
+
+onMounted(() => initTabs())
 
 watch(
-  () => route,
-  (newRoute) => addTabView({ ...newRoute }),
-  { deep: true },
+  () => route.fullPath,
+  () => {
+    if (route.meta?.fullPage) return
+    active.value = route.fullPath
+    addTabView(route)
+  },
+  { immediate: true },
 )
 
-function reload() {
-  router.push({
-    path: route.fullPath,
-    query: route.query,
+function initTabs() {
+  tabsList.value.forEach((item) => {
+    if (item.isAffix && !item?.hidden && !item?.fullPage) {
+      addTabView(item)
+    }
   })
+}
+
+function handleCommand(key) {
+  const fullPath = route.fullPath
+  const commands = {
+    toggleFullScreen,
+    refresh,
+    closeCurrentTab,
+    closeLeftTabs: () => tabsViewStore.closeLeftRightTabs(fullPath, 'left'),
+    closeRightTabs: () => tabsViewStore.closeLeftRightTabs(fullPath, 'right'),
+    closeOtherTabs: () => tabsViewStore.closeOtherTabs(fullPath),
+  }
+
+  const command = commands[key]
+  command && command()
+}
+
+function refresh() {
   setTimeout(async () => {
-    keepAliveStore.removeKeepAlive(route.name)
+    route.meta?.isKeepAlive && keepAliveStore.removeKeepAlive(route.name)
     keepAliveStore.setRouteShow(false)
     await nextTick()
-    keepAliveStore.addKeepAlive(route.name)
+    route.meta?.isKeepAlive && keepAliveStore.addKeepAlive(route.name)
     keepAliveStore.setRouteShow(true)
   }, 0)
 }
 
-function closeTab(autoPushLatestView = true) {
-  const list = tabsList.value
-  const index = list?.findIndex((item) => item.fullPath === route.fullPath)
-  tabsViewStore.closeCurrentTabs(route)
-  keepAliveStore.removeKeepAlive(route.name)
-  if (autoPushLatestView) {
-    const leftView = list[index - 1]
-    if (leftView) {
-      router.push(leftView)
-    } else {
-      router.push('/')
-    }
-  }
+function closeCurrentTab() {
+  if (route.meta?.isAffix) return
+  tabsViewStore.closeTab(route.fullPath)
 }
 
 function addTabView(tmpRoute) {
-  if (tmpRoute.name && !tmpRoute.meta.fullPage) {
-    tabsViewStore.addTabs(tmpRoute)
-    keepAliveStore.addKeepAlive(route.name)
+  console.log(tmpRoute)
+  const item = {
+    icon: tmpRoute?.meta?.icon || null,
+    iconType: tmpRoute?.meta?.iconType,
+    title: tmpRoute.meta?.title,
+    fullPath: tmpRoute.fullPath,
+    path: tmpRoute.path,
+    name: tmpRoute.name,
+    close: !tmpRoute?.meta?.isAffix,
+    hidden: tmpRoute?.meta?.hidden,
+    fullPage: tmpRoute?.meta?.fullPage,
+    isAffix: tmpRoute?.meta?.isAffix || false,
+    isKeepAlive: tmpRoute?.meta?.isKeepAlive || false,
   }
+  // console.log(item)
+  tabsViewStore.addTabs(item)
 }
 </script>
 
 <style lang="scss" scoped>
 .tabs-view {
-  padding-top: calc($space-small-s / 2);
+  position: relative;
   border-bottom: 1px solid #e4e7ed;
+  justify-content: space-between;
 }
-.label-icon {
+.tab-label-icon {
   margin-right: calc($space-small-s / 2);
+}
+.tab-more-action {
+  justify-content: center;
+  cursor: pointer;
+  height: 40px;
+  padding: 0 $space-small-s;
+  border-left: 1px solid var(--el-border-color-light);
+  transition: all 0.3s;
+  &:hover {
+    background-color: var(--el-color-info-light-9);
+  }
 }
 </style>

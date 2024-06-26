@@ -1,65 +1,76 @@
 import { defineStore } from 'pinia'
 import { baseName } from '@/const'
+import { TABS_VIEW } from '@/const/storage'
+import { getUrlWithParams } from '@/utils/utils'
+import { setStorage, getStorage } from '@/app/storage'
 import router from '@/router'
 import useKeepAliveStore from './keep-alive'
 
-export default defineStore(`${baseName}__tabsView`, () => {
-  const keepAliveStore = useKeepAliveStore()
+const keepAliveStore = useKeepAliveStore()
 
-  const tabsList = ref([])
+export default defineStore(`${baseName}__tabsView`, () => {
+  const tabsList = ref(getStorage(TABS_VIEW) || [])
 
   // 添加tabs
   function addTabs(route) {
-    const tabs = tabsList.value
-    const backPathIndex = tabs?.findIndex(
-      (item) => item.fullPath === router.options.history.state.back,
-    )
-    const target = tabs?.find((item) => item.fullPath === route.fullPath)
-    if (!target && route.name) {
-      if (backPathIndex === -1) {
-        tabsList.value.push(route)
-      } else {
-        tabsList.value.splice(backPathIndex + 1, 0, route)
-      }
+    if (tabsList.value.every((item) => item.fullPath !== route.fullPath)) {
+      tabsList.value.push(route)
     }
+    if (keepAliveStore.keepAliveList.includes(route.name) && route.isKeepAlive) {
+      keepAliveStore.addKeepAlive(route.name)
+    }
+
+    setStorage(TABS_VIEW, tabsList.value)
   }
 
   // 关闭当前
-  function closeCurrentTabs(route) {
-    tabsList.value.forEach((item, index) => {
-      if (item.fullPath === route.fullPath) {
-        tabsList.value.splice(index, 1)
-      }
-    })
+  function closeTab(fullPath, isCurrent = true) {
+    if (isCurrent) {
+      tabsList.value.forEach((item, index) => {
+        if (item.fullPath !== fullPath) return
+        const nextTab = tabsList.value[index + 1] || tabsList.value[index - 1]
+        if (!nextTab) return
+        router.push(nextTab.fullPath)
+      })
+    }
+    const tabs = tabsList.value
+    const item = tabs.find((item) => item.path === fullPath)
+    item?.isKeepAlive && keepAliveStore.removeKeepAlive(item.name)
+    const tmpTabs = tabs.filter((item) => item.fullPath !== fullPath)
+    tabsList.value = tmpTabs
+    setStorage(TABS_VIEW, tmpTabs)
   }
 
-  // 关闭左
-  function closeLeftTabs(fullPath) {
-    const list = tabsList.value
-    const index = list.findIndex((item) => item.fullPath === fullPath)
-    keepAliveStore.setKeepAlive(tabsList.value.splice(0, index))
-  }
-
-  // 关闭右
-  function closeRightTabs(fullPath) {
+  // 关闭左/右
+  function closeLeftRightTabs(fullPath, type) {
     const index = tabsList.value.findIndex((item) => item.fullPath === fullPath)
-    keepAliveStore.setKeepAlive(tabsList.value.splice(index + 1))
+    if (index !== -1) {
+      const range = type === 'left' ? [0, index] : [index + 1, tabsList.value.length]
+      tabsList.value = tabsList.value.filter(
+        (item, index) => index < range[0] || index >= range[1] || !item.close,
+      )
+    }
+
+    const tabs = tabsList.value
+    const keepAliveList = tabs.filter((item) => item.isKeepAlive)
+    keepAliveStore.setKeepAlive(keepAliveList.map((item) => item.fullPath))
+    setStorage(TABS_VIEW, tabs)
   }
 
   // 关闭其他
   function closeOtherTabs(fullPath) {
-    const index = tabsList.value.findIndex((item) => item.fullPath === fullPath)
-    if (index !== -1) {
-      const current = tabsList.value.splice(index, 1)
-      tabsList.value = current
-      keepAliveStore.setKeepAlive(current)
-    }
+    const tabs = tabsList.value.filter((item) => item.fullPath === fullPath || !item.close)
+    tabsList.value = tabs
+    const keepAliveList = tabs.filter((item) => item.isKeepAlive)
+    keepAliveStore.setKeepAlive(keepAliveList.map((item) => item.name))
+    setStorage(TABS_VIEW, tabs)
   }
 
   // 关闭所有
   function closeAllTabs() {
     tabsList.value = []
     keepAliveStore.clearKeepAlive()
+    setStorage(TABS_VIEW, [])
   }
 
   function updateTabs(route) {
@@ -68,23 +79,25 @@ export default defineStore(`${baseName}__tabsView`, () => {
         item = Object.assign(item, route)
       }
     })
+
+    setStorage(TABS_VIEW, tabsList.value)
   }
 
   function updateTabTitle(title = '') {
-    const nowFullPath = location.hash.substring(1)
     tabsList.value.forEach((item) => {
-      if (item.fullPath === nowFullPath) {
+      if (item.fullPath === getUrlWithParams()) {
         item.meta.title = title
       }
     })
+
+    setStorage(TABS_VIEW, tabsList.value)
   }
 
   return {
     tabsList,
     addTabs,
-    closeCurrentTabs,
-    closeLeftTabs,
-    closeRightTabs,
+    closeTab,
+    closeLeftRightTabs,
     closeOtherTabs,
     closeAllTabs,
     updateTabs,

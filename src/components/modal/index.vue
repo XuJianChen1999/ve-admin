@@ -21,7 +21,7 @@
       <div class="header-btn">
         <icon
           v-if="showFullscreen"
-          :name="isFullscreen ? BottomRight : FullScreen"
+          :name="isFullscreen ? 'BottomRight' : 'FullScreen'"
           @click="isFullscreen = !isFullscreen"
         />
         <icon v-if="showClose" :name="Close" @click="updateModelValue({ emit })" />
@@ -37,7 +37,6 @@
 </template>
 
 <script setup>
-import { BottomRight, FullScreen, Close } from '@element-plus/icons-vue'
 import { ModalProps, ModalEmits } from '@/const/modal'
 import { updateModelValue } from '@/utils/utils'
 import useConfigStore from '@/store/config'

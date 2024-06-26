@@ -1,7 +1,7 @@
 <template>
   <div class="mobile">
     <div class="mobile-nav flex" @click="visible = !visible">
-      <icon :name="Menu" :color="getCssPropertyValue('--el-color-white')" size="26" />
+      <icon name="Menu" :color="getCssPropertyValue('--el-color-white')" size="26" />
     </div>
 
     <el-drawer
@@ -21,7 +21,6 @@
 </template>
 
 <script setup>
-import { Menu } from '@element-plus/icons-vue'
 import { getCssPropertyValue } from '@/app/style'
 import Icon from '@/components/icon'
 import AsideMenu from './aside-menu'

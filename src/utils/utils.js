@@ -1,4 +1,5 @@
 import { componentSizes, componentSizeMap } from 'element-plus/es/constants/size'
+import router from '@/router'
 
 // 判断用户是否开启了动画减弱功能
 export function isPrefersReducedMotion() {
@@ -54,4 +55,50 @@ export function loadCSS(url) {
   link.rel = 'stylesheet'
   link.href = url
   document.head.appendChild(link)
+}
+
+// 全屏操作
+export function toggleFullScreen(element = document.documentElement) {
+  if (!element) return
+  const documentObj = document
+  const isFull = !!(
+    documentObj.webkitIsFullScreen ||
+    documentObj.mozFullScreen ||
+    documentObj.msFullscreenElement ||
+    documentObj.fullscreenElement
+  )
+  if (isFull) {
+    if (documentObj.exitFullscreen) {
+      documentObj.exitFullscreen()
+    } else if (documentObj.msExitFullscreen) {
+      documentObj.msExitFullscreen()
+    } else if (documentObj.mozCancelFullScreen) {
+      documentObj.mozCancelFullScreen()
+    } else if (documentObj.webkitExitFullscreen) {
+      documentObj.webkitExitFullscreen()
+    }
+  } else {
+    if (element.requestFullscreen) {
+      element.requestFullscreen()
+    } else if (element.msRequestFullscreen) {
+      element.msRequestFullscreen()
+    } else if (element.mozRequestFullScreen) {
+      element.mozRequestFullScreen()
+    } else if (element.webkitRequestFullscreen) {
+      element.webkitRequestFullscreen()
+    }
+  }
+}
+
+/**
+ * @description 获取不同路由模式所对应的 url + params
+ * @returns {String}
+ */
+export function getUrlWithParams() {
+  const routerMode = router.history.current.mode
+  const url = {
+    hash: location.hash.substring(1),
+    history: location.pathname + location.search,
+  }
+  return url[routerMode]
 }
