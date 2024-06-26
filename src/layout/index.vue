@@ -11,6 +11,7 @@
             </keep-alive>
           </transition>
         </router-view>
+        <iframe-view />
       </div>
       <footer v-show="isShowFooter" class="footer">xxx版权所有</footer>
     </el-container>
@@ -24,6 +25,7 @@ import useConfigStore from '@/store/config'
 import useKeepAliveStore from '@/store/keep-alive'
 import HeaderBar from './header'
 import AsideBar from './aside'
+import IframeView from './components/iframe'
 
 const configStore = useConfigStore()
 const keepAliveStore = useKeepAliveStore()
@@ -46,7 +48,7 @@ function getAsideMenus() {
   const menus = getDynamicMenus()
   const filterMenus = filterUrl(menus)
   menuList.value = filterMenus
-
+  console.log(filterMenus)
   return filterMenus
 }
 

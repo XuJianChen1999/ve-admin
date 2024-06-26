@@ -9,7 +9,7 @@
             color="#404040"
             @click="configStore.setConfig('isCollapse', !globalConfig.isCollapse)"
           />
-          <breadcrumb />
+          <breadcrumb v-show="globalConfig.isShowBreadcrumb" />
         </template>
         <span v-else>登录用户名</span>
       </div>
@@ -36,7 +36,7 @@
       </div>
     </div>
 
-    <tabs-view />
+    <tabs-view v-show="globalConfig.isShowTab" />
     <setting-modal v-model="isShowSetting" :is-mobile="isMobile" />
   </el-header>
 </template>

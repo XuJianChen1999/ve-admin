@@ -2,18 +2,12 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 11:15:25
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-06-25 14:47:16
+ * @LastEditTime: 2024-06-26 15:51:28
  * @Description: pc、移动端菜单
 -->
 <template>
   <template v-for="(item, index) in menus" :key="item.path">
-    <el-menu-item v-if="!hasChildren(item)" :index="item.path">
-      <a
-        v-if="item.meta && item.meta.type === 'link'"
-        :href="item.path"
-        target="_blank"
-        @click.stop="() => {}"
-      />
+    <el-menu-item v-if="!hasChildren(item)" :index="item.path" @click="handleClickMenu(item)">
       <menu-icon :meta="item.meta" :insert-space="false" />
       <template #title>{{ item.meta.title }}</template>
     </el-menu-item>
@@ -31,6 +25,15 @@
 defineProps({ menus: Array })
 
 const MenuIcon = defineAsyncComponent(() => import('./menu-icon'))
+
+const router = useRouter()
+
+function handleClickMenu(item) {
+  if (item.meta.type === 'link') {
+    return window.open(item.path, '_blank')
+  }
+  router.push(item.path)
+}
 
 function hasChildren(item) {
   return item.children && !item.children.every((item) => item.meta.hidden)

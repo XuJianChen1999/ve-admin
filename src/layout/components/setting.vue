@@ -77,6 +77,14 @@
           <el-radio-button label="文字" value="text" />
         </el-radio-group>
       </el-form-item>
+      <el-form-item label="菜单宽度">
+        <el-input-number
+          v-model.number="globalConfig.asideWidth"
+          :min="configStore.dftConfig.asideWidth"
+          style="width: 140px"
+          @change="(value) => configStore.setConfig('asideWidth', value)"
+        />
+      </el-form-item>
       <el-form-item label="菜单折叠">
         <el-switch
           v-model="globalConfig.isCollapse"
@@ -86,12 +94,26 @@
           @change="(value) => configStore.setConfig('isCollapse', value)"
         />
       </el-form-item>
-      <el-form-item label="菜单宽度">
-        <el-input-number
-          v-model.number="globalConfig.asideWidth"
-          :min="configStore.dftConfig.asideWidth"
-          style="width: 140px"
-          @change="(value) => configStore.setConfig('asideWidth', value)"
+      <el-form-item label="标签栏">
+        <el-switch
+          v-model="globalConfig.isShowTab"
+          inline-prompt
+          active-text="是"
+          inactive-text="否"
+          :active-value="true"
+          :inactive-value="false"
+          @change="(value) => configStore.setConfig('isShowTab', value)"
+        />
+      </el-form-item>
+      <el-form-item label="面包屑">
+        <el-switch
+          v-model="globalConfig.isShowBreadcrumb"
+          inline-prompt
+          active-text="是"
+          inactive-text="否"
+          :active-value="true"
+          :inactive-value="false"
+          @change="(value) => configStore.setConfig('isShowBreadcrumb', value)"
         />
       </el-form-item>
       <el-form-item label="展示页脚">

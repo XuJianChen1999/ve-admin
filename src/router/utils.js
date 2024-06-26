@@ -2,22 +2,15 @@ import { getUser } from '@/app/storage'
 import apiMenu from './routes/index'
 
 const modules = import.meta.glob('./../views/**/*.vue')
-const otherModules = {
-  404: () => import('../views/exception/notfound.vue'),
-  empty: () => import('../views/exception/empty.vue'),
-}
 
 // 懒加载引入组件
 export function lazyLoadComponent(component) {
-  if (component) {
-    for (const path in modules) {
-      const dir = path.split('views')[1].split('.vue')[0]
-      if (dir === component || dir === component + '/index') {
-        return () => modules[path]()
-      }
+  for (const path in modules) {
+    const dir = path.split('views')[1].split('.vue')[0]
+    if (dir === component || dir === component + '/index') {
+      return () => modules[path]()
     }
   }
-  return otherModules['empty']
 }
 
 // 过滤树
@@ -72,9 +65,9 @@ export function generateRouter(routes) {
       path: item.path,
       name: item.name,
       meta: {
-        ...item.meta,
         showTitle: item.meta?.showTitle || true,
         isSubMenu: item?.children ? true : false,
+        ...item.meta,
       },
       redirect: item.redirect ? item.redirect : '',
       children: item.children ? generateRouter(item.children) : null,

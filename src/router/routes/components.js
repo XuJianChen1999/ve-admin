@@ -16,7 +16,6 @@ export default [
       [
         { baseName: 'modal', title: '弹窗' },
         { baseName: 'editor', title: '编辑器' },
-        // { baseName: 'button', title: '扩展按钮' },
       ],
       moduleName,
     ),

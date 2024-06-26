@@ -19,7 +19,6 @@
     </div>
     <el-scrollbar>
       <el-menu
-        router
         :default-active="$route.path"
         :collapse="globalConfig.isCollapse"
         :collapse-transition="false"

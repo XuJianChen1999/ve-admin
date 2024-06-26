@@ -58,15 +58,12 @@ const keepAliveStore = useKeepAliveStore()
 
 const tabsList = computed(() => tabsViewStore.tabsList)
 
-const active = ref(route.fullPath)
-
 onMounted(() => initTabs())
 
 watch(
   () => route.fullPath,
   () => {
     if (route.meta?.fullPage) return
-    active.value = route.fullPath
     addTabView(route)
   },
   { immediate: true },
@@ -111,7 +108,6 @@ function closeCurrentTab() {
 }
 
 function addTabView(tmpRoute) {
-  console.log(tmpRoute)
   const item = {
     icon: tmpRoute?.meta?.icon || null,
     iconType: tmpRoute?.meta?.iconType,
@@ -125,7 +121,6 @@ function addTabView(tmpRoute) {
     isAffix: tmpRoute?.meta?.isAffix || false,
     isKeepAlive: tmpRoute?.meta?.isKeepAlive || false,
   }
-  // console.log(item)
   tabsViewStore.addTabs(item)
 }
 </script>

@@ -16,6 +16,8 @@ const dftConfig = {
   isWeakMode: false,
   isGreyMode: false,
   isShowFooter: false,
+  isShowTab: true,
+  isShowBreadcrumb: true,
 }
 
 export default defineStore(`${baseName}__config`, () => {
