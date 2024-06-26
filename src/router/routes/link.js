@@ -16,6 +16,7 @@ export default [
         meta: {
           title: 'b站内嵌',
           type: 'iframe',
+          isKeepAlive: true,
         },
       },
       {

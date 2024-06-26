@@ -32,18 +32,8 @@ html {
     0 0 5px var(--el-color-primary) !important;
 }
 
-/* layout部分 */
-.admin-body {
-  flex: 1;
-  display: flex;
-  flex-flow: column;
-  position: relative;
+/* main-box */
+.main-box {
+  padding: 0 !important;
   overflow-x: hidden;
-  background-color: rgb(242, 243, 247);
-}
-
-.admin-main {
-  flex: 1;
-  overflow-x: hidden;
-  background-color: rgb(242, 243, 247);
 }

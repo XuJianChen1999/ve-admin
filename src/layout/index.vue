@@ -3,7 +3,7 @@
     <aside-bar :menus="menuList" />
     <el-container style="display: flex; flex-direction: column">
       <header-bar />
-      <div class="admin-body el-container">
+      <el-main class="main-box">
         <router-view v-slot="{ Component }">
           <transition name="fade-transform" mode="out-in">
             <keep-alive :include="keepAliveList">
@@ -12,7 +12,7 @@
           </transition>
         </router-view>
         <iframe-view />
-      </div>
+      </el-main>
       <footer v-show="isShowFooter" class="footer">xxx版权所有</footer>
     </el-container>
   </el-container>

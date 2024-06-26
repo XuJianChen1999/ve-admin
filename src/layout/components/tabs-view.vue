@@ -63,7 +63,8 @@ onMounted(() => initTabs())
 watch(
   () => route.fullPath,
   () => {
-    if (route.meta?.fullPage) return
+    const meta = route.meta
+    if (meta?.fullPage || meta?.type === 'link') return
     addTabView(route)
   },
   { immediate: true },

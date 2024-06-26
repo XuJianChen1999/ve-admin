@@ -12,12 +12,14 @@ const isIframe = computed(() => route?.meta?.type === 'iframe')
 
 <style lang="scss" scoped>
 .iframe-box {
+  overflow-x: hidden;
   padding: $space-medium-s;
 }
 
 .iframe-box,
 iframe {
-  width: 100%;
-  height: 100%;
+  width: calc(100% - $space-medium-s);
+  height: calc(100% - $space-medium-s);
+  overflow-x: hidden;
 }
 </style>
