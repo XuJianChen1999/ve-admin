@@ -3,6 +3,7 @@
     :model-value="modelValue"
     :show-close="false"
     size="330px"
+    class="drawer"
     @close="updateModelValue({ emit })"
   >
     <template #header>
@@ -173,15 +174,13 @@ const globalConfig = computed(() => configStore.globalConfig)
 :deep(.el-form-item) {
   align-items: center;
   justify-content: space-between;
-  // width: 360px;
 }
 :deep(.el-form-item__content) {
   flex: none;
 }
-:deep(.el-drawer__header) {
-  margin-bottom: 0;
+.el-drawer__header {
+  margin-bottom: 0 !important;
 }
-
 .subtitle {
   margin-left: $space-small-s;
 }

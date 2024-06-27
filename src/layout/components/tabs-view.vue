@@ -5,9 +5,7 @@
       type="card"
       @tab-click="(item) => router.push(item.props.name)"
     >
-      <template #add-icon>
-        <icon name="Select" />
-      </template>
+      <template #add-icon> 1111111111111 </template>
       <el-tab-pane v-for="item in tabsList" :key="item.name" :name="item.fullPath">
         <template #label>
           <menu-icon :meta="{ icon: item.icon, iconType: item.iconType }" class="label-icon" />
@@ -127,7 +125,27 @@ function addTabView(tmpRoute) {
 </script>
 
 <style lang="scss" scoped>
+// EXPLAIN: 不放在fix-layout.scss中是为了不影响其他地方的使用
+:deep(.el-dropdown) {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  justify-content: center;
+}
+:deep(.el-tabs) {
+  width: 100%;
+  .el-tabs__nav-wrap {
+    width: calc(100% - $space-medium-s * 2);
+  }
+  .el-tabs__nav-prev,
+  .el-tabs__nav-next {
+    line-height: 36px;
+  }
+}
+
 .tabs-view {
+  width: 100%;
   position: relative;
   border-bottom: 1px solid #e4e7ed;
   justify-content: space-between;
@@ -136,7 +154,6 @@ function addTabView(tmpRoute) {
   margin-right: calc($space-small-s / 2);
 }
 .tab-more-action {
-  justify-content: center;
   cursor: pointer;
   height: 40px;
   padding: 0 $space-small-s;

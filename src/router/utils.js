@@ -5,12 +5,15 @@ const modules = import.meta.glob('./../views/**/*.vue')
 
 // 懒加载引入组件
 export function lazyLoadComponent(component) {
-  for (const path in modules) {
-    const dir = path.split('views')[1].split('.vue')[0]
-    if (dir === component || dir === component + '/index') {
-      return () => modules[path]()
+  if (component) {
+    for (const path in modules) {
+      const dir = path.split('views')[1].split('.vue')[0]
+      if (dir === component || dir === component + '/index') {
+        return () => modules[path]()
+      }
     }
   }
+  return () => import('@/views/exception/empty.vue')
 }
 
 // 过滤树

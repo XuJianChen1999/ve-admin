@@ -67,10 +67,12 @@ function handleCommand(key) {
 </script>
 
 <style lang="scss" scoped>
+:deep(.el-drawer__header) {
+  margin-bottom: 0 !important;
+}
 :focus-visible {
   outline: none;
 }
-
 .app-header {
   width: 100%;
   height: auto;
