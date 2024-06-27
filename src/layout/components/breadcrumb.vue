@@ -7,7 +7,7 @@
           class="breadcrumb-item flex"
         >
           <div class="flex">
-            <menu-icon :meta="item.meta" />
+            <icon v-show="item.meta.icon" :name="item.meta?.icon" :type="item.meta?.iconType" />
             <span class="breadcrumb-title">{{ item.meta.title }}</span>
           </div>
         </el-breadcrumb-item>
@@ -17,5 +17,5 @@
 </template>
 
 <script setup>
-import MenuIcon from './menu-icon'
+import Icon from '@/components/icon'
 </script>

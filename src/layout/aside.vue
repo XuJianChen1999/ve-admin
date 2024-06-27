@@ -8,13 +8,7 @@
         <p v-show="globalConfig.type === 'text'" class="app-title">Vue Admin</p>
       </transition>
       <transition name="el-zoom-in-bottom">
-        <icon
-          v-show="globalConfig.type === 'svg'"
-          type="svg"
-          name="logo"
-          size="50"
-          is-follow-theme
-        />
+        <icon v-show="globalConfig.type === 'svg'" size="50" type="svg" name="logo" follow-theme />
       </transition>
     </div>
     <el-scrollbar class="scrollbar">

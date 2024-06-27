@@ -17,7 +17,7 @@ const props = defineProps({
   },
   size: {
     type: [Number, String],
-    default: 20,
+    default: 18,
   },
   style: Object,
 })

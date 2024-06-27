@@ -5,7 +5,7 @@
         <template v-if="!isMobile">
           <icon
             :name="!globalConfig.isCollapse ? 'Fold' : 'Expand'"
-            size="24"
+            size="22"
             color="#404040"
             @click="configStore.setConfig('isCollapse', !globalConfig.isCollapse)"
           />
@@ -14,22 +14,16 @@
         <span v-else>登录用户名</span>
       </div>
       <div class="right flex">
-        <span class="text" style="margin-top: 4px" @click="isShowSetting = true">
-          <icon name="Setting" size="20" />
-        </span>
+        <el-tooltip class="text" content="点击开始你的全局配置">
+          <icon name="customize" type="svg" @click="isShowSetting = true" />
+        </el-tooltip>
         <span v-show="!isMobile" class="text"> 用户名-1212121212 </span>
         <el-dropdown @command="handleCommand">
-          <div class="user">系统管理员</div>
+          <span class="user">系统管理员</span>
           <template #dropdown>
             <el-dropdown-menu>
-              <el-dropdown-item class="flex" command="update-password">
-                <icon name="Lock" size="18" />
-                <span class="text">修改密码</span>
-              </el-dropdown-item>
-              <el-dropdown-item class="flex" command="logout">
-                <icon size="18" name="SwitchButton" :color="cssVars.colorDanger" />
-                <span class="text" :style="{ color: cssVars.colorDanger }">退出登录</span>
-              </el-dropdown-item>
+              <el-dropdown-item icon="Lock" command="update-password"> 修改密码 </el-dropdown-item>
+              <el-dropdown-item icon="SwitchButton" command="logout"> 退出登录 </el-dropdown-item>
             </el-dropdown-menu>
           </template>
         </el-dropdown>
@@ -42,7 +36,6 @@
 </template>
 
 <script setup>
-import { cssVars } from '@/const'
 import useConfigStore from '@/store/config'
 import useUserStore from '@/store/user'
 import Icon from '@/components/icon'
@@ -70,6 +63,10 @@ function handleCommand(key) {
 :deep(.el-drawer__header) {
   margin-bottom: 0 !important;
 }
+:deep(.el-dropdown-menu__item:last-child) {
+  color: var(--el-color-danger);
+}
+
 :focus-visible {
   outline: none;
 }
@@ -89,13 +86,12 @@ function handleCommand(key) {
 .text {
   font-size: $font-size-medium;
   cursor: pointer;
-  margin-right: $space-small;
+  margin: $space-small;
 }
 .user {
   cursor: pointer;
   height: var(--el-header-height);
   line-height: var(--el-header-height);
-  padding: 0 6px;
   font-size: $font-size-medium;
   &:hover {
     background-color: var(--el-color-primary-light-9);

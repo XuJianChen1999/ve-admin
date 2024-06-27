@@ -20,6 +20,12 @@ import {
   Delete,
   ArrowRight,
   Link,
+  Moon,
+  Sunny,
+  MoonNight,
+  Sunrise,
+  View,
+  Hide,
 } from '@element-plus/icons-vue'
 
 export default function setupElIcons(app) {
@@ -45,6 +51,12 @@ export default function setupElIcons(app) {
     Delete,
     ArrowRight,
     Link,
+    Moon,
+    Sunny,
+    MoonNight,
+    Sunrise,
+    View,
+    Hide,
   }
 
   for (const [key, component] of Object.entries(IconsMap)) {

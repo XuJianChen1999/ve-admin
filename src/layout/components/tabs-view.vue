@@ -8,8 +8,10 @@
       <template #add-icon> 1111111111111 </template>
       <el-tab-pane v-for="item in tabsList" :key="item.name" :name="item.fullPath">
         <template #label>
-          <menu-icon :meta="{ icon: item.icon, iconType: item.iconType }" class="label-icon" />
-          <span class="tab-label-text">{{ item.title }}</span>
+          <el-space :size="5">
+            <icon v-show="item.icon" :name="item.icon" :type="item?.iconType" class="label-icon" />
+            <span class="tab-label-text">{{ item.title }}</span>
+          </el-space>
           <icon
             v-show="item.close && $route.fullPath === item.fullPath"
             name="Close"
@@ -27,10 +29,8 @@
       <template #dropdown>
         <el-dropdown-menu>
           <el-dropdown-item icon="Refresh" command="refresh">刷新</el-dropdown-item>
-          <el-dropdown-item divided icon="FullScreen" command="toggleFullScreen"
-            >全屏</el-dropdown-item
-          >
-          <el-dropdown-item icon="Remove" command="closeTab">关闭当前</el-dropdown-item>
+          <el-dropdown-item icon="FullScreen" command="toggleFullScreen">全屏</el-dropdown-item>
+          <el-dropdown-item icon="Remove" command="closeTab" divided>关闭当前</el-dropdown-item>
           <el-dropdown-item icon="DArrowLeft" command="closeLeftTabs">关闭左侧</el-dropdown-item>
           <el-dropdown-item icon="DArrowRight" command="closeRightTabs">关闭右侧</el-dropdown-item>
           <el-dropdown-item icon="CircleClose" command="closeOtherTabs">关闭其他</el-dropdown-item>
@@ -47,7 +47,6 @@ import useTabsViewStore from '@/store/tabs-view'
 import useKeepAliveStore from '@/store/keep-alive'
 
 const Icon = defineAsyncComponent(() => import('@/components/icon'))
-const MenuIcon = defineAsyncComponent(() => import('./menu-icon'))
 
 const route = useRoute()
 const router = useRouter()

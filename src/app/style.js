@@ -1,6 +1,6 @@
 import { GLOBAL_CONFIG } from '@/const/storage'
 import { DARK_THEME } from '@/const/theme'
-import { isString } from '@/utils/type'
+import { isString, isObject } from '@/utils/type'
 import { isHexColor } from '@/utils/regexp'
 import { isPrefersReducedMotion } from '@/utils/utils'
 import { getStorage, setStorage } from './storage'
@@ -113,4 +113,20 @@ export function changeWeakOrGreyMode(type = 'weak', value) {
 // 获取单个css变量值
 export function getCssPropertyValue(namespace) {
   return getComputedStyle(document.documentElement).getPropertyValue(namespace)
+}
+
+// 转换内敛样式: style="width: 50px; margin-right: 50px" ----> style: { width: '50px', marginRight: '50px' }
+export function transformCustomStyle(style) {
+  if (isObject(style)) return style
+  return style
+    .split(';')
+    .filter(Boolean)
+    .reduce((styleObject, style) => {
+      let [key, value] = style.split(':').map((item) => item.trim())
+      if (key.includes('-')) {
+        key = key.replace(/-([a-z])/g, (match, p1) => p1.toUpperCase())
+      }
+      styleObject[key] = value
+      return styleObject
+    }, {})
 }
