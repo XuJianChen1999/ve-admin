@@ -48,7 +48,7 @@ function getAsideMenus() {
   const menus = getDynamicMenus()
   const filterMenus = filterUrl(menus)
   menuList.value = filterMenus
-  console.log(filterMenus)
+
   return filterMenus
 }
 

@@ -1,0 +1,3 @@
+<template>
+  <Wrapper></Wrapper>
+</template>

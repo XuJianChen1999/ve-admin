@@ -1,0 +1,23 @@
+import { processChildren } from '../utils'
+
+const moduleName = 'system'
+
+export default [
+  {
+    path: `/${moduleName}`,
+    redirect: `/${moduleName}/modal`,
+    name: moduleName,
+    meta: {
+      title: '系统管理',
+      icon: 'system',
+      iconType: 'svg',
+    },
+    children: processChildren(
+      [
+        { baseName: 'log', title: '系统日志' },
+        { baseName: 'menu', title: '菜单管理' },
+      ],
+      moduleName,
+    ),
+  },
+]
