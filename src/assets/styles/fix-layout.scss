@@ -84,6 +84,7 @@ $menu-base-height: 40px;
   display: flex;
   align-items: flex-end;
   border-bottom: none !important;
+  margin-bottom: 1px;
 }
 :deep(.el-tabs--card>.el-tabs__header .el-tabs__nav) {
   border: none;
@@ -94,7 +95,7 @@ $menu-base-height: 40px;
   color: var(--el-color-white);
   &:hover {
     background-color: var(--el-color-primary);
-  color: var(--el-color-white);
+    color: var(--el-color-white);
   }
 }
 :deep(.el-tabs--card>.el-tabs__header .el-tabs__item) {
@@ -104,6 +105,12 @@ $menu-base-height: 40px;
   line-height: 36px;
   border-top-left-radius: $menu-base-radius;
   border-top-right-radius: $menu-base-radius;
+  background-color: var(--el-fill-color-light);
+  color: var(--el-text-color-secondary);
+  margin-right: $menu-base-margin;
+  &:last-child {
+    margin-right: 0;
+  }
   &:hover {
     background-color: var(--el-color-primary-light-9);
   }

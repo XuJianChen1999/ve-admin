@@ -6,10 +6,10 @@
           v-show="item.path !== '/' && !item.meta?.hiddenBreadcrumb"
           class="breadcrumb-item flex"
         >
-          <div class="flex">
+          <el-space :size="6">
             <icon v-show="item.meta.icon" :name="item.meta?.icon" :type="item.meta?.iconType" />
-            <span class="breadcrumb-title">{{ item.meta.title }}</span>
-          </div>
+            <span>{{ item.meta.title }}</span>
+          </el-space>
         </el-breadcrumb-item>
       </template>
     </transition-group>
