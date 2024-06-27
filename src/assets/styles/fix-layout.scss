@@ -90,15 +90,21 @@ $menu-base-height: 40px;
   border-bottom: 2px solid var(--el-color-primary);
   background-color: var(--el-color-primary);
   color: var(--el-color-white);
-  border-top-left-radius: $menu-base-radius;
-  border-top-right-radius: $menu-base-radius;
-
+  &:hover {
+    background-color: var(--el-color-primary);
+    color: var(--el-color-white);
+  }
 }
 :deep(.el-tabs--card>.el-tabs__header .el-tabs__item) {
   border-left: none;
   transition: none;
   height: 36px;
   line-height: 36px;
+  border-top-left-radius: $menu-base-radius;
+  border-top-right-radius: $menu-base-radius;
+  &:hover {
+    background-color: var(--el-color-primary-light-9);
+  }
 }
 /* breadcrumb */
 :deep(.el-breadcrumb) {
