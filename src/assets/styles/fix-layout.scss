@@ -4,6 +4,7 @@ $menu-base-height: 40px;
 
 /* aside */
 :deep(.el-aside) {
+  position: relative;
   height: 100%;
   transition: width 0.5s;
   -webkit-transition: width 0.5s;
@@ -11,9 +12,9 @@ $menu-base-height: 40px;
   // FIXME: 欧朋浏览器下需兼容
   -o-transition: width 0.5s;
   -ms-transition: width 0.5s;
-  background-color: var(--el-menu-bg-color);
+  background-color: var(--el-bg-color);
   box-shadow: 0 0 18px 0 var(--el-color-primary-light-9);
-  z-index: 1;
+  z-index: inherit;
 }
 /* scrollbar */
 :deep(.el-scrollbar) {

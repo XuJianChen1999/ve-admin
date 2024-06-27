@@ -54,7 +54,7 @@ const isMobile = computed(() => configStore.isMobile)
   line-height: var(--el-menu-item-height);
   font-weight: bold;
   text-shadow: 0 8px 10px var(--el-color-primary);
-  animation: flicker 2s infinite;
+  // animation: flicker 2s infinite;
 }
 .app-logo {
   padding-top: $space-small-s;
