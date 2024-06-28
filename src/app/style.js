@@ -115,7 +115,7 @@ export function getCssPropertyValue(namespace) {
   return getComputedStyle(document.documentElement).getPropertyValue(namespace)
 }
 
-// 转换内敛样式: style="width: 50px; margin-right: 50px" ----> style: { width: '50px', marginRight: '50px' }
+// 转换内联样式: style="width: 50px; margin-right: 50px" ----> style: { width: '50px', marginRight: '50px' }
 export function transformCustomStyle(style) {
   if (isObject(style)) return style
   return style
@@ -124,7 +124,7 @@ export function transformCustomStyle(style) {
     .reduce((styleObject, style) => {
       let [key, value] = style.split(':').map((item) => item.trim())
       if (key.includes('-')) {
-        key = key.replace(/-([a-z])/g, (match, p1) => p1.toUpperCase())
+        key = key.replace(/-([a-z])/g, (match, letter) => letter.toUpperCase())
       }
       styleObject[key] = value
       return styleObject

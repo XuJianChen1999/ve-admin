@@ -14,9 +14,14 @@
         <span v-else>登录用户名</span>
       </div>
       <div class="right flex">
-        <el-tooltip class="text" content="点击开始你的全局配置">
-          <icon name="customize" type="svg" @click="isShowSetting = true" />
-        </el-tooltip>
+        <el-space :size="15">
+          <el-tooltip class="text" content="点击开始你的全局配置">
+            <icon name="customize" type="svg" @click="isShowSetting = true" />
+          </el-tooltip>
+          <el-tooltip class="text" content="开启锁屏">
+            <icon name="Lock" @click="lockStore.setLock(true)" />
+          </el-tooltip>
+        </el-space>
         <span v-show="!isMobile" class="text"> 用户名-1212121212 </span>
         <el-dropdown @command="handleCommand">
           <span class="user">系统管理员</span>
@@ -32,19 +37,23 @@
 
     <tabs-view v-show="globalConfig.isShowTab" />
     <setting-modal v-model="isShowSetting" :is-mobile="isMobile" />
+    <lock-screen />
   </el-header>
 </template>
 
 <script setup>
 import useConfigStore from '@/store/config'
 import useUserStore from '@/store/user'
+import useLockStore from '@/store/lock-screen'
 import Icon from '@/components/icon'
+import LockScreen from '@/components/lock-screen'
 import SettingModal from './components/setting'
 import Breadcrumb from './components/breadcrumb'
 import tabsView from './components/tabs-view'
 
 const configStore = useConfigStore()
 const userStore = useUserStore()
+const lockStore = useLockStore()
 
 const globalConfig = computed(() => configStore.globalConfig)
 const isMobile = computed(() => configStore.isMobile)
