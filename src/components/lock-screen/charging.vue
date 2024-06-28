@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-28 09:34:15
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-06-28 10:21:20
+ * @LastEditTime: 2024-06-28 10:36:36
  * @Description: 充电动画
 -->
 <template>

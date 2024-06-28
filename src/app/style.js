@@ -115,6 +115,11 @@ export function getCssPropertyValue(namespace) {
   return getComputedStyle(document.documentElement).getPropertyValue(namespace)
 }
 
+// 设置单个css变量值
+export function setCssPropertyValue(namespace, value) {
+  document.documentElement.style.setProperty(namespace, value)
+}
+
 // 转换内联样式: style="width: 50px; margin-right: 50px" ----> style: { width: '50px', marginRight: '50px' }
 export function transformCustomStyle(style) {
   if (isObject(style)) return style

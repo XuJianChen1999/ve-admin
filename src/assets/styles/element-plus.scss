@@ -19,12 +19,8 @@
   }
 }
 
-.el-date-editor.el-input,
-.el-select,
-.el-cascader,
-.el-input-number,
 .el-input {
-  width: 100%;
+  width: 100% !important;
 }
 
 .el-pagination .el-select {

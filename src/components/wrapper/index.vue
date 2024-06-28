@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 08:52:20
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-06-24 17:01:28
+ * @LastEditTime: 2024-06-28 10:52:19
  * @Description: 全局包裹页面组件
 -->
 <template>
@@ -22,23 +22,11 @@
   </el-main>
 </template>
 
-<script setup>
+<script setup name="Wrapper">
 import { isBoolean } from '@/utils/type'
+import { wrapperProps } from './props'
 
-const props = defineProps({
-  title: {
-    type: String,
-    default: '',
-  },
-  showBack: {
-    type: [Boolean, Object, String],
-    default: false,
-  },
-  headerStyle: {
-    type: Object,
-    default: () => ({}),
-  },
-})
+const props = defineProps(wrapperProps)
 
 const isShowBack = computed(() => {
   const back = props.showBack

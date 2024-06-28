@@ -6,6 +6,7 @@ const checkTypeFn = (type) => {
 }
 
 export const isFunc = checkTypeFn('Function')
+export const isAsyncFunc = checkTypeFn('AsyncFunction')
 export const isUndefined = checkTypeFn('Undefined')
 export const isArray = checkTypeFn('Array')
 export const isString = checkTypeFn('String')
