@@ -64,9 +64,12 @@
           v-model="globalConfig.size"
           @change="(value) => configStore.setConfig('size', value)"
         >
-          <el-radio-button label="大" value="large" />
-          <el-radio-button label="中" value="default" />
-          <el-radio-button label="小" value="small" />
+          <el-radio-button
+            v-for="item in sizes"
+            :key="item.value"
+            :label="item.label"
+            :value="item.value"
+          />
         </el-radio-group>
       </el-form-item>
       <el-form-item label="菜单logo">
@@ -148,6 +151,7 @@
 </template>
 
 <script setup>
+import { componentSizes, componentSizeMap } from 'element-plus/es/constants/size'
 import { changeWeakOrGreyMode } from '@/app/style'
 import { updateModelValue } from '@/utils/utils'
 import { PRIMARY_COLOR_KEY, THEME_KEY, LIGHT_THEME, DARK_THEME } from '@/const/theme'
@@ -168,6 +172,37 @@ const emit = defineEmits(ModalEmits)
 const configStore = useConfigStore()
 
 const globalConfig = computed(() => configStore.globalConfig)
+
+const sizes = transformElSizes()
+
+// 根据element-plus配置动态生成组件大小数据
+function transformElSizes() {
+  const res = componentSizes.filter(Boolean).map((size) => {
+    Object.keys(componentSizeMap).forEach((key) => {
+      if (componentSizeMap[key] === size) {
+        size = key
+      }
+    })
+    return {
+      label: componentSizeMap[size],
+      value: size,
+    }
+  })
+
+  const sortedData = res.slice().sort((a, b) => a.label - b.label)
+  const maxLabel = sortedData[sortedData.length - 1].label
+  const minLabel = sortedData[0].label
+  const labelMap = {
+    [maxLabel]: '大',
+    [minLabel]: '小',
+  }
+  const result = sortedData.map((item) => ({
+    label: labelMap[item.label] || '中',
+    value: item.value,
+  }))
+
+  return result
+}
 </script>
 
 <style lang="scss" scoped>

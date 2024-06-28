@@ -3,7 +3,7 @@
     v-show="!isMobile"
     :width="`${!globalConfig.isCollapse ? globalConfig.asideWidth : 82}px`"
   >
-    <div v-show="!globalConfig.isCollapse" class="app-logo">
+    <div class="app-logo">
       <transition name="el-zoom-in-top">
         <p v-show="globalConfig.type === 'text'" class="app-title">Vue Admin</p>
       </transition>
@@ -42,7 +42,7 @@ const isMobile = computed(() => configStore.isMobile)
 
 <style lang="scss" scoped>
 .app-title {
-  font-size: 36px;
+  font-size: 32px;
   color: var(--el-color-primary);
   height: var(--el-menu-item-height);
   line-height: var(--el-menu-item-height);

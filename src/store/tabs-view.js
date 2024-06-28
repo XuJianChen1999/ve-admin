@@ -29,7 +29,6 @@ export default defineStore(`${baseName}__tabsView`, () => {
       tabsList.value.forEach((item, index) => {
         if (item.fullPath !== fullPath) return
         const nextTab = tabsList.value[index + 1] || tabsList.value[index - 1]
-        console.log(nextTab)
         if (!nextTab) return
         router.push({ path: nextTab.fullPath })
       })
@@ -61,10 +60,10 @@ export default defineStore(`${baseName}__tabsView`, () => {
   // 关闭其他
   function closeOtherTabs(fullPath) {
     const tabs = tabsList.value.filter((item) => item.fullPath === fullPath || !item.close)
+    setStorage(TABS_VIEW, tabs)
     tabsList.value = tabs
     const keepAliveList = tabs.filter((item) => item.isKeepAlive)
     keepAliveStore.setKeepAlive(keepAliveList.map((item) => item.name))
-    setStorage(TABS_VIEW, tabs)
   }
 
   // 关闭所有
