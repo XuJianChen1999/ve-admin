@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-24 15:26:44
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-06-24 17:07:47
+ * @LastEditTime: 2024-06-28 17:15:39
 -->
 <template>
   <el-dialog
@@ -24,7 +24,7 @@
           :name="isFullscreen ? 'BottomRight' : 'FullScreen'"
           @click="isFullscreen = !isFullscreen"
         />
-        <icon v-if="showClose" :name="Close" @click="updateModelValue({ emit })" />
+        <icon v-if="showClose" name="Close" @click="updateModelValue({ emit })" />
       </div>
     </template>
     <slot />
