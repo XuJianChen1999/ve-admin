@@ -12,6 +12,7 @@
       :icon="isShowBack"
       :content="title || $route.meta.title"
       :style="headerStyle"
+      class="page-title"
       @back="$router.go(-1)"
     >
       <template #content>

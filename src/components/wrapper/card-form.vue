@@ -6,6 +6,7 @@
     <el-form ref="formRef" :model="formModel" v-bind="{ ...props, ...formConfig }">
       <slot></slot>
     </el-form>
+    <slot name="content" />
   </el-card>
 </template>
 
