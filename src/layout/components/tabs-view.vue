@@ -4,21 +4,19 @@
       :model-value="$route.fullPath"
       type="card"
       @tab-click="(item) => router.push(item.props.name)"
+      @tab-remove="closeCurrentTab"
     >
-      <template #add-icon> 1111111111111 </template>
-      <el-tab-pane v-for="item in tabsList" :key="item.name" :name="item.fullPath">
+      <el-tab-pane
+        v-for="item in tabsList"
+        :key="item.name"
+        :name="item.fullPath"
+        :closable="item.close && $route.fullPath === item.fullPath"
+      >
         <template #label>
           <el-space :size="5">
             <icon v-show="item.icon" :name="item.icon" :type="item?.iconType" class="label-icon" />
             <span class="tab-label-text">{{ item.title }}</span>
           </el-space>
-          <icon
-            v-show="item.close && $route.fullPath === item.fullPath"
-            name="Close"
-            size="14"
-            :style="{ 'margin-left': '5px' }"
-            @click="closeTab(route.fullPath)"
-          />
         </template>
       </el-tab-pane>
     </el-tabs>
@@ -100,9 +98,9 @@ function refresh() {
   }, 0)
 }
 
-function closeCurrentTab() {
+function closeCurrentTab(fullPath) {
   if (route.meta?.isAffix) return
-  tabsViewStore.closeTab(route.fullPath)
+  tabsViewStore.closeTab(fullPath, fullPath == route.fullPath)
 }
 
 function addTabView(tmpRoute) {

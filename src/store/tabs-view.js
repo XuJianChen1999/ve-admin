@@ -29,16 +29,17 @@ export default defineStore(`${baseName}__tabsView`, () => {
       tabsList.value.forEach((item, index) => {
         if (item.fullPath !== fullPath) return
         const nextTab = tabsList.value[index + 1] || tabsList.value[index - 1]
+        console.log(nextTab)
         if (!nextTab) return
-        router.push(nextTab.fullPath)
+        router.push({ path: nextTab.fullPath })
       })
     }
     const tabs = tabsList.value
     const item = tabs.find((item) => item.path === fullPath)
     item?.isKeepAlive && keepAliveStore.removeKeepAlive(item.name)
     const tmpTabs = tabs.filter((item) => item.fullPath !== fullPath)
-    tabsList.value = tmpTabs
     setStorage(TABS_VIEW, tmpTabs)
+    tabsList.value = tmpTabs
   }
 
   // 关闭左/右
