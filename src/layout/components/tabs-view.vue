@@ -13,7 +13,7 @@
         :closable="item.close && $route.fullPath === item.fullPath"
       >
         <template #label>
-          <el-space :size="5">
+          <el-space :size="5" style="gap: 0">
             <icon v-show="item.icon" :name="item.icon" :type="item?.iconType" class="label-icon" />
             <span class="tab-label-text">{{ item.title }}</span>
           </el-space>

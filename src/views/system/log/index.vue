@@ -63,7 +63,11 @@
               <template #action="{ item }">
                 <el-space>
                   <el-button size="small" type="primary">编辑</el-button>
-                  <el-button size="small" type="danger">删除</el-button>
+                  <el-button
+                    size="small"
+                    @click="$router.push({ path: '/system/logDetail', query: item })"
+                    >详情</el-button
+                  >
                 </el-space>
               </template>
             </data-table>

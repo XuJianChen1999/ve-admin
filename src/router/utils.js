@@ -123,10 +123,11 @@ export function processChildren(children, moduleName) {
 
   return children.map((item) => {
     const baseName = item?.baseName
+    const path = item.path || `/${moduleName}/${baseName || item?.path}`
     return {
-      path: item?.meta?.type === 'link' ? item.path : `/${moduleName}/${baseName || item?.path}`,
-      name: `${moduleName}-${baseName || item?.name}`,
-      component: `/${moduleName}/${baseName || item?.component}`,
+      path: item?.meta?.type === 'link' ? item.path : path,
+      name: item.name || `${moduleName}-${baseName || item?.name}`,
+      component: item.component || `/${moduleName}/${baseName || item?.component}`,
       meta: {
         title: item.title,
         moduleName,

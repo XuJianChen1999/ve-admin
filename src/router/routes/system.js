@@ -16,6 +16,17 @@ export default [
       [
         { baseName: 'log', title: '系统日志' },
         { baseName: 'menu', title: '菜单管理' },
+        {
+          path: `/${moduleName}/logDetail`,
+          name: 'logDetail',
+          component: `/${moduleName}/log/detail`,
+          meta: {
+            title: '日志详情',
+            isKeepAlive: true,
+            showTitle: false,
+            hidden: true,
+          },
+        },
       ],
       moduleName,
     ),

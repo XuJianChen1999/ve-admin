@@ -7,8 +7,15 @@
     @close="updateModelValue({ emit })"
   >
     <template #header>
-      <span>{{ title }}</span>
-      <el-button @click="updateModelValue({ emit })">关闭</el-button>
+      <div class="header flex">
+        <span>{{ title }}</span>
+        <el-space>
+          <el-button @click="updateModelValue({ emit })">关闭</el-button>
+          <el-button type="primary" @click="(event) => configStore.resetConfig(event)"
+            >重置</el-button
+          >
+        </el-space>
+      </div>
     </template>
     <el-form>
       <el-divider>
@@ -143,10 +150,6 @@
         />
       </el-form-item>
     </el-form>
-
-    <template #footer>
-      <el-button type="primary" @click="(event) => configStore.resetConfig(event)">重置</el-button>
-    </template>
   </el-drawer>
 </template>
 
@@ -215,6 +218,9 @@ function transformElSizes() {
 }
 .el-drawer__header {
   margin-bottom: 0 !important;
+}
+.header {
+  justify-content: space-between;
 }
 .subtitle {
   margin-left: $space-small-s;

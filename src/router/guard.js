@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 10:59:06
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-06-28 17:07:57
+ * @LastEditTime: 2024-06-29 09:32:27
  * @Description: 路由守卫
  */
 import { REDIRECT_PATH } from '@/const'
@@ -69,6 +69,7 @@ export default function createRouterGuard(router) {
       let menuRouter = generateRouter(getDynamicMenus())
       menuRouter = flatRoutes(menuRouter)
       menuRouter.forEach((item) => router.addRoute('layout', item))
+      // console.log(menuRouter)
       routesNotFound = router.addRoute(notfoundRoute)
       if (!to.matched.length) {
         router.push(to.fullPath)

@@ -4,10 +4,14 @@
     <el-container style="display: flex; flex-direction: column">
       <header-bar />
       <el-main class="main-box">
-        <router-view v-slot="{ Component }">
+        <router-view v-slot="{ Component, route }">
           <transition name="fade-transform" mode="out-in">
             <keep-alive :include="keepAliveList">
-              <component :is="Component" v-if="isShowRoute" :key="$route.fullPath" />
+              <component
+                :is="createComponentWrapper(Component, route)"
+                v-if="isShowRoute"
+                :key="route.fullPath"
+              />
             </keep-alive>
           </transition>
         </router-view>
@@ -35,6 +39,7 @@ const keepAliveList = computed(() => keepAliveStore.keepAliveList)
 const isShowRoute = computed(() => keepAliveStore.isShowRoute)
 
 const menuList = ref([])
+const wrapperMap = new Map()
 
 onMounted(() => {
   getAsideMenus()
@@ -56,6 +61,18 @@ function isMobileDevice() {
   const isMobile = isMobileDev()
   configStore.setIsMobile(isMobile)
   configStore.setConfig('isCollapse', document.body.clientWidth <= 900 || isMobile)
+}
+
+// FIXME: 详情页keep-alive问题
+function createComponentWrapper(component, route) {
+  if (!component) return
+  const wrapperName = route.fullPath
+  let wrapper = wrapperMap.get(wrapperName)
+  if (!wrapper) {
+    wrapper = { name: wrapperName, render: () => h(component) }
+    wrapperMap.set(wrapperName, wrapper)
+  }
+  return h(wrapper)
 }
 </script>
 
