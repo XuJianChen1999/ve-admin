@@ -1,11 +1,12 @@
 <template>
   <el-icon :style="customStyle" @click="emit('click')">
-    <component :is="name" v-if="type === 'el-icon'" />
+    <component :is="name" v-if="type === IconType.EL_ICON" />
     <svg-icon v-else :name="name" :size="size" />
   </el-icon>
 </template>
 
 <script setup>
+import { IconType } from '@/const'
 import useConfigStore from '@/store/config'
 import SvgIcon from './svg-icon'
 
@@ -14,7 +15,7 @@ const props = defineProps({
   styles: [Object, String],
   type: {
     type: String,
-    default: 'el-icon',
+    default: IconType.EL_ICON,
   },
   size: {
     type: [Number, String],

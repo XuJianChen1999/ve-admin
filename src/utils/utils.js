@@ -62,7 +62,7 @@ export function toggleFullScreen(element = document.documentElement) {
 
 /**
  * @description 获取不同路由模式所对应的 url + params
- * @returns {String}
+ * @returns {string}
  */
 export function getUrlWithParams() {
   const routerMode = router.history.current.mode

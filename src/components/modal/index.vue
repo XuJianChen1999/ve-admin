@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-24 15:26:44
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-06-28 17:58:34
+ * @LastEditTime: 2024-06-29 16:13:03
 -->
 <template>
   <el-dialog
@@ -27,7 +27,10 @@
         <icon v-if="showClose" name="Close" @click="updateModelValue({ emit })" />
       </div>
     </template>
-    <slot />
+    <slot v-if="!scrollable"></slot>
+    <el-scrollbar v-else :height="height" :max-height="height" noresize>
+      <slot></slot>
+    </el-scrollbar>
     <template #footer>
       <slot name="footer">
         <el-button @click="updateModelValue({ emit })">{{ cancelText }}</el-button>
@@ -36,12 +39,13 @@
   </el-dialog>
 </template>
 
-<script setup>
+<script setup name="Modal">
 import { ModalProps, ModalEmits } from '@/const/modal'
 import { updateModelValue } from '@/utils/utils'
 import useConfigStore from '@/store/config'
 import Icon from '../icon'
 
+defineOptions({ name: 'Modal' })
 const props = defineProps({
   ...ModalProps,
   title: String,
@@ -60,6 +64,14 @@ const props = defineProps({
   cancelText: {
     type: String,
     default: '关闭',
+  },
+  scrollable: {
+    type: Boolean,
+    default: false,
+  },
+  height: {
+    type: [String, Number],
+    default: 600,
   },
 })
 const emit = defineEmits(ModalEmits)

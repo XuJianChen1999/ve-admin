@@ -26,40 +26,42 @@ import {
   Sunrise,
   View,
   Hide,
+  Plus,
 } from '@element-plus/icons-vue'
 
-export default function setupElIcons(app) {
-  const IconsMap = {
-    Monitor,
-    Fold,
-    Expand,
-    Setting,
-    Lock,
-    Menu,
-    Brush,
-    Select,
-    CaretBottom,
-    Close,
-    BottomRight,
-    FullScreen,
-    SwitchButton,
-    Refresh,
-    Remove,
-    DArrowLeft,
-    DArrowRight,
-    CircleClose,
-    Delete,
-    ArrowRight,
-    Link,
-    Moon,
-    Sunny,
-    MoonNight,
-    Sunrise,
-    View,
-    Hide,
-  }
+export const ElIcons = {
+  Monitor,
+  Fold,
+  Expand,
+  Setting,
+  Lock,
+  Menu,
+  Brush,
+  Select,
+  CaretBottom,
+  Close,
+  BottomRight,
+  FullScreen,
+  SwitchButton,
+  Refresh,
+  Remove,
+  DArrowLeft,
+  DArrowRight,
+  CircleClose,
+  Delete,
+  ArrowRight,
+  Link,
+  Moon,
+  Sunny,
+  MoonNight,
+  Sunrise,
+  View,
+  Hide,
+  Plus,
+}
 
-  for (const [key, component] of Object.entries(IconsMap)) {
+export function setupElIcons(app) {
+  for (const [key, component] of Object.entries(ElIcons)) {
     app.component(key, component)
   }
 }
