@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { useIdle } from '@vueuse/core'
 import { baseName } from '@/const'
+import { LOGIN_NAME } from '@/const/router'
 import { IS_LOCK, LOCK_PWD } from '@/const/storage'
 import { getStorage, setStorage } from '@/app/storage'
 
@@ -44,7 +45,7 @@ export default defineStore(`${baseName}__lock-screen`, () => {
   })
 
   watch(idle, (idleValue) => {
-    if (route.name === 'login') {
+    if (route.name === LOGIN_NAME) {
       setLock(false)
       return
     }

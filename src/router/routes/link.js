@@ -17,6 +17,7 @@ export default [
           title: 'b站内嵌',
           type: 'iframe',
           isKeepAlive: true,
+          url: 'https://bilibili.com',
         },
       },
       {
@@ -25,6 +26,7 @@ export default [
         meta: {
           title: 'vue文档',
           type: 'link',
+          url: 'https://bilibili.com',
         },
       },
     ],

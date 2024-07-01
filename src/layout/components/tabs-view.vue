@@ -13,10 +13,13 @@
         :closable="item.close && $route.fullPath === item.fullPath"
       >
         <template #label>
-          <el-space :size="5" style="gap: 0">
-            <icon v-show="item.icon" :name="item.icon" :type="item?.iconType" class="label-icon" />
-            <span class="tab-label-text">{{ item.title }}</span>
-          </el-space>
+          <icon
+            v-show="item.icon"
+            :name="item.icon"
+            :type="item?.iconType"
+            :style="{ 'margin-right': '5px' }"
+          />
+          <span class="tab-label-text">{{ item.title }}</span>
         </template>
       </el-tab-pane>
     </el-tabs>
@@ -146,9 +149,6 @@ function addTabView(tmpRoute) {
   position: relative;
   border-bottom: 1px solid #e4e7ed;
   justify-content: space-between;
-}
-.tab-label-icon {
-  margin-right: calc($space-small-s / 2);
 }
 .tab-more-action {
   cursor: pointer;

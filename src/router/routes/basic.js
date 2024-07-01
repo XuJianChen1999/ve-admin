@@ -1,16 +1,16 @@
-import { REDIRECT_PATH } from '@/const'
+import { REDIRECT_PATH, LAYOUT_NAME, LOGIN_NAME } from '@/const/router'
 
 export const basicRoutes = [
   {
     path: '/',
-    name: 'layout',
+    name: LAYOUT_NAME,
     component: () => import('@/layout/index.vue'),
     redirect: REDIRECT_PATH,
     children: [],
   },
   {
-    path: '/login',
-    name: 'login',
+    path: `/${LOGIN_NAME}`,
+    name: LOGIN_NAME,
     component: () => import('@/views/login/index.vue'),
     meta: {
       title: '登录',

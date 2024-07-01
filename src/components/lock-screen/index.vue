@@ -1,10 +1,11 @@
 <template>
   <transition name="slide-up">
-    <page v-if="isLock && $route.name !== 'login'" />
+    <page v-if="isLock && $route.name !== LOGIN_NAME" />
   </transition>
 </template>
 
 <script setup>
+import { LOGIN_NAME } from '@/const/router'
 import useLockStore from '@/store/lock-screen'
 import Page from './page'
 

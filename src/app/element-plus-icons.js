@@ -27,6 +27,7 @@ import {
   View,
   Hide,
   Plus,
+  InfoFilled,
 } from '@element-plus/icons-vue'
 
 export const ElIcons = {
@@ -58,6 +59,7 @@ export const ElIcons = {
   View,
   Hide,
   Plus,
+  InfoFilled,
 }
 
 export function setupElIcons(app) {

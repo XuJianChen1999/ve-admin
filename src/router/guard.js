@@ -2,10 +2,10 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 10:59:06
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-06-29 09:32:27
+ * @LastEditTime: 2024-07-01 10:28:02
  * @Description: 路由守卫
  */
-import { REDIRECT_PATH } from '@/const'
+import { REDIRECT_PATH, LAYOUT_NAME, LOGIN_NAME, ROUTE_WHITE_LIST } from '@/const/router'
 import { basicRoutes, notfoundRoute } from './routes/basic'
 import { generateRouter, getDynamicMenus, flatRoutes } from './utils'
 import useUserStore from '@/store/user'
@@ -22,7 +22,6 @@ NProgress.configure({
 
 let isLoadRouter = false
 let routesNotFound = () => {}
-const ROUTE_WHITE_LIST = []
 
 export default function createRouterGuard(router) {
   router.beforeEach((to, from, next) => {
@@ -30,7 +29,7 @@ export default function createRouterGuard(router) {
     document.title = to.meta.title
     NProgress.start()
 
-    if (to.path === '/login') {
+    if (to.path === `/${LOGIN_NAME}`) {
       if (token) {
         next({ path: REDIRECT_PATH })
         return false
@@ -68,7 +67,7 @@ export default function createRouterGuard(router) {
     if (!isLoadRouter) {
       let menuRouter = generateRouter(getDynamicMenus())
       menuRouter = flatRoutes(menuRouter)
-      menuRouter.forEach((item) => router.addRoute('layout', item))
+      menuRouter.forEach((item) => router.addRoute(LAYOUT_NAME, item))
       // console.log(menuRouter)
       routesNotFound = router.addRoute(notfoundRoute)
       if (!to.matched.length) {

@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-29 09:52:00
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-06-29 16:06:16
+ * @LastEditTime: 2024-07-01 10:22:52
  * @Description: 图标选择组件
 -->
 <template>
@@ -10,7 +10,7 @@
     <div class="icon-select-wrapper" :class="{ hasValue: modelValue }" @click="openModal">
       <el-input v-model="defaultValue" :disabled="disabled" readonly>
         <template #prefix>
-          <Icon :name="defaultValue || 'Plus'" :type="iconType" />
+          <Icon :name="defaultValue || 'Plus'" :type="type" />
         </template>
       </el-input>
     </div>
@@ -44,7 +44,7 @@
 <script setup>
 import { updateModelValue } from '@/utils/utils'
 import { ElIcons } from '@/app/element-plus-icons'
-import { IconType } from '@/const'
+import { ROUTE_ICON_TYPE } from '@/const/router'
 import { ModalEmits } from '@/const/modal'
 import Icon from '@/components/icon'
 
@@ -56,6 +56,10 @@ const props = defineProps({
   placeholder: {
     type: String,
     default: '请输入或者选择图标',
+  },
+  iconType: {
+    type: String,
+    default: ROUTE_ICON_TYPE.EL_ICON,
   },
   disabled: {
     type: Boolean,
@@ -76,15 +80,15 @@ const defaultValue = computed({
   },
 })
 
-const elIcons = generateIcons(IconType.EL_ICON)
+const elIcons = generateIcons(ROUTE_ICON_TYPE.EL_ICON)
 const svgIcons = generateIcons()
 const visible = ref(false)
 const keyword = ref('')
-const iconType = ref(IconType.EL_ICON)
+const type = ref(props.iconType)
 const activeIndex = ref(0)
 const iconList = ref([
-  { iconType: IconType.EL_ICON, icons: elIcons, name: 0 },
-  { iconType: IconType.SVG, icons: svgIcons, name: 1 },
+  { iconType: ROUTE_ICON_TYPE.EL_ICON, icons: elIcons, name: 0 },
+  { iconType: ROUTE_ICON_TYPE.SVG, icons: svgIcons, name: 1 },
 ])
 
 watch(keyword, (newVal) => search(newVal))
@@ -109,7 +113,7 @@ function search(text) {
 }
 
 function selectIcon(item) {
-  iconType.value = item.iconType
+  type.value = item.iconType
   updateModelValue({ emit, value: item.value, isModal: false })
   emit('select', item)
   close()
@@ -120,23 +124,23 @@ function close() {
   keyword.value = ''
 }
 
-function generateIcons(iconType = IconType.SVG) {
+function generateIcons(iconType = ROUTE_ICON_TYPE.SVG) {
   let iconList = []
-  if (iconType === IconType.SVG) {
+  if (iconType === ROUTE_ICON_TYPE.SVG) {
     const modules = import.meta.glob('/src/assets/svg/*.svg')
     iconList = Object.keys(modules).map((key) => {
       const name = key.replace(/^.*\/(\S+)\..*/, '$1')
       return {
         name,
         value: name,
-        iconType: IconType.SVG,
+        iconType: ROUTE_ICON_TYPE.SVG,
       }
     })
   } else {
     iconList = Object.keys(ElIcons).map((item) => ({
       name: `${item}`,
       value: item,
-      iconType: IconType.EL_ICON,
+      iconType: ROUTE_ICON_TYPE.EL_ICON,
     }))
   }
 

@@ -1,0 +1,12 @@
+export const LAYOUT_NAME = 'layout'
+export const LOGIN_NAME = 'login'
+export const REDIRECT_PATH = '/home'
+export const ROUTE_TYPE = {
+  IFRAME: 'iframe',
+  LINK: 'link',
+}
+export const ROUTE_ICON_TYPE = {
+  EL_ICON: 'el-icon',
+  SVG: 'svg',
+}
+export const ROUTE_WHITE_LIST = []
