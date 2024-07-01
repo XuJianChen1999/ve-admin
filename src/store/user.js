@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { baseName } from '@/const'
+import { LOGIN_NAME } from '@/const/router'
 import {
   setToken as updateToken,
   getToken,
@@ -29,7 +30,7 @@ export default defineStore(`${baseName}__user`, () => {
     userInfo.value = null
     removeToken()
     removeUser()
-    setTimeout(() => router.replace('/login'), 500)
+    setTimeout(() => router.replace(`/${LOGIN_NAME}`), 500)
   }
 
   function login() {}
