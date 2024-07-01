@@ -33,7 +33,7 @@ export default defineConfig({
         data: {
           // Vue: '<script src="https://cdn.bootcdn.net/ajax/libs/vue/3.4.21/vue.global.js"></script>',
           wangEditor:
-            '<script src="https://cdn.bootcdn.net/ajax/libs/wangeditor5/5.1.23/index.min.js"></script>',
+            '<script src="https://cdn.staticfile.net/wangeditor5/5.1.23/index.min.js"></script>',
           // ElementPlusIconsVue:
           //   '<script src="https://unpkg.com/@element-plus/icons-vue@2.3.1/dist/index.iife.min.js"></script>',
         },
