@@ -23,9 +23,9 @@
         </div>
         <div class="computer-status">
           <span :class="{ offline: !online }" class="network">
-            <icon name="wifi" type="svg" size="30" class="network" />
+            <icon name="wifi" :type="ROUTE_ICON_TYPE.SVG" size="30" class="network" />
           </span>
-          <icon name="api" type="svg" size="30" />
+          <icon name="api" :type="ROUTE_ICON_TYPE.SVG" size="30" />
         </div>
       </template>
     </template>
@@ -59,6 +59,7 @@
 
 <script setup>
 import { ElMessage } from 'element-plus'
+import { ROUTE_ICON_TYPE } from '@/const/router'
 import useOnline from '@/hooks/useOnline'
 import useTime from '@/hooks/useTime'
 import useLockStore from '@/store/lock-screen'

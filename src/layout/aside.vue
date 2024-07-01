@@ -8,7 +8,13 @@
         <p v-show="globalConfig.type === 'text'" class="app-title">Vue Admin</p>
       </transition>
       <transition name="el-zoom-in-bottom">
-        <icon v-show="globalConfig.type === 'svg'" size="50" type="svg" name="logo" follow-theme />
+        <icon
+          v-show="globalConfig.type === ROUTE_ICON_TYPE.SVG"
+          :type="ROUTE_ICON_TYPE.SVG"
+          size="50"
+          name="logo"
+          follow-theme
+        />
       </transition>
     </div>
     <el-scrollbar class="scrollbar">
@@ -27,6 +33,7 @@
 </template>
 
 <script setup>
+import { ROUTE_ICON_TYPE } from '@/const/router'
 import useConfigStore from '@/store/config'
 import Icon from '@/components/icon/index.vue'
 import AsideMenu from './components/aside-menu'

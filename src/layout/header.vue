@@ -16,7 +16,10 @@
       <div class="right flex">
         <el-space :size="15">
           <el-tooltip class="text" content="点击开始你的全局配置">
-            <icon name="customize" type="svg" @click="isShowSetting = true" />
+            <icon name="customize" :type="ROUTE_ICON_TYPE.SVG" @click="isShowSetting = true" />
+          </el-tooltip>
+          <el-tooltip class="text" content="搜索页面">
+            <icon name="Search" @click="isShowSearch = true" />
           </el-tooltip>
           <el-tooltip class="text" content="开启锁屏">
             <icon name="Lock" @click="lockStore.setLock(true)" />
@@ -37,11 +40,13 @@
 
     <tabs-view v-show="globalConfig.isShowTab" />
     <setting-modal v-model="isShowSetting" :is-mobile="isMobile" />
+    <search-page v-model="isShowSearch" />
     <lock-screen />
   </el-header>
 </template>
 
 <script setup>
+import { ROUTE_ICON_TYPE } from '@/const/router'
 import useConfigStore from '@/store/config'
 import useUserStore from '@/store/user'
 import useLockStore from '@/store/lock-screen'
@@ -50,6 +55,7 @@ import LockScreen from '@/components/lock-screen'
 import SettingModal from './components/setting'
 import Breadcrumb from './components/breadcrumb'
 import tabsView from './components/tabs-view'
+import SearchPage from './components/search-page'
 
 const configStore = useConfigStore()
 const userStore = useUserStore()
@@ -59,6 +65,7 @@ const globalConfig = computed(() => configStore.globalConfig)
 const isMobile = computed(() => configStore.isMobile)
 
 const isShowSetting = ref(false)
+const isShowSearch = ref(false)
 
 function handleCommand(key) {
   if (key === 'logout') {

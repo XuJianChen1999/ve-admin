@@ -22,6 +22,8 @@
 </template>
 
 <script setup>
+import { ROUTE_TYPE } from '@/const/router'
+
 defineProps({ menus: Array })
 
 const Icon = defineAsyncComponent(() => import('@/components/icon'))
@@ -29,7 +31,7 @@ const Icon = defineAsyncComponent(() => import('@/components/icon'))
 const router = useRouter()
 
 function handleClickMenu(item) {
-  if (item.meta.type === 'link') {
+  if (item.meta.type === ROUTE_TYPE.LINK) {
     return window.open(item.path, '_blank')
   }
   router.push(item.path)
