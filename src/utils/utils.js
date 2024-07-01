@@ -1,3 +1,4 @@
+import { MODEL_VALUE_KEY } from '@/const'
 import router from '@/router'
 
 // 判断用户是否开启了动画减弱功能
@@ -14,7 +15,7 @@ export function toCamelCase(str) {
 }
 
 // v-model双向绑定值更新
-export function updateModelValue({ emit, key = 'modelValue', value = false, isModal = true }) {
+export function updateModelValue({ emit, key = MODEL_VALUE_KEY, value = false, isModal = true }) {
   emit(`update:${key}`, value)
   isModal && emit('close')
 }

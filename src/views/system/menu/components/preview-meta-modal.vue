@@ -99,6 +99,19 @@
           <el-input :model-value="meta.url" />
         </el-form-item>
       </template>
+      <el-form-item v-if="metaConfig.fullPage">
+        <template #label>
+          <el-tooltip content="key值：fullPage">
+            <el-space> 是否全屏 <icon name="InfoFilled" /> </el-space>
+          </el-tooltip>
+        </template>
+        <el-switch
+          :model-value="metaConfig.fullPage"
+          inline-prompt
+          active-text="是"
+          inactive-text="否"
+        />
+      </el-form-item>
     </el-form>
   </Modal>
 </template>
@@ -132,6 +145,7 @@ const metaConfig = computed(() => {
     type: meta.type,
     link: meta?.link === ROUTE_TYPE.LINK,
     iframe: meta?.iframe === ROUTE_TYPE.LINK.IFRAME,
+    fullPage: meta.fullPage || false,
   }
 })
 </script>

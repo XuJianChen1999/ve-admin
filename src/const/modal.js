@@ -1,3 +1,5 @@
+import { MODEL_VALUE_KEY } from './index'
+
 export const ModalProps = {
   modelValue: {
     type: Boolean,
@@ -5,4 +7,4 @@ export const ModalProps = {
   },
 }
 
-export const ModalEmits = ['update:modelValue', 'close', 'open']
+export const ModalEmits = [`update:${MODEL_VALUE_KEY}`, 'close', 'open']

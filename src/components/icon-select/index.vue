@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-29 09:52:00
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-01 10:22:52
+ * @LastEditTime: 2024-07-01 10:04:32
  * @Description: 图标选择组件
 -->
 <template>
