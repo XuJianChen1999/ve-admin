@@ -37,7 +37,7 @@ const customStyle = computed(() => {
     ...p.styles,
   }
   if (p.size) {
-    style.fontSize = p.size + 'px'
+    style.fontSize = +p.size + 'px'
   }
 
   return style

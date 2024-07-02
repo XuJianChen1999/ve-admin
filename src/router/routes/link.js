@@ -1,3 +1,5 @@
+import { ROUTE_TYPE } from '@/const/router'
+
 const moduleName = 'link'
 
 export default [
@@ -15,7 +17,7 @@ export default [
         path: 'https://bilibili.com',
         meta: {
           title: 'b站内嵌',
-          type: 'iframe',
+          type: ROUTE_TYPE.IFRAME,
           isKeepAlive: true,
           url: 'https://bilibili.com',
         },
@@ -25,7 +27,7 @@ export default [
         path: 'https://cn.vuejs.org',
         meta: {
           title: 'vue文档',
-          type: 'link',
+          type: ROUTE_TYPE.LINK,
           url: 'https://bilibili.com',
         },
       },

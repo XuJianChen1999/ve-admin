@@ -44,6 +44,7 @@
 
 <script setup>
 import { toggleFullScreen } from '@/utils/utils'
+import { ROUTE_TYPE } from '@/const/router'
 import useTabsViewStore from '@/store/tabs-view'
 import useKeepAliveStore from '@/store/keep-alive'
 
@@ -62,7 +63,7 @@ watch(
   () => route.fullPath,
   () => {
     const meta = route.meta
-    if (meta?.fullPage || meta?.type === 'link') return
+    if (meta?.fullPage || meta?.type === ROUTE_TYPE.LINK) return
     addTabView(route)
   },
   { immediate: true },
@@ -103,7 +104,7 @@ function refresh() {
 
 function closeCurrentTab(fullPath) {
   if (route.meta?.isAffix) return
-  tabsViewStore.closeTab(fullPath, fullPath == route.fullPath)
+  tabsViewStore.closeTab(fullPath, fullPath === route.fullPath)
 }
 
 function addTabView(tmpRoute) {

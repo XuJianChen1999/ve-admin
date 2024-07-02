@@ -1,4 +1,5 @@
 import { getUser } from '@/app/storage'
+import { ROUTE_TYPE } from '@/const/router'
 import apiMenu from './routes/index'
 
 const modules = import.meta.glob('./../views/**/*.vue')
@@ -58,9 +59,9 @@ export function generateRouter(routes) {
   routes.forEach((item) => {
     item.meta = item.meta ? item.meta : {}
     // 处理外部链接特殊路由
-    if (item.meta.type === 'iframe') {
+    if (item.meta.type === ROUTE_TYPE.IFRAME) {
       item.meta.url = item.path
-      item.path = `/iframe/${item.name}`
+      item.path = `/${ROUTE_TYPE.IFRAME}/${item.name}`
     }
 
     // MAP转路由对象
@@ -91,8 +92,8 @@ export function filterUrl(map) {
       // 处理隐藏
       if (item.meta.hidden) return false
       // 处理https
-      if (item.meta.type === 'iframe') {
-        item.path = `/iframe/${item.name}`
+      if (item.meta.type === ROUTE_TYPE.IFRAME) {
+        item.path = `/${ROUTE_TYPE.IFRAME}/${item.name}`
       }
       // 递归循环
       if (item.children && item.children.length > 0) {
@@ -125,7 +126,7 @@ export function processChildren(children, moduleName) {
     const baseName = item?.baseName
     const path = item.path || `/${moduleName}/${baseName || item?.path}`
     return {
-      path: item?.meta?.type === 'link' ? item.path : path,
+      path: item?.meta?.type === ROUTE_TYPE.LINK ? item.path : path,
       name: item.name || `${moduleName}-${baseName || item?.name}`,
       component: item.component || `/${moduleName}/${baseName || item?.component}`,
       meta: {
