@@ -29,6 +29,7 @@ import {
   Plus,
   InfoFilled,
   Search,
+  Bell,
 } from '@element-plus/icons-vue'
 
 export const ElIcons = {
@@ -62,6 +63,7 @@ export const ElIcons = {
   Plus,
   InfoFilled,
   Search,
+  Bell,
 }
 
 export function setupElIcons(app) {

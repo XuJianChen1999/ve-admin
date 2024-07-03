@@ -2,12 +2,12 @@
  * @Author: Xujianchen
  * @Date: 2024-07-01 10:53:45
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-01 15:02:28
+ * @LastEditTime: 2024-07-03 10:10:28
  * @Description: 页面搜索
 -->
 <template>
   <div>
-    <icon :name="icon" :type="iconType" @click="handleOpen" />
+    <icon :name="icon" :type="iconType" :style="{ display: 'flex' }" @click="handleOpen" />
 
     <Modal
       v-model="visible"

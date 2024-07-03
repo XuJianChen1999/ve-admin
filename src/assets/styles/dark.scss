@@ -55,6 +55,10 @@ html.dark {
     background-color: var(--dark-header-color) !important;
     color: var(--dark-font-color);
   }
+  // page-header
+  .el-page-header__content {
+    color: var(--el-color-primary-dark-1);
+  }
   // menu
   .el-menu-item.is-active {
     color: var(--el-color-primary-dark-1) !important;

@@ -12,7 +12,7 @@ import SvgIcon from './svg-icon'
 
 const props = defineProps({
   name: [Object, Function, String],
-  styles: [Object, String],
+  style: [Object, String],
   type: {
     type: String,
     default: ROUTE_ICON_TYPE.EL_ICON,
@@ -33,11 +33,9 @@ const emit = defineEmits(['click'])
 const customStyle = computed(() => {
   const p = props
   const style = {
+    fontSize: +p.size + 'px',
     color: p.color || (p.followTheme ? useConfigStore().globalConfig.primaryColor : ''),
-    ...p.styles,
-  }
-  if (p.size) {
-    style.fontSize = +p.size + 'px'
+    ...p.style,
   }
 
   return style

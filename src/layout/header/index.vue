@@ -6,7 +6,6 @@
           <icon
             :name="!globalConfig.isCollapse ? 'Fold' : 'Expand'"
             size="22"
-            color="#404040"
             @click="configStore.setConfig('isCollapse', !globalConfig.isCollapse)"
           />
           <breadcrumb v-show="globalConfig.isShowBreadcrumb" />
@@ -24,8 +23,9 @@
           <el-tooltip class="text" content="开启锁屏">
             <icon name="Lock" @click="lockStore.setLock(true)" />
           </el-tooltip>
+          <notice />
         </el-space>
-        <span v-show="!isMobile" class="text"> 用户名-1212 </span>
+        <span v-show="!isMobile" class="text">Admin</span>
         <el-dropdown @command="handleCommand">
           <span class="user">系统管理员</span>
           <template #dropdown>
@@ -55,6 +55,7 @@ import SettingModal from './components/setting'
 import Breadcrumb from './components/breadcrumb'
 import tabsView from './components/tabs-view'
 import SearchPage from './components/search-page'
+import Notice from './components/notice'
 
 const configStore = useConfigStore()
 const userStore = useUserStore()
