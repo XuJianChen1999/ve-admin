@@ -34,7 +34,7 @@
       </div>
     </div>
     <div v-show="['message', 'todo'].includes(activeName)">
-      <el-empty :description="`暂无${getLabel()}`" image-size="60"></el-empty>
+      <el-empty :description="`暂无${getLabel()}`" :image-size="60"></el-empty>
     </div>
   </el-popover>
 </template>

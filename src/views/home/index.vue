@@ -1,10 +1,51 @@
-<!--
- * @Author: Xujianchen
- * @Date: 2024-06-22 10:51:19
- * @LastEditors: xujianchen
- * @LastEditTime: 2024-06-22 16:48:30
- * @Description: 
--->
 <template>
-  <Wrapper>home234</Wrapper>
+  <Wrapper>
+    <el-card
+      shadow="never"
+      :body-style="{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }"
+    >
+      <icon
+        name="work"
+        :type="ROUTE_ICON_TYPE.SVG"
+        :style="{ width: '300px', height: '300px', margin: '0 auto' }"
+      />
+      <el-descriptions style="width: 100%" title="系统信息" :column="3" border>
+        <el-descriptions-item v-for="(value, key) in browserInfo" :key="key" :label="key">
+          {{ value }}
+        </el-descriptions-item>
+        <el-descriptions-item label="当前电量"
+          >{{ (level * 100).toFixed(0) }}%</el-descriptions-item
+        >
+        <el-descriptions-item label="是否充电">{{
+          charging ? '正在充电' : '未充电'
+        }}</el-descriptions-item>
+        <el-descriptions-item label="网络状态">
+          <el-space>
+            <indicator :type="onlineType" />
+            <el-tag :type="onlineType">{{ online ? '在线' : '离线' }}</el-tag>
+          </el-space>
+        </el-descriptions-item>
+      </el-descriptions>
+    </el-card>
+  </Wrapper>
 </template>
+
+<script setup>
+import { useBattery } from '@vueuse/core'
+import { ROUTE_ICON_TYPE } from '@/const/router'
+import useOnline from '@/hooks/useOnline'
+import getBrowserInfo from '@/utils/browser'
+import indicator from '@/components/indicator'
+
+const { level, charging } = useBattery()
+const { online } = useOnline()
+
+const onlineType = computed(() => (online.value ? 'success' : 'danger'))
+
+const browserInfo = getBrowserInfo()
+</script>

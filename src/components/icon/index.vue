@@ -1,12 +1,13 @@
 <template>
   <el-icon :style="customStyle" @click="emit('click')">
     <component :is="name" v-if="type === ROUTE_ICON_TYPE.EL_ICON" />
-    <svg-icon v-else :name="name" :size="size" />
+    <svg-icon v-else :name="name" :size="size" :style="customStyle" />
   </el-icon>
 </template>
 
 <script setup>
 import { ROUTE_ICON_TYPE } from '@/const/router'
+import { addUnit } from '@/app/style'
 import useConfigStore from '@/store/config'
 import SvgIcon from './svg-icon'
 
@@ -33,7 +34,7 @@ const emit = defineEmits(['click'])
 const customStyle = computed(() => {
   const p = props
   const style = {
-    fontSize: +p.size + 'px',
+    fontSize: addUnit(p.size),
     color: p.color || (p.followTheme ? useConfigStore().globalConfig.primaryColor : ''),
     ...p.style,
   }

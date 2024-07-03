@@ -1,6 +1,6 @@
 import { GLOBAL_CONFIG } from '@/const/storage'
 import { DARK_THEME } from '@/const/theme'
-import { isString, isObject } from '@/utils/type'
+import { isString, isObject, isNumber, isStringNumber } from '@/utils/type'
 import { isHexColor } from '@/utils/regexp'
 import { isPrefersReducedMotion } from '@/utils/utils'
 import { getStorage, setStorage } from './storage'
@@ -41,6 +41,7 @@ export function addThemeClass(mode) {
   if (!isString(mode)) throw new Error(`必须传入一个字符串类型的参数，而不是${typeof mode}`)
 
   setStorage(GLOBAL_CONFIG, { ...getStorage(GLOBAL_CONFIG), theme: mode })
+  // EXPLAIN: 没必要再去调用useConfigStore
   if (mode === DARK_THEME) {
     document.documentElement.classList.add(DARK_THEME)
   } else {
@@ -52,7 +53,7 @@ export function addThemeClass(mode) {
 export function changeThemeTransition(event, mode, callback) {
   if (!document.startViewTransition || isPrefersReducedMotion()) {
     addThemeClass(mode)
-    console.log('该浏览器不支持新特性或者开启了动画减弱')
+    console.warn('该浏览器不支持新特性或者开启了动画减弱')
     return
   }
 
@@ -134,4 +135,19 @@ export function transformCustomStyle(style) {
       styleObject[key] = value
       return styleObject
     }, {})
+}
+
+/**
+ * @description 添加单位
+ * @param {string | number} value
+ * @param {string} unit
+ * @returns {string | number}
+ */
+export function addUnit(value, unit = 'px') {
+  if (!value) return ''
+  if (isNumber(value) || isStringNumber(value)) {
+    return `${value}${unit}`
+  } else if (isString(value)) {
+    return value
+  }
 }
