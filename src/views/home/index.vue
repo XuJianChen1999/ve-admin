@@ -9,6 +9,7 @@
         justifyContent: 'center',
       }"
     >
+      <h1>一个超级精简的后台管理模板，啥也没有</h1>
       <icon
         name="work"
         :type="ROUTE_ICON_TYPE.SVG"

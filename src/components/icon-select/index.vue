@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-29 09:52:00
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-01 10:04:32
+ * @LastEditTime: 2024-07-03 17:00:16
  * @Description: 图标选择组件
 -->
 <template>
@@ -15,8 +15,15 @@
       </el-input>
     </div>
 
-    <Modal v-model="visible" title="图标选择器" top="5vh" @close="() => close({ value: '' })">
-      <el-input v-model="keyword" placeholder="搜索图标" clearable />
+    <Modal
+      v-model="visible"
+      title="图标选择器"
+      top="5vh"
+      :show-footer="false"
+      :show-fullscreen="false"
+      @close="() => close({ value: '' })"
+    >
+      <el-input v-model="keyword" prefix-icon="Search" placeholder="搜索图标" clearable />
       <el-tabs v-model="activeIndex" class="icon-select-tabs">
         <el-tab-pane v-for="item in iconList" :key="item.name" :name="item.name" lazy>
           <template #label>
@@ -170,7 +177,7 @@ function generateIcons(iconType = ROUTE_ICON_TYPE.SVG) {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    height: 360px;
+    max-height: 360px;
     overflow: auto;
     &-item {
       width: 80px;

@@ -2,6 +2,7 @@ import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import { setupRouter } from './router'
 import { setupElIcons } from './app/element-plus-icons'
+import errorHandler from './utils/error-handler'
 
 import Wrapper from './components/wrapper'
 import Modal from './components/modal'
@@ -21,6 +22,7 @@ async function setupApp() {
   app.component(Modal.name, Modal)
 
   setupElIcons(app)
+  app.config.errorHandler = errorHandler
 
   await setupRouter(app)
   app.mount('#app')

@@ -1,5 +1,9 @@
 <template>
-  <el-config-provider :size="globalConfig.size" :locale="zhCn">
+  <el-config-provider
+    :size="globalConfig.size"
+    :locale="zhCn"
+    :message="{ max: globalConfig.maxMessageCount }"
+  >
     <router-view />
   </el-config-provider>
 </template>

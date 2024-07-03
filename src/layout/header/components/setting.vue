@@ -79,6 +79,12 @@
           />
         </el-radio-group>
       </el-form-item>
+      <el-form-item label="语言">
+        <el-radio-group v-model="globalConfig.lang" disabled>
+          <el-radio-button label="中文" value="zhCn" />
+          <el-radio-button label="English" value="enUs" />
+        </el-radio-group>
+      </el-form-item>
       <el-form-item label="菜单logo">
         <el-radio-group
           v-model="globalConfig.type"
@@ -94,6 +100,14 @@
           :min="configStore.dftConfig.asideWidth"
           style="width: 140px"
           @change="(value) => configStore.setConfig('asideWidth', value)"
+        />
+      </el-form-item>
+      <el-form-item label="消息最大展示数量">
+        <el-input-number
+          v-model.number="globalConfig.maxMessageCount"
+          :min="1"
+          disabled
+          style="width: 140px"
         />
       </el-form-item>
       <el-form-item label="菜单折叠">

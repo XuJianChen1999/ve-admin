@@ -32,7 +32,7 @@
       <slot></slot>
     </el-scrollbar>
     <template #footer>
-      <slot name="footer">
+      <slot v-if="showFooter" name="footer">
         <el-button @click="updateModelValue({ emit })">{{ cancelText }}</el-button>
       </slot>
     </template>
@@ -58,6 +58,10 @@ const props = defineProps({
     default: true,
   },
   showClose: {
+    type: Boolean,
+    default: true,
+  },
+  showFooter: {
     type: Boolean,
     default: true,
   },
