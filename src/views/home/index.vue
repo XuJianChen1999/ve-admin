@@ -15,7 +15,7 @@
         :type="ROUTE_ICON_TYPE.SVG"
         :style="{ width: '300px', height: '300px', margin: '0 auto' }"
       />
-      <el-descriptions style="width: 100%" title="系统信息" :column="3" border>
+      <el-descriptions style="width: 100%" title="系统信息" direction="vertical" :column="3" border>
         <el-descriptions-item v-for="(value, key) in browserInfo" :key="key" :label="key">
           {{ value }}
         </el-descriptions-item>
@@ -50,3 +50,9 @@ const onlineType = computed(() => (online.value ? 'success' : 'danger'))
 
 const browserInfo = getBrowserInfo()
 </script>
+
+<style scoped>
+:deep(.el-descriptions__label.el-descriptions__cell.is-bordered-label) {
+  font-weight: bold;
+}
+</style>

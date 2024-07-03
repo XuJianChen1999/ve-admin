@@ -27,6 +27,7 @@
       <el-form-item label="主题颜色">
         <el-color-picker
           v-model="globalConfig.primaryColor"
+          :predefine="['#ff4500', '#ff8c00', '#ffd700', '#90ee90', '#00ced1', '#1e90ff']"
           @change="(value) => configStore.setConfig(PRIMARY_COLOR_KEY, value)"
         />
       </el-form-item>

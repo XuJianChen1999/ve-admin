@@ -10,7 +10,6 @@
           />
           <breadcrumb v-show="globalConfig.isShowBreadcrumb" />
         </template>
-        <span v-else>登录用户名</span>
       </div>
       <div class="right flex">
         <el-space :size="15">
@@ -24,10 +23,14 @@
             <icon name="Lock" @click="lockStore.setLock(true)" />
           </el-tooltip>
           <notice />
+          <el-avatar
+            src="https://fuss10.elemecdn.com/a/3f/3302e58f9a181d2509f3dc0fa68b0jpeg.jpeg"
+            :size="40"
+          />
         </el-space>
-        <span v-show="!isMobile" class="text">Admin</span>
+
         <el-dropdown @command="handleCommand">
-          <span class="user">系统管理员</span>
+          <span class="user">Admin</span>
           <template #dropdown>
             <el-dropdown-menu>
               <el-dropdown-item icon="Lock" command="update-password"> 修改密码 </el-dropdown-item>
@@ -108,6 +111,7 @@ function handleCommand(key) {
   height: var(--el-header-height);
   line-height: var(--el-header-height);
   font-size: $font-size-medium;
+  margin-left: $space-small;
   &:hover {
     background-color: var(--el-color-primary-light-9);
     color: var(--el-color-primary);
