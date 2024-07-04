@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 10:59:06
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-01 10:28:02
+ * @LastEditTime: 2024-07-04 16:09:49
  * @Description: 路由守卫
  */
 import { REDIRECT_PATH, LAYOUT_NAME, LOGIN_NAME, ROUTE_WHITE_LIST } from '@/const/router'
@@ -53,10 +53,10 @@ export default function createRouterGuard(router) {
     }
 
     // 未登录拦截
-    // if (!token) {
-    //   next({ path: '/login' })
-    //   return false
-    // }
+    if (!token) {
+      next(`/${LOGIN_NAME}`)
+      return false
+    }
 
     // 整页路由处理
     if (to.meta.fullPage) {
@@ -65,10 +65,9 @@ export default function createRouterGuard(router) {
 
     // 加载动态/静态路由
     if (!isLoadRouter) {
-      let menuRouter = generateRouter(getDynamicMenus())
-      menuRouter = flatRoutes(menuRouter)
-      menuRouter.forEach((item) => router.addRoute(LAYOUT_NAME, item))
-      // console.log(menuRouter)
+      let dynamicRouter = generateRouter(getDynamicMenus())
+      dynamicRouter = flatRoutes(dynamicRouter)
+      dynamicRouter.forEach((item) => router.addRoute(LAYOUT_NAME, item))
       routesNotFound = router.addRoute(notfoundRoute)
       if (!to.matched.length) {
         router.push(to.fullPath)

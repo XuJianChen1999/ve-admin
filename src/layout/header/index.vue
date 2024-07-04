@@ -96,6 +96,7 @@ function handleCommand(key) {
     justify-content: space-between;
     border-bottom: 1px solid #e4e7ed;
     padding: var(--el-header-padding);
+    padding-right: 0;
   }
 }
 .left .el-icon {
@@ -111,7 +112,7 @@ function handleCommand(key) {
   height: var(--el-header-height);
   line-height: var(--el-header-height);
   font-size: $font-size-medium;
-  margin-left: $space-small;
+  padding: 0 $space-medium-s;
   &:hover {
     background-color: var(--el-color-primary-light-9);
     color: var(--el-color-primary);

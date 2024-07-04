@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
+import { ElLoading } from 'element-plus'
 import { baseName } from '@/const'
-import { LOGIN_NAME } from '@/const/router'
+import { LOGIN_NAME, REDIRECT_PATH } from '@/const/router'
 import {
   setToken as updateToken,
   getToken,
@@ -33,7 +34,17 @@ export default defineStore(`${baseName}__user`, () => {
     setTimeout(() => router.replace(`/${LOGIN_NAME}`), 500)
   }
 
-  function login() {}
+  async function login(data) {
+    const instance = ElLoading.service({
+      lock: true,
+      text: '登录中...',
+      background: 'rgba(0, 0, 0, 0.7)',
+    })
+    await setToken(new Date().getTime())
+    await setUserInfo(data)
+    await instance.close()
+    router.push(REDIRECT_PATH)
+  }
 
   return {
     token,

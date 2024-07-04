@@ -4,7 +4,12 @@ export function isMobileDev() {
 }
 
 // 是否是16进制颜色值
-export const isHexColor = (color) => {
+export function isHexColor(color) {
   const reg = /^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/
   return reg.test(color)
+}
+
+// 是否是合法的手机号码
+export function isPhone(phone) {
+  return /^(?:(?:\+|00)86)?1\d{10}$/.test(phone)
 }
