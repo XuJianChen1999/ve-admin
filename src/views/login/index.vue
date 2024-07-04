@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 10:48:58
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-04 14:42:51
+ * @LastEditTime: 2024-07-04 15:39:03
  * @Description: 登录页面
 -->
 <template>
@@ -14,10 +14,14 @@
     <div class="g-polygon-5 div"></div>
 
     <div class="switch-theme">
-      <el-button circle icon="Moon" />
+      <el-button
+        circle
+        icon="Moon"
+        @click="(e) => configStore.setConfig(THEME_KEY, !isDark ? DARK_THEME : LIGHT_THEME, e)"
+      />
     </div>
 
-    <div class="login-main" :style="{ width: isMobile ? '70%' : 'auto' }">
+    <div class="login-main">
       <div class="login-svg flex">
         <icon
           name="login"
@@ -58,9 +62,15 @@
 
 <script setup>
 import { ROUTE_ICON_TYPE } from '@/const/router'
+import { THEME_KEY, DARK_THEME, LIGHT_THEME } from '@/const/theme'
+import useConfigStore from '@/store/config'
 import Icon from '@/components/icon'
 import AccountForm from './components/account-form'
 import PhoneForm from './components/phone-form'
+
+const configStore = useConfigStore()
+
+const isDark = computed(() => configStore.isDark)
 </script>
 
 <style lang="scss" scoped>
