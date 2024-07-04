@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-07-03 11:27:02
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-03 11:49:15
+ * @LastEditTime: 2024-07-03 17:52:05
  * @Description: 圆点脉冲组件
 -->
 <template>
@@ -43,7 +43,7 @@ const style = computed(() => {
 })
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 .indicator {
   display: inline-block;
   background-color: #000;
@@ -51,35 +51,37 @@ const style = computed(() => {
   height: 8px;
   border-radius: 50%;
   vertical-align: middle;
+  &-status-bg {
+    &--primary {
+      background-color: var(--el-color-primary);
+    }
+    &--success {
+      background-color: var(--el-color-success);
+    }
+    &--warning {
+      background-color: var(--el-color-warning);
+    }
+    &--danger {
+      background-color: var(--el-color-danger);
+    }
+    &--info {
+      background-color: var(--el-color-info);
+    }
+  }
 }
 .processing {
   position: relative;
-}
-.processing:after {
-  position: absolute;
-  top: 0px;
-  left: 0px;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: inherit;
-  content: '';
-  animation: statusProcessing 1.2s ease-in-out infinite;
-}
-.indicator-status-bg--primary {
-  background-color: var(--el-color-primary);
-}
-.indicator-status-bg--success {
-  background-color: var(--el-color-success);
-}
-.indicator-status-bg--warning {
-  background-color: var(--el-color-warning);
-}
-.indicator-status-bg--danger {
-  background-color: var(--el-color-danger);
-}
-.indicator-status-bg--info {
-  background-color: var(--el-color-info);
+  &:after {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: inherit;
+    content: '';
+    animation: statusProcessing 1.2s ease-in-out infinite;
+  }
 }
 
 @keyframes statusProcessing {

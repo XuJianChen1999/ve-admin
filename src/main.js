@@ -8,7 +8,7 @@ import Wrapper from './components/wrapper'
 import Modal from './components/modal'
 
 import './assets/styles/index.scss'
-import './app/element-plus'
+import './app/feedback-style'
 import 'virtual:svg-icons-register'
 
 import App from './App.vue'

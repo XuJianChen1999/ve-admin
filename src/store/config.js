@@ -7,7 +7,7 @@ import { isMobileDev } from '@/utils/regexp'
 import { getStorage, setStorage } from '@/app/storage'
 import { changePrimaryColor, changeThemeTransition } from '@/app/style'
 
-const dftConfig = {
+const dftConfig = Object.freeze({
   primaryColor: PRIMARY_COLOR,
   theme: LIGHT_THEME,
   size: 'default',
@@ -22,7 +22,7 @@ const dftConfig = {
   isShowFooter: false,
   isShowTab: true,
   isShowBreadcrumb: true,
-}
+})
 
 export default defineStore(`${baseName}__config`, () => {
   const globalConfig = ref(getStorage(GLOBAL_CONFIG) || dftConfig)
