@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 10:48:58
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-04 15:39:03
+ * @LastEditTime: 2024-07-04 16:55:07
  * @Description: 登录页面
 -->
 <template>
@@ -49,14 +49,38 @@
         </div>
         <el-divider>其他登录方式</el-divider>
         <el-space :size="20">
-          <icon name="weixin" color="#07c160" size="26" :type="ROUTE_ICON_TYPE.SVG" />
-          <icon name="alipay" color="#0AE" size="26" :type="ROUTE_ICON_TYPE.SVG" />
-          <icon name="qq" size="26" :type="ROUTE_ICON_TYPE.SVG" />
-          <icon name="weibo" size="26" :type="ROUTE_ICON_TYPE.SVG" />
-          <icon name="github" size="26" :type="ROUTE_ICON_TYPE.SVG" />
+          <icon
+            name="weixin"
+            color="#07c160"
+            size="26"
+            :type="ROUTE_ICON_TYPE.SVG"
+            @click="open({ value: 'weixin' })"
+          />
+          <icon
+            name="alipay"
+            color="#0AE"
+            size="26"
+            :type="ROUTE_ICON_TYPE.SVG"
+            @click="open({ value: 'alipay' })"
+          />
+          <icon name="qq" size="26" :type="ROUTE_ICON_TYPE.SVG" @click="open({ value: 'qq' })" />
+          <icon
+            name="weibo"
+            size="26"
+            :type="ROUTE_ICON_TYPE.SVG"
+            @click="open({ value: 'weibo' })"
+          />
+          <icon
+            name="github"
+            size="26"
+            :type="ROUTE_ICON_TYPE.SVG"
+            @click="open({ value: 'github' })"
+          />
         </el-space>
       </div>
     </div>
+
+    <qrcode-login-modal v-model="visible" :data="modalData" />
   </div>
 </template>
 
@@ -64,11 +88,14 @@
 import { ROUTE_ICON_TYPE } from '@/const/router'
 import { THEME_KEY, DARK_THEME, LIGHT_THEME } from '@/const/theme'
 import useConfigStore from '@/store/config'
+import useModal from '@/hooks/useModal'
 import Icon from '@/components/icon'
 import AccountForm from './components/account-form'
 import PhoneForm from './components/phone-form'
+import QrcodeLoginModal from './components/qrcode-login-modal'
 
 const configStore = useConfigStore()
+const { visible, modalData, open } = useModal()
 
 const isDark = computed(() => configStore.isDark)
 </script>
