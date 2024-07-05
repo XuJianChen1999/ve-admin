@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 10:48:58
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-04 16:55:07
+ * @LastEditTime: 2024-07-05 09:13:15
  * @Description: 登录页面
 -->
 <template>
@@ -45,7 +45,9 @@
         </el-tabs>
         <div class="create-account flex">
           <span>还没账号？</span>
-          <el-link type="primary" :underline="false">点击创建新账号</el-link>
+          <el-link type="primary" :underline="false" @click="$router.push('/createAccount')"
+            >点击创建新账号</el-link
+          >
         </div>
         <el-divider>其他登录方式</el-divider>
         <el-space :size="20">
@@ -225,7 +227,7 @@ const isDark = computed(() => configStore.isDark)
     width: 390px;
   }
 }
-@media (max-width: 960px) {
+@media (max-width: 900px) {
   .login-main {
     display: block;
   }

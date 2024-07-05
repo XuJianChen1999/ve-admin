@@ -16,6 +16,22 @@ export const basicRoutes = [
       title: '登录',
     },
   },
+  {
+    path: '/forgetPassword',
+    name: 'forgetPassword',
+    component: () => import('@/views/forget-password/index.vue'),
+    meta: {
+      title: '忘记密码',
+    },
+  },
+  {
+    path: '/createAccount',
+    name: 'createAccount',
+    component: () => import('@/views/create-account/index.vue'),
+    meta: {
+      title: '忘记密码',
+    },
+  },
 ]
 
 export const notfoundRoute = {

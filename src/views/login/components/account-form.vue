@@ -18,7 +18,9 @@
           <el-checkbox v-model="formData.isRemember" label="记住我" />
         </el-col>
         <el-col :span="12" style="text-align: right">
-          <el-link type="danger" :underline="false">忘记密码？</el-link>
+          <el-link type="danger" :underline="false" @click="$router.push('/forgetPassword')"
+            >忘记密码？</el-link
+          >
         </el-col>
       </el-row>
     </el-form-item>

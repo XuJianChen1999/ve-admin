@@ -3,7 +3,7 @@
     <template v-if="$slots.header" #header>
       <slot name="header"></slot>
     </template>
-    <el-form ref="formRef" :model="formModel" v-bind="{ ...props, ...formConfig }">
+    <el-form ref="formRef" :model="formModel" :rules="rules" v-bind="{ ...formConfig, ...props }">
       <slot></slot>
     </el-form>
     <slot name="content" />
@@ -27,5 +27,9 @@ const formModel = computed({
   set: (value) => updateModelValue({ emit, value, isModal: false }),
 })
 
-defineExpose({ formRef })
+async function validate() {
+  await formRef.value.validate()
+}
+
+defineExpose({ formRef, validate })
 </script>
