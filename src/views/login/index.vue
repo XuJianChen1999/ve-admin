@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 10:48:58
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-05 09:13:15
+ * @LastEditTime: 2024-07-05 09:57:07
  * @Description: 登录页面
 -->
 <template>
@@ -45,7 +45,7 @@
         </el-tabs>
         <div class="create-account flex">
           <span>还没账号？</span>
-          <el-link type="primary" :underline="false" @click="$router.push('/createAccount')"
+          <el-link type="primary" :underline="false" @click="$router.push('/register')"
             >点击创建新账号</el-link
           >
         </div>

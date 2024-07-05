@@ -25,11 +25,11 @@ export const basicRoutes = [
     },
   },
   {
-    path: '/createAccount',
-    name: 'createAccount',
-    component: () => import('@/views/create-account/index.vue'),
+    path: '/register',
+    name: 'register',
+    component: () => import('@/views/register/index.vue'),
     meta: {
-      title: '忘记密码',
+      title: '注册新账号',
     },
   },
 ]

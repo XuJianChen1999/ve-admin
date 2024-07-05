@@ -1,7 +1,7 @@
 <template>
   <div class="forget">
     <div class="forget-header">
-      <el-page-header>
+      <el-page-header @back="$router.go(-1)">
         <template #content>
           <h4>忘记密码</h4>
         </template>

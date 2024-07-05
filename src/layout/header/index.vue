@@ -112,7 +112,7 @@ function handleCommand(key) {
   height: var(--el-header-height);
   line-height: var(--el-header-height);
   font-size: $font-size-medium;
-  padding: 0 $space-medium-s;
+  padding: 0 $space-medium-s 0 $space-small;
   &:hover {
     background-color: var(--el-color-primary-light-9);
     color: var(--el-color-primary);

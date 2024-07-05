@@ -28,7 +28,7 @@ export default [
         meta: {
           title: 'vue文档',
           type: ROUTE_TYPE.LINK,
-          url: 'https://bilibili.com',
+          url: 'https://cn.vuejs.org',
         },
       },
     ],
