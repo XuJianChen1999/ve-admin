@@ -1,3 +1,4 @@
+import { cssVars } from '@/const'
 import { GLOBAL_CONFIG } from '@/const/storage'
 import { DARK_THEME } from '@/const/theme'
 import { isString, isObject, isNumber, isStringNumber } from '@/utils/type'
@@ -150,4 +151,11 @@ export function addUnit(value, unit = 'px') {
   } else if (isString(value)) {
     return value
   }
+}
+
+// 变更el-aside和el-menu颜色
+export function changeAsideTheme(isDarkAside) {
+  const namespace = '--el-menu'
+  setCssPropertyValue(`${namespace}-bg-color`, isDarkAside ? '#001529' : cssVars.colorWhite)
+  setCssPropertyValue(`${namespace}-text-color`, isDarkAside ? cssVars.colorWhite : '#303133')
 }

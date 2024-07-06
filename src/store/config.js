@@ -5,7 +5,7 @@ import { PRIMARY_COLOR, LIGHT_THEME, DARK_THEME, THEME_KEY, PRIMARY_COLOR_KEY } 
 import { GLOBAL_CONFIG } from '@/const/storage'
 import { isMobileDev } from '@/utils/regexp'
 import { getStorage, setStorage } from '@/app/storage'
-import { changePrimaryColor, changeThemeTransition } from '@/app/style'
+import { changePrimaryColor, changeThemeTransition, changeAsideTheme } from '@/app/style'
 
 const dftConfig = {
   primaryColor: PRIMARY_COLOR,
@@ -22,6 +22,7 @@ const dftConfig = {
   isShowFooter: false,
   isShowTab: true,
   isShowBreadcrumb: true,
+  isDarkAside: false,
 }
 
 export default defineStore(`${baseName}__config`, () => {
@@ -33,6 +34,10 @@ export default defineStore(`${baseName}__config`, () => {
   function setConfig(key, value, event) {
     globalConfig.value[key] = value
     setStorage(GLOBAL_CONFIG, globalConfig.value)
+
+    if (key === 'isDarkAside') {
+      changeAsideTheme(value)
+    }
 
     if (key === PRIMARY_COLOR_KEY) {
       changePrimaryColor(value)

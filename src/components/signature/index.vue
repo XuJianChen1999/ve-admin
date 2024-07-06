@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-07-05 15:56:42
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-05 16:57:20
+ * @LastEditTime: 2024-07-06 10:01:28
  * @Description: 签名板
 -->
 <template>
@@ -102,7 +102,7 @@ function clear() {
 
 <style lang="scss" scoped>
 canvas {
-  background-color: var(--el-bg-color);
+  background-color: var(--el-color-white);
   margin: $space-small 0;
 }
 .btn-box {

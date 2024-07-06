@@ -22,17 +22,24 @@
 
 <script setup>
 import { getCssPropertyValue } from '@/app/style'
+import { cssVars } from '@/const'
+import useConfigStore from '@/store/config'
 import Icon from '@/components/icon'
 import AsideMenu from './aside-menu'
 
 defineProps({ menus: Array })
 
 const visible = ref(false)
+
+const background = computed(() =>
+  useConfigStore().globalConfig.isDarkAside ? '#001529' : cssVars.colorWhite,
+)
 </script>
 
 <style lang="scss" scoped>
 :deep(.el-drawer__body) {
   padding: $space-medium-s 0 !important;
+  background-color: v-bind(background);
 }
 
 .mobile-nav {

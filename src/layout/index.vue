@@ -1,3 +1,10 @@
+<!--
+ * @Author: Xujianchen
+ * @Date: 2024-06-22 10:45:23
+ * @LastEditors: xujianchen
+ * @LastEditTime: 2024-07-06 11:59:33
+ * @Description: 
+-->
 <template>
   <el-container>
     <aside-bar :menus="menuList" />
@@ -17,7 +24,7 @@
         </router-view>
         <iframe-view />
       </el-main>
-      <footer v-show="isShowFooter" class="footer">xxx版权所有</footer>
+      <footer v-show="globalConfig.isShowFooter" class="footer">xxx版权所有</footer>
     </el-container>
   </el-container>
 </template>
@@ -34,7 +41,7 @@ import IframeView from './components/iframe'
 const configStore = useConfigStore()
 const keepAliveStore = useKeepAliveStore()
 
-const isShowFooter = computed(() => configStore.globalConfig.isShowFooter)
+const globalConfig = computed(() => configStore.globalConfig)
 const keepAliveList = computed(() => keepAliveStore.keepAliveList)
 const isShowRoute = computed(() => keepAliveStore.isShowRoute)
 

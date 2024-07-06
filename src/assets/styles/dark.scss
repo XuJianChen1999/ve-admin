@@ -44,6 +44,7 @@ html.dark {
   .el-aside {
     background-color: var(--el-bg-color-overlay);
     border-color: var(--el-border-color-light);
+    box-shadow: 0 0 5px 0 var(--el-color-primary-darken-5);
   }
   .el-table .el-table__body-wrapper {
     background-color: var(--el-bg-color);
