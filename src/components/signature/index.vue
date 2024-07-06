@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-07-05 15:56:42
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-06 10:01:28
+ * @LastEditTime: 2024-07-06 14:42:30
  * @Description: 签名板
 -->
 <template>
@@ -104,6 +104,8 @@ function clear() {
 canvas {
   background-color: var(--el-color-white);
   margin: $space-small 0;
+  border: 1px solid var(--el-border-color);
+  border-radius: 8px;
 }
 .btn-box {
   display: flex;
