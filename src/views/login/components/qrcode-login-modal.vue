@@ -2,11 +2,11 @@
  * @Author: Xujianchen
  * @Date: 2024-07-04 16:19:57
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-04 17:01:17
+ * @LastEditTime: 2024-07-10 11:42:05
  * @Description: 二维码登录模拟
 -->
 <template>
-  <Modal :model-value="modelValue" title="登录" @close="updateModelValue({ emit })">
+  <Modal :model-value="modelValue" title="登录" @close="close">
     <div class="code-box flex">
       <qrcode :value="data.value" size="200" />
       <h3>{{ data.value }}登录</h3>
@@ -16,17 +16,21 @@
 </template>
 
 <script setup>
-import { ModalProps, ModalEmits } from '@/const/modal'
+import { ModalEmits } from '@/const/modal'
 import { ROUTE_ICON_TYPE } from '@/const/router'
-import { updateModelValue } from '@/utils/utils'
 import Qrcode from '@/components/qrcode'
 import Icon from '@/components/icon'
 
+const modelValue = defineModel({ type: Boolean, default: false })
 defineProps({
-  ...ModalProps,
   data: Object,
 })
 const emit = defineEmits(ModalEmits)
+
+function close() {
+  modelValue.value = false
+  emit('close')
+}
 </script>
 
 <style lang="scss" scoped>
@@ -34,6 +38,7 @@ const emit = defineEmits(ModalEmits)
   flex-direction: column;
   justify-content: center;
 }
+
 h3 {
   margin: $space-medium-s 0;
 }

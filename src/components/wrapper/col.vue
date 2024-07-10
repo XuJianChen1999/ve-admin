@@ -1,6 +1,6 @@
 <template>
   <el-col :lg="lg">
-    <el-form-item :label="label" :prop="prop" :label-width="formConfig.labelWidth">
+    <el-form-item :label="label" :prop="prop">
       <slot />
     </el-form-item>
   </el-col>
@@ -8,9 +8,6 @@
 
 <script setup name="ColWrapper">
 import { colWrapperProps } from './props'
-import useForm from '@/hooks/useForm'
 
 defineProps(colWrapperProps)
-
-const { formConfig } = useForm()
 </script>

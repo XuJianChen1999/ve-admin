@@ -29,7 +29,7 @@ export const cardFormProps = {
   header: String,
   labelWidth: {
     type: [String, Number],
-    default: 70,
+    default: 90,
   },
   labelPosition: {
     type: String,

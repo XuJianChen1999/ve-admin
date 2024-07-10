@@ -2,29 +2,19 @@
  * @Author: Xujianchen
  * @Date: 2024-06-24 15:26:44
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-06-29 16:13:03
+ * @LastEditTime: 2024-07-10 11:37:06
 -->
 <template>
-  <el-dialog
-    :model-value="modelValue"
-    :show-close="false"
-    :fullscreen="isFullscreen"
-    :width="dialogWidth"
-    v-bind="$attrs"
-    @close="updateModelValue({ emit })"
-    @open="emit('open')"
-  >
+  <el-dialog :model-value="modelValue" :show-close="false" :fullscreen="isFullscreen" :width="dialogWidth"
+    v-bind="$attrs" @close="close" @open="emit('open')">
     <template #header>
       <slot name="header">
         <span class="title">{{ title }}</span>
       </slot>
       <div class="header-btn">
-        <icon
-          v-if="showFullscreen"
-          :name="isFullscreen ? 'BottomRight' : 'FullScreen'"
-          @click="isFullscreen = !isFullscreen"
-        />
-        <icon v-if="showClose" name="Close" @click="updateModelValue({ emit })" />
+        <icon v-if="showFullscreen" :name="isFullscreen ? 'BottomRight' : 'FullScreen'"
+          @click="isFullscreen = !isFullscreen" />
+        <icon v-if="showClose" name="Close" @click="close" />
       </div>
     </template>
     <slot v-if="!scrollable"></slot>
@@ -33,21 +23,20 @@
     </el-scrollbar>
     <template #footer>
       <slot v-if="showFooter" name="footer">
-        <el-button @click="updateModelValue({ emit })">{{ cancelText }}</el-button>
+        <el-button @click="close">{{ cancelText }}</el-button>
       </slot>
     </template>
   </el-dialog>
 </template>
 
 <script setup name="Modal">
-import { ModalProps, ModalEmits } from '@/const/modal'
-import { updateModelValue } from '@/utils/utils'
+import { ModalEmits } from '@/const/modal'
 import useConfigStore from '@/store/config'
 import Icon from '../icon'
 
 defineOptions({ name: 'Modal' })
+const modelValue = defineModel({ type: Boolean, default: false })
 const props = defineProps({
-  ...ModalProps,
   title: String,
   fullscreen: {
     type: Boolean,
@@ -83,16 +72,23 @@ const emit = defineEmits(ModalEmits)
 const isFullscreen = ref(props.fullscreen)
 
 const dialogWidth = computed(() => `${useConfigStore().isMobile ? 90 : 50}%`)
+
+function close() {
+  modelValue.value = false
+  emit('close')
+}
 </script>
 
 <style lang="scss" scoped>
 .title {
   font-size: $font-size-large;
 }
+
 .header-btn {
   position: absolute;
   top: var(--el-dialog-padding-primary);
   right: var(--el-dialog-padding-primary);
+
   .el-icon {
     margin-left: $space-small;
     font-size: $font-size-large;

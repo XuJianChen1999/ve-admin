@@ -2,27 +2,21 @@
  * @Author: Xujianchen
  * @Date: 2024-06-29 09:52:00
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-03 17:00:16
+ * @LastEditTime: 2024-07-10 11:37:34
  * @Description: 图标选择组件
 -->
 <template>
   <div class="icon-select">
     <div class="icon-select-wrapper" :class="{ hasValue: modelValue }" @click="openModal">
-      <el-input v-model="defaultValue" :disabled="disabled" readonly>
+      <el-input v-model="modelValue" :disabled="disabled" readonly>
         <template #prefix>
-          <Icon :name="defaultValue || 'Plus'" :type="type" />
+          <Icon :name="modelValue || 'Plus'" :type="type" />
         </template>
       </el-input>
     </div>
 
-    <Modal
-      v-model="visible"
-      title="图标选择器"
-      top="5vh"
-      :show-footer="false"
-      :show-fullscreen="false"
-      @close="() => close({ value: '' })"
-    >
+    <Modal v-model="visible" title="图标选择器" top="5vh" :show-footer="false" :show-fullscreen="false"
+      @close="() => close({ value: '' })">
       <el-input v-model="keyword" prefix-icon="Search" placeholder="搜索图标" clearable />
       <el-tabs v-model="activeIndex" class="icon-select-tabs">
         <el-tab-pane v-for="item in iconList" :key="item.name" :name="item.name" lazy>
@@ -33,12 +27,8 @@
             </el-space>
           </template>
           <div class="icon-select-list">
-            <div
-              v-for="iconItem in item.icons"
-              :key="iconItem.name"
-              class="icon-select-list-item flex"
-              @click="selectIcon(iconItem)"
-            >
+            <div v-for="iconItem in item.icons" :key="iconItem.name" class="icon-select-list-item flex"
+              @click="selectIcon(iconItem)">
               <icon :name="iconItem.value" :type="item.iconType" size="30" />
             </div>
           </div>
@@ -49,17 +39,13 @@
 </template>
 
 <script setup>
-import { updateModelValue } from '@/utils/utils'
 import { ElIcons } from '@/app/element-plus-icons'
 import { ROUTE_ICON_TYPE } from '@/const/router'
 import { ModalEmits } from '@/const/modal'
 import Icon from '@/components/icon'
 
+const modelValue = defineModel({ type: String, default: '' })
 const props = defineProps({
-  modelValue: {
-    type: String,
-    default: '',
-  },
   placeholder: {
     type: String,
     default: '请输入或者选择图标',
@@ -78,14 +64,6 @@ const props = defineProps({
   },
 })
 const emit = defineEmits([...ModalEmits, 'select'])
-
-const defaultValue = computed({
-  get: () => props.modelValue,
-  set: (value) => {
-    console.log(value)
-    updateModelValue({ emit, value, isModal: false })
-  },
-})
 
 const elIcons = generateIcons(ROUTE_ICON_TYPE.EL_ICON)
 const svgIcons = generateIcons()
@@ -121,7 +99,7 @@ function search(text) {
 
 function selectIcon(item) {
   type.value = item.iconType
-  updateModelValue({ emit, value: item.value, isModal: false })
+  modelValue.value = item.value
   emit('select', item)
   close()
 }
@@ -158,27 +136,33 @@ function generateIcons(iconType = ROUTE_ICON_TYPE.SVG) {
 <style lang="scss" scoped>
 .icon-select {
   display: inline-flex;
+
   &-wrapper {
     cursor: pointer;
     display: inline-flex;
+
     :deep(.el-input__inner) {
       flex-grow: 0;
       width: 0;
     }
+
     :deep(.el-input__icon) {
       margin: 0;
       font-size: var(--el-font-size-medium);
     }
+
     :deep(.el-input__prefix-inner > :last-child) {
       margin-right: 0;
     }
   }
+
   &-list {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     max-height: 360px;
     overflow: auto;
+
     &-item {
       width: 80px;
       height: 80px;
@@ -187,15 +171,18 @@ function generateIcons(iconType = ROUTE_ICON_TYPE.SVG) {
       transition: all 0.1s;
       box-shadow: 0 0 0 1px #eee;
       justify-content: center;
+
       &:hover {
         box-shadow: 0 0 1px 4px var(--el-color-primary);
         background-color: var(--el-color-primary-light-9);
+
         i {
           color: var(--el-color-primary);
         }
       }
     }
   }
+
   &-tabs {
     margin-top: $space-medium-x;
   }
@@ -205,9 +192,11 @@ function generateIcons(iconType = ROUTE_ICON_TYPE.SVG) {
 .dark {
   .icon-select-list li {
     box-shadow: 0 0 0 1px #333;
+
     &:hover {
       box-shadow: 0 0 1px 4px rgba(var(--el-color-primary), 1);
     }
+
     i {
       background-color: var(--el-bg-color);
     }

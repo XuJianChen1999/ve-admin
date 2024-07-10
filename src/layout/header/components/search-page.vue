@@ -9,32 +9,14 @@
   <div>
     <icon :name="icon" :type="iconType" :style="{ display: 'flex' }" @click="handleOpen" />
 
-    <Modal
-      v-model="visible"
-      :show-fullscreen="false"
-      :show-close="false"
-      height="400"
-      scrollable
-      @close="handleClose"
-    >
+    <Modal v-model="visible" :show-fullscreen="false" :show-close="false" height="400" scrollable @close="handleClose">
       <template #header>
-        <el-input
-          ref="inputRef"
-          v-model="keyword"
-          clearable
-          size="large"
-          prefix-icon="Search"
-          placeholder="页面搜索：支持菜单名称、路径"
-        />
+        <el-input ref="inputRef" v-model="keyword" clearable size="large" prefix-icon="Search"
+          placeholder="页面搜索：支持菜单名称、路径" />
       </template>
 
       <div v-if="searchList.length">
-        <div
-          v-for="item in searchList"
-          :key="item.path"
-          class="menu-item flex"
-          @click="goPath(item)"
-        >
+        <div v-for="item in searchList" :key="item.path" class="menu-item flex" @click="goPath(item)">
           <div class="menu-left">
             <el-space>
               <icon v-show="item.meta.icon" :name="item.meta.icon" :type="item.meta.iconType" />
@@ -83,10 +65,10 @@ function search() {
   const keywordVal = keyword.value
   searchList.value = keywordVal
     ? menus.filter(
-        (item) =>
-          item.path.toLowerCase().includes(keywordVal.toLowerCase()) ||
-          item.meta.title.toLowerCase().includes(keywordVal.toLowerCase()),
-      )
+      (item) =>
+        item.path.toLowerCase().includes(keywordVal.toLowerCase()) ||
+        item.meta.title.toLowerCase().includes(keywordVal.toLowerCase()),
+    )
     : []
 }
 
@@ -131,11 +113,13 @@ function getMenuList() {
     border-radius: 8px;
     height: 40px;
     cursor: pointer;
+
     &:hover {
       background-color: var(--el-color-primary-light-8);
       color: var(--el-menu-active-color);
     }
   }
+
   &-title {
     font-size: $font-size-medium;
   }

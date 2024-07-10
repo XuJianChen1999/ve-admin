@@ -1,19 +1,11 @@
 <template>
-  <el-drawer
-    :model-value="modelValue"
-    :show-close="false"
-    size="330px"
-    class="drawer"
-    @close="updateModelValue({ emit })"
-  >
+  <el-drawer :model-value="modelValue" :show-close="false" size="330px" class="drawer" @close="close">
     <template #header>
       <div class="header flex">
         <span>{{ title }}</span>
         <el-space>
-          <el-button @click="updateModelValue({ emit })">关闭</el-button>
-          <el-button type="primary" @click="(event) => configStore.resetConfig(event)"
-            >重置</el-button
-          >
+          <el-button @click="close">关闭</el-button>
+          <el-button type="primary" @click="(event) => configStore.resetConfig(event)">重置</el-button>
         </el-space>
       </div>
     </template>
@@ -25,50 +17,27 @@
         </div>
       </el-divider>
       <el-form-item label="主题颜色">
-        <el-color-picker
-          v-model="globalConfig.primaryColor"
+        <el-color-picker v-model="globalConfig.primaryColor"
           :predefine="['#ff4500', '#ff8c00', '#ffd700', '#90ee90', '#00ced1', '#1e90ff']"
-          @change="(value) => configStore.setConfig(PRIMARY_COLOR_KEY, value)"
-        />
+          @change="(value) => configStore.setConfig(PRIMARY_COLOR_KEY, value)" />
       </el-form-item>
       <el-form-item label="暗黑模式">
         <div @click="(e) => configStore.setConfig(THEME_KEY, globalConfig.theme, e)">
-          <el-switch
-            v-model="globalConfig.theme"
-            inline-prompt
-            active-icon="Moon"
-            inactive-icon="Sunny"
-            :active-value="DARK_THEME"
-            :inactive-value="LIGHT_THEME"
-          />
+          <el-switch v-model="globalConfig.theme" inline-prompt active-icon="Moon" inactive-icon="Sunny"
+            :active-value="DARK_THEME" :inactive-value="LIGHT_THEME" />
         </div>
       </el-form-item>
       <el-form-item label="灰色模式">
-        <el-switch
-          v-model="globalConfig.isWeakMode"
-          inline-prompt
-          active-icon="MoonNight"
-          inactive-icon="Sunrise"
-          @change="(value) => changeWeakOrGreyMode('grey', value)"
-        />
+        <el-switch v-model="globalConfig.isWeakMode" inline-prompt active-icon="MoonNight" inactive-icon="Sunrise"
+          @change="(value) => changeWeakOrGreyMode('grey', value)" />
       </el-form-item>
       <el-form-item label="色弱模式">
-        <el-switch
-          v-model="globalConfig.isGreyMode"
-          inline-prompt
-          active-icon="View"
-          inactive-icon="Hide"
-          @change="(value) => changeWeakOrGreyMode('weak', value)"
-        />
+        <el-switch v-model="globalConfig.isGreyMode" inline-prompt active-icon="View" inactive-icon="Hide"
+          @change="(value) => changeWeakOrGreyMode('weak', value)" />
       </el-form-item>
       <el-form-item label="暗黑侧边栏">
-        <el-switch
-          v-model="globalConfig.isDarkAside"
-          inline-prompt
-          active-icon="Moon"
-          inactive-icon="Sunny"
-          @change="(value) => configStore.setConfig('isDarkAside', value)"
-        />
+        <el-switch v-model="globalConfig.isDarkAside" inline-prompt active-icon="Moon" inactive-icon="Sunny"
+          @change="(value) => configStore.setConfig('isDarkAside', value)" />
       </el-form-item>
       <el-divider style="margin-top: 40px; margin-bottom: 30px">
         <div class="flex">
@@ -77,16 +46,8 @@
         </div>
       </el-divider>
       <el-form-item label="控件大小">
-        <el-radio-group
-          v-model="globalConfig.size"
-          @change="(value) => configStore.setConfig('size', value)"
-        >
-          <el-radio-button
-            v-for="item in sizes"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value"
-          />
+        <el-radio-group v-model="globalConfig.size" @change="(value) => configStore.setConfig('size', value)">
+          <el-radio-button v-for="item in sizes" :key="item.value" :label="item.label" :value="item.value" />
         </el-radio-group>
       </el-form-item>
       <el-form-item label="语言">
@@ -96,82 +57,40 @@
         </el-radio-group>
       </el-form-item>
       <el-form-item label="菜单logo">
-        <el-radio-group
-          v-model="globalConfig.type"
-          @change="(value) => configStore.setConfig('type', value)"
-        >
+        <el-radio-group v-model="globalConfig.type" @change="(value) => configStore.setConfig('type', value)">
           <el-radio-button label="svg" value="svg" />
           <el-radio-button label="文字" value="text" />
         </el-radio-group>
       </el-form-item>
       <el-form-item label="菜单宽度">
-        <el-input-number
-          v-model.number="globalConfig.asideWidth"
-          :min="configStore.dftConfig.asideWidth"
-          style="width: 140px"
-          @change="(value) => configStore.setConfig('asideWidth', value)"
-        />
+        <el-input-number v-model.number="globalConfig.asideWidth" :min="configStore.dftConfig.asideWidth"
+          style="width: 140px" @change="(value) => configStore.setConfig('asideWidth', value)" />
       </el-form-item>
       <el-form-item label="消息最大展示数量">
-        <el-input-number
-          v-model.number="globalConfig.maxMessageCount"
-          :min="1"
-          disabled
-          style="width: 140px"
-        />
+        <el-input-number v-model.number="globalConfig.maxMessageCount" :min="1" disabled style="width: 140px" />
       </el-form-item>
       <el-form-item label="菜单折叠">
-        <el-switch
-          v-model="globalConfig.isCollapse"
-          inline-prompt
-          active-text="是"
-          inactive-text="否"
-          @change="(value) => configStore.setConfig('isCollapse', value)"
-        />
+        <el-switch v-model="globalConfig.isCollapse" inline-prompt active-text="是" inactive-text="否"
+          @change="(value) => configStore.setConfig('isCollapse', value)" />
       </el-form-item>
       <el-form-item label="标签栏">
-        <el-switch
-          v-model="globalConfig.isShowTab"
-          inline-prompt
-          active-text="是"
-          inactive-text="否"
-          :active-value="true"
-          :inactive-value="false"
-          @change="(value) => configStore.setConfig('isShowTab', value)"
-        />
+        <el-switch v-model="globalConfig.isShowTab" inline-prompt active-text="是" inactive-text="否" :active-value="true"
+          :inactive-value="false" @change="(value) => configStore.setConfig('isShowTab', value)" />
       </el-form-item>
       <el-form-item label="面包屑">
-        <el-switch
-          v-model="globalConfig.isShowBreadcrumb"
-          inline-prompt
-          active-text="是"
-          inactive-text="否"
-          :active-value="true"
-          :inactive-value="false"
-          @change="(value) => configStore.setConfig('isShowBreadcrumb', value)"
-        />
+        <el-switch v-model="globalConfig.isShowBreadcrumb" inline-prompt active-text="是" inactive-text="否"
+          :active-value="true" :inactive-value="false"
+          @change="(value) => configStore.setConfig('isShowBreadcrumb', value)" />
       </el-form-item>
       <el-form-item label="手风琴">
-        <el-switch
-          v-model="globalConfig.accordionMode"
-          inline-prompt
-          active-text="是"
-          inactive-text="否"
-          :active-value="true"
-          :inactive-value="false"
-          @change="(value) => configStore.setConfig('accordionMode', value)"
-        />
+        <el-switch v-model="globalConfig.accordionMode" inline-prompt active-text="是" inactive-text="否"
+          :active-value="true" :inactive-value="false"
+          @change="(value) => configStore.setConfig('accordionMode', value)" />
       </el-form-item>
       <el-form-item label="展示页脚">
-        <el-switch
-          v-model="globalConfig.isShowFooter"
-          inline-prompt
-          active-text="是"
-          inactive-text="否"
-          :active-value="true"
-          :inactive-value="false"
-          @change="(value) => configStore.setConfig('isShowFooter', value)"
-        />
+        <el-switch v-model="globalConfig.isShowFooter" inline-prompt active-text="是" inactive-text="否"
+          :active-value="true" :inactive-value="false"
+          @change="(value) => configStore.setConfig('isShowFooter', value)" />
       </el-form-item>
     </el-form>
   </el-drawer>
@@ -180,14 +99,13 @@
 <script setup>
 import { componentSizes, componentSizeMap } from 'element-plus/es/constants/size'
 import { changeWeakOrGreyMode } from '@/app/style'
-import { updateModelValue } from '@/utils/utils'
 import { PRIMARY_COLOR_KEY, THEME_KEY, LIGHT_THEME, DARK_THEME } from '@/const/theme'
-import { ModalProps, ModalEmits } from '@/const/modal'
+import { ModalEmits } from '@/const/modal'
 import useConfigStore from '@/store/config'
 import Icon from '@/components/icon'
 
+const modelValue = defineModel({ type: Boolean, default: false })
 defineProps({
-  ...ModalProps,
   title: {
     type: String,
     default: '系统配置',
@@ -201,6 +119,11 @@ const configStore = useConfigStore()
 const globalConfig = computed(() => configStore.globalConfig)
 
 const sizes = transformElSizes()
+
+function close() {
+  modelValue.value = false
+  emit('close')
+}
 
 // 根据element-plus配置动态生成组件大小数据
 function transformElSizes() {
@@ -237,15 +160,19 @@ function transformElSizes() {
   align-items: center;
   justify-content: space-between;
 }
+
 :deep(.el-form-item__content) {
   flex: none;
 }
+
 .el-drawer__header {
   margin-bottom: 0 !important;
 }
+
 .header {
   justify-content: space-between;
 }
+
 .subtitle {
   margin-left: $space-small-s;
 }

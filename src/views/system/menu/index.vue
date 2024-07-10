@@ -1,13 +1,7 @@
 <template>
   <Wrapper>
-    <data-table
-      :data="tMenus"
-      :columns="columns"
-      :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
-      :load="(row, treeNode, resolve) => resolve(row.children)"
-      row-key="name"
-      lazy
-    >
+    <data-table :data="tMenus" :columns="columns" :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
+      :load="(row, treeNode, resolve) => resolve(row.children)" row-key="name" lazy>
       <template #action="{ item }">
         <el-button type="primary" @click="open(item.meta)">meta配置</el-button>
       </template>
@@ -25,8 +19,6 @@ import PreviewMetaModal from './components/preview-meta-modal'
 
 const { visible, modalData, open } = useModal()
 
-// const visible = ref(false)
-// const metaConfig = ref({})
 const tMenus = processMenus(getDynamicMenus())
 const columns = [
   { prop: 'label', label: '菜单名称' },
