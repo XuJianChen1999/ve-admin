@@ -50,6 +50,7 @@
 import { ElMessage } from 'element-plus'
 import CardForm from '@/components/wrapper/card-form'
 import ColWrapper from '@/components/wrapper/col'
+import request from '@/app/request'
 
 const formRef = ref(null)
 const formData = ref({
@@ -61,4 +62,12 @@ const formData = ref({
 function reset() {
   formRef.value.resetFields()
 }
+
+request({
+  url: '/test/abc',
+  method: 'post',
+  data: formData.value,
+  loading: true,
+  text: '我正在请求数据',
+})
 </script>

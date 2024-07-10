@@ -1,0 +1,88 @@
+import { storeToRefs } from 'pinia'
+import { ElMessage, ElLoading, ElNotification } from 'element-plus'
+import axios from 'axios'
+import useUserStore from '@/store/user'
+
+const instance = axios.create({
+  baseURL: 'https://xxxxxx.com/api',
+  timeout: 80000,
+})
+const userStore = useUserStore()
+let lodInstance = null
+
+// 请求拦截
+instance.interceptors.request.use(
+  (config) => {
+    const { token } = storeToRefs(userStore)
+    const tToken = token.value
+    if (!tToken) {
+      ElMessage.warning('暂未登录或已过期')
+      userStore.logout()
+      return Promise.reject(new Error('暂未登录或已过期'))
+    }
+
+    const {
+      lock = true,
+      loading = true,
+      text = '加载中...',
+      background = 'rgba(0, 0, 0, 0.5)',
+    } = config
+    loading && (lodInstance = ElLoading.service({ lock, text, background }))
+
+    if (tToken) {
+      config.headers.token = tToken
+    }
+
+    return config
+  },
+  (error) => Promise.reject(error),
+)
+
+// 响应拦截
+instance.interceptors.response.use(
+  (res) => {
+    const { data } = res.data
+    hideLoading()
+
+    if ([403, 401].includes(+data.status)) {
+      ElMessage.warning('登录失效,请重新登录')
+      userStore.logout()
+      return Promise.reject(data.message || '登录失效,请重新登录')
+    }
+
+    if (+data.status !== 200) {
+      ElMessage.error(res.config?.message || data.message)
+      return Promise.reject(data.message)
+    }
+
+    res.config?.tips && ElMessage.success(res.config?.tips)
+    return data
+  },
+  (error) => {
+    const ERROR_CODES_MAP = {
+      400: '请求错误',
+      401: '登录状态失效，请重新登录',
+      403: '拒绝访问',
+      404: '请求地址不存在',
+      500: '服务器繁忙',
+      502: '网关错误',
+      503: '服务不可用，服务器暂时过载或维护',
+      504: '网关超时',
+    }
+    hideLoading()
+    ElNotification.error({
+      title: '请求错误',
+      message: !error.response ? '网络连接异常' : ERROR_CODES_MAP[error.response.status],
+    })
+    return Promise.reject(new Error('请求错误'))
+  },
+)
+
+function hideLoading() {
+  const timer = setTimeout(() => {
+    lodInstance && lodInstance.close()
+    clearTimeout(timer)
+  }, 500)
+}
+
+export default instance
