@@ -1,7 +1,7 @@
 /* 滚动条凹槽的颜色，还可以设置边框属性 */
 *::-webkit-scrollbar-track-piece {
   border-radius: 2em;
-  background-color: #f8f8f8;
+  background-color: transparent;
 }
 
 /* 滚动条的宽度 */
@@ -12,6 +12,8 @@
 
 /* 滚动条的设置 */
 *::-webkit-scrollbar-thumb {
+  width: 7px;
+  height: 7px;
   border-radius: 2em;
   background-clip: padding-box;
   background-color: #ddd;

@@ -17,7 +17,7 @@ $menu-base-height: 40px;
   z-index: inherit;
 }
 /* scrollbar */
-:deep(.el-scrollbar) {
+:deep(.el-aside > .el-scrollbar) {
   height: calc(100% - 90px);
   padding-top: $space-small-s;
 }
@@ -74,6 +74,7 @@ $menu-base-height: 40px;
   border: none;
 }
 :deep(.el-tabs--card>.el-tabs__header .el-tabs__item.is-active) {
+  border: none;
   border-bottom: 2px solid var(--el-color-primary);
   background-color: var(--el-color-primary);
   color: var(--el-color-white);
@@ -89,7 +90,9 @@ $menu-base-height: 40px;
   line-height: 36px;
   border-top-left-radius: $menu-base-radius;
   border-top-right-radius: $menu-base-radius;
-  background-color: var(--el-fill-color-light);
+  background-color: var(--el-fill-color-lighter);
+  border: 1px solid var(--el-border-color);
+  border-bottom: none;
   color: var(--el-text-color-secondary);
   margin-right: $menu-base-margin;
   &:last-child {

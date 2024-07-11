@@ -20,3 +20,8 @@ export function isEmail(email) {
     /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
   return reg.test(email)
 }
+
+// 是否是合法的excel文件
+export function isExcel(name) {
+  return /\.(xlsx|xls|csv)$/.test(name)
+}

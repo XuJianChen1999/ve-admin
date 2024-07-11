@@ -5,7 +5,7 @@ const moduleName = 'components'
 
 export default [
   {
-    path: '/' + moduleName,
+    path: `/${moduleName}`,
     redirect: `/${moduleName}/modal`,
     name: moduleName,
     meta: {
