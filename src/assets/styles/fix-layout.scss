@@ -46,9 +46,13 @@ $menu-base-height: 40px;
 }
 :deep(.el-menu-item),
 :deep(.el-sub-menu__title) {
+  color: var(--el-text-color-regular);
   height: $menu-base-height;
   line-height: $menu-base-height;
   border-radius: $menu-base-radius;
+  &:hover {
+    color: var(--el-color-primary);
+  }
 }
 :deep(.el-menu--collapse .el-menu-item:hover) {
   svg, .el-icon {
