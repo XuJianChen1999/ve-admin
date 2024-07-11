@@ -21,6 +21,7 @@ export default [
         { baseName: 'icon-select', title: '图标选择器' },
         { baseName: 'pulse', title: '脉冲圆点' },
         { baseName: 'signature', title: '签名板' },
+        { baseName: 'zip', title: '导出zip' },
       ],
       moduleName,
     ),

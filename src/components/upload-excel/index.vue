@@ -131,7 +131,6 @@ function generateData({ header, results }) {
   justify-content: center;
   flex-direction: column;
   border: 1px dashed var(--el-border-color);
-  width: 600px;
   height: 160px;
   margin: 0 auto;
   font-size: 24px;
