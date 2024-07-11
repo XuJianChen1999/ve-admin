@@ -3,19 +3,14 @@
     <div class="top flex">
       <div class="left flex">
         <template v-if="!isMobile">
-          <icon
-            :name="!globalConfig.isCollapse ? 'Fold' : 'Expand'"
-            size="22"
-            @click="configStore.setConfig('isCollapse', !globalConfig.isCollapse)"
-          />
+          <icon :name="!globalConfig.isCollapse ? 'Fold' : 'Expand'" size="22"
+            @click="configStore.setConfig('isCollapse', !globalConfig.isCollapse)" />
           <breadcrumb v-show="globalConfig.isShowBreadcrumb" />
         </template>
       </div>
       <div class="right flex">
         <el-space :size="15">
-          <el-tooltip class="text" content="点击开始你的全局配置">
-            <icon name="customize" :type="ROUTE_ICON_TYPE.SVG" @click="isShowSetting = true" />
-          </el-tooltip>
+          <icon name="customize" :type="ROUTE_ICON_TYPE.SVG" @click="isShowSetting = true" />
           <el-tooltip class="text" content="搜索页面">
             <search-page />
           </el-tooltip>
@@ -23,10 +18,7 @@
             <icon name="Lock" @click="lockStore.setLock(true)" />
           </el-tooltip>
           <notice />
-          <el-avatar
-            src="https://fuss10.elemecdn.com/a/3f/3302e58f9a181d2509f3dc0fa68b0jpeg.jpeg"
-            :size="40"
-          />
+          <el-avatar src="https://fuss10.elemecdn.com/a/3f/3302e58f9a181d2509f3dc0fa68b0jpeg.jpeg" :size="40" />
         </el-space>
 
         <el-dropdown @command="handleCommand">
@@ -81,6 +73,7 @@ function handleCommand(key) {
 :deep(.el-drawer__header) {
   margin-bottom: 0 !important;
 }
+
 :deep(.el-dropdown-menu__item:last-child) {
   color: var(--el-color-danger);
 }
@@ -88,10 +81,12 @@ function handleCommand(key) {
 :focus-visible {
   outline: none;
 }
+
 .app-header {
   width: 100%;
   height: auto;
   background-color: var(--el-bg-color);
+
   .top {
     justify-content: space-between;
     border-bottom: 1px solid #e4e7ed;
@@ -99,20 +94,24 @@ function handleCommand(key) {
     padding-right: 0;
   }
 }
+
 .left .el-icon {
   margin-right: $space-medium-s;
 }
+
 .text {
   font-size: $font-size-medium;
   cursor: pointer;
   margin: $space-small;
 }
+
 .user {
   cursor: pointer;
   height: var(--el-header-height);
   line-height: var(--el-header-height);
   font-size: $font-size-medium;
   padding: 0 $space-medium-s 0 $space-small;
+
   &:hover {
     background-color: var(--el-color-primary-light-9);
     color: var(--el-color-primary);
