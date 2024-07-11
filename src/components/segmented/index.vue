@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-07-11 15:03:17
  * @LastEditors: Xujianchen
- * @LastEditTime: 2024-07-11 15:56:10
+ * @LastEditTime: 2024-07-11 16:13:11
  * @Description: 分段控制器
 -->
 <template>
@@ -24,11 +24,9 @@
             'background-color': mouseActive === index ? segmentedItembg : '',
             color: disabled
               ? null
-              : !item.disabled && (modelValue === index || mouseActive === index)
-                ? isDark
-                  ? 'rgba(255, 255, 255, 0.85)'
-                  : 'rgba(0,0,0,.88)'
-                : '',
+              : !item.disabled && modelValue === index
+                ? 'var(--el-color-white)'
+                : 'var(--el-text-color-regular)',
           }"
           @mouseenter="(e) => handleMouseEnter({ item, index }, e)"
           @mouseleave="(e) => handleMouseLeave({ item, index }, e)"
@@ -146,6 +144,6 @@ watch(
 )
 </script>
 
-<style scoped>
-@import './index.css';
+<style scoped lang="scss">
+@import './index.scss';
 </style>

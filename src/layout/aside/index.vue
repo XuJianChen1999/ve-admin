@@ -2,7 +2,6 @@
   <el-aside
     v-show="!isMobile"
     :width="`${!globalConfig.isCollapse ? globalConfig.asideWidth : 82}px`"
-    :style="{ backgroundColor: globalConfig.isDarkAside ? '#001529' : '' }"
   >
     <div class="app-logo">
       <transition name="el-zoom-in-top">
@@ -35,9 +34,7 @@
 </template>
 
 <script setup>
-import { cssVars } from '@/const'
 import { ROUTE_ICON_TYPE } from '@/const/router'
-import { getCssPropertyValue } from '@/app/style'
 import useConfigStore from '@/store/config'
 import Icon from '@/components/icon/index.vue'
 import AsideMenu from './components/aside-menu'
@@ -49,30 +46,24 @@ const configStore = useConfigStore()
 
 const globalConfig = computed(() => configStore.globalConfig)
 const isMobile = computed(() => configStore.isMobile)
-
-const menuBgColor = computed(() => {
-  const config = globalConfig.value
-  const primaryColorLight9 = getCssPropertyValue(`--el-color-primary-light-9`)
-  return config.isDarkAside ? config.primaryColor : primaryColorLight9
-})
-const menuTextColor = computed(() => {
-  const config = globalConfig.value
-  return config.isDarkAside ? cssVars.colorWhite : config.primaryColor
-})
 </script>
 
 <style lang="scss" scoped>
-:deep(.el-menu-item.is-active) {
-  color: v-bind(menuTextColor);
-  background-color: v-bind(menuBgColor);
-}
-:deep(.el-menu-item),
-:deep(.el-sub-menu__title) {
-  &:hover {
-    color: v-bind(menuTextColor);
-    background-color: v-bind(menuBgColor);
-  }
-}
+// :deep(.el-menu) {
+//   background-color: v-bind(menuBgColor);
+// }
+// :deep(.el-menu-item.is-active) {
+//   color: v-bind(activeColor);
+//   background-color: v-bind(menuItemBgColor);
+// }
+// :deep(.el-menu-item),
+// :deep(.el-sub-menu__title) {
+//   color: v-bind(fontColor);
+//   &:hover {
+//     color: v-bind(activeColor);
+//     background-color: v-bind(menuItemBgColor);
+//   }
+// }
 
 .app-title {
   font-size: 32px;

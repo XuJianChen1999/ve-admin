@@ -12,7 +12,14 @@
       :with-header="false"
     >
       <el-scrollbar>
-        <el-menu router :default-active="$route.path" unique-opened @select="visible = false">
+        <el-menu
+          router
+          :default-active="$route.path"
+          unique-opened
+          class="mobile-menu"
+          :style="{ 'background-color': 'var(--el-color-white)' }"
+          @select="visible = false"
+        >
           <aside-menu :menus="menus" />
         </el-menu>
       </el-scrollbar>
@@ -40,6 +47,19 @@ const background = computed(() =>
 :deep(.el-drawer__body) {
   padding: $space-medium-s 0 !important;
   background-color: v-bind(background);
+}
+:deep(.el-overlay) {
+  background-color: rgba(0, 0, 0, 0.2) !important;
+  backdrop-filter: blur(5px) !important;
+}
+.mobile-menu {
+  :deep(.el-menu) {
+    background-color: var(--el-color-white) !important;
+  }
+  :deep(.el-menu-item),
+  :deep(.el-sub-menu__title) {
+    color: var(--el-menu-text-color);
+  }
 }
 
 .mobile-nav {

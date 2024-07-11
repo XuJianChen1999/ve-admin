@@ -65,6 +65,20 @@ html.dark {
     color: var(--el-color-primary-dark-1) !important;
     background-color: var(--el-color-primary);
   }
+  .el-menu-item,
+  .el-sub-menu__title {
+    color: var(--el-text-color-regular);
+    &:hover {
+      color: var(--el-color-white);
+      background-color: var(--el-color-primary);
+    }
+  }
+  .el-menu--collapse .el-menu-item:hover,
+  .el-menu--collapse .el-sub-menu:hover{
+    svg, .el-icon {
+      color: var(--el-color-white);
+    }
+  }
   // Wrapper
   .page-title {
     color: var(--dark-font-color);
