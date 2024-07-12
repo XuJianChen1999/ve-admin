@@ -1,30 +1,17 @@
 <template>
-  <el-aside
-    v-show="!isMobile"
-    :width="`${!globalConfig.isCollapse ? globalConfig.asideWidth : 82}px`"
-  >
+  <el-aside v-show="!isMobile" :width="`${!globalConfig.isCollapse ? globalConfig.asideWidth : 82}px`">
     <div class="app-logo">
       <transition name="el-zoom-in-top">
         <p v-show="globalConfig.type === 'text'" class="app-title">Vue Admin</p>
       </transition>
       <transition name="el-zoom-in-bottom">
-        <icon
-          v-show="globalConfig.type === ROUTE_ICON_TYPE.SVG"
-          :type="ROUTE_ICON_TYPE.SVG"
-          size="50"
-          name="logo"
-          follow-theme
-        />
+        <icon v-show="globalConfig.type === ROUTE_ICON_TYPE.SVG" :type="ROUTE_ICON_TYPE.SVG" size="50" name="logo"
+          follow-theme />
       </transition>
     </div>
     <el-scrollbar class="scrollbar">
-      <el-menu
-        :default-active="$route.path"
-        :collapse="globalConfig.isCollapse"
-        :collapse-transition="false"
-        :unique-opened="globalConfig.accordionMode"
-        popper-class="custom-popper"
-      >
+      <el-menu :default-active="$route.path" :collapse="globalConfig.isCollapse" :collapse-transition="false"
+        :unique-opened="globalConfig.accordionMode" popper-class="custom-popper">
         <aside-menu :menus="menus" />
       </el-menu>
     </el-scrollbar>
@@ -49,21 +36,69 @@ const isMobile = computed(() => configStore.isMobile)
 </script>
 
 <style lang="scss" scoped>
-// :deep(.el-menu) {
-//   background-color: v-bind(menuBgColor);
-// }
-// :deep(.el-menu-item.is-active) {
-//   color: v-bind(activeColor);
-//   background-color: v-bind(menuItemBgColor);
-// }
-// :deep(.el-menu-item),
-// :deep(.el-sub-menu__title) {
-//   color: v-bind(fontColor);
-//   &:hover {
-//     color: v-bind(activeColor);
-//     background-color: v-bind(menuItemBgColor);
-//   }
-// }
+$menu-base-margin: 8px;
+$menu-base-radius: 8px;
+$menu-base-height: 40px;
+
+/* el-menu */
+:deep(.el-menu) {
+  display: flex;
+  flex-direction: column;
+  gap: calc($menu-base-margin / 2) $menu-base-margin;
+  border-right: none;
+  margin: 0 $menu-base-margin;
+  background-color: var(--el-bg-color) !important;
+}
+
+:deep(.el-sub-menu .el-menu) {
+  margin: 0 !important;
+}
+
+:deep(.el-menu-item.is-active) {
+  color: var(--el-menu-active-color);
+  background-color: var(--el-color-primary-light-9);
+}
+
+:deep(.el-sub-menu .el-menu-item:first-child) {
+  margin-top: calc($menu-base-margin / 2);
+}
+
+:deep(.el-menu-item),
+:deep(.el-sub-menu__title) {
+  color: var(--el-text-color-primary);
+  height: $menu-base-height;
+  line-height: $menu-base-height;
+  border-radius: $menu-base-radius;
+
+  &:hover {
+    color: var(--el-color-primary);
+  }
+}
+
+:deep(.el-menu--collapse .el-menu-item:hover) {
+
+  svg,
+  .el-icon {
+    color: var(--el-color-primary);
+  }
+}
+
+:deep(.el-menu--collapse .el-sub-menu.is-active .el-sub-menu__title) {
+  color: var(--el-color-white);
+  background-color: var(--el-color-primary);
+}
+
+:deep(.el-menu--collapse > .el-sub-menu > .el-sub-menu__title) {
+  justify-content: center;
+
+  &:hover {
+    color: var(--el-color-primary);
+  }
+}
+
+:deep(.el-sub-menu .el-menu--inline .el-menu-item) {
+  padding-left: calc(var(--el-menu-base-level-padding) + var(--el-menu-level) * var(--el-menu-level-padding) + var(--el-menu-base-level-padding) / 2);
+}
 
 .app-title {
   font-size: 32px;
@@ -74,18 +109,20 @@ const isMobile = computed(() => configStore.isMobile)
   text-shadow: 0 8px 10px var(--el-color-primary);
   // animation: flicker 2s infinite;
 }
+
 .app-logo {
   padding-top: $space-small-s;
   height: 50px;
   overflow: hidden;
-
   text-align: center;
+
   img {
     width: 150px;
     height: 60px;
     cursor: pointer;
   }
 }
+
 .scrollbar {
   margin-bottom: $space-small;
 }
@@ -100,5 +137,4 @@ const isMobile = computed(() => configStore.isMobile)
 //   100% {
 //     opacity: 1;
 //   }
-// }
-</style>
+// }</style>

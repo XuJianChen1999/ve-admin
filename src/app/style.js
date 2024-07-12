@@ -101,7 +101,8 @@ export function changePrimaryColor(color) {
 }
 
 // 切换灰色、弱色
-export function changeWeakOrGreyMode(type = 'weak', value) {
+export function changeWeakOrGreyMode(type, value) {
+  console.log(type)
   const body = document.body
   if (!value) return body.removeAttribute('style')
 

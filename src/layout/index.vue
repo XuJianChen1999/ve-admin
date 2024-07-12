@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 10:45:23
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-06 11:59:33
+ * @LastEditTime: 2024-07-12 10:53:30
  * @Description: 
 -->
 <template>
@@ -14,11 +14,7 @@
         <router-view v-slot="{ Component, route }">
           <transition name="fade-transform" mode="out-in">
             <keep-alive :include="keepAliveList">
-              <component
-                :is="createComponentWrapper(Component, route)"
-                v-if="isShowRoute"
-                :key="route.fullPath"
-              />
+              <component :is="createComponentWrapper(Component, route)" v-if="isShowRoute" :key="route.fullPath" />
             </keep-alive>
           </transition>
         </router-view>
@@ -84,7 +80,30 @@ function createComponentWrapper(component, route) {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/styles/fix-layout.scss';
+/* aside */
+:deep(.el-aside) {
+  position: relative;
+  height: 100%;
+  transition: width 0.5s;
+  -webkit-transition: width 0.5s;
+  -moz-transition: width 0.5s;
+  // FIXME: 欧朋浏览器下需兼容
+  -o-transition: width 0.5s;
+  -ms-transition: width 0.5s;
+  background-color: var(--el-bg-color) !important;
+  box-shadow: 0 0 18px 0 var(--el-color-primary-light-9);
+  z-index: inherit;
+}
+
+/* scrollbar */
+:deep(.el-aside > .el-scrollbar) {
+  height: calc(100% - 90px);
+  padding-top: $space-small-s;
+}
+
+:deep(.el-dropdown) {
+  font-size: $font-size-medium-x;
+}
 
 .footer {
   height: 30px;

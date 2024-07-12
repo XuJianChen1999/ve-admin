@@ -3,14 +3,14 @@
     <div class="top flex">
       <div class="left flex">
         <template v-if="!isMobile">
-          <icon :name="!globalConfig.isCollapse ? 'Fold' : 'Expand'" size="22"
+          <icon :name="!globalConfig.isCollapse ? 'Fold' : 'Expand'" size="22" class="collapse"
             @click="configStore.setConfig('isCollapse', !globalConfig.isCollapse)" />
           <breadcrumb v-show="globalConfig.isShowBreadcrumb" />
         </template>
       </div>
       <div class="right flex">
         <el-space :size="15">
-          <icon name="customize" :type="ROUTE_ICON_TYPE.SVG" @click="isShowSetting = true" />
+          <icon name="config" size="20" :type="ROUTE_ICON_TYPE.SVG" @click="isShowSetting = true" />
           <el-tooltip class="text" content="搜索页面">
             <search-page />
           </el-tooltip>
@@ -86,6 +86,7 @@ function handleCommand(key) {
   width: 100%;
   height: auto;
   background-color: var(--el-bg-color);
+  padding: 0;
 
   .top {
     justify-content: space-between;

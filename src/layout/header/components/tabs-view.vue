@@ -1,24 +1,11 @@
 <template>
   <div class="tabs-view flex">
-    <el-tabs
-      :model-value="$route.fullPath"
-      type="card"
-      @tab-click="(item) => router.push(item.props.name)"
-      @tab-remove="closeCurrentTab"
-    >
-      <el-tab-pane
-        v-for="item in tabsList"
-        :key="item.name"
-        :name="item.fullPath"
-        :closable="item.close && $route.fullPath === item.fullPath"
-      >
+    <el-tabs :model-value="$route.fullPath" type="card" @tab-click="(item) => router.push(item.props.name)"
+      @tab-remove="closeCurrentTab">
+      <el-tab-pane v-for="item in tabsList" :key="item.name" :name="item.fullPath"
+        :closable="item.close && $route.fullPath === item.fullPath">
         <template #label>
-          <icon
-            v-show="item.icon"
-            :name="item.icon"
-            :type="item?.iconType"
-            :style="{ 'margin-right': '5px' }"
-          />
+          <icon v-show="item.icon" :name="item.icon" :type="item?.iconType" :style="{ 'margin-right': '5px' }" />
           <span class="tab-label-text">{{ item.title }}</span>
         </template>
       </el-tab-pane>
@@ -126,7 +113,63 @@ function addTabView(tmpRoute) {
 </script>
 
 <style lang="scss" scoped>
-// EXPLAIN: 不放在fix-layout.scss中是为了不影响其他地方的使用
+:deep(.el-tabs__header) {
+  margin-bottom: 0;
+  padding: 0 $space-small-s;
+}
+
+:deep(.el-tabs--card>.el-tabs__header) {
+  display: flex;
+  align-items: flex-end;
+  border-bottom: none !important;
+  margin-bottom: 1px;
+}
+
+:deep(.el-tabs--card>.el-tabs__header .el-tabs__nav) {
+  border: none;
+}
+
+:deep(.el-tabs--card>.el-tabs__header .el-tabs__item.is-active) {
+  border: 1px solid var(--el-color-primary);
+  border-bottom: none;
+  background-color: var(--el-color-primary);
+  color: var(--el-color-white);
+
+  &:hover {
+    background-color: var(--el-color-primary);
+    color: var(--el-color-white);
+    border: 1px solid var(--el-color-primary);
+    border-bottom: none;
+  }
+}
+
+:deep(.el-tabs--card>.el-tabs__header .el-tabs__item) {
+  border-left: none;
+  transition: none;
+  height: 34px;
+  line-height: 34px;
+  font-size: $font-size-small;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  background-color: var(--el-fill-color-lighter);
+  border: 1px solid var(--el-border-color);
+  border-bottom: none;
+  color: var(--el-text-color-secondary);
+  margin-right: 8px;
+  transition: background-color .3s, border .3s, color .3s;
+
+  &:last-child {
+    margin-right: 0;
+  }
+
+  &:hover {
+    background-color: var(--el-color-primary-light-9);
+    color: var(--el-color-primary);
+    border: 1px solid var(--el-color-primary);
+    border-bottom: none;
+  }
+}
+
 :deep(.el-dropdown) {
   position: absolute;
   top: 0;
@@ -134,14 +177,17 @@ function addTabView(tmpRoute) {
   bottom: 0;
   justify-content: center;
 }
+
 :deep(.el-tabs) {
   width: 100%;
+
   .el-tabs__nav-wrap {
     width: calc(100% - $space-medium-s * 2);
   }
+
   .el-tabs__nav-prev,
   .el-tabs__nav-next {
-    line-height: 36px;
+    line-height: 34px;
   }
 }
 
@@ -151,12 +197,14 @@ function addTabView(tmpRoute) {
   border-bottom: 1px solid #e4e7ed;
   justify-content: space-between;
 }
+
 .tab-more-action {
   cursor: pointer;
   height: 40px;
   padding: 0 $space-small-s;
   border-left: 1px solid var(--el-border-color-light);
   transition: all 0.3s;
+
   &:hover {
     background-color: var(--el-color-info-light-9);
   }

@@ -27,18 +27,18 @@
             :active-value="DARK_THEME" :inactive-value="LIGHT_THEME" />
         </div>
       </el-form-item>
-      <el-form-item label="灰色模式">
-        <el-switch v-model="globalConfig.isWeakMode" inline-prompt active-icon="MoonNight" inactive-icon="Sunrise"
-          @change="(value) => changeWeakOrGreyMode('grey', value)" />
-      </el-form-item>
       <el-form-item label="色弱模式">
-        <el-switch v-model="globalConfig.isGreyMode" inline-prompt active-icon="View" inactive-icon="Hide"
-          @change="(value) => changeWeakOrGreyMode('weak', value)" />
+        <el-switch v-model="globalConfig.isWeakMode" inline-prompt active-icon="MoonNight" inactive-icon="Sunrise"
+          @change="(value) => configStore.setConfig('isWeakMode', value)" />
       </el-form-item>
-      <el-form-item label="暗黑侧边栏">
+      <el-form-item label="灰色模式">
+        <el-switch v-model="globalConfig.isGreyMode" inline-prompt active-icon="View" inactive-icon="Hide"
+          @change="(value) => configStore.setConfig('isGreyMode', value)" />
+      </el-form-item>
+      <!-- <el-form-item label="暗黑侧边栏">
         <el-switch v-model="globalConfig.isDarkAside" inline-prompt active-icon="Moon" inactive-icon="Sunny"
           @change="(value) => configStore.setConfig('isDarkAside', value)" />
-      </el-form-item>
+      </el-form-item> -->
       <el-divider style="margin-top: 40px; margin-bottom: 30px">
         <div class="flex">
           <icon name="Setting" />
@@ -87,6 +87,10 @@
           :active-value="true" :inactive-value="false"
           @change="(value) => configStore.setConfig('accordionMode', value)" />
       </el-form-item>
+      <el-form-item label="背景模糊">
+        <el-switch v-model="globalConfig.isBlur" inline-prompt active-text="是" inactive-text="否" :active-value="true"
+          :inactive-value="false" @change="(value) => configStore.setConfig('isBlur', value)" />
+      </el-form-item>
       <el-form-item label="展示页脚">
         <el-switch v-model="globalConfig.isShowFooter" inline-prompt active-text="是" inactive-text="否"
           :active-value="true" :inactive-value="false"
@@ -98,7 +102,6 @@
 
 <script setup>
 import { componentSizes, componentSizeMap } from 'element-plus/es/constants/size'
-import { changeWeakOrGreyMode } from '@/app/style'
 import { PRIMARY_COLOR_KEY, THEME_KEY, LIGHT_THEME, DARK_THEME } from '@/const/theme'
 import { ModalEmits } from '@/const/modal'
 import useConfigStore from '@/store/config'
@@ -110,7 +113,6 @@ defineProps({
     type: String,
     default: '系统配置',
   },
-  isMobile: Boolean,
 })
 const emit = defineEmits(ModalEmits)
 
@@ -154,6 +156,8 @@ function transformElSizes() {
   return result
 }
 </script>
+
+
 
 <style lang="scss" scoped>
 :deep(.el-form-item) {

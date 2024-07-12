@@ -5,7 +5,7 @@ import { PRIMARY_COLOR, LIGHT_THEME, DARK_THEME, THEME_KEY, PRIMARY_COLOR_KEY } 
 import { GLOBAL_CONFIG } from '@/const/storage'
 import { isMobileDev } from '@/utils/regexp'
 import { getStorage, setStorage } from '@/app/storage'
-import { changePrimaryColor, changeThemeTransition, changeAsideTheme } from '@/app/style'
+import { changePrimaryColor, changeThemeTransition, changeWeakOrGreyMode } from '@/app/style'
 
 const dftConfig = {
   primaryColor: PRIMARY_COLOR,
@@ -22,7 +22,8 @@ const dftConfig = {
   isShowFooter: false,
   isShowTab: true,
   isShowBreadcrumb: true,
-  isDarkAside: false,
+  // isDarkAside: false,
+  isBlur: false,
 }
 
 export default defineStore(`${baseName}__config`, () => {
@@ -33,17 +34,19 @@ export default defineStore(`${baseName}__config`, () => {
 
   function setConfig(key, value, event) {
     globalConfig.value[key] = value
+    // console.log(globalConfig.value)
+
     setStorage(GLOBAL_CONFIG, globalConfig.value)
 
-    if (key === 'isDarkAside') {
-      changeAsideTheme(value)
+    const handlers = {
+      // 'isDarkAside': () => changeAsideTheme(value),
+      isBlur: () => _addBlurClass(value),
+      isWeakMode: () => changeWeakOrGreyMode('weak', value),
+      isGreyMode: () => changeWeakOrGreyMode('grey', value),
+      [PRIMARY_COLOR_KEY]: () => changePrimaryColor(value),
+      [THEME_KEY]: () => changeThemeTransition(event, value),
     }
-
-    if (key === PRIMARY_COLOR_KEY) {
-      changePrimaryColor(value)
-    } else if (key === THEME_KEY) {
-      changeThemeTransition(event, value)
-    }
+    handlers[key] && handlers[key]()
   }
 
   function resetConfig(event) {
@@ -55,6 +58,13 @@ export default defineStore(`${baseName}__config`, () => {
 
   function setIsMobile(val) {
     isMobile.value = val
+  }
+
+  function _addBlurClass(isBlur) {
+    const elements = document.querySelectorAll('.el-overlay')
+    elements.forEach((el) => {
+      isBlur ? el.classList.add('blur-overlay') : el.classList.remove('blur-overlay')
+    })
   }
 
   return {
