@@ -1,5 +1,5 @@
 <template>
-  <el-drawer :model-value="modelValue" :show-close="false" size="330px" class="drawer" @close="close">
+  <drawer :model-value="modelValue" :show-close="false" size="330px" class="drawer" @close="close">
     <template #header>
       <div class="header flex">
         <span>{{ title }}</span>
@@ -97,7 +97,7 @@
           @change="(value) => configStore.setConfig('isShowFooter', value)" />
       </el-form-item>
     </el-form>
-  </el-drawer>
+  </drawer>
 </template>
 
 <script setup>
@@ -106,6 +106,7 @@ import { PRIMARY_COLOR_KEY, THEME_KEY, LIGHT_THEME, DARK_THEME } from '@/const/t
 import { ModalEmits } from '@/const/modal'
 import useConfigStore from '@/store/config'
 import Icon from '@/components/icon'
+import Drawer from '@/components/modal/drawer'
 
 const modelValue = defineModel({ type: Boolean, default: false })
 defineProps({

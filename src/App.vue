@@ -5,7 +5,7 @@
 </template>
 
 <script setup>
-import { addThemeClass, changeAsideTheme } from './app/style'
+import { addThemeClass, changeWeakOrGreyMode } from './app/style'
 import { DARK_THEME, PRIMARY_COLOR_KEY } from './const/theme'
 import useConfigStore from './store/config'
 import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
@@ -15,8 +15,17 @@ const configStore = useConfigStore()
 const globalConfig = computed(() => configStore.globalConfig)
 const isDark = computed(() => configStore.isDark)
 
-configStore.setConfig(PRIMARY_COLOR_KEY, globalConfig.value.primaryColor)
-isDark.value && addThemeClass(DARK_THEME)
+initStyle()
+configStore.addBlurClass(true)
 
-changeAsideTheme(globalConfig.value.isDarkAside)
+function initStyle() {
+  const config = globalConfig.value
+  // console.log('config.isBlur---', config.isBlur);
+
+  configStore.setConfig(PRIMARY_COLOR_KEY, config.primaryColor)
+  isDark.value && addThemeClass(DARK_THEME)
+  config.isWeakMode && changeWeakOrGreyMode('weak', true)
+  config.isGreyMode && changeWeakOrGreyMode('grey', true)
+  config.isBlur && configStore.addBlurClass(true)
+}
 </script>

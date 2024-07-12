@@ -1,21 +1,41 @@
 <template>
   <div class="mobile">
-    <div class="mobile-nav flex" @click="visible = !visible">
-      <icon name="Menu" :color="getCssPropertyValue('--el-color-white')" size="26" />
+    <div
+      class="mobile-nav flex"
+      @click="visible = !visible"
+    >
+      <icon
+        name="Menu"
+        :color="getCssPropertyValue('--el-color-white')"
+        size="26"
+      />
     </div>
 
-    <el-drawer v-model="visible" direction="ltr" size="60%" :show-close="false" :with-header="false">
+    <drawer
+      v-model="visible"
+      direction="ltr"
+      size="60%"
+      is-blur
+      :show-close="false"
+      :with-header="false"
+    >
       <el-scrollbar>
-        <el-menu router :default-active="$route.path" unique-opened @select="visible = false">
+        <el-menu
+          router
+          :default-active="$route.path"
+          unique-opened
+          @select="visible = false"
+        >
           <aside-menu :menus="menus" />
         </el-menu>
       </el-scrollbar>
-    </el-drawer>
+    </drawer>
   </div>
 </template>
 
 <script setup>
 import { getCssPropertyValue } from '@/app/style'
+import Drawer from '@/components/modal/drawer'
 import Icon from '@/components/icon'
 import AsideMenu from './aside-menu'
 
@@ -28,11 +48,6 @@ const visible = ref(false)
 :deep(.el-drawer__body) {
   padding: $space-medium-s 0 !important;
   background-color: var(--el-bg-color) !important;
-}
-
-:deep(.el-overlay) {
-  background-color: rgba(0, 0, 0, 0.2) !important;
-  backdrop-filter: blur(5px) !important;
 }
 
 .mobile-nav {

@@ -34,13 +34,11 @@ export default defineStore(`${baseName}__config`, () => {
 
   function setConfig(key, value, event) {
     globalConfig.value[key] = value
-    // console.log(globalConfig.value)
-
     setStorage(GLOBAL_CONFIG, globalConfig.value)
 
     const handlers = {
       // 'isDarkAside': () => changeAsideTheme(value),
-      isBlur: () => _addBlurClass(value),
+      isBlur: () => addBlurClass(value),
       isWeakMode: () => changeWeakOrGreyMode('weak', value),
       isGreyMode: () => changeWeakOrGreyMode('grey', value),
       [PRIMARY_COLOR_KEY]: () => changePrimaryColor(value),
@@ -60,7 +58,7 @@ export default defineStore(`${baseName}__config`, () => {
     isMobile.value = val
   }
 
-  function _addBlurClass(isBlur) {
+  function addBlurClass(isBlur) {
     const elements = document.querySelectorAll('.el-overlay')
     elements.forEach((el) => {
       isBlur ? el.classList.add('blur-overlay') : el.classList.remove('blur-overlay')
@@ -75,5 +73,6 @@ export default defineStore(`${baseName}__config`, () => {
     setConfig,
     resetConfig,
     setIsMobile,
+    addBlurClass,
   }
 })

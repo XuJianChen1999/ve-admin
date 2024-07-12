@@ -41,3 +41,7 @@
 .el-table {
   --el-table-row-hover-bg-color: var(--el-fill-color-light) !important;
 }
+
+.el-overlay {
+  transition: background-color 0.3s, backdrop-filter 0.3s;
+}

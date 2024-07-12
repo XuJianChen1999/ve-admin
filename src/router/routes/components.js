@@ -15,7 +15,7 @@ export default [
     },
     children: processChildren(
       [
-        { baseName: 'modal', title: '弹窗' },
+        { baseName: 'modal', title: '弹窗', meta: { showTitle: false } },
         { baseName: 'editor', title: '编辑器' },
         { baseName: 'search', title: '搜索' },
         { baseName: 'icon-select', title: '图标选择器' },
