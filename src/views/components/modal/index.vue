@@ -45,11 +45,82 @@
       shadow="never"
       header="分段控制器"
       class="card-box"
+      :body-style="{ display: 'flex', flexDirection: 'column' }"
     >
-      <segmented
-        v-model="value"
-        :options="options"
-      />
+      <div class="segmented-box">
+        <span>基本用法</span>
+        <segmented
+          v-model="value"
+          :options="[
+            { label: '选项1', value: 1 },
+            { label: '选项2', value: 2 },
+            { label: '选项3', value: 3 },
+          ]"
+          @change="handleChange"
+        />
+      </div>
+      <div class="segmented-box">
+        <span>添加icon</span>
+        <segmented
+          v-model="value"
+          :options="[
+            { label: '选项1', value: 1, icon: 'Search' },
+            { label: '选项2', value: 2 },
+            { label: '选项3', value: 3, icon: 'alipay', iconType: ROUTE_ICON_TYPE.SVG },
+          ]"
+          @change="handleChange"
+        />
+      </div>
+      <div class="segmented-box">
+        <span>部分禁用</span>
+        <segmented
+          v-model="value"
+          :options="[
+            { label: '选项1', value: 1, disabled: true },
+            { label: '选项2', value: 2 },
+            { label: '选项3', value: 3 },
+          ]"
+          @change="handleChange"
+        />
+      </div>
+      <div class="segmented-box">
+        <span>全部禁用</span>
+        <segmented
+          v-model="value"
+          disabled
+          :options="[
+            { label: '选项1', value: 1 },
+            { label: '选项2', value: 2 },
+            { label: '选项3', value: 3 },
+          ]"
+          @change="handleChange"
+        />
+      </div>
+      <div class="segmented-box">
+        <span>block</span>
+        <segmented
+          v-model="value"
+          block
+          :options="[
+            { label: '选项1', value: 1 },
+            { label: '选项2', value: 2 },
+            { label: '选项3', value: 3 },
+          ]"
+          @change="handleChange"
+        />
+      </div>
+      <div class="segmented-box">
+        <span>只有icon</span>
+        <segmented
+          v-model="value"
+          :options="[
+            { icon: 'alipay', iconType: ROUTE_ICON_TYPE.SVG },
+            { icon: 'Search' },
+            { icon: 'Lock' },
+          ]"
+          @change="handleChange"
+        />
+      </div>
     </el-card>
 
     <modal
@@ -122,6 +193,8 @@
 </template>
 
 <script setup>
+import { ROUTE_ICON_TYPE } from '@/const/router'
+
 const Modal = defineAsyncComponent(() => import('@/components/modal'))
 const Drawer = defineAsyncComponent(() => import('@/components/modal/drawer'))
 const segmented = defineAsyncComponent(() => import('@/components/segmented'))
@@ -140,9 +213,25 @@ const drawer2 = ref(false)
 const drawer3 = ref(false)
 const drawer4 = ref(false)
 const drawer5 = ref(false)
-const options = [
-  { label: '选项1', value: 1 },
-  { label: '选项2', value: 2 },
-  { label: '选项3', value: 3 },
-]
+
+function handleChange(val) {
+  console.log(val)
+}
 </script>
+
+<style scoped>
+:deep(.el-space) {
+  margin-bottom: 18px;
+}
+
+.segmented-box {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18px;
+
+  span {
+    display: inline-block;
+    width: 100px;
+  }
+}
+</style>

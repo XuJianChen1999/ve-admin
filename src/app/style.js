@@ -154,6 +154,36 @@ export function addUnit(value, unit = 'px') {
   }
 }
 
+/**
+ * 根据传入的颜色值计算禁用的颜色
+ * @param {string} hexColor - 十六进制颜色值，例如 "#3498db"
+ * @param {number} [factor=0.5] - 调整颜色的因子，默认为0.7
+ * @returns {string} - 计算后的禁用颜色值
+ */
+export function getDisabledColor(hexColor, factor = 0.5, alpha = 0.8) {
+  // 确保颜色值以 "#" 开头
+  if (hexColor.startsWith('#')) {
+    hexColor = hexColor.slice(1)
+  }
+
+  // 将颜色值分解为 RGB
+  let r = parseInt(hexColor.substring(0, 2), 16)
+  let g = parseInt(hexColor.substring(2, 4), 16)
+  let b = parseInt(hexColor.substring(4, 6), 16)
+
+  // 计算禁用颜色
+  r = Math.min(255, Math.floor(r + (255 - r) * factor))
+  g = Math.min(255, Math.floor(g + (255 - g) * factor))
+  b = Math.min(255, Math.floor(b + (255 - b) * factor))
+
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`
+}
+
+// 示例用法
+const originalColor = '#3498db'
+const disabledColor = getDisabledColor(originalColor)
+console.log(disabledColor) // 输出禁用颜色
+
 // 变更el-aside和el-menu颜色
 export function changeAsideTheme(isDarkAside) {
   const namespace = '--el-menu'

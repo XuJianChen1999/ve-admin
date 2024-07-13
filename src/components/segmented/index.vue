@@ -1,49 +1,47 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2024-07-11 15:03:17
- * @LastEditors: Xujianchen
- * @LastEditTime: 2024-07-11 16:13:11
+ * @LastEditors: xujianchen
+ * @LastEditTime: 2024-07-13 10:14:43
  * @Description: 分段控制器
 -->
 <template>
   <div :class="{ segmented: true, 'segmented-block': block }">
     <div class="segmented-group">
       <div
-        class="segmented-item-selected"
+        class="segmented-item-bar"
         :style="{
           width: `${width}px`,
           transform: `translateX(${translateX}px)`,
           display: initStatus ? 'block' : 'none',
+          backgroundColor: disabled || getDisabledItem() ? getDisabledColor(primaryColor) : ''
         }"
       />
-      <template v-for="(item, index) in options" :key="index">
-        <label
-          :ref="`labelRef${index}`"
-          :class="['segmented-item', (disabled || item?.disabled) && 'segmented-item-disabled']"
-          :style="{
-            'background-color': mouseActive === index ? segmentedItembg : '',
-            color: disabled
-              ? null
-              : !item.disabled && modelValue === index
-                ? 'var(--el-color-white)'
-                : 'var(--el-text-color-regular)',
-          }"
-          @mouseenter="(e) => handleMouseEnter({ item, index }, e)"
-          @mouseleave="(e) => handleMouseLeave({ item, index }, e)"
-          @click="(e) => handleChange({ item, index }, e)"
+      <template
+        v-for="(item, index) in options"
+        :key="index"
+      >
+        <div
+          :ref="`itemRef${index}`"
+          :class="[
+            'segmented-item',
+            modelValue === index && 'segmented-item-active',
+            (disabled || item.disabled) && 'segmented-item-disabled',
+          ]"
+          @click="handleChange({ item, index })"
         >
-          <input type="radio" name="segmented" />
-          <div class="segmented-item-label">
-            <span
-              v-if="item.icon"
-              class="segmented-item-icon"
-              :style="{ 'margin-right': item.label ? '6px' : 0 }"
-            >
-              <icon :name="item.icon" />
-            </span>
-            <span>{{ item.label }}</span>
-          </div>
-        </label>
+          <span
+            v-if="item.icon"
+            class="segmented-item-icon"
+            :style="{ marginRight: item.label ? '4px' : 0 }"
+          >
+            <icon
+              :name="item.icon"
+              :type="item.iconType || ROUTE_ICON_TYPE.EL_ICON"
+            />
+          </span>
+          <span class="segmented-item-text">{{ item.label }}</span>
+        </div>
       </template>
     </div>
   </div>
@@ -51,6 +49,8 @@
 
 <script setup>
 import { useResizeObserver } from '@vueuse/core'
+import { ROUTE_ICON_TYPE } from '@/const/router'
+import { getDisabledColor } from '@/app/style'
 import useConfigStore from '@/store/config'
 import Icon from '@/components/icon'
 
@@ -79,44 +79,25 @@ const emit = defineEmits(['change'])
 
 const configStore = useConfigStore()
 
-const isDark = computed(() => configStore.isDark)
+const primaryColor = computed(() => configStore.globalConfig.primaryColor)
 
 const width = ref(0)
 const translateX = ref(0)
-const mouseActive = ref(-1)
 const initStatus = ref(false)
-const segmentedItembg = ref('')
 const instance = getCurrentInstance()
 
-function handleChange({ item, index }, event) {
+function handleChange({ item, index }) {
   if (props.disabled || item.disabled) return
-  event.preventDefault()
+  // event.preventDefault()
   modelValue.value = index
-  segmentedItembg.value = ''
   emit('change', { index, item })
-}
-
-function handleMouseEnter({ item, index }, event) {
-  if (props.disabled) return
-  event.preventDefault()
-  mouseActive.value = index
-  if (item.disabled || modelValue.value === index) {
-    segmentedItembg.value = ''
-  } else {
-    segmentedItembg.value = isDark.value ? '#1f1f1f' : 'rgba(0, 0, 0, 0.06)'
-  }
-}
-
-function handleMouseLeave(_, event) {
-  if (props.disabled) return
-  event.preventDefault()
-  mouseActive.value = -1
 }
 
 async function handleInit(index = modelValue.value) {
   await nextTick()
-  const curLabelRef = instance?.proxy?.$refs[`labelRef${index}`]
+  const curLabelRef = instance?.proxy?.$refs[`itemRef${index}`]
   if (!curLabelRef && !curLabelRef.length) return
+
   width.value = curLabelRef[0].clientWidth
   translateX.value = curLabelRef[0].offsetLeft
   initStatus.value = true
@@ -130,7 +111,11 @@ function handleResizeInit() {
   })
 }
 
-;(props.block || props.resize) && handleResizeInit()
+function getDisabledItem() {
+  return props.options.find((item, index) => index === modelValue.value && item.disabled)
+}
+
+; (props.block || props.resize) && handleResizeInit()
 
 watch(
   () => modelValue.value,
@@ -138,9 +123,7 @@ watch(
     await nextTick()
     handleInit(newVal)
   },
-  {
-    immediate: true,
-  },
+  { immediate: true },
 )
 </script>
 
