@@ -47,10 +47,16 @@
       class="card-box"
       :body-style="{ display: 'flex', flexDirection: 'column' }"
     >
+      <el-radio-group v-model="size">
+        <el-radio value="default">默认</el-radio>
+        <el-radio value="small">小</el-radio>
+        <el-radio value="large">大</el-radio>
+      </el-radio-group>
       <div class="segmented-box">
         <span>基本用法</span>
         <segmented
           v-model="value"
+          :size="size"
           :options="[
             { label: '选项1', value: 1 },
             { label: '选项2', value: 2 },
@@ -63,6 +69,7 @@
         <span>添加icon</span>
         <segmented
           v-model="value"
+          :size="size"
           :options="[
             { label: '选项1', value: 1, icon: 'Search' },
             { label: '选项2', value: 2 },
@@ -75,6 +82,7 @@
         <span>部分禁用</span>
         <segmented
           v-model="value"
+          :size="size"
           :options="[
             { label: '选项1', value: 1, disabled: true },
             { label: '选项2', value: 2 },
@@ -88,6 +96,7 @@
         <segmented
           v-model="value"
           disabled
+          :size="size"
           :options="[
             { label: '选项1', value: 1 },
             { label: '选项2', value: 2 },
@@ -101,6 +110,7 @@
         <segmented
           v-model="value"
           block
+          :size="size"
           :options="[
             { label: '选项1', value: 1 },
             { label: '选项2', value: 2 },
@@ -113,6 +123,7 @@
         <span>只有icon</span>
         <segmented
           v-model="value"
+          :size="size"
           :options="[
             { icon: 'alipay', iconType: ROUTE_ICON_TYPE.SVG },
             { icon: 'Search' },
@@ -213,6 +224,7 @@ const drawer2 = ref(false)
 const drawer3 = ref(false)
 const drawer4 = ref(false)
 const drawer5 = ref(false)
+const size = ref('default')
 
 function handleChange(val) {
   console.log(val)

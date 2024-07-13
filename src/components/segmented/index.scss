@@ -28,19 +28,17 @@ html.dark {
   }
   &-item {
     display: inline-flex;
+    align-items: center;
     position: relative;
     text-align: center;
     cursor: pointer;
     border-radius: var(--el-border-radius-base);
     transition: all 0.1s cubic-bezier(0.645, 0.045, 0.355, 1);
-    padding: 3px $space-small-s;
+    padding: 5px $space-small-s;
     justify-content: center;
+    font-size: $font-size-medium;
     &:hover {
       background-color: rgba(0, 0, 0, 0.06);
-    }
-    &-icon, &-text {
-      display: inline-block;
-      vertical-align: middle;
     }
   }
   &-item-active {
@@ -77,6 +75,22 @@ html.dark {
     color: var(--el-color-white);
   }
   &-item-icon {
-    margin-top: 1px;
+    margin-top: 2px;
+  }
+}
+
+/* large */
+.segmented-large {
+  .segmented-item {
+    padding: 8px $space-small;
+    font-size: $font-size-medium-x;
+  }
+}
+
+/* small */
+.segmented-small {
+  .segmented-item {
+    padding: 2px 3px;
+    font-size: $font-size-small;
   }
 }

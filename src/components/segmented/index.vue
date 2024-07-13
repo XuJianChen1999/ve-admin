@@ -2,11 +2,16 @@
  * @Author: Xujianchen
  * @Date: 2024-07-11 15:03:17
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-13 10:14:43
+ * @LastEditTime: 2024-07-13 10:37:26
  * @Description: 分段控制器
 -->
 <template>
-  <div :class="{ segmented: true, 'segmented-block': block }">
+  <div :class="{
+    segmented: true,
+    'segmented-block': block,
+    'segmented-large': size === 'large',
+    'segmented-small': size === 'small'
+  }">
     <div class="segmented-group">
       <div
         class="segmented-item-bar"
@@ -40,7 +45,10 @@
               :type="item.iconType || ROUTE_ICON_TYPE.EL_ICON"
             />
           </span>
-          <span class="segmented-item-text">{{ item.label }}</span>
+          <span
+            class="segmented-item-text"
+            style="line-height: 1;"
+          >{{ item.label }}</span>
         </div>
       </template>
     </div>
@@ -68,6 +76,11 @@ const props = defineProps({
   disabled: {
     type: Boolean,
     default: false,
+  },
+  size: {
+    type: String,
+    default: 'default',
+    validator: (value) => ['default', 'large', 'small'].includes(value),
   },
   /** 当内容发生变化时，设置 `resize` 可使其自适应容器位置 */
   resize: {
@@ -123,6 +136,12 @@ watch(
     await nextTick()
     handleInit(newVal)
   },
+  { immediate: true },
+)
+
+watch(
+  () => props.size,
+  handleResizeInit,
   { immediate: true },
 )
 </script>
