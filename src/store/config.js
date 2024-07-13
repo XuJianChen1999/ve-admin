@@ -50,7 +50,7 @@ export default defineStore(`${baseName}__config`, () => {
   function resetConfig(event) {
     setStorage(GLOBAL_CONFIG, dftConfig)
     changePrimaryColor(dftConfig.primaryColor)
-    changeThemeTransition(event, dftConfig.theme)
+    globalConfig.value.theme === DARK_THEME && changeThemeTransition(event, dftConfig.theme)
     globalConfig.value = dftConfig
   }
 
