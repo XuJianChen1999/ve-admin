@@ -1,45 +1,84 @@
 <template>
   <Wrapper>
-    <data-table :data="tMenus" :columns="columns" :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
-      :load="(row, treeNode, resolve) => resolve(row.children)" row-key="name" lazy>
+    <data-table
+      :data="menus"
+      :columns="columns"
+      :border="false"
+      :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
+      :load="(row, treeNode, resolve) => resolve(row.children)"
+      row-key="name"
+      lazy
+    >
+      <template #label="{ item }">
+        <el-space>
+          <icon
+            v-if="item.meta.icon"
+            :name="item.meta.icon"
+            :type="item.meta?.iconType || ROUTE_ICON_TYPE.EL_ICON"
+          />
+          {{ item.label }}
+        </el-space>
+      </template>
+      <template #type="{ item }">
+        <el-tag
+          effect="plain"
+          :type="[ROUTE_TYPE.LINK, ROUTE_TYPE.IFRAME].includes(item.meta?.type) ? 'warning' : 'success'"
+        >{{
+          getMenuType(item.meta?.type) }}</el-tag>
+      </template>
       <template #action="{ item }">
-        <el-button type="primary" @click="open(item.meta)">meta配置</el-button>
+        <el-button
+          type="primary"
+          icon="View"
+          link
+          @click="open(item.meta)"
+        >meta配置</el-button>
       </template>
     </data-table>
 
-    <preview-meta-modal v-model="visible" :meta="modalData" />
+    <preview-meta-modal
+      v-model="visible"
+      :meta="modalData"
+    />
   </Wrapper>
 </template>
 
 <script setup>
 import { getDynamicMenus } from '@/router/utils'
+import { ROUTE_TYPE, ROUTE_ICON_TYPE } from '@/const/router'
 import useModal from '@/hooks/useModal'
 import DataTable from '@/components/table'
 import PreviewMetaModal from './components/preview-meta-modal'
 
 const { visible, modalData, open } = useModal()
 
-const tMenus = processMenus(getDynamicMenus())
+const menus = processMenus(getDynamicMenus())
 const columns = [
-  { prop: 'label', label: '菜单名称' },
+  { slot: 'label', label: '菜单名称', showOverflowTooltip: true },
+  { slot: 'type', label: '菜单类型' },
   { prop: 'path', label: '路由path' },
   { prop: 'name', label: '路由name' },
+  { prop: 'component', label: '组件路径' },
   { slot: 'action', label: '查看meta说明' },
 ].map((item) => ({ ...item, align: 'left' }))
-
-// function openModal(meta) {
-//   metaConfig.value = meta
-//   visible.value = true
-// }
 
 function processMenus(menuList) {
   return menuList.map((item) => {
     return {
       ...item,
+      component: item.component || item.path,
       label: item.meta.title,
       hasChildren: item.children && item.children.length,
       children: item.children ? processMenus(item.children) : null,
     }
   })
+}
+
+function getMenuType(type) {
+  const typeMap = {
+    [ROUTE_TYPE.LINK]: '外链',
+    [ROUTE_TYPE.IFRAME]: '内嵌',
+  }
+  return typeMap[type] || '菜单'
 }
 </script>

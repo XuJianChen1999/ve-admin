@@ -15,7 +15,6 @@
 
 <script setup>
 import { useTippy } from 'vue-tippy'
-// import {} from 'element-plus/lib/components/text'
 
 const props = defineProps({
   // 行数
@@ -36,7 +35,7 @@ const textRef = ref(null)
 const tippyFunc = ref(null)
 
 onMounted(() => {
-  tippyFunc.value = useTippy(textRef.value?.$el, getTippyProps());
+  tippyFunc.value = useTippy(textRef.value?.$el, getTippyProps())
 })
 
 function isTextEllipsis(el) {

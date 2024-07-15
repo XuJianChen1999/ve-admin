@@ -7,6 +7,10 @@ export const wrapperProps = {
     type: [Boolean, Object, String],
     default: false,
   },
+  showTitle: {
+    type: Boolean,
+    default: true,
+  },
   headerStyle: {
     type: Object,
     default: () => ({}),

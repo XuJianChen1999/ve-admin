@@ -28,6 +28,7 @@ export default [
             hidden: true,
           },
         },
+        { baseName: 'list-card', title: '卡片列表' },
       ],
       moduleName,
     ),

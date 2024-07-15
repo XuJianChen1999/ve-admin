@@ -1,5 +1,9 @@
 <template>
-  <el-config-provider :size="globalConfig.size" :locale="zhCn" :message="{ max: globalConfig.maxMessageCount }">
+  <el-config-provider
+    :size="globalConfig.size"
+    :locale="zhCn"
+    :message="{ max: globalConfig.maxMessageCount }"
+  >
     <router-view />
   </el-config-provider>
 </template>
@@ -16,11 +20,9 @@ const globalConfig = computed(() => configStore.globalConfig)
 const isDark = computed(() => configStore.isDark)
 
 initStyle()
-configStore.addBlurClass(true)
 
 function initStyle() {
   const config = globalConfig.value
-  // console.log('config.isBlur---', config.isBlur);
 
   configStore.setConfig(PRIMARY_COLOR_KEY, config.primaryColor)
   isDark.value && addThemeClass(DARK_THEME)

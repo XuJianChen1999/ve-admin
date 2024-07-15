@@ -2,13 +2,13 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 08:52:20
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-06-28 10:52:19
+ * @LastEditTime: 2024-07-15 16:13:58
  * @Description: 全局包裹页面组件
 -->
 <template>
   <el-main class="main-container">
     <el-page-header
-      v-show="$route.meta.showTitle"
+      v-show="showTitle && $route.meta.showTitle"
       :icon="isShowBack"
       :content="title || $route.meta.title"
       :style="headerStyle"

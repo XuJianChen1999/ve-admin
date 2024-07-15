@@ -10,8 +10,6 @@ import Modal from './components/modal'
 import Icon from './components/icon'
 
 import './assets/styles/index.scss'
-import 'tippy.js/dist/tippy.css'
-import 'tippy.js/themes/light.css'
 import 'virtual:svg-icons-register'
 
 import App from './App.vue'
