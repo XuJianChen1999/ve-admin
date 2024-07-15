@@ -4,11 +4,11 @@ html.dark {
   // 变量
   --el-text-color-primary: #d0d0d0;
   --el-color-primary-dark-2: var(--el-color-primary-light-2) !important;
-  --el-color-primary-light-9: var(--el-color-primary-dark-8) !important;
-  --el-color-primary-light-8: var(--el-color-primary-dark-7) !important;
-  --el-color-primary-light-7: var(--el-color-primary-dark-6) !important;
-  --el-color-primary-light-5: var(--el-color-primary-dark-4) !important;
-  --el-color-primary-light-3: var(--el-color-primary-dark-3) !important;
+  --el-color-primary-light-9: var(--el-color-primary-darken-8) !important;
+  --el-color-primary-light-8: var(--el-color-primary-darken-7) !important;
+  --el-color-primary-light-7: var(--el-color-primary-darken-6) !important;
+  --el-color-primary-light-5: var(--el-color-primary-darken-4) !important;
+  --el-color-primary-light-3: var(--el-color-primary-darken-3) !important;
   --dark-font-color: rgba(255, 255, 255, 0.85);
   --dark-header-color: #2d2e2e;
 
@@ -56,13 +56,16 @@ html.dark {
     background-color: var(--dark-header-color) !important;
     color: var(--dark-font-color);
   }
+  .el-card:hover {
+    box-shadow: 0 0 12px var(--el-color-primary-darken-5);
+  }
   // page-header
   .el-page-header__content {
-    color: var(--el-color-primary-dark-1);
+    color: var(--el-color-primary-darken-1);
   }
   // menu
   .el-menu-item.is-active {
-    color: var(--el-color-primary-dark-1) !important;
+    color: var(--el-color-primary-darken-1) !important;
     background-color: var(--el-color-primary);
   }
   .el-menu-item,

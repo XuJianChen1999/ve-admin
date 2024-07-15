@@ -23,12 +23,14 @@
           <el-tooltip
             class="text"
             content="搜索页面"
+            :effect="effect"
           >
             <search-page />
           </el-tooltip>
           <el-tooltip
             class="text"
             content="开启锁屏"
+            :effect="effect"
           >
             <icon
               name="Lock"
@@ -73,6 +75,7 @@
 <script setup>
 import { ROUTE_ICON_TYPE } from '@/const/router'
 import { toggleFullScreen } from '@/utils/utils'
+import { DARK_THEME, LIGHT_THEME } from '@/const/theme'
 import useConfigStore from '@/store/config'
 import useUserStore from '@/store/user'
 import useLockStore from '@/store/lock-screen'
@@ -91,6 +94,7 @@ const { visible, open } = useModal()
 
 const globalConfig = computed(() => configStore.globalConfig)
 const isMobile = computed(() => configStore.isMobile)
+const effect = computed(() => globalConfig.value.theme === DARK_THEME ? LIGHT_THEME : DARK_THEME)
 </script>
 
 <style lang="scss" scoped>

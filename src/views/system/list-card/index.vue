@@ -7,7 +7,10 @@
     >
       <el-row justify="space-between">
         <el-col :lg="4">
-          <el-button icon="Plus">添加数据</el-button>
+          <el-button
+            icon="Plus"
+            @click="list++"
+          >添加数据</el-button>
         </el-col>
         <el-col :lg="6">
           <el-input
@@ -24,7 +27,7 @@
       :gutter="20"
     >
       <el-col
-        v-for="item in 15"
+        v-for="item in list"
         :key="item"
         :xs="24"
         :sm="12"
@@ -54,6 +57,7 @@
 
 <script setup>
 const value = ref('')
+const list = ref(15)
 
 const disabledCls = computed(() => (index) => {
   return [{ 'card-item-disabled': isDisabled(index) }]
