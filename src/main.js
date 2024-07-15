@@ -9,7 +9,6 @@ import Modal from './components/modal'
 import Icon from './components/icon'
 
 import './assets/styles/index.scss'
-import './app/feedback-style'
 import 'virtual:svg-icons-register'
 
 import App from './App.vue'

@@ -2,13 +2,13 @@
  * @Author: Xujianchen
  * @Date: 2024-07-01 10:53:45
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-15 10:02:05
+ * @LastEditTime: 2024-07-15 10:07:14
  * @Description: 页面搜索
 -->
 <template>
   <div>
     <icon
-      :name="icon"
+      :name="iconName"
       :type="iconType"
       :style="{ display: 'flex' }"
       @click="handleOpen"
@@ -69,7 +69,7 @@ import useModal from '@/hooks/useModal'
 
 defineProps({
   ...ModalProps,
-  icon: {
+  iconName: {
     type: String,
     default: 'Search',
   },
