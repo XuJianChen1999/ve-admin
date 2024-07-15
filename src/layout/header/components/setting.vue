@@ -204,7 +204,6 @@ import { componentSizes, componentSizeMap } from 'element-plus/es/constants/size
 import { PRIMARY_COLOR_KEY, THEME_KEY, LIGHT_THEME, DARK_THEME } from '@/const/theme'
 import { ModalEmits } from '@/const/modal'
 import useConfigStore from '@/store/config'
-import Icon from '@/components/icon'
 import Drawer from '@/components/modal/drawer'
 
 const modelValue = defineModel({ type: Boolean, default: false })

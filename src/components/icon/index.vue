@@ -1,16 +1,28 @@
 <template>
-  <el-icon :style="customStyle" @click="emit('click')">
-    <component :is="name" v-if="type === ROUTE_ICON_TYPE.EL_ICON" />
-    <svg-icon v-else :name="name" :size="size" :style="customStyle" />
+  <el-icon
+    :style="customStyle"
+    @click="emit('click')"
+  >
+    <component
+      :is="name"
+      v-if="type === ROUTE_ICON_TYPE.EL_ICON"
+    />
+    <svg-icon
+      v-else
+      :name="name"
+      :size="size"
+      :style="customStyle"
+    />
   </el-icon>
 </template>
 
-<script setup>
+<script setup name="Icon">
 import { ROUTE_ICON_TYPE } from '@/const/router'
 import { addUnit } from '@/app/style'
 import useConfigStore from '@/store/config'
 import SvgIcon from './svg-icon'
 
+defineOptions({ name: 'Icon' })
 const props = defineProps({
   name: [Object, Function, String],
   style: [Object, String],

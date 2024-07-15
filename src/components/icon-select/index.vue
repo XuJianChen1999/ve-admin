@@ -2,24 +2,54 @@
  * @Author: Xujianchen
  * @Date: 2024-06-29 09:52:00
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-10 11:37:34
+ * @LastEditTime: 2024-07-15 09:59:13
  * @Description: 图标选择组件
 -->
 <template>
   <div class="icon-select">
-    <div class="icon-select-wrapper" :class="{ hasValue: modelValue }" @click="openModal">
-      <el-input v-model="modelValue" :disabled="disabled" readonly>
+    <div
+      class="icon-select-wrapper"
+      :class="{ hasValue: modelValue }"
+      @click="openModal"
+    >
+      <el-input
+        v-model="modelValue"
+        :disabled="disabled"
+        readonly
+      >
         <template #prefix>
-          <Icon :name="modelValue || 'Plus'" :type="type" />
+          <Icon
+            :name="modelValue || 'Plus'"
+            :type="type"
+          />
         </template>
       </el-input>
     </div>
 
-    <Modal v-model="visible" title="图标选择器" top="5vh" :show-footer="false" :show-fullscreen="false"
-      @close="() => close({ value: '' })">
-      <el-input v-model="keyword" prefix-icon="Search" placeholder="搜索图标" clearable />
-      <el-tabs v-model="activeIndex" class="icon-select-tabs">
-        <el-tab-pane v-for="item in iconList" :key="item.name" :name="item.name" lazy>
+    <Modal
+      v-model="visible"
+      title="图标选择器"
+      top="5vh"
+      :show-footer="false"
+      :show-fullscreen="false"
+      @close="() => close({ value: '' })"
+    >
+      <el-input
+        v-model="keyword"
+        prefix-icon="Search"
+        placeholder="搜索图标"
+        clearable
+      />
+      <el-tabs
+        v-model="activeIndex"
+        class="icon-select-tabs"
+      >
+        <el-tab-pane
+          v-for="item in iconList"
+          :key="item.name"
+          :name="item.name"
+          lazy
+        >
           <template #label>
             <el-space>
               {{ item.iconType }}
@@ -27,9 +57,17 @@
             </el-space>
           </template>
           <div class="icon-select-list">
-            <div v-for="iconItem in item.icons" :key="iconItem.name" class="icon-select-list-item flex"
-              @click="selectIcon(iconItem)">
-              <icon :name="iconItem.value" :type="item.iconType" size="30" />
+            <div
+              v-for="iconItem in item.icons"
+              :key="iconItem.name"
+              class="icon-select-list-item flex"
+              @click="selectIcon(iconItem)"
+            >
+              <icon
+                :name="iconItem.value"
+                :type="item.iconType"
+                size="30"
+              />
             </div>
           </div>
         </el-tab-pane>
@@ -42,7 +80,6 @@
 import { ElIcons } from '@/app/element-plus-icons'
 import { ROUTE_ICON_TYPE } from '@/const/router'
 import { ModalEmits } from '@/const/modal'
-import Icon from '@/components/icon'
 
 const modelValue = defineModel({ type: String, default: '' })
 const props = defineProps({

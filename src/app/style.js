@@ -179,11 +179,6 @@ export function getDisabledColor(hexColor, factor = 0.5, alpha = 0.8) {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`
 }
 
-// 示例用法
-const originalColor = '#3498db'
-const disabledColor = getDisabledColor(originalColor)
-console.log(disabledColor) // 输出禁用颜色
-
 // 变更el-aside和el-menu颜色
 export function changeAsideTheme(isDarkAside) {
   const namespace = '--el-menu'

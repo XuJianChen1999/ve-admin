@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 10:48:58
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-05 09:57:07
+ * @LastEditTime: 2024-07-15 10:02:20
  * @Description: 登录页面
 -->
 <template>
@@ -32,22 +32,35 @@
 
       <div class="login-form">
         <div class="login-form-header flex">
-          <icon name="logo" size="35" :type="ROUTE_ICON_TYPE.SVG" follow-theme />
+          <icon
+            name="logo"
+            size="35"
+            :type="ROUTE_ICON_TYPE.SVG"
+            follow-theme
+          />
           <h2>Vue3 Admin</h2>
         </div>
         <el-tabs>
-          <el-tab-pane label="账号登录" lazy>
+          <el-tab-pane
+            label="账号登录"
+            lazy
+          >
             <account-form />
           </el-tab-pane>
-          <el-tab-pane label="手机号登录" lazy>
+          <el-tab-pane
+            label="手机号登录"
+            lazy
+          >
             <phone-form />
           </el-tab-pane>
         </el-tabs>
         <div class="create-account flex">
           <span>还没账号？</span>
-          <el-link type="primary" :underline="false" @click="$router.push('/register')"
-            >点击创建新账号</el-link
-          >
+          <el-link
+            type="primary"
+            :underline="false"
+            @click="$router.push('/register')"
+          >点击创建新账号</el-link>
         </div>
         <el-divider>其他登录方式</el-divider>
         <el-space :size="20">
@@ -65,7 +78,12 @@
             :type="ROUTE_ICON_TYPE.SVG"
             @click="open({ value: 'alipay' })"
           />
-          <icon name="qq" size="26" :type="ROUTE_ICON_TYPE.SVG" @click="open({ value: 'qq' })" />
+          <icon
+            name="qq"
+            size="26"
+            :type="ROUTE_ICON_TYPE.SVG"
+            @click="open({ value: 'qq' })"
+          />
           <icon
             name="weibo"
             size="26"
@@ -82,7 +100,10 @@
       </div>
     </div>
 
-    <qrcode-login-modal v-model="visible" :data="modalData" />
+    <qrcode-login-modal
+      v-model="visible"
+      :data="modalData"
+    />
   </div>
 </template>
 
@@ -91,7 +112,6 @@ import { ROUTE_ICON_TYPE } from '@/const/router'
 import { THEME_KEY, DARK_THEME, LIGHT_THEME } from '@/const/theme'
 import useConfigStore from '@/store/config'
 import useModal from '@/hooks/useModal'
-import Icon from '@/components/icon'
 import AccountForm from './components/account-form'
 import PhoneForm from './components/phone-form'
 import QrcodeLoginModal from './components/qrcode-login-modal'
@@ -107,6 +127,7 @@ const isDark = computed(() => configStore.isDark)
   width: 100%;
   justify-content: center;
 }
+
 :deep(.el-tabs__header) {
   margin-bottom: $space-medium-s;
 }
@@ -119,10 +140,12 @@ const isDark = computed(() => configStore.isDark)
   padding-top: 150px;
   height: calc(100% - 150px);
   overflow: hidden;
-  & > .div {
+
+  &>.div {
     position: absolute;
     opacity: 0.5;
   }
+
   &::before {
     content: '';
     position: absolute;
@@ -134,6 +157,7 @@ const isDark = computed(() => configStore.isDark)
     backdrop-filter: blur(150px);
     -webkit-backdrop-filter: blur(150px);
   }
+
   .g-polygon-1 {
     width: 714px;
     height: 390px;
@@ -143,6 +167,7 @@ const isDark = computed(() => configStore.isDark)
     background-color: linear-gradient(#ffee55, #fdee99);
     clip-path: polygon(0 10%, 30% 0, 100% 40%, 70% 100%, 20% 90%);
   }
+
   .g-polygon-2 {
     width: 1000px;
     height: 450px;
@@ -152,6 +177,7 @@ const isDark = computed(() => configStore.isDark)
     background-color: linear-gradient(-36deg, #e950d1, #f980d9);
     clip-path: polygon(10% 0, 100% 70%, 100% 100%, 20% 90%);
   }
+
   .g-polygon-3 {
     width: 1000px;
     height: 450px;
@@ -161,6 +187,7 @@ const isDark = computed(() => configStore.isDark)
     background-color: rgb(71, 71, 77);
     clip-path: polygon(80% 0, 100% 70%, 100% 100%, 20% 90%);
   }
+
   .g-polygon-4 {
     width: 1000px;
     height: 450px;
@@ -170,6 +197,7 @@ const isDark = computed(() => configStore.isDark)
     background-color: #00dbde;
     clip-path: polygon(80% 0, 100% 70%, 100% 100%, 20% 90%);
   }
+
   .g-polygon-5 {
     width: 1000px;
     height: 450px;
@@ -179,12 +207,14 @@ const isDark = computed(() => configStore.isDark)
     background-color: #ff00bf;
     clip-path: polygon(80% 0, 100% 70%, 100% 100%, 20% 90%);
   }
+
   .switch-theme {
     position: absolute;
     right: $space-small;
     top: $space-small;
     z-index: 9;
   }
+
   &-main {
     position: absolute;
     top: 50%;
@@ -198,20 +228,25 @@ const isDark = computed(() => configStore.isDark)
     border-radius: 12px;
     box-shadow: var(--el-color-primary-light-9) 0 2px 10px 2px;
   }
+
   &-svg {
     padding-right: $space-large;
     justify-content: center;
     flex-direction: column;
   }
+
   &-form {
     // width: 440px;
     margin: auto;
+
     &-header {
       margin-bottom: $space-small;
+
       h2 {
         margin-left: $space-small-s;
       }
     }
+
     .create-account {
       font-size: $font-size-medium;
       margin-bottom: calc($space-large + $space-medium-s);
@@ -219,23 +254,28 @@ const isDark = computed(() => configStore.isDark)
   }
 }
 
-@media (max-width: 1200px), (max-width: 1960px) {
+@media (max-width: 1200px),
+(max-width: 1960px) {
   .login-main {
     width: auto;
   }
+
   .login-form {
     width: 390px;
   }
 }
+
 @media (max-width: 900px) {
   .login-main {
     display: block;
   }
+
   .login-form {
     width: calc(100vw - $space-large * 2);
     height: calc(100vh - $space-large * 2);
     padding: $space-large;
   }
+
   .login-svg {
     display: none;
   }

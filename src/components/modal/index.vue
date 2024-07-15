@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-24 15:26:44
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-12 16:57:09
+ * @LastEditTime: 2024-07-15 09:59:40
  * @Description: 二次封装el-dialog
 -->
 <template>
@@ -57,7 +57,6 @@
 import { ModalEmits } from '@/const/modal'
 import { ModalProps } from './props'
 import useConfigStore from '@/store/config'
-import Icon from '../icon'
 
 defineOptions({ name: 'Modal' })
 const modelValue = defineModel({ type: Boolean, default: false })

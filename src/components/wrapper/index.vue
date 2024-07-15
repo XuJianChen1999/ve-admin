@@ -27,6 +27,7 @@
 import { isBoolean } from '@/utils/type'
 import { wrapperProps } from './props'
 
+defineOptions({ name: 'Wrapper' })
 const props = defineProps(wrapperProps)
 
 const isShowBack = computed(() => {

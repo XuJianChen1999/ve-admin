@@ -2,7 +2,7 @@
   <div class="mobile">
     <div
       class="mobile-nav flex"
-      @click="visible = !visible"
+      @click="open"
     >
       <icon
         name="Menu"
@@ -24,7 +24,7 @@
           router
           :default-active="$route.path"
           unique-opened
-          @select="visible = false"
+          @select="close"
         >
           <aside-menu :menus="menus" />
         </el-menu>
@@ -35,13 +35,13 @@
 
 <script setup>
 import { getCssPropertyValue } from '@/app/style'
+import useModal from '@/hooks/useModal'
 import Drawer from '@/components/modal/drawer'
-import Icon from '@/components/icon'
 import AsideMenu from './aside-menu'
 
 defineProps({ menus: Array })
 
-const visible = ref(false)
+const { visible, open, close } = useModal()
 </script>
 
 <style lang="scss" scoped>

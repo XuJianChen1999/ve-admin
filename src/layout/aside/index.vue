@@ -1,29 +1,47 @@
 <template>
-  <el-aside v-show="!isMobile" :width="`${!globalConfig.isCollapse ? globalConfig.asideWidth : 82}px`">
+  <el-aside
+    v-show="!isMobile"
+    :width="`${!globalConfig.isCollapse ? globalConfig.asideWidth : 82}px`"
+  >
     <div class="app-logo">
       <transition name="el-zoom-in-top">
-        <p v-show="globalConfig.type === 'text'" class="app-title">Vue Admin</p>
+        <p
+          v-show="globalConfig.type === 'text'"
+          class="app-title"
+        >Vue Admin</p>
       </transition>
       <transition name="el-zoom-in-bottom">
-        <icon v-show="globalConfig.type === ROUTE_ICON_TYPE.SVG" :type="ROUTE_ICON_TYPE.SVG" size="50" name="logo"
-          follow-theme />
+        <icon
+          v-show="globalConfig.type === ROUTE_ICON_TYPE.SVG"
+          :type="ROUTE_ICON_TYPE.SVG"
+          size="50"
+          name="logo"
+          follow-theme
+        />
       </transition>
     </div>
     <el-scrollbar class="scrollbar">
-      <el-menu :default-active="$route.path" :collapse="globalConfig.isCollapse" :collapse-transition="false"
-        :unique-opened="globalConfig.accordionMode" popper-class="custom-popper">
+      <el-menu
+        :default-active="$route.path"
+        :collapse="globalConfig.isCollapse"
+        :collapse-transition="false"
+        :unique-opened="globalConfig.accordionMode"
+        popper-class="custom-popper"
+      >
         <aside-menu :menus="menus" />
       </el-menu>
     </el-scrollbar>
   </el-aside>
 
-  <mobile-menu v-show="isMobile" :menus="menus" />
+  <mobile-menu
+    v-show="isMobile"
+    :menus="menus"
+  />
 </template>
 
 <script setup>
 import { ROUTE_ICON_TYPE } from '@/const/router'
 import useConfigStore from '@/store/config'
-import Icon from '@/components/icon/index.vue'
 import AsideMenu from './components/aside-menu'
 import MobileMenu from './components/mobile-menu'
 

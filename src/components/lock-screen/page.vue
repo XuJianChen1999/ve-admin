@@ -117,7 +117,6 @@ import useTime from '@/hooks/useTime'
 import useLockStore from '@/store/lock-screen'
 import useUserStore from '@/store/user'
 import useConfigStore from '@/store/config'
-import Icon from '@/components/icon'
 import Charging from './charging'
 
 const lockStore = useLockStore()

@@ -18,7 +18,7 @@
             name="config"
             size="20"
             :type="ROUTE_ICON_TYPE.SVG"
-            @click="isShowSetting = true"
+            @click="open"
           />
           <el-tooltip
             class="text"
@@ -46,17 +46,17 @@
           />
         </el-space>
 
-        <el-dropdown @command="handleCommand">
+        <el-dropdown>
           <span class="user">Admin</span>
           <template #dropdown>
             <el-dropdown-menu>
               <el-dropdown-item
                 icon="Lock"
-                command="update-password"
+                @click="$router.push('/forgetPassword')"
               > 修改密码 </el-dropdown-item>
               <el-dropdown-item
                 icon="SwitchButton"
-                command="logout"
+                @click="userStore.logout()"
               > 退出登录 </el-dropdown-item>
             </el-dropdown-menu>
           </template>
@@ -65,10 +65,7 @@
     </div>
 
     <tabs-view v-show="globalConfig.isShowTab" />
-    <setting-modal
-      v-model="isShowSetting"
-      :is-mobile="isMobile"
-    />
+    <setting-modal v-model="visible" />
     <lock-screen />
   </el-header>
 </template>
@@ -79,7 +76,7 @@ import { toggleFullScreen } from '@/utils/utils'
 import useConfigStore from '@/store/config'
 import useUserStore from '@/store/user'
 import useLockStore from '@/store/lock-screen'
-import Icon from '@/components/icon'
+import useModal from '@/hooks/useModal'
 import LockScreen from '@/components/lock-screen'
 import SettingModal from './components/setting'
 import Breadcrumb from './components/breadcrumb'
@@ -90,18 +87,10 @@ import Notice from './components/notice'
 const configStore = useConfigStore()
 const userStore = useUserStore()
 const lockStore = useLockStore()
+const { visible, open } = useModal()
 
 const globalConfig = computed(() => configStore.globalConfig)
 const isMobile = computed(() => configStore.isMobile)
-
-const isShowSetting = ref(false)
-
-function handleCommand(key) {
-  if (key === 'logout') {
-    userStore.logout()
-    return
-  }
-}
 </script>
 
 <style lang="scss" scoped>

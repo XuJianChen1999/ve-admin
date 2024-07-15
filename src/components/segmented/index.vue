@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-07-11 15:03:17
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-13 10:37:26
+ * @LastEditTime: 2024-07-15 09:59:33
  * @Description: 分段控制器
 -->
 <template>
@@ -60,7 +60,6 @@ import { useResizeObserver } from '@vueuse/core'
 import { ROUTE_ICON_TYPE } from '@/const/router'
 import { getDisabledColor } from '@/app/style'
 import useConfigStore from '@/store/config'
-import Icon from '@/components/icon'
 
 const modelValue = defineModel({ type: Number, default: 0 })
 const props = defineProps({

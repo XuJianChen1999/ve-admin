@@ -6,6 +6,7 @@ import errorHandler from './plugins/error-handler'
 
 import Wrapper from './components/wrapper'
 import Modal from './components/modal'
+import Icon from './components/icon'
 
 import './assets/styles/index.scss'
 import './app/feedback-style'
@@ -20,6 +21,7 @@ async function setupApp() {
 
   app.component(Wrapper.name, Wrapper)
   app.component(Modal.name, Modal)
+  app.component(Icon.name, Icon)
 
   setupElIcons(app)
   app.config.errorHandler = errorHandler

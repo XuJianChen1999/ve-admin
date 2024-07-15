@@ -1,6 +1,13 @@
 <template>
-  <Modal :model-value="modelValue" title="meta说明" @close="close">
-    <el-form disabled v-bind="formConfig">
+  <Modal
+    :model-value="modelValue"
+    title="meta说明"
+    @close="close"
+  >
+    <el-form
+      disabled
+      v-bind="formConfig"
+    >
       <template v-if="metaConfig.icon">
         <el-form-item label="图标">
           <template #label>
@@ -10,7 +17,11 @@
               </el-space>
             </el-tooltip>
           </template>
-          <icon-select :model-value="metaConfig.icon" :type="meta.iconType" disabled />
+          <icon-select
+            :model-value="metaConfig.icon"
+            :type="meta.iconType"
+            disabled
+          />
         </el-form-item>
         <el-form-item>
           <template #label>
@@ -51,7 +62,12 @@
             </el-space>
           </el-tooltip>
         </template>
-        <el-switch :model-value="metaConfig.isAffix" inline-prompt active-text="是" inactive-text="否" />
+        <el-switch
+          :model-value="metaConfig.isAffix"
+          inline-prompt
+          active-text="是"
+          inactive-text="否"
+        />
       </el-form-item>
       <el-form-item>
         <template #label>
@@ -61,7 +77,12 @@
             </el-space>
           </el-tooltip>
         </template>
-        <el-switch :model-value="metaConfig.isKeepAlive" inline-prompt active-text="是" inactive-text="否" />
+        <el-switch
+          :model-value="metaConfig.isKeepAlive"
+          inline-prompt
+          active-text="是"
+          inactive-text="否"
+        />
       </el-form-item>
       <template v-if="metaConfig.type === ROUTE_TYPE.IFRAME">
         <el-form-item>
@@ -72,8 +93,12 @@
               </el-space>
             </el-tooltip>
           </template>
-          <el-switch :model-value="metaConfig.type === ROUTE_TYPE.IFRAME" inline-prompt active-text="是"
-            inactive-text="否" />
+          <el-switch
+            :model-value="metaConfig.type === ROUTE_TYPE.IFRAME"
+            inline-prompt
+            active-text="是"
+            inactive-text="否"
+          />
         </el-form-item>
         <el-form-item label="内嵌地址">
           <el-input :model-value="meta.url" />
@@ -88,8 +113,12 @@
               </el-space>
             </el-tooltip>
           </template>
-          <el-switch :model-value="metaConfig.type === ROUTE_TYPE.LINK" inline-prompt active-text="是"
-            inactive-text="否" />
+          <el-switch
+            :model-value="metaConfig.type === ROUTE_TYPE.LINK"
+            inline-prompt
+            active-text="是"
+            inactive-text="否"
+          />
         </el-form-item>
         <el-form-item label="外链地址">
           <el-input :model-value="meta.url" />
@@ -103,7 +132,12 @@
             </el-space>
           </el-tooltip>
         </template>
-        <el-switch :model-value="metaConfig.fullPage" inline-prompt active-text="是" inactive-text="否" />
+        <el-switch
+          :model-value="metaConfig.fullPage"
+          inline-prompt
+          active-text="是"
+          inactive-text="否"
+        />
       </el-form-item>
     </el-form>
   </Modal>
@@ -113,13 +147,9 @@
 import { ModalEmits } from '@/const/modal'
 import { ROUTE_TYPE, ROUTE_ICON_TYPE } from '@/const/router'
 import useForm from '@/hooks/useForm'
-import Icon from '@/components/icon'
-import IconSelect from '@/components/icon-select'
 
 const modelValue = defineModel({ type: Boolean, default: false })
-const props = defineProps({
-  meta: Object,
-})
+const props = defineProps({ meta: Object })
 const emit = defineEmits(ModalEmits)
 
 const { formConfig } = useForm({}, { labelWidth: 120, labelPosition: 'right' })
