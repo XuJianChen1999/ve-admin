@@ -1,4 +1,3 @@
-import { MODEL_VALUE_KEY } from '@/const'
 import router from '@/router'
 
 // 判断用户是否开启了动画减弱功能
@@ -14,12 +13,6 @@ export function toCamelCase(str) {
   return str.replace(/-([a-z])/g, (match, letter) => letter.toUpperCase())
 }
 
-// v-model双向绑定值更新
-export function updateModelValue({ emit, key = MODEL_VALUE_KEY, value = false, isModal = true }) {
-  emit(`update:${key}`, value)
-  isModal && emit('close')
-}
-
 // 动态加载css
 export function loadCSS(url) {
   const link = document.createElement('link')
@@ -31,33 +24,32 @@ export function loadCSS(url) {
 // 全屏操作
 export function toggleFullScreen(element = document.documentElement) {
   if (!element) return
+
   const documentObj = document
+  const fullScreenFunctions = {
+    enter:
+      element.requestFullscreen ||
+      element.msRequestFullscreen ||
+      element.mozRequestFullScreen ||
+      element.webkitRequestFullscreen,
+    exit:
+      documentObj.exitFullscreen ||
+      documentObj.msExitFullscreen ||
+      documentObj.mozCancelFullScreen ||
+      documentObj.webkitExitFullscreen,
+  }
+
   const isFull = !!(
     documentObj.webkitIsFullScreen ||
     documentObj.mozFullScreen ||
     documentObj.msFullscreenElement ||
     documentObj.fullscreenElement
   )
+
   if (isFull) {
-    if (documentObj.exitFullscreen) {
-      documentObj.exitFullscreen()
-    } else if (documentObj.msExitFullscreen) {
-      documentObj.msExitFullscreen()
-    } else if (documentObj.mozCancelFullScreen) {
-      documentObj.mozCancelFullScreen()
-    } else if (documentObj.webkitExitFullscreen) {
-      documentObj.webkitExitFullscreen()
-    }
+    fullScreenFunctions.exit && fullScreenFunctions.exit.call(documentObj)
   } else {
-    if (element.requestFullscreen) {
-      element.requestFullscreen()
-    } else if (element.msRequestFullscreen) {
-      element.msRequestFullscreen()
-    } else if (element.mozRequestFullScreen) {
-      element.mozRequestFullScreen()
-    } else if (element.webkitRequestFullscreen) {
-      element.webkitRequestFullscreen()
-    }
+    fullScreenFunctions.enter && fullScreenFunctions.enter.call(element)
   }
 }
 

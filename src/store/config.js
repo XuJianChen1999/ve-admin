@@ -22,7 +22,6 @@ const dftConfig = {
   isShowFooter: false,
   isShowTab: true,
   isShowBreadcrumb: true,
-  // isDarkAside: false,
   isBlur: false,
 }
 
@@ -37,7 +36,6 @@ export default defineStore(`${baseName}__config`, () => {
     setStorage(GLOBAL_CONFIG, globalConfig.value)
 
     const handlers = {
-      // 'isDarkAside': () => changeAsideTheme(value),
       isBlur: () => addBlurClass(value),
       isWeakMode: () => changeWeakOrGreyMode('weak', value),
       isGreyMode: () => changeWeakOrGreyMode('grey', value),

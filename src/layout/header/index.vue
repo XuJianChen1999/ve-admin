@@ -3,30 +3,61 @@
     <div class="top flex">
       <div class="left flex">
         <template v-if="!isMobile">
-          <icon :name="!globalConfig.isCollapse ? 'Fold' : 'Expand'" size="22" class="collapse"
-            @click="configStore.setConfig('isCollapse', !globalConfig.isCollapse)" />
+          <icon
+            :name="!globalConfig.isCollapse ? 'Fold' : 'Expand'"
+            size="22"
+            class="collapse"
+            @click="configStore.setConfig('isCollapse', !globalConfig.isCollapse)"
+          />
           <breadcrumb v-show="globalConfig.isShowBreadcrumb" />
         </template>
       </div>
       <div class="right flex">
         <el-space :size="15">
-          <icon name="config" size="20" :type="ROUTE_ICON_TYPE.SVG" @click="isShowSetting = true" />
-          <el-tooltip class="text" content="搜索页面">
+          <icon
+            name="config"
+            size="20"
+            :type="ROUTE_ICON_TYPE.SVG"
+            @click="isShowSetting = true"
+          />
+          <el-tooltip
+            class="text"
+            content="搜索页面"
+          >
             <search-page />
           </el-tooltip>
-          <el-tooltip class="text" content="开启锁屏">
-            <icon name="Lock" @click="lockStore.setLock(true)" />
+          <el-tooltip
+            class="text"
+            content="开启锁屏"
+          >
+            <icon
+              name="Lock"
+              @click="lockStore.setLock(true)"
+            />
           </el-tooltip>
+          <icon
+            name="FullScreen"
+            @click="toggleFullScreen"
+          />
           <notice />
-          <el-avatar src="https://fuss10.elemecdn.com/a/3f/3302e58f9a181d2509f3dc0fa68b0jpeg.jpeg" :size="40" />
+          <el-avatar
+            src="https://fuss10.elemecdn.com/a/3f/3302e58f9a181d2509f3dc0fa68b0jpeg.jpeg"
+            :size="40"
+          />
         </el-space>
 
         <el-dropdown @command="handleCommand">
           <span class="user">Admin</span>
           <template #dropdown>
             <el-dropdown-menu>
-              <el-dropdown-item icon="Lock" command="update-password"> 修改密码 </el-dropdown-item>
-              <el-dropdown-item icon="SwitchButton" command="logout"> 退出登录 </el-dropdown-item>
+              <el-dropdown-item
+                icon="Lock"
+                command="update-password"
+              > 修改密码 </el-dropdown-item>
+              <el-dropdown-item
+                icon="SwitchButton"
+                command="logout"
+              > 退出登录 </el-dropdown-item>
             </el-dropdown-menu>
           </template>
         </el-dropdown>
@@ -34,13 +65,17 @@
     </div>
 
     <tabs-view v-show="globalConfig.isShowTab" />
-    <setting-modal v-model="isShowSetting" :is-mobile="isMobile" />
+    <setting-modal
+      v-model="isShowSetting"
+      :is-mobile="isMobile"
+    />
     <lock-screen />
   </el-header>
 </template>
 
 <script setup>
 import { ROUTE_ICON_TYPE } from '@/const/router'
+import { toggleFullScreen } from '@/utils/utils'
 import useConfigStore from '@/store/config'
 import useUserStore from '@/store/user'
 import useLockStore from '@/store/lock-screen'

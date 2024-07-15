@@ -73,6 +73,7 @@ export default defineStore(`${baseName}__tabsView`, () => {
     setStorage(TABS_VIEW, [])
   }
 
+  // 更新tabs
   function updateTabs(route) {
     tabsList.value.forEach((item) => {
       if (item.fullPath === route.fullPath) {
@@ -83,6 +84,7 @@ export default defineStore(`${baseName}__tabsView`, () => {
     setStorage(TABS_VIEW, tabsList.value)
   }
 
+  // 更新tab title
   function updateTabTitle(title = '') {
     tabsList.value.forEach((item) => {
       if (item.fullPath === getUrlWithParams()) {
