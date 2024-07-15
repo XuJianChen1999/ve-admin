@@ -90,6 +90,10 @@ $menu-base-height: 40px;
 
   &:hover {
     color: var(--el-color-primary);
+
+    .el-text {
+      color: var(--el-color-primary);
+    }
   }
 }
 

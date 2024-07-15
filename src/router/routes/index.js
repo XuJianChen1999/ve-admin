@@ -5,6 +5,7 @@ import fullPageRoutes from './full-page'
 import nestingRoutes from './nesting'
 import systemRoutes from './system'
 import excelRoutes from './excel'
+import overflowRoutes from './overflow'
 
 export default [
   ...homeRoutes, // 首页
@@ -14,4 +15,5 @@ export default [
   ...excelRoutes, // excel
   ...nestingRoutes, // 嵌套路由
   ...fullPageRoutes, // 全屏页面
+  ...overflowRoutes,
 ]

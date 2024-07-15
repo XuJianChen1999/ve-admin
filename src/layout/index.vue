@@ -1,10 +1,3 @@
-<!--
- * @Author: Xujianchen
- * @Date: 2024-06-22 10:45:23
- * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-12 10:53:30
- * @Description: 
--->
 <template>
   <el-container>
     <aside-bar :menus="menuList" />
@@ -12,15 +5,25 @@
       <header-bar />
       <el-main class="main-box">
         <router-view v-slot="{ Component, route }">
-          <transition name="fade-transform" mode="out-in">
+          <transition
+            name="fade-transform"
+            mode="out-in"
+          >
             <keep-alive :include="keepAliveList">
-              <component :is="createComponentWrapper(Component, route)" v-if="isShowRoute" :key="route.fullPath" />
+              <component
+                :is="createComponentWrapper(Component, route)"
+                v-if="isShowRoute"
+                :key="route.fullPath"
+              />
             </keep-alive>
           </transition>
         </router-view>
         <iframe-view />
       </el-main>
-      <footer v-show="globalConfig.isShowFooter" class="footer">xxx版权所有</footer>
+      <footer
+        v-show="globalConfig.isShowFooter"
+        class="footer"
+      >xxx版权所有</footer>
     </el-container>
   </el-container>
 </template>
