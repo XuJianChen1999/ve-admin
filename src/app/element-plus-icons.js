@@ -32,6 +32,7 @@ import {
   Bell,
   User,
   Cellphone,
+  PriceTag,
 } from '@element-plus/icons-vue'
 
 export const ElIcons = {
@@ -68,6 +69,7 @@ export const ElIcons = {
   Bell,
   User,
   Cellphone,
+  PriceTag,
 }
 
 export function setupElIcons(app) {

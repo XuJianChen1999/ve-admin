@@ -7,7 +7,7 @@
     </el-form-item>
     <el-form-item prop="code">
       <div class="send-code">
-        <el-input v-model="formData.code" placeholder="请输入验证码" prefix-icon="Lock" />
+        <el-input v-model="formData.code" placeholder="请输入验证码" prefix-icon="Lock" @keyup.enter="handleLogin" />
         <el-button :disabled="countdown > 0" @click="sendCode">
           {{ countdown > 0 ? `${countdown} s` : '发送验证码' }}
         </el-button>
@@ -80,6 +80,7 @@ function sendCode() {
 .send-code {
   width: 100%;
   display: flex;
+
   .el-button {
     margin-left: $space-small;
   }

@@ -53,17 +53,15 @@
         <el-avatar
           :size="80"
           src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-        >
-          <!-- <template #icon>
-            <UserOutlined size="50" />
-          </template> -->
-        </el-avatar>
+        />
         <div class="username">张三</div>
         <el-input
           v-model="password"
           autofocus
           :placeholder="placeholder"
           type="password"
+          prefix-icon="Lock"
+          @keyup.enter="confirm"
         />
         <div
           class="flex"
