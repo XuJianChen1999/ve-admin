@@ -2,6 +2,7 @@
   <el-aside
     v-show="!isMobile"
     :width="`${!globalConfig.isCollapse ? globalConfig.asideWidth : 82}px`"
+    :class="{ 'displayNone': globalConfig.contentFullScreen }"
   >
     <div class="app-logo">
       <transition name="el-zoom-in-top">

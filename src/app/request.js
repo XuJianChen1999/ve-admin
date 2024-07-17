@@ -3,6 +3,7 @@ import { ElMessage, ElLoading, ElNotification } from 'element-plus'
 import axios from 'axios'
 import useUserStore from '@/store/user'
 
+axios.defaults.withCredentials = true
 const instance = axios.create({
   baseURL: 'https://xxxxxx.com/api',
   timeout: 80000,
@@ -72,7 +73,9 @@ instance.interceptors.response.use(
     hideLoading()
     ElNotification.error({
       title: '请求错误',
-      message: !error.response ? '网络连接异常' : ERROR_CODES_MAP[error.response.status],
+      message: !error.response
+        ? '网络连接异常'
+        : ERROR_CODES_MAP[error.response.status],
     })
     return Promise.reject(new Error('请求错误'))
   },

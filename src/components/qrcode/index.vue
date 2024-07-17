@@ -42,6 +42,7 @@ function drawLogo() {
     const img = new Image()
     const p = props
 
+    img.crossOrigin = 'anonymous'
     img.src = p.logo
     const logoPos = (+p.size - +p.logoSize) / 2
     const rectSize = +p.logoSize + +p.logoPadding

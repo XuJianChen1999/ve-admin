@@ -2,24 +2,27 @@
  * @Author: Xujianchen
  * @Date: 2024-07-04 16:19:57
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-15 10:02:28
+ * @LastEditTime: 2024-07-17 11:35:54
  * @Description: 二维码登录模拟
 -->
 <template>
   <Modal
     :model-value="modelValue"
-    title="登录"
+    :title="data.value + '登录'"
     @close="close"
   >
     <div class="code-box flex">
       <qrcode
         :value="data.value"
+        :logo="loginQrcode"
+        class="qrcode"
         size="200"
+        logo-size="60"
       />
-      <h3>{{ data.value }}登录</h3>
-      <Icon
+      <icon
         :name="data.value"
         :type="ROUTE_ICON_TYPE.SVG"
+        :color="data.value === 'weixin' ? '#07c160' : data.value === 'alipay' ? '#0AE' : ''"
         size="30"
       />
     </div>
@@ -30,6 +33,7 @@
 import { ModalEmits } from '@/const/modal'
 import { ROUTE_ICON_TYPE } from '@/const/router'
 import Qrcode from '@/components/qrcode'
+import loginQrcode from '@/assets/images/login-qrcode.png'
 
 const modelValue = defineModel({ type: Boolean, default: false })
 defineProps({ data: Object })
@@ -47,7 +51,7 @@ function close() {
   justify-content: center;
 }
 
-h3 {
+.qrcode {
   margin: $space-medium-s 0;
 }
 </style>

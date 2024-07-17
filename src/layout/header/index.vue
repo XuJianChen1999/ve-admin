@@ -1,6 +1,6 @@
 <template>
   <el-header class="app-header">
-    <div class="top flex">
+    <div :class="['top', 'flex', { 'displayNone': globalConfig.contentFullScreen }]">
       <div class="left flex">
         <template v-if="!isMobile">
           <icon

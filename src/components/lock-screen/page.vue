@@ -1,23 +1,11 @@
 <template>
-  <div
-    :class="{ unLockLogin: isShowForm }"
-    class="locked"
-    @keyup="isShowForm = true"
-    @mousedown.stop
-    @contextmenu.prevent
-  >
+  <div :class="{ unLockLogin: isShowForm }" class="locked" @keyup="isShowForm = true" @mousedown.stop
+    @contextmenu.prevent>
     <template v-if="!isShowForm">
       <div class="lock-box">
         <div class="lock">
-          <span
-            class="lock-icon"
-            title="解锁屏幕"
-            @click="isShowForm = true"
-          >
-            <icon
-              name="Lock"
-              size="30"
-            />
+          <span class="lock-icon" title="解锁屏幕" @click="isShowForm = true">
+            <icon name="Lock" size="30" />
           </span>
         </div>
         <h6 class="tips">点击解锁</h6>
@@ -29,77 +17,28 @@
           <div class="date">{{ month }}月{{ day }}号，星期{{ week }}</div>
         </div>
         <div class="computer-status">
-          <span
-            :class="{ offline: !online }"
-            class="network"
-          >
-            <icon
-              name="wifi"
-              :type="ROUTE_ICON_TYPE.SVG"
-              size="30"
-              class="network"
-            />
+          <span :class="{ offline: !online }" class="network">
+            <icon name="wifi" :type="ROUTE_ICON_TYPE.SVG" size="30" class="network" />
           </span>
-          <icon
-            name="api"
-            :type="ROUTE_ICON_TYPE.SVG"
-            size="30"
-          />
+          <icon name="api" :type="ROUTE_ICON_TYPE.SVG" size="30" />
         </div>
       </template>
     </template>
     <template v-else>
       <div class="login-box">
-        <el-avatar
-          :size="80"
-          src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-        />
+        <el-avatar :size="80" src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png" />
         <div class="username">张三</div>
-        <el-input
-          v-model="password"
-          autofocus
-          :placeholder="placeholder"
-          type="password"
-          prefix-icon="Lock"
-          @keyup.enter="confirm"
-        />
-        <div
-          class="flex"
-          style="width: 100%; justify-content: space-between"
-        >
+        <el-input v-model="password" autofocus :placeholder="placeholder" type="password" prefix-icon="Lock"
+          @keyup.enter="confirm" />
+        <div class="flex" style="width: 100%; justify-content: space-between">
           <template v-if="lockStore.lockPwd">
-            <el-button
-              link
-              size="small"
-              type="primary"
-              @click="hideLockForm"
-            >返回</el-button>
-            <el-button
-              link
-              size="small"
-              type="primary"
-              @click="backLogin"
-            >返回登录</el-button>
-            <el-button
-              link
-              size="small"
-              type="primary"
-              @click="onLogin"
-            >进入系统</el-button>
+            <el-button link size="small" type="primary" @click="hideLockForm">返回</el-button>
+            <el-button link size="small" type="primary" @click="backLogin">返回登录</el-button>
+            <el-button link size="small" type="primary" @click="onLogin">进入系统</el-button>
           </template>
           <template v-else>
-            <el-button
-              link
-              size="small"
-              type="primary"
-              @click="cancel"
-            >取消锁屏</el-button>
-            <el-button
-              link
-              size="small"
-              type="primary"
-              @click="confirm"
-            >确定锁屏</el-button>
+            <el-button link size="small" type="primary" @click="cancel">取消锁屏</el-button>
+            <el-button link size="small" type="primary" @click="confirm">确定锁屏</el-button>
           </template>
         </div>
       </div>

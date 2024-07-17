@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 10:48:58
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-15 10:02:20
+ * @LastEditTime: 2024-07-17 09:39:41
  * @Description: 登录页面
 -->
 <template>
@@ -130,6 +130,10 @@ const isDark = computed(() => configStore.isDark)
 
 :deep(.el-tabs__header) {
   margin-bottom: $space-medium-s;
+}
+
+:deep(.el-input-group__append) {
+  padding: 0;
 }
 
 .login {

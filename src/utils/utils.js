@@ -1,3 +1,4 @@
+import { ElMessage } from 'element-plus'
 import router from '@/router'
 
 // 判断用户是否开启了动画减弱功能
@@ -18,6 +19,9 @@ export function loadCSS(url) {
   const link = document.createElement('link')
   link.rel = 'stylesheet'
   link.href = url
+  link.onerror = () => {
+    ElMessage.error(`Failed to load CSS from ${url}`)
+  }
   document.head.appendChild(link)
 }
 
@@ -64,4 +68,17 @@ export function getUrlWithParams() {
     history: location.pathname + location.search,
   }
   return url[routerMode]
+}
+
+/**
+ * @description 根据svg路径将svg转换为临时的图片url
+ * @returns {string} svgPath
+ */
+export async function convertSvgToImage(svgPath) {
+  const svgString = await fetch(svgPath).then((response) => response.text())
+  const image = new Image()
+
+  image.src = 'data:image/svg+xml;base64,' + btoa(encodeURIComponent(svgString))
+
+  return image
 }
