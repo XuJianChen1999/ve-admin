@@ -42,16 +42,13 @@
 
 <script setup>
 import { ROUTE_ICON_TYPE } from '@/const/router'
-import useConfigStore from '@/store/config'
 import AsideMenu from './components/aside-menu'
 import MobileMenu from './components/mobile-menu'
 
 defineProps({ menus: Array })
 
-const configStore = useConfigStore()
-
-const globalConfig = computed(() => configStore.globalConfig)
-const isMobile = computed(() => configStore.isMobile)
+const globalConfig = inject('globalConfig')
+const isMobile = inject('isMobile')
 </script>
 
 <style lang="scss" scoped>

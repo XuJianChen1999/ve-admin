@@ -2,7 +2,7 @@
   <drawer
     :model-value="modelValue"
     :show-close="false"
-    size="330px"
+    :size="isMobile ? '90%' : '25%'"
     class="drawer"
     @close="close"
   >
@@ -13,7 +13,7 @@
           <el-button @click="close">关闭</el-button>
           <el-button
             type="primary"
-            @click="(event) => configStore.resetConfig(event)"
+            @click="(event) => resetConfig(event)"
           >重置</el-button>
         </el-space>
       </div>
@@ -29,11 +29,11 @@
         <el-color-picker
           v-model="globalConfig.primaryColor"
           :predefine="['#ff4500', '#ff8c00', '#ffd700', '#90ee90', '#00ced1', '#1e90ff']"
-          @change="(value) => configStore.setConfig(PRIMARY_COLOR_KEY, value)"
+          @change="(value) => setConfig(PRIMARY_COLOR_KEY, value)"
         />
       </el-form-item>
       <el-form-item label="暗黑模式">
-        <div @click="(e) => configStore.setConfig(THEME_KEY, globalConfig.theme, e)">
+        <div @click="(e) => setConfig(THEME_KEY, globalConfig.theme, e)">
           <el-switch
             v-model="globalConfig.theme"
             inline-prompt
@@ -50,7 +50,7 @@
           inline-prompt
           active-icon="MoonNight"
           inactive-icon="Sunrise"
-          @change="(value) => configStore.setConfig('isWeakMode', value)"
+          @change="(value) => setConfig('isWeakMode', value)"
         />
       </el-form-item>
       <el-form-item label="灰色模式">
@@ -59,12 +59,12 @@
           inline-prompt
           active-icon="View"
           inactive-icon="Hide"
-          @change="(value) => configStore.setConfig('isGreyMode', value)"
+          @change="(value) => setConfig('isGreyMode', value)"
         />
       </el-form-item>
       <!-- <el-form-item label="暗黑侧边栏">
         <el-switch v-model="globalConfig.isDarkAside" inline-prompt active-icon="Moon" inactive-icon="Sunny"
-          @change="(value) => configStore.setConfig('isDarkAside', value)" />
+          @change="(value) => setConfig('isDarkAside', value)" />
       </el-form-item> -->
       <el-divider style="margin-top: 40px; margin-bottom: 30px">
         <div class="flex">
@@ -75,7 +75,7 @@
       <el-form-item label="控件大小">
         <el-radio-group
           v-model="globalConfig.size"
-          @change="(value) => configStore.setConfig('size', value)"
+          @change="(value) => setConfig('size', value)"
         >
           <el-radio-button
             v-for="item in sizes"
@@ -103,7 +103,7 @@
       <el-form-item label="菜单logo">
         <el-radio-group
           v-model="globalConfig.type"
-          @change="(value) => configStore.setConfig('type', value)"
+          @change="(value) => setConfig('type', value)"
         >
           <el-radio-button
             label="svg"
@@ -120,7 +120,7 @@
           v-model.number="globalConfig.asideWidth"
           :min="200"
           style="width: 140px"
-          @change="(value) => configStore.setConfig('asideWidth', value)"
+          @change="(value) => setConfig('asideWidth', value)"
         />
       </el-form-item>
       <el-form-item label="消息最大展示数量">
@@ -137,7 +137,7 @@
           inline-prompt
           active-text="是"
           inactive-text="否"
-          @change="(value) => configStore.setConfig('isCollapse', value)"
+          @change="(value) => setConfig('isCollapse', value)"
         />
       </el-form-item>
       <el-form-item label="标签栏">
@@ -148,7 +148,7 @@
           inactive-text="否"
           :active-value="true"
           :inactive-value="false"
-          @change="(value) => configStore.setConfig('isShowTab', value)"
+          @change="(value) => setConfig('isShowTab', value)"
         />
       </el-form-item>
       <el-form-item label="面包屑">
@@ -159,7 +159,7 @@
           inactive-text="否"
           :active-value="true"
           :inactive-value="false"
-          @change="(value) => configStore.setConfig('isShowBreadcrumb', value)"
+          @change="(value) => setConfig('isShowBreadcrumb', value)"
         />
       </el-form-item>
       <el-form-item label="手风琴">
@@ -170,7 +170,7 @@
           inactive-text="否"
           :active-value="true"
           :inactive-value="false"
-          @change="(value) => configStore.setConfig('accordionMode', value)"
+          @change="(value) => setConfig('accordionMode', value)"
         />
       </el-form-item>
       <el-form-item label="背景模糊">
@@ -181,7 +181,7 @@
           inactive-text="否"
           :active-value="true"
           :inactive-value="false"
-          @change="(value) => configStore.setConfig('isBlur', value)"
+          @change="(value) => setConfig('isBlur', value)"
         />
       </el-form-item>
       <el-form-item label="展示页脚">
@@ -192,7 +192,7 @@
           inactive-text="否"
           :active-value="true"
           :inactive-value="false"
-          @change="(value) => configStore.setConfig('isShowFooter', value)"
+          @change="(value) => setConfig('isShowFooter', value)"
         />
       </el-form-item>
     </el-form>
@@ -215,10 +215,10 @@ defineProps({
 })
 const emit = defineEmits(ModalEmits)
 
-const configStore = useConfigStore()
+const { setConfig } = useConfigStore()
 
-const globalConfig = computed(() => configStore.globalConfig)
-
+const globalConfig = inject('globalConfig')
+const isMobile = inject('isMobile')
 const sizes = transformElSizes()
 
 function close() {

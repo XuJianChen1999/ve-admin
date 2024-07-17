@@ -88,7 +88,8 @@ const keepAliveStore = useKeepAliveStore()
 const configStore = useConfigStore()
 
 const tabsList = computed(() => tabsViewStore.tabsList)
-const globalConfig = computed(() => configStore.globalConfig)
+
+const globalConfig = inject('globalConfig')
 
 onMounted(() => initTabs())
 

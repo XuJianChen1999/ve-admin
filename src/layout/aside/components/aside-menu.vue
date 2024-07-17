@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 11:15:25
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-15 11:49:30
+ * @LastEditTime: 2024-07-17 16:23:29
  * @Description: pc、移动端菜单
 -->
 <template>
@@ -51,7 +51,6 @@
         >
           {{ item.meta.title }}
         </menu-title>
-        <!-- <span>{{ item.meta.title }}</span> -->
       </template>
       <aside-menu :menus="item.children" />
     </el-sub-menu>

@@ -60,9 +60,9 @@ html.dark {
     box-shadow: 0 0 12px var(--el-color-primary-darken-5);
   }
   // page-header
-  .el-page-header__content {
-    color: var(--el-color-primary-darken-1);
-  }
+  // .el-page-header__content {
+  //   color: var(--el-color-primary-darken-1);
+  // }
   // menu
   .el-menu-item.is-active {
     color: var(--el-color-primary-darken-1) !important;
@@ -77,8 +77,9 @@ html.dark {
     }
   }
   .el-menu--collapse .el-menu-item:hover,
-  .el-menu--collapse .el-sub-menu:hover{
-    svg, .el-icon {
+  .el-menu--collapse .el-sub-menu:hover {
+    svg,
+    .el-icon {
       color: var(--el-color-white);
     }
   }

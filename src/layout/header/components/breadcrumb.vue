@@ -23,7 +23,6 @@
   </el-breadcrumb>
 </template>
 
-
 <style scoped lang="scss">
 :deep(.el-breadcrumb) {
   line-height: inherit !important;

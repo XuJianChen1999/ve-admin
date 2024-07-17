@@ -7,7 +7,7 @@
             :name="!globalConfig.isCollapse ? 'Fold' : 'Expand'"
             size="22"
             class="collapse"
-            @click="configStore.setConfig('isCollapse', !globalConfig.isCollapse)"
+            @click="setConfig('isCollapse', !globalConfig.isCollapse)"
           />
           <breadcrumb v-show="globalConfig.isShowBreadcrumb" />
         </template>
@@ -87,13 +87,14 @@ import tabsView from './components/tabs-view'
 import SearchPage from './components/search-page'
 import Notice from './components/notice'
 
-const configStore = useConfigStore()
 const userStore = useUserStore()
 const lockStore = useLockStore()
+const { setConfig } = useConfigStore()
 const { visible, open } = useModal()
 
-const globalConfig = computed(() => configStore.globalConfig)
-const isMobile = computed(() => configStore.isMobile)
+const globalConfig = inject('globalConfig')
+const isMobile = inject('isMobile')
+
 const effect = computed(() => globalConfig.value.theme === DARK_THEME ? LIGHT_THEME : DARK_THEME)
 </script>
 

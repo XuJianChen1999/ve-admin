@@ -80,6 +80,9 @@ function createComponentWrapper(component, route) {
   }
   return h(wrapper)
 }
+
+provide('globalConfig', globalConfig)
+provide('isMobile', computed(() => configStore.isMobile))
 </script>
 
 <style lang="scss" scoped>
