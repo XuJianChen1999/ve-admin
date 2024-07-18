@@ -59,13 +59,9 @@ html.dark {
   .el-card:hover {
     box-shadow: 0 0 12px var(--el-color-primary-darken-5);
   }
-  // page-header
-  // .el-page-header__content {
-  //   color: var(--el-color-primary-darken-1);
-  // }
   // menu
   .el-menu-item.is-active {
-    color: var(--el-color-primary-darken-1) !important;
+    color: var(--el-color-white) !important;
     background-color: var(--el-color-primary);
   }
   .el-menu-item,

@@ -34,6 +34,7 @@ const dftConfig = {
   isShowTab: true,
   isShowBreadcrumb: true,
   isBlur: false,
+  isDarkAside: false,
 }
 
 export default defineStore(`${baseName}__config`, () => {
@@ -68,14 +69,6 @@ export default defineStore(`${baseName}__config`, () => {
     isMobile.value = val
   }
 
-  function addContentFullScreenCls(className, fullscreen) {
-    const el = document.querySelector(`.${className}`)
-    console.log(el)
-    fullscreen
-      ? el.classList.add('displayNone')
-      : el.classList.remove('displayNone')
-  }
-
   // el-overlay添加blur样式
   function addBlurClass(isBlur) {
     const elements = document.querySelectorAll('.el-overlay')
@@ -95,6 +88,5 @@ export default defineStore(`${baseName}__config`, () => {
     resetConfig,
     setIsMobile,
     addBlurClass,
-    addContentFullScreenCls,
   }
 })

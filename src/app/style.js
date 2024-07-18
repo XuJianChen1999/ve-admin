@@ -26,7 +26,8 @@ export function rgbToHex(a, b, c) {
 // 变淡
 export function lighten(color, level) {
   let rgba = hexToRgb(color)
-  for (let i = 0; i < 3; i++) rgba[i] = Math.floor((255 - rgba[i]) * level + rgba[i])
+  for (let i = 0; i < 3; i++)
+    rgba[i] = Math.floor((255 - rgba[i]) * level + rgba[i])
   return rgbToHex(rgba[0], rgba[1], rgba[2])
 }
 
@@ -39,7 +40,8 @@ export function darken(color, level) {
 
 // 添加暗黑样式
 export function addThemeClass(mode) {
-  if (!isString(mode)) throw new Error(`必须传入一个字符串类型的参数，而不是${typeof mode}`)
+  if (!isString(mode))
+    throw new Error(`必须传入一个字符串类型的参数，而不是${typeof mode}`)
 
   setStorage(GLOBAL_CONFIG, { ...getStorage(GLOBAL_CONFIG), theme: mode })
   // EXPLAIN: 没必要再去调用useConfigStore
@@ -65,7 +67,10 @@ export function changeThemeTransition(event, mode, callback) {
     Math.max(x, window.innerWidth - x),
     Math.max(y, window.innerHeight - y),
   )
-  const clipPath = [`circle(0px at ${x}px ${y}px)`, `circle(${targetRadius}px at ${x}px ${y}px)`]
+  const clipPath = [
+    `circle(0px at ${x}px ${y}px)`,
+    `circle(${targetRadius}px at ${x}px ${y}px)`,
+  ]
   const isDark = mode === DARK_THEME
 
   transition.ready.then(() => {
@@ -74,7 +79,9 @@ export function changeThemeTransition(event, mode, callback) {
       {
         duration: 500,
         easing: 'ease-in',
-        pseudoElement: isDark ? '::view-transition-new(root)' : '::view-transition-old(root)',
+        pseudoElement: isDark
+          ? '::view-transition-new(root)'
+          : '::view-transition-old(root)',
       },
     )
   })
@@ -89,15 +96,17 @@ export function changePrimaryColor(color) {
   const namespace = '--el-color-primary'
   document.documentElement.style.setProperty(namespace, color)
   for (let i = 1; i <= 9; i++) {
-    document.documentElement.style.setProperty(`${namespace}-light-${i}`, lighten(color, i / 10))
+    document.documentElement.style.setProperty(
+      `${namespace}-light-${i}`,
+      lighten(color, i / 10),
+    )
   }
   for (let i = 1; i <= 9; i++) {
-    document.documentElement.style.setProperty(`${namespace}-darken-${i}`, darken(color, i / 10))
+    document.documentElement.style.setProperty(
+      `${namespace}-darken-${i}`,
+      darken(color, i / 10),
+    )
   }
-  setStorage(GLOBAL_CONFIG, {
-    ...getStorage(GLOBAL_CONFIG),
-    primaryColor: color,
-  })
 }
 
 // 切换灰色、弱色
@@ -182,6 +191,12 @@ export function getDisabledColor(hexColor, factor = 0.5, alpha = 0.8) {
 // 变更el-aside和el-menu颜色
 export function changeAsideTheme(isDarkAside) {
   const namespace = '--el-menu'
-  setCssPropertyValue(`${namespace}-bg-color`, isDarkAside ? '#001529' : cssVars.colorWhite)
-  setCssPropertyValue(`${namespace}-text-color`, isDarkAside ? cssVars.colorWhite : '#303133')
+  setCssPropertyValue(
+    `${namespace}-bg-color`,
+    isDarkAside ? '#001529' : cssVars.colorWhite,
+  )
+  setCssPropertyValue(
+    `${namespace}-text-color`,
+    isDarkAside ? cssVars.colorWhite : '#303133',
+  )
 }

@@ -62,10 +62,6 @@
           @change="(value) => setConfig('isGreyMode', value)"
         />
       </el-form-item>
-      <!-- <el-form-item label="暗黑侧边栏">
-        <el-switch v-model="globalConfig.isDarkAside" inline-prompt active-icon="Moon" inactive-icon="Sunny"
-          @change="(value) => setConfig('isDarkAside', value)" />
-      </el-form-item> -->
       <el-divider style="margin-top: 40px; margin-bottom: 30px">
         <div class="flex">
           <icon name="Setting" />
