@@ -1,4 +1,4 @@
-import { ROUTE_ICON_TYPE } from '@/const/router'
+import { ICON_TYPE } from '@/const'
 import { processChildren } from '../utils'
 
 const moduleName = 'excel'
@@ -11,7 +11,7 @@ export default [
     meta: {
       title: 'excel',
       icon: 'excel',
-      iconType: ROUTE_ICON_TYPE.SVG,
+      iconType: ICON_TYPE.SVG,
     },
     children: processChildren(
       [

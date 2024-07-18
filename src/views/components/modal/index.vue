@@ -73,7 +73,7 @@
           :options="[
             { label: '选项1', value: 1, icon: 'Search' },
             { label: '选项2', value: 2 },
-            { label: '选项3', value: 3, icon: 'alipay', iconType: ROUTE_ICON_TYPE.SVG },
+            { label: '选项3', value: 3, icon: 'alipay', iconType: ICON_TYPE.SVG },
           ]"
           @change="handleChange"
         />
@@ -125,7 +125,7 @@
           v-model="value"
           :size="size"
           :options="[
-            { icon: 'alipay', iconType: ROUTE_ICON_TYPE.SVG },
+            { icon: 'alipay', iconType: ICON_TYPE.SVG },
             { icon: 'Search' },
             { icon: 'Lock' },
           ]"
@@ -204,7 +204,7 @@
 </template>
 
 <script setup>
-import { ROUTE_ICON_TYPE } from '@/const/router'
+import { ICON_TYPE } from '@/const'
 
 const Modal = defineAsyncComponent(() => import('@/components/modal'))
 const Drawer = defineAsyncComponent(() => import('@/components/modal/drawer'))

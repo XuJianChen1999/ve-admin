@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-07-01 10:53:45
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-15 10:07:14
+ * @LastEditTime: 2024-07-18 16:27:14
  * @Description: 页面搜索
 -->
 <template>
@@ -52,7 +52,7 @@
           </div>
           <icon
             name="enter"
-            :type="ROUTE_ICON_TYPE.SVG"
+            :type="ICON_TYPE.SVG"
           />
         </div>
       </div>
@@ -63,8 +63,9 @@
 
 <script setup>
 import { useDebounceFn } from '@vueuse/core'
+import { ICON_TYPE } from '@/const'
 import { ModalProps, ModalEmits } from '@/const/modal'
-import { LAYOUT_NAME, LOGIN_NAME, ROUTE_TYPE, ROUTE_ICON_TYPE } from '@/const/router'
+import { LAYOUT_NAME, LOGIN_NAME, ROUTE_TYPE } from '@/const/router'
 import useModal from '@/hooks/useModal'
 
 defineProps({
@@ -75,7 +76,7 @@ defineProps({
   },
   iconType: {
     type: String,
-    default: ROUTE_ICON_TYPE.EL_ICON,
+    default: ICON_TYPE.EL_ICON,
   },
 })
 const emit = defineEmits(ModalEmits)

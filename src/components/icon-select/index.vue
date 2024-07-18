@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-29 09:52:00
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-15 09:59:13
+ * @LastEditTime: 2024-07-18 16:22:59
  * @Description: 图标选择组件
 -->
 <template>
@@ -78,7 +78,7 @@
 
 <script setup>
 import { ElIcons } from '@/app/element-plus-icons'
-import { ROUTE_ICON_TYPE } from '@/const/router'
+import { ICON_TYPE } from '@/const'
 import { ModalEmits } from '@/const/modal'
 
 const modelValue = defineModel({ type: String, default: '' })
@@ -89,7 +89,7 @@ const props = defineProps({
   },
   iconType: {
     type: String,
-    default: ROUTE_ICON_TYPE.EL_ICON,
+    default: ICON_TYPE.EL_ICON,
   },
   disabled: {
     type: Boolean,
@@ -102,15 +102,15 @@ const props = defineProps({
 })
 const emit = defineEmits([...ModalEmits, 'select'])
 
-const elIcons = generateIcons(ROUTE_ICON_TYPE.EL_ICON)
+const elIcons = generateIcons(ICON_TYPE.EL_ICON)
 const svgIcons = generateIcons()
 const visible = ref(false)
 const keyword = ref('')
 const type = ref(props.iconType)
 const activeIndex = ref(0)
 const iconList = ref([
-  { iconType: ROUTE_ICON_TYPE.EL_ICON, icons: elIcons, name: 0 },
-  { iconType: ROUTE_ICON_TYPE.SVG, icons: svgIcons, name: 1 },
+  { iconType: ICON_TYPE.EL_ICON, icons: elIcons, name: 0 },
+  { iconType: ICON_TYPE.SVG, icons: svgIcons, name: 1 },
 ])
 
 watch(keyword, (newVal) => search(newVal))
@@ -146,23 +146,23 @@ function close() {
   keyword.value = ''
 }
 
-function generateIcons(iconType = ROUTE_ICON_TYPE.SVG) {
+function generateIcons(iconType = ICON_TYPE.SVG) {
   let iconList = []
-  if (iconType === ROUTE_ICON_TYPE.SVG) {
+  if (iconType === ICON_TYPE.SVG) {
     const modules = import.meta.glob('/src/assets/svg/*.svg')
     iconList = Object.keys(modules).map((key) => {
       const name = key.replace(/^.*\/(\S+)\..*/, '$1')
       return {
         name,
         value: name,
-        iconType: ROUTE_ICON_TYPE.SVG,
+        iconType: ICON_TYPE.SVG,
       }
     })
   } else {
     iconList = Object.keys(ElIcons).map((item) => ({
       name: `${item}`,
       value: item,
-      iconType: ROUTE_ICON_TYPE.EL_ICON,
+      iconType: ICON_TYPE.EL_ICON,
     }))
   }
 

@@ -5,7 +5,7 @@
   >
     <component
       :is="name"
-      v-if="type === ROUTE_ICON_TYPE.EL_ICON"
+      v-if="type === ICON_TYPE.EL_ICON"
     />
     <svg-icon
       v-else
@@ -17,7 +17,7 @@
 </template>
 
 <script setup name="Icon">
-import { ROUTE_ICON_TYPE } from '@/const/router'
+import { ICON_TYPE } from '@/const'
 import { addUnit } from '@/app/style'
 import useConfigStore from '@/store/config'
 import SvgIcon from './svg-icon'
@@ -28,7 +28,7 @@ const props = defineProps({
   style: [Object, String],
   type: {
     type: String,
-    default: ROUTE_ICON_TYPE.EL_ICON,
+    default: ICON_TYPE.EL_ICON,
   },
   size: {
     type: [Number, String],

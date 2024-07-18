@@ -17,7 +17,7 @@
           <icon
             name="config"
             size="20"
-            :type="ROUTE_ICON_TYPE.SVG"
+            :type="ICON_TYPE.SVG"
             @click="open"
           />
           <el-tooltip
@@ -73,7 +73,7 @@
 </template>
 
 <script setup>
-import { ROUTE_ICON_TYPE } from '@/const/router'
+import { ICON_TYPE } from '@/const'
 import { toggleFullScreen } from '@/utils/utils'
 import { DARK_THEME, LIGHT_THEME } from '@/const/theme'
 import useConfigStore from '@/store/config'

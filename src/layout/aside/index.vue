@@ -13,8 +13,8 @@
       </transition>
       <transition name="el-zoom-in-bottom">
         <icon
-          v-show="globalConfig.type === ROUTE_ICON_TYPE.SVG"
-          :type="ROUTE_ICON_TYPE.SVG"
+          v-show="globalConfig.type === ICON_TYPE.SVG"
+          :type="ICON_TYPE.SVG"
           size="50"
           name="logo"
           follow-theme
@@ -41,7 +41,7 @@
 </template>
 
 <script setup>
-import { ROUTE_ICON_TYPE } from '@/const/router'
+import { ICON_TYPE } from '@/const'
 import AsideMenu from './components/aside-menu'
 import MobileMenu from './components/mobile-menu'
 

@@ -1,4 +1,4 @@
-import { ROUTE_ICON_TYPE } from '@/const/router'
+import { ICON_TYPE } from '@/const/router'
 import { processChildren } from '../utils'
 
 const moduleName = 'system'
@@ -11,7 +11,7 @@ export default [
     meta: {
       title: '系统管理',
       icon: 'system',
-      iconType: ROUTE_ICON_TYPE.SVG,
+      iconType: ICON_TYPE.SVG,
     },
     children: processChildren(
       [

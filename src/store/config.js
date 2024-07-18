@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { baseName } from '@/const'
-import { ROUTE_ICON_TYPE } from '@/const/router'
+import { ICON_TYPE } from '@/const/router'
 import {
   PRIMARY_COLOR,
   LIGHT_THEME,
@@ -22,7 +22,7 @@ const dftConfig = {
   theme: LIGHT_THEME,
   size: 'default',
   lang: 'zhCn',
-  type: ROUTE_ICON_TYPE.SVG,
+  type: ICON_TYPE.SVG,
   asideWidth: 210,
   maxMessageCount: 3,
   accordionMode: true,

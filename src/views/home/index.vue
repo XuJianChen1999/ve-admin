@@ -12,16 +12,24 @@
       <h1>一个超级精简的后台管理模板，啥也没有</h1>
       <icon
         name="work"
-        :type="ROUTE_ICON_TYPE.SVG"
+        :type="ICON_TYPE.SVG"
         :style="{ width: '300px', height: '300px', margin: '0 auto' }"
       />
-      <el-descriptions style="width: 100%" title="系统信息" direction="vertical" :column="3" border>
-        <el-descriptions-item v-for="(value, key) in browserInfo" :key="key" :label="key">
+      <el-descriptions
+        style="width: 100%"
+        title="系统信息"
+        direction="vertical"
+        :column="3"
+        border
+      >
+        <el-descriptions-item
+          v-for="(value, key) in browserInfo"
+          :key="key"
+          :label="key"
+        >
           {{ value }}
         </el-descriptions-item>
-        <el-descriptions-item label="当前电量"
-          >{{ (level * 100).toFixed(0) }}%</el-descriptions-item
-        >
+        <el-descriptions-item label="当前电量">{{ (level * 100).toFixed(0) }}%</el-descriptions-item>
         <el-descriptions-item label="是否充电">{{
           charging ? '正在充电' : '未充电'
         }}</el-descriptions-item>
@@ -38,7 +46,7 @@
 
 <script setup>
 import { useBattery } from '@vueuse/core'
-import { ROUTE_ICON_TYPE } from '@/const/router'
+import { ICON_TYPE } from '@/const'
 import useOnline from '@/hooks/useOnline'
 import getBrowserInfo from '@/utils/browser'
 import indicator from '@/components/indicator'

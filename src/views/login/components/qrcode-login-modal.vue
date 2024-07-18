@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-07-04 16:19:57
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-17 11:35:54
+ * @LastEditTime: 2024-07-18 16:29:37
  * @Description: 二维码登录模拟
 -->
 <template>
@@ -21,7 +21,7 @@
       />
       <icon
         :name="data.value"
-        :type="ROUTE_ICON_TYPE.SVG"
+        :type="ICON_TYPE.SVG"
         :color="data.value === 'weixin' ? '#07c160' : data.value === 'alipay' ? '#0AE' : ''"
         size="30"
       />
@@ -31,7 +31,7 @@
 
 <script setup>
 import { ModalEmits } from '@/const/modal'
-import { ROUTE_ICON_TYPE } from '@/const/router'
+import { ICON_TYPE } from '@/const'
 import Qrcode from '@/components/qrcode'
 import loginQrcode from '@/assets/images/login-qrcode.png'
 

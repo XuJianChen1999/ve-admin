@@ -25,7 +25,7 @@
         </el-form-item>
         <el-form-item>
           <template #label>
-            <el-tooltip :content="`key值: iconType，可选值：${ROUTE_ICON_TYPE.EL_ICON} | ${ROUTE_ICON_TYPE.SVG}`">
+            <el-tooltip :content="`key值: iconType，可选值：${ICON_TYPE.EL_ICON} | ${ICON_TYPE.SVG}`">
               <el-space> 图标类型
                 <icon name="InfoFilled" />
               </el-space>
@@ -145,7 +145,8 @@
 
 <script setup>
 import { ModalEmits } from '@/const/modal'
-import { ROUTE_TYPE, ROUTE_ICON_TYPE } from '@/const/router'
+import { ICON_TYPE } from '@/const'
+import { ROUTE_TYPE } from '@/const'
 import useForm from '@/hooks/useForm'
 
 const modelValue = defineModel({ type: Boolean, default: false })
@@ -159,7 +160,7 @@ const metaConfig = computed(() => {
 
   return {
     icon: meta.icon,
-    iconType: meta.iconType || ROUTE_ICON_TYPE.EL_ICON,
+    iconType: meta.iconType || ICON_TYPE.EL_ICON,
     moduleName: meta.moduleName || '暂无',
     title: meta.title,
     isAffix: meta.isAffix || false,

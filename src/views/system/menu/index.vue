@@ -14,7 +14,7 @@
           <icon
             v-if="item.meta.icon"
             :name="item.meta.icon"
-            :type="item.meta?.iconType || ROUTE_ICON_TYPE.EL_ICON"
+            :type="item.meta?.iconType || ICON_TYPE.EL_ICON"
           />
           {{ item.label }}
         </el-space>
@@ -45,7 +45,8 @@
 
 <script setup>
 import { getDynamicMenus } from '@/router/utils'
-import { ROUTE_TYPE, ROUTE_ICON_TYPE } from '@/const/router'
+import { ICON_TYPE } from '@/const'
+import { ROUTE_TYPE } from '@/const/router'
 import useModal from '@/hooks/useModal'
 import DataTable from '@/components/table'
 import PreviewMetaModal from './components/preview-meta-modal'

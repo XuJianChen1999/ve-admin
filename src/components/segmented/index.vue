@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-07-11 15:03:17
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-15 09:59:33
+ * @LastEditTime: 2024-07-18 16:26:15
  * @Description: 分段控制器
 -->
 <template>
@@ -42,7 +42,7 @@
           >
             <icon
               :name="item.icon"
-              :type="item.iconType || ROUTE_ICON_TYPE.EL_ICON"
+              :type="item.iconType || ICON_TYPE.EL_ICON"
             />
           </span>
           <span
@@ -57,7 +57,7 @@
 
 <script setup>
 import { useResizeObserver } from '@vueuse/core'
-import { ROUTE_ICON_TYPE } from '@/const/router'
+import { ICON_TYPE } from '@/const'
 import { getDisabledColor } from '@/app/style'
 import useConfigStore from '@/store/config'
 

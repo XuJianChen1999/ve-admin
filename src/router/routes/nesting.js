@@ -1,4 +1,4 @@
-import { ROUTE_ICON_TYPE } from '@/const/router'
+import { ICON_TYPE } from '@/const'
 import { processChildren } from '../utils'
 
 const moduleName = 'nesting'
@@ -11,7 +11,7 @@ export default [
     meta: {
       title: '嵌套路由',
       icon: 'nesting',
-      iconType: ROUTE_ICON_TYPE.SVG,
+      iconType: ICON_TYPE.SVG,
     },
     children: processChildren(
       [

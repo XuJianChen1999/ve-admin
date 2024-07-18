@@ -1,10 +1,3 @@
-<!--
- * @Author: Xujianchen
- * @Date: 2024-06-22 10:48:58
- * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-17 09:39:41
- * @Description: 登录页面
--->
 <template>
   <div class="login">
     <div class="g-polygon-1 div"></div>
@@ -25,7 +18,7 @@
       <div class="login-svg flex">
         <icon
           name="login"
-          :type="ROUTE_ICON_TYPE.SVG"
+          :type="ICON_TYPE.SVG"
           :style="{ width: '300px', height: '300px' }"
         />
       </div>
@@ -35,7 +28,7 @@
           <icon
             name="logo"
             size="35"
-            :type="ROUTE_ICON_TYPE.SVG"
+            :type="ICON_TYPE.SVG"
             follow-theme
           />
           <h2>Vue3 Admin</h2>
@@ -68,32 +61,32 @@
             name="weixin"
             color="#07c160"
             size="26"
-            :type="ROUTE_ICON_TYPE.SVG"
+            :type="ICON_TYPE.SVG"
             @click="open({ value: 'weixin' })"
           />
           <icon
             name="alipay"
             color="#0AE"
             size="26"
-            :type="ROUTE_ICON_TYPE.SVG"
+            :type="ICON_TYPE.SVG"
             @click="open({ value: 'alipay' })"
           />
           <icon
             name="qq"
             size="26"
-            :type="ROUTE_ICON_TYPE.SVG"
+            :type="ICON_TYPE.SVG"
             @click="open({ value: 'qq' })"
           />
           <icon
             name="weibo"
             size="26"
-            :type="ROUTE_ICON_TYPE.SVG"
+            :type="ICON_TYPE.SVG"
             @click="open({ value: 'weibo' })"
           />
           <icon
             name="github"
             size="26"
-            :type="ROUTE_ICON_TYPE.SVG"
+            :type="ICON_TYPE.SVG"
             @click="open({ value: 'github' })"
           />
         </el-space>
@@ -108,7 +101,7 @@
 </template>
 
 <script setup>
-import { ROUTE_ICON_TYPE } from '@/const/router'
+import { ICON_TYPE } from '@/const'
 import { THEME_KEY, DARK_THEME, LIGHT_THEME } from '@/const/theme'
 import useConfigStore from '@/store/config'
 import useModal from '@/hooks/useModal'
