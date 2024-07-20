@@ -2,10 +2,15 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 10:59:06
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-04 16:09:49
+ * @LastEditTime: 2024-07-20 16:38:47
  * @Description: 路由守卫
  */
-import { REDIRECT_PATH, LAYOUT_NAME, LOGIN_NAME, ROUTE_WHITE_LIST } from '@/const/router'
+import {
+  REDIRECT_PATH,
+  LAYOUT_NAME,
+  LOGIN_NAME,
+  ROUTE_WHITE_LIST,
+} from '@/const/router'
 import { basicRoutes, notfoundRoute } from './routes/basic'
 import { generateRouter, getDynamicMenus, flatRoutes } from './utils'
 import useUserStore from '@/store/user'

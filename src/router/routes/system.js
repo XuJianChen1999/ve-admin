@@ -1,4 +1,4 @@
-import { ICON_TYPE } from '@/const/router'
+import { ICON_TYPE } from '@/const'
 import { processChildren } from '../utils'
 
 const moduleName = 'system'

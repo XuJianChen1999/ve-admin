@@ -48,5 +48,11 @@
 }
 
 .el-overlay {
-  transition: background-color 0.3s, backdrop-filter 0.3s;
+  transition:
+    background-color 0.3s,
+    backdrop-filter 0.3s;
+}
+
+.el-overlay-dialog {
+  overflow-x: hidden;
 }

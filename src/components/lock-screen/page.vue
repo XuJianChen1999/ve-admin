@@ -80,7 +80,6 @@
             >返回登录</el-button>
             <el-button
               link
-              size="small"
               type="primary"
               @click="onLogin"
             >进入系统</el-button>

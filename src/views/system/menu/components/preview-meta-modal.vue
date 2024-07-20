@@ -146,7 +146,7 @@
 <script setup>
 import { ModalEmits } from '@/const/modal'
 import { ICON_TYPE } from '@/const'
-import { ROUTE_TYPE } from '@/const'
+import { ROUTE_TYPE } from '@/const/router'
 import useForm from '@/hooks/useForm'
 
 const modelValue = defineModel({ type: Boolean, default: false })

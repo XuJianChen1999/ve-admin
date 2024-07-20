@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-24 15:26:44
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-15 09:59:40
+ * @LastEditTime: 2024-07-19 10:56:23
  * @Description: 二次封装el-dialog
 -->
 <template>
@@ -22,7 +22,7 @@
       </slot>
       <div class="header-btn">
         <icon
-          v-if="showFullscreen"
+          v-if="fullscreen"
           :name="isFullscreen ? 'BottomRight' : 'FullScreen'"
           @click="isFullscreen = !isFullscreen"
         />
@@ -54,8 +54,8 @@
 </template>
 
 <script setup name="Modal">
-import { ModalEmits } from '@/const/modal'
 import { ModalProps } from './props'
+import { ModalEmits } from '@/const/modal'
 import useConfigStore from '@/store/config'
 
 defineOptions({ name: 'Modal' })

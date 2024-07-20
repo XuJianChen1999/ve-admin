@@ -3,7 +3,7 @@ import { GLOBAL_CONFIG } from '@/const/storage'
 import { DARK_THEME } from '@/const/theme'
 import { isString, isObject, isNumber, isStringNumber } from '@/utils/type'
 import { isHexColor } from '@/utils/regexp'
-import { isPrefersReducedMotion } from '@/utils/utils'
+import { isPrefersReducedMotion, toCamelCase } from '@/utils/utils'
 import { getStorage, setStorage } from './storage'
 
 // hex颜色转rgb颜色
@@ -45,11 +45,9 @@ export function addThemeClass(mode) {
 
   setStorage(GLOBAL_CONFIG, { ...getStorage(GLOBAL_CONFIG), theme: mode })
   // EXPLAIN: 没必要再去调用useConfigStore
-  if (mode === DARK_THEME) {
-    document.documentElement.classList.add(DARK_THEME)
-  } else {
-    document.documentElement.classList.remove(DARK_THEME)
-  }
+  document.documentElement.classList[mode === DARK_THEME ? 'add' : 'remove'](
+    DARK_THEME,
+  )
 }
 
 // 切换暗黑主题, 添加动画
@@ -68,8 +66,8 @@ export function changeThemeTransition(event, mode, callback) {
     Math.max(y, window.innerHeight - y),
   )
   const clipPath = [
-    `circle(0px at ${x}px ${y}px)`,
-    `circle(${targetRadius}px at ${x}px ${y}px)`,
+    `circle(0px at ${addUnit(x)} ${addUnit(y)})`,
+    `circle(${addUnit(targetRadius)} at ${addUnit(x)} ${addUnit(y)})`,
   ]
   const isDark = mode === DARK_THEME
 
@@ -79,9 +77,7 @@ export function changeThemeTransition(event, mode, callback) {
       {
         duration: 500,
         easing: 'ease-in',
-        pseudoElement: isDark
-          ? '::view-transition-new(root)'
-          : '::view-transition-old(root)',
+        pseudoElement: `::view-transition-${isDark ? 'new' : 'old'}(root)`,
       },
     )
   })
@@ -111,7 +107,6 @@ export function changePrimaryColor(color) {
 
 // 切换灰色、弱色
 export function changeWeakOrGreyMode(type, value) {
-  console.log(type)
   const body = document.body
   if (!value) return body.removeAttribute('style')
 
@@ -141,7 +136,7 @@ export function transformCustomStyle(style) {
     .reduce((styleObject, style) => {
       let [key, value] = style.split(':').map((item) => item.trim())
       if (key.includes('-')) {
-        key = key.replace(/-([a-z])/g, (match, letter) => letter.toUpperCase())
+        key = toCamelCase(key)
       }
       styleObject[key] = value
       return styleObject

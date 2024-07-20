@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { baseName } from '@/const'
-import { ICON_TYPE } from '@/const/router'
+import { ICON_TYPE } from '@/const'
 import {
   PRIMARY_COLOR,
   LIGHT_THEME,
