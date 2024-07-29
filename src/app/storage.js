@@ -33,7 +33,8 @@ export const removeToken = () => removeItem(TOKEN)
 
 // userInfo
 export function setUser(value) {
-  if (!isObject(value)) throw new Error(`userInfo must be object, not of ${typeof value}`)
+  if (!isObject(value))
+    throw new Error(`userInfo must be object, not of ${typeof value}`)
   setStorage(USER_INFO, value)
 }
 

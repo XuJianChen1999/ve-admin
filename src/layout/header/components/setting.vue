@@ -211,7 +211,7 @@ defineProps({
 })
 const emit = defineEmits(ModalEmits)
 
-const { setConfig } = useConfigStore()
+const { setConfig, resetConfig } = useConfigStore()
 
 const globalConfig = inject('globalConfig')
 const isMobile = inject('isMobile')

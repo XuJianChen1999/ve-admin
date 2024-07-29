@@ -28,7 +28,7 @@ async function setupApp() {
   app.config.errorHandler = errorHandler
 
   await setupRouter(app)
-  app.mount('#app')
+  await app.mount('#app')
 }
 
 setupApp()

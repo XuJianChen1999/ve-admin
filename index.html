@@ -1,44 +1,94 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vue Admin</title>
+    <!-- <script src="https://cdn.bootcdn.net/ajax/libs/vue/3.4.21/vue.global.js"></script> -->
+    <script src="https://cdn.staticfile.net/wangeditor5/5.1.23/index.min.js"></script>
+    <!-- <script src="https://unpkg.com/@element-plus/icons-vue@2.3.1/dist/index.iife.min.js"></script> -->
+    <style>
+      /* FIXME: 关闭默认动画，否则会出现动画重叠 */
+      ::view-transition-new(root),
+      ::view-transition-old(root) {
+        animation: none;
+        mix-blend-mode: normal;
+      }
 
-<head>
-  <meta charset="UTF-8">
-  <link rel="icon" href="/favicon.ico">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vue Admin</title>
-  <!-- <script src="https://cdn.bootcdn.net/ajax/libs/vue/3.4.21/vue.global.js"></script> -->
-  <script src="https://cdn.staticfile.net/wangeditor5/5.1.23/index.min.js"></script>
-  <!-- <script src="https://unpkg.com/@element-plus/icons-vue@2.3.1/dist/index.iife.min.js"></script> -->
-  <style>
-    /* FIXME: 关闭默认动画，否则会出现动画重叠 */
-    ::view-transition-new(root),
-    ::view-transition-old(root) {
-      animation: none;
-      mix-blend-mode: normal;
-    }
+      .dark::view-transition-old(root) {
+        z-index: 1;
+      }
 
-    .dark::view-transition-old(root) {
-      z-index: 1;
-    }
+      .dark::view-transition-new(root) {
+        z-index: 999;
+      }
 
-    .dark::view-transition-new(root) {
-      z-index: 999;
-    }
+      ::view-transition-old(root) {
+        z-index: 999;
+      }
 
-    ::view-transition-old(root) {
-      z-index: 999;
-    }
+      ::view-transition-new(root) {
+        z-index: 1;
+      }
+    </style>
+  </head>
 
-    ::view-transition-new(root) {
-      z-index: 1;
-    }
-  </style>
+  <body>
+    <div id="app">
+      <style>
+        .loading-box {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 200px;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          transform: translate(-50%, -50%);
+          -webkit-transform: translate(-50%, -50%);
+          -moz-transform: translate(-50%, -50%);
+        }
+        .loading-spinner {
+          position: relative;
+          width: 50px;
+          perspective: 200px;
 
-</head>
+          &:before,
+          &:after {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            content: '';
+            animation: jumping 0.5s infinite alternate;
+            background-color: #0062ff;
+          }
+          &:before {
+            left: 0;
+          }
+          &:after {
+            right: 0;
+            animation-delay: 0.15s;
+          }
+        }
 
-<body>
-  <div id="app"></div>
-  <script type="module" src="/src/main.js"></script>
-</body>
+        @keyframes jumping {
+          0% {
+            transform: scale(1) translateY(0px) rotateX(0deg);
+            box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+          }
 
+          100% {
+            transform: scale(1.2) translateY(-25px) rotateX(45deg);
+            box-shadow: 0 25px 40px #1971ff;
+          }
+        }
+      </style>
+      <div class="loading-box">
+        <div class="loading-spinner"></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
