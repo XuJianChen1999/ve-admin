@@ -10,6 +10,7 @@ export default [
       icon: 'Monitor',
       moduleName,
       isAffix: true,
+      showTitle: false,
     },
   },
 ]
