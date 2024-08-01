@@ -1,12 +1,27 @@
 <template>
-  <el-card :shadow="shadow" :header="header" :body-style="{ 'padding-bottom': 0 }" class="card-box">
-    <template v-if="$slots.header" #header>
+  <el-card
+    :shadow="shadow"
+    :header="header"
+    :body-style="{ 'padding-bottom': 0 }"
+    class="card-box"
+  >
+    <template
+      v-if="$slots.header"
+      #header
+    >
       <slot name="header"></slot>
     </template>
-    <el-form ref="formRef" :model="modelValue" :rules="rules" v-bind="{ ...formConfig, ...props }">
+    <el-form
+      ref="formRef"
+      :model="modelValue"
+      :rules="rules"
+      v-bind="{ ...formConfig, ...props }"
+    >
       <slot></slot>
     </el-form>
-    <slot name="content" />
+    <div style="margin-bottom: calc(var(--el-card-padding) - 2px);">
+      <slot name="content" />
+    </div>
   </el-card>
 </template>
 

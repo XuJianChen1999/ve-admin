@@ -1,4 +1,3 @@
-import { cssVars } from '@/const'
 import { GLOBAL_CONFIG } from '@/const/storage'
 import { DARK_THEME } from '@/const/theme'
 import { isString, isObject, isNumber, isStringNumber } from '@/utils/type'
@@ -7,7 +6,7 @@ import { isPrefersReducedMotion, toCamelCase } from '@/utils/utils'
 import { getStorage, setStorage } from './storage'
 
 // hex颜色转rgb颜色
-export function hexToRgb(str) {
+function hexToRgb(str) {
   str = str.replace('#', '')
   let hxs = str.match(/../g)
   for (let i = 0; i < 3; i++) hxs[i] = parseInt(hxs[i], 16)
@@ -15,7 +14,7 @@ export function hexToRgb(str) {
 }
 
 // rgb颜色转hex颜色
-export function rgbToHex(a, b, c) {
+function rgbToHex(a, b, c) {
   let hex = [a.toString(16), b.toString(16), c.toString(16)]
   for (let i = 0; i < 3; i++) {
     if (hex[i].length === 1) hex[i] = '0' + hex[i]
@@ -183,15 +182,24 @@ export function getDisabledColor(hexColor, factor = 0.5, alpha = 0.8) {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`
 }
 
-// 变更el-aside和el-menu颜色
-export function changeAsideTheme(isDarkAside) {
-  const namespace = '--el-menu'
-  setCssPropertyValue(
-    `${namespace}-bg-color`,
-    isDarkAside ? '#001529' : cssVars.colorWhite,
-  )
-  setCssPropertyValue(
-    `${namespace}-text-color`,
-    isDarkAside ? cssVars.colorWhite : '#303133',
-  )
+export function hexToRgba(hex, alpha = 1) {
+  // 去掉可能的前缀#
+  hex = hex.replace(/^#/, '')
+
+  // 解析颜色值
+  let r, g, b
+  if (hex.length === 3) {
+    r = parseInt(hex[0] + hex[0], 16)
+    g = parseInt(hex[1] + hex[1], 16)
+    b = parseInt(hex[2] + hex[2], 16)
+  } else if (hex.length === 6) {
+    r = parseInt(hex.slice(0, 2), 16)
+    g = parseInt(hex.slice(2, 4), 16)
+    b = parseInt(hex.slice(4, 6), 16)
+  } else {
+    throw new Error('Invalid hex color format')
+  }
+
+  // 返回rgba格式
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`
 }

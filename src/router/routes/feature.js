@@ -16,7 +16,8 @@ export default [
     children: processChildren(
       [
         { baseName: 'print', title: '打印' },
-        { baseName: 'qrcode', title: '二维码' },
+        { baseName: 'signature', title: '签名板' },
+        { baseName: 'watermark', title: '水印', meta: { showTitle: false } },
       ],
       moduleName,
     ),
