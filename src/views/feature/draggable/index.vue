@@ -1,6 +1,9 @@
 <template>
   <Wrapper>
-    <el-card header="grid拖拽" shadow="never">
+    <el-card
+      header="grid拖拽"
+      shadow="never"
+    >
       <draggable
         v-model="gridList"
         class="grid-box"
@@ -16,7 +19,10 @@
         </template>
       </draggable>
     </el-card>
-    <el-card header="列表拖拽" shadow="never">
+    <el-card
+      header="列表拖拽"
+      shadow="never"
+    >
       <draggable
         v-model="list"
         item-key="num"
@@ -65,15 +71,19 @@ const list = ref([
   grid-template-rows: repeat(3, 1fr);
   grid-gap: 5px;
 }
+
 .item {
   width: 100%;
   height: 150px;
   line-height: 150px;
   text-align: center;
   cursor: move;
-  &::selection {
+
+  &::selection,
+  &::-moz-selection {
     background-color: transparent;
   }
+
 }
 
 .item-1 {

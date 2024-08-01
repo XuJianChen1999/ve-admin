@@ -1,3 +1,10 @@
+/*
+ * @Author: Xujianchen
+ * @Date: 2024-06-22 10:48:46
+ * @LastEditors: xujianchen
+ * @LastEditTime: 2024-08-01 16:37:08
+ * @Description: 
+ */
 import { REDIRECT_PATH, LAYOUT_NAME, LOGIN_NAME } from '@/const/router'
 
 export const basicRoutes = [
@@ -37,6 +44,6 @@ export const basicRoutes = [
 export const notfoundRoute = {
   path: '/:pathMatch(.*)*',
   name: 'notfound',
-  meta: { hidden: true },
+  meta: { hidden: true, title: '404' },
   component: () => import('@/views/exception/notfound.vue'),
 }

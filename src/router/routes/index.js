@@ -8,6 +8,7 @@ import excelRoutes from './excel'
 import featureRoutes from './feature'
 import aboutRoutes from './about'
 import overflowRoutes from './overflow'
+import abnormalRoutes from './abnormal'
 
 export default [
   ...homeRoutes, // 首页
@@ -17,6 +18,7 @@ export default [
   ...excelRoutes, // excel
   ...featureRoutes, // 功能
   ...nestingRoutes, // 嵌套路由
+  ...abnormalRoutes, // 异常页面
   ...fullPageRoutes, // 全屏页面
   ...aboutRoutes,
   ...overflowRoutes,
