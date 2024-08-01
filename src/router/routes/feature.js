@@ -19,6 +19,7 @@ export default [
         { baseName: 'signature', title: '签名板' },
         { baseName: 'watermark', title: '水印', meta: { showTitle: false } },
         { baseName: 'pdf', title: 'pdf', meta: { showTitle: false } },
+        { baseName: 'directives', title: '指令' },
       ],
       moduleName,
     ),

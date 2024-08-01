@@ -82,3 +82,69 @@ export async function convertSvgToImage(svgPath) {
 
   return image
 }
+
+/**
+ * @description 复制文本到剪贴板
+ * @param {any} text
+ * @returns {any} svgPath
+ */
+export function copyToClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        console.log('复制成功')
+      })
+      .catch((err) => {
+        console.error('复制失败', err)
+      })
+  } else {
+    // 兼容旧版本浏览器
+    const textArea = document.createElement('textarea')
+    textArea.value = text
+    textArea.style.position = 'fixed'
+    textArea.style.top = 0
+    textArea.style.left = 0
+    textArea.style.width = '2em'
+    textArea.style.height = '2em'
+    textArea.style.padding = 0
+    textArea.style.border = 'none'
+    textArea.style.outline = 'none'
+    textArea.style.boxShadow = 'none'
+    textArea.style.background = 'transparent'
+    document.body.appendChild(textArea)
+    textArea.select()
+
+    try {
+      document.execCommand('copy')
+      console.log('复制成功')
+    } catch (err) {
+      console.error('复制失败', err)
+    }
+  }
+}
+
+/**
+ * @description 防抖函数
+ * @param {function} fn 需要执行的函数
+ * @param {number} delay 延迟执行时间
+ * @param {function} immediate 是否立即执行
+ * @returns {fn}
+ */
+export function debounce(fn, delay, immediate = false) {
+  let timer = null
+
+  return function (...args) {
+    const context = this
+    const later = () => {
+      timer = null
+      !immediate && fn.apply(context, args)
+    }
+
+    const callNow = immediate && !timer
+    clearTimeout(timer)
+    timer = setTimeout(later, delay)
+
+    callNow && fn.apply(context, args)
+  }
+}

@@ -2,6 +2,7 @@ import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import { setupRouter } from './router'
 import { setupElIcons } from './app/element-plus-icons'
+import setupDirectives from './directives'
 import errorHandler from './plugins/error-handler'
 import VueTippy from 'vue-tippy'
 
@@ -25,6 +26,7 @@ async function setupApp() {
   app.component(Icon.name, Icon)
 
   setupElIcons(app)
+  setupDirectives(app)
   app.config.errorHandler = errorHandler
 
   await setupRouter(app)
