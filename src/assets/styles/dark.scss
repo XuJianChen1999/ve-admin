@@ -33,6 +33,9 @@ html.dark {
     color: var(--el-text-color-primary);
   }
   // 组件
+  .el-popper.is-dark .el-text {
+    color: #606266 !important;
+  }
   .el-header,
   .el-footer {
     background-color: var(--el-bg-color-overlay);

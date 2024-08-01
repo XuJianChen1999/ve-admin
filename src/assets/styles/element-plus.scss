@@ -56,3 +56,7 @@
 .el-overlay-dialog {
   overflow-x: hidden;
 }
+
+.el-popper.is-dark .el-text {
+  color: var(--el-color-white) !important;
+}

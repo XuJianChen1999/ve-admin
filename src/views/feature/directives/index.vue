@@ -20,8 +20,21 @@
       </el-row>
     </el-card>
 
-    <el-card header="防抖指令" shadow="never">
-      <el-button v-debounce:1000="handleLongPress">防抖指令</el-button>
+    <el-card header="防抖指令" shadow="never" class="card-box">
+      <el-button v-debounce="{ delay: 2000, fn: debounce }"
+        >防抖指令,2s</el-button
+      >
+      <el-button v-debounce="{ delay: 2000, fn: debounce, immediate: true }"
+        >防抖指令,2s,立即执行</el-button
+      >
+      <el-button
+        v-debounce="{
+          delay: 2000,
+          fn: () => debounce('我是信息'),
+          immediate: true,
+        }"
+        >防抖传参数</el-button
+      >
     </el-card>
   </Wrapper>
 </template>
@@ -33,5 +46,9 @@ const copyValue = ref('这是一段文字')
 
 function handleLongPress() {
   ElMessage.success('长按指令生效')
+}
+
+function debounce(message) {
+  ElMessage.success(message || '防抖指令生效')
 }
 </script>

@@ -119,6 +119,13 @@ $menu-base-height: 40px;
   );
 }
 
+// FIXME: el-menu--collapse subtitle not display
+:deep(.el-menu--collapse > .el-sub-menu > .el-sub-menu__title > span) {
+  visibility: inherit;
+  width: auto;
+  height: auto;
+}
+
 .app-title {
   font-size: 32px;
   color: var(--el-color-primary);
