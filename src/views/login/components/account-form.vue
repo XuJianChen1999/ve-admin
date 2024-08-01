@@ -1,17 +1,12 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2024-07-04 09:37:14
- * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-16 09:51:23
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2024-08-01 09:36:54
  * @Description: 账号密码登录
 -->
 <template>
-  <el-form
-    ref="formRef"
-    :model="formData"
-    :rules="rules"
-    size="large"
-  >
+  <el-form ref="formRef" :model="formData" :rules="rules" size="large">
     <el-form-item prop="username">
       <el-input
         v-model="formData.username"
@@ -29,10 +24,7 @@
         @keyup.enter="handleLogin"
       />
     </el-form-item>
-    <el-form-item
-      prop="code"
-      class="verify-code"
-    >
+    <el-form-item prop="code" class="verify-code">
       <el-input
         v-model="formData.imgCode"
         placeholder="请输入验证码"
@@ -44,34 +36,24 @@
       </el-input>
     </el-form-item>
     <el-form-item>
-      <el-row
-        justify="space-between"
-        style="width: 100%"
-      >
+      <el-row justify="space-between" style="width: 100%">
         <el-col :span="12">
-          <el-checkbox
-            v-model="formData.isRemember"
-            label="记住我"
-          />
+          <el-checkbox v-model="formData.isRemember" label="记住我" />
         </el-col>
-        <el-col
-          :span="12"
-          style="text-align: right"
-        >
+        <el-col :span="12" style="text-align: right">
           <el-link
             type="danger"
             :underline="false"
             @click="$router.push('/forgetPassword')"
-          >忘记密码？</el-link>
+            >忘记密码？</el-link
+          >
         </el-col>
       </el-row>
     </el-form-item>
     <el-form-item>
-      <el-button
-        type="primary"
-        style="width: 100%"
-        @click="handleLogin"
-      >登录</el-button>
+      <el-button type="primary" style="width: 100%" @click="handleLogin"
+        >登录</el-button
+      >
     </el-form-item>
   </el-form>
 </template>
@@ -82,8 +64,8 @@ import useUserStore from '@/store/user'
 import ImageVerifyCode from './image-verify-code'
 
 const { formData, formRef } = useForm({
-  username: '',
-  password: '',
+  username: 'admin',
+  password: '123',
   imgCode: '',
   isRemember: true,
 })
@@ -97,6 +79,7 @@ const rules = {
 
 async function handleLogin() {
   await formRef.value?.validate()
-  login({ ...formData.value })
+  const formModel = formData.value
+  login({ ...formModel })
 }
 </script>

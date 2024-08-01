@@ -18,6 +18,7 @@ export default [
         { baseName: 'print', title: '打印' },
         { baseName: 'signature', title: '签名板' },
         { baseName: 'watermark', title: '水印', meta: { showTitle: false } },
+        { baseName: 'pdf', title: 'pdf', meta: { showTitle: false } },
       ],
       moduleName,
     ),

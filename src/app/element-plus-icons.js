@@ -37,6 +37,8 @@ import {
   StarFilled,
   Histogram,
   GoodsFilled,
+  RefreshLeft,
+  Printer,
 } from '@element-plus/icons-vue'
 
 export const ElIcons = {
@@ -78,6 +80,8 @@ export const ElIcons = {
   StarFilled,
   Histogram,
   GoodsFilled,
+  RefreshLeft,
+  Printer,
 }
 
 export function setupElIcons(app) {

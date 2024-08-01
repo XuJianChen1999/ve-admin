@@ -40,7 +40,8 @@ export default defineStore(`${baseName}__user`, () => {
       text: '登录中...',
       background: 'rgba(0, 0, 0, 0.7)',
     })
-    await setToken(new Date().getTime())
+    console.log(data)
+    data.isRemember && (await setToken(new Date().getTime()))
     await setUserInfo(data)
     await instance.close()
     router.push(REDIRECT_PATH)
