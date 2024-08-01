@@ -20,6 +20,7 @@ export default [
         { baseName: 'watermark', title: '水印', meta: { showTitle: false } },
         { baseName: 'pdf', title: 'pdf', meta: { showTitle: false } },
         { baseName: 'directives', title: '指令' },
+        { baseName: 'draggable', title: '拖拽' },
       ],
       moduleName,
     ),

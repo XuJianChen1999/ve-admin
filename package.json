@@ -26,6 +26,7 @@
     "vue-pdf-embed": "^2.1.0",
     "vue-router": "^4.3.0",
     "vue-tippy": "^6.4.4",
+    "vuedraggable": "^4.1.0",
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
