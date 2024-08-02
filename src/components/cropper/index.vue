@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-08-02 10:48:47
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-08-02 16:44:39
+ * @LastEditTime: 2024-08-02 16:51:46
  * @Description: 图片裁剪组件
 -->
 <template>
@@ -25,12 +25,12 @@
 
 <script setup>
 import { isFunc, isArray } from '@/utils/type'
-import { copperProps, dftOptions } from './props'
+import { cropperProps, dftOptions } from './props'
 
 import Cropper from 'cropperjs'
 import 'cropperjs/dist/cropper.css'
 
-const props = defineProps(copperProps)
+const props = defineProps(cropperProps)
 
 const previewRef = ref(null)
 const cropperRef = ref(null)
