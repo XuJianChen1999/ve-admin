@@ -20,6 +20,9 @@ dependencies:
   countup.js:
     specifier: ^2.8.0
     version: 2.8.0
+  cropperjs:
+    specifier: ^1.6.2
+    version: 1.6.2
   element-plus:
     specifier: ^2.7.7
     version: 2.7.7(vue@3.4.30)
@@ -2046,6 +2049,10 @@ packages:
     resolution: {integrity: sha512-ROmzCKrTnOwybPcJApAA6WBWij23HVfGVNKqqrZpuyZOHqK2CwHSvpGuyt/UNNvaIjEd8X5IFGp4Mh+Ie1IHJQ==}
     engines: {node: '>=0.8'}
     hasBin: true
+    dev: false
+
+  /cropperjs@1.6.2:
+    resolution: {integrity: sha512-nhymn9GdnV3CqiEHJVai54TULFAE3VshJTXSqSJKa8yXAKyBKDWdhHarnlIPrshJ0WMFTGuFvG02YjLXfPiuOA==}
     dev: false
 
   /cross-spawn@7.0.3:
