@@ -12,7 +12,6 @@
  * @see <a href="http://jeromeetienne.github.com/jquery-qrcode/" target="_blank">http://jeromeetienne.github.com/jquery-qrcode/</a>
  */
 var QRCode
-
 ;(function () {
   //---------------------------------------------------------------------
   // QRCode for JavaScript
@@ -94,7 +93,12 @@ var QRCode
       this.dataCache = null
     },
     isDark: function (row, col) {
-      if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+      if (
+        row < 0 ||
+        this.moduleCount <= row ||
+        col < 0 ||
+        this.moduleCount <= col
+      ) {
         throw new Error(row + ',' + col)
       }
       return this.modules[row][col]
@@ -208,7 +212,13 @@ var QRCode
           }
           for (var r = -2; r <= 2; r++) {
             for (var c = -2; c <= 2; c++) {
-              if (r == -2 || r == 2 || c == -2 || c == 2 || (r == 0 && c == 0)) {
+              if (
+                r == -2 ||
+                r == 2 ||
+                c == -2 ||
+                c == 2 ||
+                (r == 0 && c == 0)
+              ) {
                 this.modules[row + r][col + c] = true
               } else {
                 this.modules[row + r][col + c] = false
@@ -222,11 +232,13 @@ var QRCode
       var bits = QRUtil.getBCHTypeNumber(this.typeNumber)
       for (var i = 0; i < 18; i++) {
         var mod = !test && ((bits >> i) & 1) == 1
-        this.modules[Math.floor(i / 3)][(i % 3) + this.moduleCount - 8 - 3] = mod
+        this.modules[Math.floor(i / 3)][(i % 3) + this.moduleCount - 8 - 3] =
+          mod
       }
       for (var i = 0; i < 18; i++) {
         var mod = !test && ((bits >> i) & 1) == 1
-        this.modules[(i % 3) + this.moduleCount - 8 - 3][Math.floor(i / 3)] = mod
+        this.modules[(i % 3) + this.moduleCount - 8 - 3][Math.floor(i / 3)] =
+          mod
       }
     },
     setupTypeInfo: function (test, maskPattern) {
@@ -298,7 +310,10 @@ var QRCode
     for (var i = 0; i < dataList.length; i++) {
       var data = dataList[i]
       buffer.put(data.mode, 4)
-      buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber))
+      buffer.put(
+        data.getLength(),
+        QRUtil.getLengthInBits(data.mode, typeNumber),
+      )
       data.write(buffer)
     }
     var totalDataCount = 0
@@ -307,7 +322,11 @@ var QRCode
     }
     if (buffer.getLengthInBits() > totalDataCount * 8) {
       throw new Error(
-        'code length overflow. (' + buffer.getLengthInBits() + '>' + totalDataCount * 8 + ')',
+        'code length overflow. (' +
+          buffer.getLengthInBits() +
+          '>' +
+          totalDataCount * 8 +
+          ')',
       )
     }
     if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
@@ -435,20 +454,37 @@ var QRCode
       [6, 26, 54, 82, 110, 138, 166],
       [6, 30, 58, 86, 114, 142, 170],
     ],
-    G15: (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
-    G18: (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15:
+      (1 << 10) |
+      (1 << 8) |
+      (1 << 5) |
+      (1 << 4) |
+      (1 << 2) |
+      (1 << 1) |
+      (1 << 0),
+    G18:
+      (1 << 12) |
+      (1 << 11) |
+      (1 << 10) |
+      (1 << 9) |
+      (1 << 8) |
+      (1 << 5) |
+      (1 << 2) |
+      (1 << 0),
     G15_MASK: (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1),
     getBCHTypeInfo: function (data) {
       var d = data << 10
       while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
-        d ^= QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15))
+        d ^=
+          QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15))
       }
       return ((data << 10) | d) ^ QRUtil.G15_MASK
     },
     getBCHTypeNumber: function (data) {
       var d = data << 12
       while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
-        d ^= QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18))
+        d ^=
+          QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18))
       }
       return (data << 12) | d
     },
@@ -614,7 +650,8 @@ var QRCode
           }
         }
       }
-      var ratio = Math.abs((100 * darkCount) / moduleCount / moduleCount - 50) / 5
+      var ratio =
+        Math.abs((100 * darkCount) / moduleCount / moduleCount - 50) / 5
       lostPoint += ratio * 10
       return lostPoint
     },
@@ -675,7 +712,9 @@ var QRCode
       var num = new Array(this.getLength() + e.getLength() - 1)
       for (var i = 0; i < this.getLength(); i++) {
         for (var j = 0; j < e.getLength(); j++) {
-          num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i)) + QRMath.glog(e.get(j)))
+          num[i + j] ^= QRMath.gexp(
+            QRMath.glog(this.get(i)) + QRMath.glog(e.get(j)),
+          )
         }
       }
       return new QRPolynomial(num, 0)
@@ -865,7 +904,10 @@ var QRCode
     var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel)
     if (rsBlock == undefined) {
       throw new Error(
-        'bad rs block @ typeNumber:' + typeNumber + '/errorCorrectLevel:' + errorCorrectLevel,
+        'bad rs block @ typeNumber:' +
+          typeNumber +
+          '/errorCorrectLevel:' +
+          errorCorrectLevel,
       )
     }
     var length = rsBlock.length / 3
@@ -1004,7 +1046,8 @@ var QRCode
 
       function makeSVG(tag, attrs) {
         var el = document.createElementNS('http://www.w3.org/2000/svg', tag)
-        for (var k in attrs) if (attrs.hasOwnProperty(k)) el.setAttribute(k, attrs[k])
+        for (var k in attrs)
+          if (attrs.hasOwnProperty(k)) el.setAttribute(k, attrs[k])
         return el
       }
 
@@ -1022,17 +1065,30 @@ var QRCode
       _el.appendChild(svg)
 
       svg.appendChild(
-        makeSVG('rect', { fill: _htOption.colorLight, width: '100%', height: '100%' }),
+        makeSVG('rect', {
+          fill: _htOption.colorLight,
+          width: '100%',
+          height: '100%',
+        }),
       )
       svg.appendChild(
-        makeSVG('rect', { fill: _htOption.colorDark, width: '1', height: '1', id: 'template' }),
+        makeSVG('rect', {
+          fill: _htOption.colorDark,
+          width: '1',
+          height: '1',
+          id: 'template',
+        }),
       )
 
       for (var row = 0; row < nCount; row++) {
         for (var col = 0; col < nCount; col++) {
           if (oQRCode.isDark(row, col)) {
             var child = makeSVG('use', { x: String(col), y: String(row) })
-            child.setAttributeNS('http://www.w3.org/1999/xlink', 'href', '#template')
+            child.setAttributeNS(
+              'http://www.w3.org/1999/xlink',
+              'href',
+              '#template',
+            )
             svg.appendChild(child)
           }
         }
@@ -1079,7 +1135,9 @@ var QRCode
                     'px;height:' +
                     nHeight +
                     'px;background-color:' +
-                    (oQRCode.isDark(row, col) ? _htOption.colorDark : _htOption.colorLight) +
+                    (oQRCode.isDark(row, col)
+                      ? _htOption.colorDark
+                      : _htOption.colorLight) +
                     ';"></td>',
                 )
               }
@@ -1096,7 +1154,8 @@ var QRCode
             var nTopMarginTable = (_htOption.height - elTable.offsetHeight) / 2
 
             if (nLeftMarginTable > 0 && nTopMarginTable > 0) {
-              elTable.style.margin = nTopMarginTable + 'px ' + nLeftMarginTable + 'px'
+              elTable.style.margin =
+                nTopMarginTable + 'px ' + nLeftMarginTable + 'px'
             }
           }
 
@@ -1241,9 +1300,13 @@ var QRCode
                 var bIsDark = oQRCode.isDark(row, col)
                 var nLeft = col * nWidth
                 var nTop = row * nHeight
-                _oContext.strokeStyle = bIsDark ? _htOption.colorDark : _htOption.colorLight
+                _oContext.strokeStyle = bIsDark
+                  ? _htOption.colorDark
+                  : _htOption.colorLight
                 _oContext.lineWidth = 1
-                _oContext.fillStyle = bIsDark ? _htOption.colorDark : _htOption.colorLight
+                _oContext.fillStyle = bIsDark
+                  ? _htOption.colorDark
+                  : _htOption.colorLight
                 _oContext.fillRect(nLeft, nTop, nWidth, nHeight)
 
                 // 안티 앨리어싱 방지 처리
@@ -1288,7 +1351,12 @@ var QRCode
            * Clear the QRCode
            */
           Drawing.prototype.clear = function () {
-            this._oContext.clearRect(0, 0, this._elCanvas.width, this._elCanvas.height)
+            this._oContext.clearRect(
+              0,
+              0,
+              this._elCanvas.width,
+              this._elCanvas.height,
+            )
             this._bIsPainted = false
           }
 
@@ -1449,7 +1517,10 @@ var QRCode
    * @private
    */
   QRCode.prototype.makeImage = function () {
-    if (typeof this._oDrawing.makeImage === 'function' && (!this._android || this._android >= 3)) {
+    if (
+      typeof this._oDrawing.makeImage === 'function' &&
+      (!this._android || this._android >= 3)
+    ) {
       this._oDrawing.makeImage()
     }
   }

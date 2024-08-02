@@ -13,12 +13,13 @@
     <template #extra>
       <el-button
         type="primary"
-        @click="$router.go(-1)"
-      >返回</el-button>
+        @click="$router.replace(REDIRECT_PATH)"
+      >返回首页</el-button>
     </template>
   </el-result>
 </template>
 
 <script setup>
 import { ICON_TYPE } from '@/const'
+import { REDIRECT_PATH } from '@/const/router'
 </script>
