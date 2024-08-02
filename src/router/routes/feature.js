@@ -21,6 +21,7 @@ export default [
         { baseName: 'pdf', title: 'pdf', meta: { showTitle: false } },
         { baseName: 'directives', title: '指令' },
         { baseName: 'draggable', title: '拖拽' },
+        { baseName: 'json-editor', title: 'json编辑器' },
       ],
       moduleName,
     ),

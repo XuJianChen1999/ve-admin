@@ -9,7 +9,7 @@ export default [
     redirect: `/${moduleName}/modal`,
     name: moduleName,
     meta: {
-      title: '常用组件',
+      title: '组件',
       icon: 'component',
       iconType: ICON_TYPE.SVG,
     },
