@@ -13,10 +13,10 @@ import abnormalRoutes from './abnormal'
 export default [
   ...homeRoutes, // 首页
   ...componentsRoutes, // 组件
+  ...featureRoutes, // 功能
   ...systemRoutes, // 系统
   ...linkRoutes, // 链接
   ...excelRoutes, // excel
-  ...featureRoutes, // 功能
   ...nestingRoutes, // 嵌套路由
   ...abnormalRoutes, // 异常页面
   ...fullPageRoutes, // 全屏页面

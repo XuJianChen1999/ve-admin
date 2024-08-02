@@ -19,14 +19,27 @@
         </el-pagination>
         <span v-else>共{{ pageCount }}页</span>
         <el-space :size="15">
-          <el-checkbox v-model="showAllPages" @change="showAllPagesChange">
+          <el-checkbox
+            v-model="showAllPages"
+            @change="showAllPagesChange"
+          >
             显示所有页面
           </el-checkbox>
           <el-tooltip :content="`翻转${rotations[currentRotation]}度`">
-            <icon name="RefreshLeft" />
+            <icon
+              name="RefreshLeft"
+              @click="
+                currentRotation === 3
+                  ? (currentRotation = 0)
+                  : (currentRotation += 1)
+                "
+            />
           </el-tooltip>
           <el-tooltip content="打印">
-            <icon name="Printer" />
+            <icon
+              name="Printer"
+              @click="handlePrint"
+            />
           </el-tooltip>
         </el-space>
       </div>
@@ -61,6 +74,10 @@ const source =
 function handlePdfRendered() {
   loading.value = false
   pageCount.value = pdfRef.value.doc.numPages
+}
+
+function handlePrint() {
+  pdfRef.value.print()
 }
 
 function showAllPagesChange() {

@@ -1,6 +1,11 @@
 <template>
   <Wrapper>
-    <el-card>
+    <el-card shadow="never">
+      <el-button
+        type="primary"
+        style="margin-bottom: 22px;"
+        @click="getValue"
+      >获取值</el-button>
       <vue-json-pretty
         v-model:data="config.data"
         :deep="config.deep"
@@ -17,6 +22,7 @@
 </template>
 
 <script setup>
+import { ElMessage } from 'element-plus'
 import VueJsonPretty from 'vue-json-pretty'
 import defaultData from './json-data.js'
 import 'vue-json-pretty/lib/styles.css'
@@ -34,4 +40,8 @@ const config = ref({
   deep: 3,
 })
 
+function getValue() {
+  ElMessage.success('打开控制台查看')
+  console.log(config.value.data)
+}
 </script>
