@@ -22,6 +22,7 @@ export default [
         { baseName: 'icon-select', title: '图标选择器' },
         { baseName: 'pulse', title: '脉冲圆点' },
         { baseName: 'zip', title: '导出zip' },
+        { baseName: 'cropper', title: '图片裁剪' },
       ],
       moduleName,
     ),

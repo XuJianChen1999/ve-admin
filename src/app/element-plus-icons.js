@@ -40,6 +40,9 @@ import {
   RefreshLeft,
   Printer,
   Warning,
+  RefreshRight,
+  ZoomIn,
+  ZoomOut,
 } from '@element-plus/icons-vue'
 
 export const ElIcons = {
@@ -84,6 +87,9 @@ export const ElIcons = {
   RefreshLeft,
   Printer,
   Warning,
+  RefreshRight,
+  ZoomIn,
+  ZoomOut,
 }
 
 export function setupElIcons(app) {
