@@ -22,6 +22,7 @@ export default [
         { baseName: 'directives', title: '指令' },
         { baseName: 'draggable', title: '拖拽' },
         { baseName: 'json-editor', title: 'json编辑器' },
+        { baseName: 'slide-verify', title: '滑动验证' },
       ],
       moduleName,
     ),
