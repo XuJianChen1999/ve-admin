@@ -2,13 +2,16 @@
  * @Author: Xujianchen
  * @Date: 2024-08-13 09:46:56
  * @LastEditors: Xujianchen
- * @LastEditTime: 2024-08-13 10:51:33
+ * @LastEditTime: 2024-08-13 11:17:32
  * @Description: 滑动验证
 -->
 <template>
   <Wrapper>
     <el-card shadow="never">
-      <el-button type="primary" @click="verifyVisible = true"
+      <el-button
+        type="primary"
+        style="margin-bottom: 12px"
+        @click="verifyVisible = true"
         >打开验证</el-button
       >
       <slide-verify

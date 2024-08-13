@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-07-04 09:37:14
  * @LastEditors: Xujianchen
- * @LastEditTime: 2024-08-01 09:36:54
+ * @LastEditTime: 2024-08-13 15:23:02
  * @Description: 账号密码登录
 -->
 <template>
@@ -31,7 +31,10 @@
         prefix-icon="PriceTag"
       >
         <template #append>
-          <image-verify-code v-model="imgCode" />
+          <image-verify-code
+            v-model="formData.imgCode"
+            style="cursor: pointer"
+          />
         </template>
       </el-input>
     </el-form-item>
@@ -65,16 +68,16 @@ import ImageVerifyCode from './image-verify-code'
 
 const { formData, formRef } = useForm({
   username: 'admin',
-  password: '123',
+  password: '123456',
   imgCode: '',
   isRemember: true,
 })
 const { login } = useUserStore()
 
-const imgCode = ref('1234')
 const rules = {
   username: [{ required: true, message: '账号不能为空', trigger: 'blur' }],
   password: [{ required: true, message: '密码不能为空', trigger: 'blur' }],
+  imgCode: [{ required: true, message: '验证码不能为空', trigger: 'blur' }],
 }
 
 async function handleLogin() {
