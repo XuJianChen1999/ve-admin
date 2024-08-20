@@ -1,3 +1,10 @@
+/*
+ * @Author: Xujianchen
+ * @Date: 2024-07-29 16:44:55
+ * @LastEditors: xujianchen
+ * @LastEditTime: 2024-08-20 10:20:49
+ * @Description:
+ */
 import { ICON_TYPE } from '@/const'
 import { processChildren } from '../utils'
 
@@ -23,6 +30,7 @@ export default [
         { baseName: 'draggable', title: '拖拽' },
         { baseName: 'json-editor', title: 'json编辑器' },
         { baseName: 'slide-verify', title: '滑动验证' },
+        { baseName: 'barcode', title: '条形码' },
       ],
       moduleName,
     ),

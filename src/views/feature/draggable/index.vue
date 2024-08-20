@@ -22,6 +22,7 @@
     <el-card
       header="列表拖拽"
       shadow="never"
+      class="card-box"
     >
       <draggable
         v-model="list"
@@ -78,6 +79,7 @@ const list = ref([
   line-height: 150px;
   text-align: center;
   cursor: move;
+  user-select: none;
 
   &::selection,
   &::-moz-selection {
