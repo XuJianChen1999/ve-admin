@@ -1,25 +1,36 @@
+import { ICON_TYPE } from '@/const'
+
 export const uploadProps = {
   height: {
-    type: Number,
+    type: [Number, String],
     default: 148,
   },
   width: {
-    type: Number,
+    type: [Number, String],
     default: 148,
   },
   title: {
     type: String,
-    default: '',
+    default: '点击上传',
   },
-  icon: {
+  iconName: {
     type: String,
     default: 'Plus',
+  },
+  iconType: {
+    type: String,
+    default: ICON_TYPE.EL_ICON,
+    validator: (value) => [ICON_TYPE.EL_ICON, ICON_TYPE.SVG].includes(value),
+  },
+  iconSize: {
+    type: [Number, String],
+    default: 18,
   },
   action: {
     type: String,
     default: '',
   },
-  apiObj: {
+  customStyle: {
     type: Object,
     default: () => {},
   },
@@ -42,7 +53,7 @@ export const uploadProps = {
   },
   limit: {
     type: Number,
-    default: 1,
+    default: 3,
   },
   autoUpload: {
     type: Boolean,
@@ -50,20 +61,22 @@ export const uploadProps = {
   },
   showFileList: {
     type: Boolean,
-    default: false,
+    default: true,
   },
   disabled: {
     type: Boolean,
     default: false,
   },
-  round: {
+  drag: {
     type: Boolean,
     default: false,
   },
-  onSuccess: {
-    type: Function,
-    default: () => {
-      return true
-    },
+  multiple: {
+    type: Boolean,
+    default: true,
+  },
+  round: {
+    type: Boolean,
+    default: false,
   },
 }

@@ -5,7 +5,7 @@ import useUserStore from '@/store/user'
 
 axios.defaults.withCredentials = true
 const instance = axios.create({
-  baseURL: 'https://xxxxxx.com/api',
+  baseURL: 'http://192.168.21.25:9800/oa',
   timeout: 80000,
 })
 const userStore = useUserStore()

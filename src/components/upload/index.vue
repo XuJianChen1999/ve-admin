@@ -1,335 +1,178 @@
+<!--
+ * @Author: Xujianchen
+ * @Date: 2024-08-13 16:21:31
+ * @LastEditors: xujianchen
+ * @LastEditTime: 2024-08-20 17:18:20
+ * @Description: 上传图片
+-->
 <template>
-  <div class="upload" :class="{ 'upload-round': round }" :style="style">
-    <div v-if="file && file.status !== 'success'" class="upload__uploading">
-      <div class="upload__progress">
-        <el-progress
-          :percentage="file.percentage"
-          :text-inside="true"
-          :stroke-width="16"
-        />
-      </div>
-      <el-image class="image" :src="file.tempFile" fit="cover" />
-    </div>
-    <div v-if="file && file.status === 'success'" class="upload__img">
-      <el-image
-        class="image"
-        :src="file.url"
-        :preview-src-list="[file.url]"
-        fit="cover"
-        hide-on-click-modal
-        append-to-body
-        :z-index="9999"
-      >
-        <template #placeholder>
-          <div class="upload__img-slot">Loading...</div>
-        </template>
-      </el-image>
-      <div v-if="!disabled" class="upload__img-actions">
-        <span class="del" @click="handleRemove()">
-          <icon name="Delete" />
-        </span>
-      </div>
-    </div>
+  <div
+    class="upload"
+    :style="style"
+  >
     <el-upload
-      v-if="!file"
       ref="uploadRef"
-      class="uploader"
-      :auto-upload="autoUpload"
-      :disabled="disabled"
-      :show-file-list="showFileList"
       :action="action"
-      :name="name"
-      :data="data"
       :accept="accept"
-      :limit="1"
+      :auto-upload="autoUpload"
+      :data="data"
+      :disabled="disabled"
+      :drag="drag"
+      :limit="limit"
+      :list-type="'picture-card'"
+      :multiple="multiple"
+      :show-file-list="showFileList"
       :http-request="handleUpload"
-      :on-change="handleChange"
-      :before-upload="onBefore"
-      :on-success="handleSuccess"
-      :on-error="handleError"
-      :on-exceed="handleExceed"
+      :on-change="onChange"
+      :before-upload="onBeforeUpload"
+      :on-success="onSuccess"
+      :on-error="onError"
+      :on-exceed="onExceed"
     >
-      <slot>
-        <div class="el-upload--picture-card">
-          <div class="file-empty">
-            <el-icon><component :is="icon" /></el-icon>
-            <h4 v-if="title">{{ title }}</h4>
-          </div>
-        </div>
-      </slot>
+      <div
+        :style="uploadStyle"
+        :class="['upload__picture-card', 'flex', { 'upload__round': round }]"
+      >
+        <icon
+          :name="iconName"
+          :type="iconType"
+          :size="iconSize"
+        />
+        <h4>{{ title }}</h4>
+      </div>
+      <template #file="{ file }">
+        <img
+          class="el-upload-list__item-thumbnail"
+          :src="file.url"
+          alt=""
+        />
+        <span class="el-upload-list__item-actions">
+          <span class="el-upload-list__item-preview">
+            <icon name="View" />
+          </span>
+          <span class="el-upload-list__item-delete">
+            <icon name="Delete" />
+          </span>
+        </span>
+      </template>
     </el-upload>
-    <span style="display: none !important"
-      ><el-input v-model="tValue"></el-input
-    ></span>
   </div>
 </template>
 
 <script setup>
-import { genFileId, ElMessage } from 'element-plus'
+import { ElMessage } from 'element-plus'
+import { addUnit } from '@/app/style'
 import { uploadProps } from './props'
-import request from '@/app/request'
 
-const modelValue = defineModel({ type: String, default: '' })
+const modelValue = defineModel({ type: Array, default: () => [] })
 const props = defineProps(uploadProps)
-const emit = defineEmits(['update'])
+const emit = defineEmits(['change', 'before-upload', 'success', 'error', 'exceed'])
 
-const style = computed(() => {
+const uploadStyle = computed(() => {
   const p = props
+
   return {
-    width: p.width + 'px',
-    height: p.height + 'px',
+    width: addUnit(+p.width),
+    height: addUnit(+p.height),
   }
 })
 
-const tValue = ref('')
-const file = ref(null)
 const uploadRef = ref(null)
+const fileList = ref([])
 
-watch(
-  () => modelValue.value,
-  (newVal) => {
-    tValue.value = newVal
-    handleNewFile(newVal)
-  },
-)
-
-watch(tValue, (newVal) => {
-  modelValue.value = newVal
-  emit('update', newVal)
-})
-
-onMounted(() => {
-  const modelVal = modelValue.value
-  tValue.value = modelVal
-  handleNewFile(modelVal)
-})
-
-function handleNewFile(url) {
-  file.value = url
-    ? {
-        status: 'success',
-        url,
-      }
-    : null
+function handleUpload() {
+  console.log('handleUpload');
 }
 
-async function clearFiles() {
-  URL.revokeObjectURL(file.value.tempFile)
-  tValue.value = ''
-  file.value = null
-  await nextTick()
-  uploadRef.value.clearFiles()
-}
-
-function handleChange(tmpFile, files) {
-  if (files.length > 1) {
-    files.splice(0, 1)
-  }
-  if (tmpFile.status == 'ready') {
-    const acceptIncludes = ['image/gif', 'image/jpeg', 'image/png'].includes(
-      tmpFile.raw.type,
-    )
-    if (!acceptIncludes) {
-      ElMessage.warning({
-        title: '上传文件警告',
-        message: '选择的文件非图像类文件',
-      })
-      return false
-    }
-    return false
-  }
-  file.value = tmpFile
-  if (tmpFile.status === 'ready') {
-    tmpFile.tempFile = URL.createObjectURL(tmpFile.raw)
-  }
-}
-
-function onBefore(tmpFile) {
+function onBeforeUpload(file) {
   const p = props
-  const acceptIncludes = p.accept
-    .replace(/\s/g, '')
-    .split(',')
-    .includes(tmpFile.type)
-  if (!acceptIncludes) {
-    ElMessage.warning({
-      title: '上传文件警告',
-      message: '选择的文件非图像类文件',
-    })
-    clearFiles()
-    return false
-  }
-  const maxSize = tmpFile.size / 1024 / 1024 < p.maxSize
-  if (!maxSize) {
-    ElMessage.warning(`上传文件大小不能超过 ${p.maxSize}MB!`)
-    clearFiles()
-    return false
+  const isExceedSize = file.size / 1024 / 1024 < p.maxSize
+  if (!isExceedSize) {
+    return ElMessage.warning(`上传的图片大小不能超过${p.maxSize}MB`)
   }
 }
 
-async function handleSuccess(res, tmpFile) {
-  // 释放内存删除blob
-  URL.revokeObjectURL(tmpFile.tempFile)
-  delete tmpFile.tempFile
-  const resp = props.onSuccess(res, file)
-  if (resp !== undefined && resp === false) {
-    await nextTick()
-    file.value = null
-    tValue.value = ''
-    return false
+function onChange(file, files) {
+  const maxSize = props.maxSize
+  const isExceedSize = Array.from(files).some((item) => item.size / 1024 / 1024 > maxSize)
+  if (isExceedSize) {
+    ElMessage.warning(`所选的图片大小不能超过${maxSize}MB`)
   }
-  file.value.url = res.src
-  tValue.value = tmpFile.url
+  const flt = files
+    .filter((item) => item.size / 1024 / 1024 <= maxSize)
+    .map((item) => ({ ...item, tmpUrl: URL.createObjectURL(file.raw) }))
+  fileList.value = flt
+
+  emit('change', fileList.value)
 }
 
-async function handleError(err) {
-  await nextTick()
-  clearFiles()
-  ElMessage.error({
-    title: '上传文件未成功',
-    message: err,
-  })
+function onSuccess(res, file, files) {
+  console.log('onSuccess', res, file, files)
 }
 
-function handleExceed(files) {
-  const file = files[0]
-  file.uid = genFileId()
-  uploadRef.value.handleStart(file)
+function onError(res, file, files) {
+  console.log('onError', res, file, files)
 }
 
-async function handleUpload(param) {
-  const data = new FormData()
-  data.append(param.filename, param.file)
-  for (const key in param.data) {
-    data.append(key, param.data[key])
-  }
-
-  request({
-    url: props.action,
-    method: 'post',
-    data,
-  })
-    .then((res) => {
-      param.onSuccess(res)
-    })
-    .catch((err) => {
-      param.onError(err)
-    })
+function onExceed(files) {
+  console.log('onExceed', files)
 }
 </script>
 
-<style scoped>
-.el-form-item.is-error .upload .el-upload--picture-card {
-  border-color: var(--el-color-danger);
-}
-.upload .el-upload--picture-card {
-  border-radius: 0;
+<style scoped lang="scss">
+:deep(.el-upload--picture-card) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  border: none;
 }
 
-.upload .uploader,
-.upload:deep(.el-upload) {
-  width: 100%;
-  height: 100%;
-}
-
-.upload__img {
-  width: 100%;
-  height: 100%;
-  position: relative;
-}
-.upload__img .image {
-  width: 100%;
-  height: 100%;
-}
-.upload__img-actions {
-  position: absolute;
-  top: 0;
-  right: 0;
-  display: none;
-}
-.upload__img-actions span {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 25px;
-  height: 25px;
-  cursor: pointer;
-  color: #fff;
-}
-.upload__img-actions span i {
-  font-size: 12px;
-}
-.upload__img-actions .del {
-  background: #f56c6c;
-}
-.upload__img:hover .upload__img-actions {
-  display: block;
-}
-.upload__img-slot {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  height: 100%;
-  font-size: 12px;
-  background-color: var(--el-fill-color-lighter);
-}
-
-.upload__uploading {
-  width: 100%;
-  height: 100%;
-  position: relative;
-}
-.upload__progress {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: var(--el-overlay-color-lighter);
-  z-index: 1;
-  padding: 10px;
-}
-.upload__progress .el-progress {
-  width: 100%;
-}
-.upload__uploading .image {
-  width: 100%;
-  height: 100%;
-}
-
-.upload .file-empty {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-}
-.upload .file-empty i {
-  font-size: 28px;
-}
-.upload .file-empty h4 {
-  font-size: 12px;
-  font-weight: normal;
-  color: #8c939d;
-  margin-top: 8px;
+:deep(.el-upload-list__item-delete > .el-icon) {
+  color: var(--el-color-error);
 }
 
 .upload.upload-round {
   border-radius: 50%;
-  overflow: hidden;
 }
-.upload.upload-round .el-upload--picture-card {
-  border-radius: 50%;
-}
-.upload.upload-round .upload__img-actions {
-  top: auto;
-  left: 0;
-  right: 0;
-  bottom: 0;
-}
-.upload.upload-round .upload__img-actions span {
+
+.upload {
   width: 100%;
+  height: 100%;
+
+  &__picture-card {
+    justify-content: center;
+    flex-direction: column;
+    width: v-bind('props.width || "100%"');
+    height: v-bind('props.height || "100%"');
+    background-color: var(--el-fill-color-lighter);
+    border: 1px dashed var(--el-border-color-darker);
+    border-radius: 4px;
+
+    &:hover {
+      color: var(--el-color-primary);
+      border-color: var(--el-color-primary);
+
+      h4 {
+        color: var(--el-color-primary);
+      }
+    }
+
+    h4 {
+      color: var(--el-text-color-regular);
+      font-size: $font-size-medium;
+      margin-top: $space-small;
+    }
+  }
+
+  &__round {
+    border-radius: 50% !important;
+    overflow: hidden;
+
+    .upload__picture-card {
+      border-radius: 0;
+      // width: 100%;
+      // height: 100%;
+    }
+  }
 }
 </style>

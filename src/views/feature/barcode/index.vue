@@ -44,8 +44,6 @@
 import BarCode from '@/components/barcode'
 
 const tag = ref('canvas')
-const text = ref('1234567890')
-const barcodeRef = ref(null)
 const barcodes = [
   {
     text: 'CODE128',
