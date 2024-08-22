@@ -207,7 +207,7 @@ function addTabView(tmpRoute) {
   transition: background-color .3s, border .3s, color .3s;
 
   &:last-child {
-    margin-right: 0;
+    margin-right: 4px;
   }
 
   &:hover {
@@ -229,13 +229,17 @@ function addTabView(tmpRoute) {
 :deep(.el-tabs) {
   width: 100%;
 
-  .el-tabs__nav-wrap {
+  .el-tabs__nav-scroll {
     width: calc(100% - $space-medium-s * 2);
   }
 
   .el-tabs__nav-prev,
   .el-tabs__nav-next {
     line-height: 34px;
+  }
+
+  .el-tabs__nav-next {
+    right: 34px;
   }
 }
 
