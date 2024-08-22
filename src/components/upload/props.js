@@ -1,17 +1,57 @@
 import { ICON_TYPE } from '@/const'
 
-export const uploadProps = {
+const commonProps = {
+  disabled: {
+    type: Boolean,
+    default: false,
+  },
+  autoUpload: {
+    type: Boolean,
+    default: false,
+  },
+  action: {
+    type: String,
+    default: '',
+  },
+  name: {
+    type: String,
+    default: 'name',
+  },
+  data: {
+    type: Object,
+    default: () => {},
+  },
+  showFileList: {
+    type: Boolean,
+    default: true,
+  },
+  limit: {
+    type: Number,
+    default: 3,
+  },
+  multiple: {
+    type: Boolean,
+    default: true,
+  },
+  borderRadius: {
+    type: String,
+    default: '4px',
+  },
+}
+
+export const uploadImgProps = {
+  ...commonProps,
   height: {
-    type: [Number, String],
-    default: 148,
+    type: String,
+    default: '148px',
   },
   width: {
-    type: [Number, String],
-    default: 148,
+    type: String,
+    default: '148px',
   },
   title: {
     type: String,
-    default: '点击上传',
+    default: '',
   },
   iconName: {
     type: String,
@@ -26,21 +66,13 @@ export const uploadProps = {
     type: [Number, String],
     default: 18,
   },
-  action: {
-    type: String,
-    default: '',
-  },
   customStyle: {
     type: Object,
     default: () => {},
   },
-  name: {
+  tip: {
     type: String,
-    default: 'name',
-  },
-  data: {
-    type: Object,
-    default: () => {},
+    default: '',
   },
   accept: {
     type: String,
@@ -51,19 +83,7 @@ export const uploadProps = {
     type: Number,
     default: 10,
   },
-  limit: {
-    type: Number,
-    default: 3,
-  },
-  autoUpload: {
-    type: Boolean,
-    default: true,
-  },
-  showFileList: {
-    type: Boolean,
-    default: true,
-  },
-  disabled: {
+  round: {
     type: Boolean,
     default: false,
   },
@@ -71,12 +91,6 @@ export const uploadProps = {
     type: Boolean,
     default: false,
   },
-  multiple: {
-    type: Boolean,
-    default: true,
-  },
-  round: {
-    type: Boolean,
-    default: false,
-  },
+  // 自定义上传函数
+  api: Function,
 }

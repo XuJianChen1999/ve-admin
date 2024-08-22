@@ -1,5 +1,6 @@
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
+import { createViteProxy } from './vite/proxy'
 import vitePlugins from './vite/plugins'
 import viteBuild from './vite/build'
 
@@ -19,6 +20,9 @@ export default defineConfig({
         `,
       },
     },
+  },
+  server: {
+    proxy: createViteProxy(),
   },
   build: viteBuild,
 })
