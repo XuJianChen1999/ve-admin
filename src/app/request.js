@@ -1,3 +1,10 @@
+/*
+ * @Author: Xujianchen
+ * @Date: 2024-07-10 15:03:20
+ * @LastEditors: xujianchen
+ * @LastEditTime: 2024-08-27 16:29:18
+ * @Description:
+ */
 import { storeToRefs } from 'pinia'
 import { ElMessage, ElLoading, ElNotification } from 'element-plus'
 import axios from 'axios'
@@ -5,7 +12,10 @@ import useUserStore from '@/store/user'
 
 axios.defaults.withCredentials = true
 const instance = axios.create({
-  baseURL: '/apis',
+  baseURL:
+    import.meta.env.MODE === 'development'
+      ? '/api'
+      : 'https://mock.mengxuegu.com/mock/66cd892d05e6fb352280e5c2/apis',
   timeout: 80000,
 })
 const userStore = useUserStore()
@@ -45,13 +55,13 @@ instance.interceptors.response.use(
     const { data } = res.data
     hideLoading()
 
-    if ([403, 401].includes(+data.status)) {
+    if ([403, 401].includes(+data.code)) {
       ElMessage.warning('登录失效,请重新登录')
       userStore.logout()
       return Promise.reject(data.message || '登录失效,请重新登录')
     }
 
-    if (+data.status !== 200) {
+    if (+res.status !== 200) {
       ElMessage.error(res.config?.message || data.message)
       return Promise.reject(data.message)
     }

@@ -29,6 +29,7 @@ export default [
           },
         },
         { baseName: 'list-card', title: '卡片列表' },
+        { baseName: 'users', title: '用户管理', meta: { showTitle: false } },
       ],
       moduleName,
     ),

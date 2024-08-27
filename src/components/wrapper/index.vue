@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 08:52:20
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-17 16:05:58
+ * @LastEditTime: 2024-08-27 17:47:01
  * @Description: 全局包裹页面组件
 -->
 <template>
@@ -47,7 +47,7 @@ const isShowBack = computed(() => {
 }
 
 :deep(.el-page-header__back),
-:deep(.el-divider--vertical) {
+:deep(.el-page-header__left > .el-divider--vertical) {
   display: none;
 }
 

@@ -36,11 +36,17 @@
   font-size: 15px;
   font-weight: 700;
   color: var(--el-text-color-primary);
+  padding: $space-small-s 0;
   background-color: var(--el-fill-color-light) !important;
 }
 
-.el-table__cell {
-  padding: $space-small 0 !important;
+// .el-table__cell {
+//   padding: $space-small 0 !important;
+// }
+
+.el-table__row > .el-table__cell {
+  // height: 48px !important;
+  padding: 5px 0 !important;
 }
 
 .el-table {

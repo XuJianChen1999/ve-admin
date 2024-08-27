@@ -1,6 +1,5 @@
 export const VITE_PROXY = [
-  ['/apis', 'https://run.mocky.io'],
-  ['/api', 'http://192.168.21.68:9800/oa'],
+  ['/api', 'https://mock.mengxuegu.com/mock/66cd892d05e6fb352280e5c2/apis'],
 ]
 
 export function createViteProxy() {

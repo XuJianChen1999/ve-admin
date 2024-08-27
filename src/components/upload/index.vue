@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-08-13 16:21:31
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-08-27 10:31:35
+ * @LastEditTime: 2024-08-27 16:17:18
  * @Description: 上传图片
 -->
 <template>
@@ -75,7 +75,7 @@
 
 <script setup>
 import { ElMessage, formContextKey, formItemContextKey } from 'element-plus'
-import { uploadImage } from '@/api/upload'
+import { uploadImage } from '@/apis/upload'
 import { uploadImgProps } from './props'
 
 const modelValue = defineModel({

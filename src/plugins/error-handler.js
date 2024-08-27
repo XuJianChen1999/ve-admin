@@ -1,5 +1,6 @@
 export default (error, instance) => {
   // 过滤HTTP请求错误
+  console.log(error)
   if (error.status) return
   const errorMap = {
     InternalError: 'Javascript引擎内部错误',

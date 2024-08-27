@@ -44,6 +44,8 @@ import {
   ZoomIn,
   ZoomOut,
   Upload,
+  Download,
+  Edit,
 } from '@element-plus/icons-vue'
 
 export const ElIcons = {
@@ -92,6 +94,8 @@ export const ElIcons = {
   ZoomIn,
   ZoomOut,
   Upload,
+  Download,
+  Edit,
 }
 
 export function setupElIcons(app) {
