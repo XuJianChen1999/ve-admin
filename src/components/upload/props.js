@@ -18,7 +18,7 @@ const commonProps = {
     default: 'name',
   },
   data: {
-    type: Object,
+    type: [Object, Function],
     default: () => {},
   },
   showFileList: {
@@ -37,18 +37,6 @@ const commonProps = {
     type: String,
     default: '4px',
   },
-}
-
-export const uploadImgProps = {
-  ...commonProps,
-  height: {
-    type: String,
-    default: '148px',
-  },
-  width: {
-    type: String,
-    default: '148px',
-  },
   title: {
     type: String,
     default: '',
@@ -66,17 +54,25 @@ export const uploadImgProps = {
     type: [Number, String],
     default: 18,
   },
+  height: {
+    type: String,
+    default: '148px',
+  },
+  width: {
+    type: String,
+    default: '148px',
+  },
   customStyle: {
     type: Object,
     default: () => {},
   },
+}
+
+export const uploadImgProps = {
+  ...commonProps,
   tip: {
     type: String,
     default: '',
-  },
-  accept: {
-    type: String,
-    default: 'image/gif, image/jpeg, image/png',
   },
   // 最大文件大小 默认10MB
   maxSize: {
@@ -93,4 +89,33 @@ export const uploadImgProps = {
   },
   // 自定义上传函数
   api: Function,
+  previewText: {
+    type: String,
+    default: '查看',
+  },
+  previewIcon: {
+    type: String,
+    default: 'View',
+  },
+  deleteText: {
+    type: String,
+    default: '删除',
+  },
+  deleteIcon: {
+    type: String,
+    default: 'Delete',
+  },
+}
+
+export const uploadFileProps = {
+  ...commonProps,
+  tag: {
+    type: String,
+    default: 'button',
+    validator: (value) => ['button', 'card'].includes(value),
+  },
+  accept: {
+    type: String,
+    default: '',
+  },
 }

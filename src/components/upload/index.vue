@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-08-13 16:21:31
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-08-22 10:57:55
+ * @LastEditTime: 2024-08-27 10:31:35
  * @Description: 上传图片
 -->
 <template>
@@ -10,6 +10,7 @@
     <el-upload
       v-model:file-list="_fileList"
       action="#"
+      accept="image/gif, image/jpeg, image/png"
       list-type="picture-card"
       :class="['upload', isDisabled ? 'disabled' : '', drag ? 'no-border' : '']"
       :multiple="true"
@@ -21,7 +22,6 @@
       :on-success="handleSuccess"
       :on-error="handleError"
       :drag="drag"
-      :accept="accept"
     >
       <div class="upload-empty">
         <slot name="empty">
@@ -46,22 +46,16 @@
             class="handle-icon"
             @click="handlePreview(file)"
           >
-            <icon
-              :name="iconName"
-              :type="iconType"
-            />
-            <span>查看</span>
+            <icon :name="previewIcon" />
+            <span>{{ previewText }}</span>
           </div>
           <div
             v-if="!isDisabled"
             class="handle-icon"
             @click="handleRemove(file)"
           >
-            <icon
-              :name="iconName"
-              :type="iconType"
-            />
-            <span>删除</span>
+            <icon :name="deleteIcon" />
+            <span>{{ deleteIcon }}</span>
           </div>
         </div>
       </template>

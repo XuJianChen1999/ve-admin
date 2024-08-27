@@ -1,3 +1,10 @@
+<!--
+ * @Author: Xujianchen
+ * @Date: 2024-08-20 10:39:02
+ * @LastEditors: xujianchen
+ * @LastEditTime: 2024-08-27 10:37:19
+ * @Description: 
+-->
 <template>
   <Wrapper title="上传（时间原因，该组件暂未完全开发完成）">
     <el-card
@@ -31,13 +38,25 @@
       shadow="never"
       class="card-box"
     >
-
+      <el-row>
+        <upload-file
+          tag="button"
+          title="button示例"
+        />
+      </el-row>
+      <el-row>
+        <upload-file
+          tag="card"
+          title="card示例"
+        />
+      </el-row>
     </el-card>
   </Wrapper>
 </template>
 
 <script setup>
 import Upload from '@/components/upload'
+import UploadFile from '@/components/upload/file'
 
 const fileUrl = ref([])
 const fileUrl2 = ref([])

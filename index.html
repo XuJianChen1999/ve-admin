@@ -72,6 +72,17 @@
             animation-delay: 0.15s;
           }
         }
+        .loading-text {
+          margin-top: 38px;
+          font-size: 20px;
+          letter-spacing: 6px;
+          text-shadow:
+            1px 1px rgba(64, 158, 255, 0.2),
+            2px 2px rgba(64, 158, 255, 0.2),
+            3px 3px rgba(64, 158, 255, 0.2),
+            4px 4px rgba(64, 158, 255, 0.2),
+            5px 5px rgba(64, 158, 255, 0.2);
+        }
 
         @keyframes jumping {
           0% {
@@ -87,6 +98,7 @@
       </style>
       <div class="loading-box">
         <div class="loading-spinner"></div>
+        <div class="loading-text">代码的力量</div>
       </div>
     </div>
     <script type="module" src="/src/main.js"></script>

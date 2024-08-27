@@ -17,21 +17,45 @@
         v-bind="formConfig"
       >
         <template v-if="!showResult">
-          <el-form-item label="账号" prop="account">
-            <el-input v-model="formData.account" placeholder="注册时填写的登录账号" />
+          <el-form-item
+            label="账号"
+            prop="account"
+          >
+            <el-input
+              v-model="formData.account"
+              placeholder="注册时填写的登录账号"
+            />
           </el-form-item>
-          <el-form-item label="手机号" prop="phone">
-            <el-input v-model="formData.phone" placeholder="注册时填写的手机号" />
+          <el-form-item
+            label="手机号"
+            prop="phone"
+          >
+            <el-input
+              v-model="formData.phone"
+              placeholder="注册时填写的手机号"
+            />
           </el-form-item>
-          <el-form-item label="验证码" prop="code">
+          <el-form-item
+            label="验证码"
+            prop="code"
+          >
             <div class="send-code">
-              <el-input v-model="formData.code" placeholder="手机验证码" />
-              <el-button :disabled="disabled" @click="sendCode(formData.phone)">
+              <el-input
+                v-model="formData.code"
+                placeholder="手机验证码"
+              />
+              <el-button
+                :disabled="disabled"
+                @click="sendCode(formData.phone)"
+              >
                 {{ buttonText }}
               </el-button>
             </div>
           </el-form-item>
-          <el-form-item label="新密码" prop="newPwd">
+          <el-form-item
+            label="新密码"
+            prop="newPwd"
+          >
             <el-input
               v-model="formData.newPwd"
               show-password
@@ -39,7 +63,10 @@
               type="password"
             />
           </el-form-item>
-          <el-form-item label="确认新密码" prop="confirmPwd">
+          <el-form-item
+            label="确认新密码"
+            prop="confirmPwd"
+          >
             <el-input
               v-model="formData.confirmPwd"
               show-password
@@ -48,14 +75,23 @@
             />
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" @click="submit">提交</el-button>
+            <el-button
+              type="primary"
+              @click="submit"
+            >提交</el-button>
           </el-form-item>
         </template>
-        <el-result v-else icon="success" title="密码重置成功" sub-title="可以使用新密码登录了">
+        <el-result
+          v-else
+          icon="success"
+          title="密码重置成功"
+          sub-title="可以使用新密码登录了"
+        >
           <template #extra>
-            <el-button type="primary" @click="$router.replace(`/${LOGIN_NAME}`)"
-              >返回登录</el-button
-            >
+            <el-button
+              type="primary"
+              @click="$router.replace(`/${LOGIN_NAME}`)"
+            >返回登录</el-button>
           </template>
         </el-result>
       </card-form>
@@ -112,22 +148,27 @@ async function submit() {
   &-header {
     padding: $space-medium-s;
     background-color: var(--el-bg-color);
+    margin-bottom: $space-medium-s;
   }
+
   .card-wrapper {
     width: 100%;
     flex-direction: column;
     justify-content: center;
   }
+
   .send-code {
     width: 100%;
     display: flex;
+
     .el-button {
       margin-left: $space-small;
     }
   }
 }
 
-@media (max-width: 1200px), (max-width: 1960px) {
+@media (max-width: 1200px),
+(max-width: 1960px) {
   .card-form {
     width: 40%;
   }

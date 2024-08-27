@@ -14,6 +14,7 @@ export default defineStore(`${baseName}__lock-screen`, () => {
   const isLock = ref(getStorage(IS_LOCK) || false)
   const loginPwd = ref('123')
   const lockPwd = ref(getStorage(LOCK_PWD) || '')
+
   function setLock(val) {
     isLock.value = val
     setStorage(IS_LOCK, val)
