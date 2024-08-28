@@ -54,6 +54,12 @@
             :columns="columns"
             :border="false"
           >
+            <template #online="{ item }">
+              <indicator
+                :type="item.status ? 'success' : 'danger'"
+                :size="6"
+              />
+            </template>
             <template #avatar="{ item }">
               <el-avatar
                 :src="item.avatarUrl"
@@ -70,60 +76,95 @@
                 inline-prompt
               />
             </template>
+            <template #type="{ item }">
+              <el-tag :type="getTagType(item.type)">
+                {{ UserTypeText[item.type] || '未知' }}
+              </el-tag>
+            </template>
+            <template #phone="{ item, index }">
+              <el-popover
+                :content="item.phone"
+                :placement="index === 0 ? 'top' : index + 1 === tableData.length ? 'bottom' : 'left-start'"
+              >
+                <template #reference>
+                  <span style="cursor: pointer">{{ encryptPhoneNumber(item.phone) }}</span>
+                </template>
+              </el-popover>
+            </template>
             <template #sex="{ item }">
-              <el-tag :type="item.sex === 1 ? 'primary' : 'success'">
+              <el-tag
+                :type="item.sex === 1 ? 'primary' : 'success'"
+                effect="plain"
+              >
                 {{ item.sex === 1 ? '男' : '女' }}
               </el-tag>
             </template>
             <template #departmentName="{ item }">
-              <el-tag
-                v-if="item.type !== 1"
-                type="info"
-              >
-                {{ item.departmentName }}
-              </el-tag>
-              <span v-else>{{ item.departmentName }}</span>
+              {{ item.type !== UserType.Staff ? '-' : item.departmentName }}
             </template>
-            <template #action="{ item }">
+            <template #handler="{ item }">
               <el-button
                 type="primary"
                 icon="Edit"
                 link
+                @click="open(item)"
               >编辑</el-button>
               <el-button
+                v-if="item.name === 'admin'"
                 type="primary"
                 icon="Plus"
                 link
               >新增</el-button>
-              <el-button
-                type="danger"
-                icon="Delete"
-                link
-              >删除</el-button>
+              <el-popconfirm
+                :title="`确定要删除 ${item.name} 吗？`"
+                width="210"
+                confirm-button-type="danger"
+              >
+                <template #reference>
+                  <el-button
+                    link
+                    type="danger"
+                    icon="Delete"
+                  >删除</el-button>
+                </template>
+              </el-popconfirm>
             </template>
           </data-table>
         </el-card>
       </el-col>
     </el-row>
+
+    <edit-user-drawer
+      v-model="visible"
+      :user="modalData"
+    />
   </Wrapper>
 </template>
 
 <script setup>
 import { getDepartmentList } from '@/apis/system'
 import { getUserList } from '@/apis/user'
+import { UserTypeText, UserType } from '@/const/user'
+import useModal from '@/hooks/useModal'
 import DataTable from '@/components/table'
+import Indicator from '@/components/indicator'
+import EditUserDrawer from './components/edit-user'
+
+const { visible, modalData, open } = useModal()
 
 const tableData = ref([])
 const departmentList = ref([])
 const columns = [
   { label: '姓名', prop: 'name' },
   { label: '头像', slot: 'avatar' },
+  { label: '是否在线', slot: 'online' },
   { label: '部门', slot: 'departmentName' },
   { label: '禁用', slot: 'enable' },
   { label: '密码', prop: 'password' },
-  { label: '手机号', prop: 'phone' },
+  { label: '手机号', slot: 'phone', width: 120 },
   { label: '性别', slot: 'sex' },
-  { label: '操作', slot: 'action', fixed: 'right', width: 210 },
+  { label: '用户类型', slot: 'type', width: 120 },
+  { label: '操作', slot: 'handler', fixed: 'right', width: 210 },
 ]
 
 onMounted(async () => {
@@ -131,16 +172,40 @@ onMounted(async () => {
   const resp = await getUserList()
 
   departmentList.value = res.list
-  tableData.value = resp.list.map((item) => {
-    return {
-      ...item,
-      departmentName: item.type === 1 ? item.departmentName : '访客人员',
-    }
-  })
+  tableData.value = resp.list
 })
+
+function getTagType(type) {
+  const tagMap = {
+    [UserType.Staff]: 'primary',
+    [UserType.Service]: 'primary',
+    [UserType.Customer]: 'success',
+    [UserType.Supplier]: 'success',
+    [UserType.Visitor]: 'info',
+    [UserType.BlackList]: 'danger',
+  }
+
+  return tagMap[type] || 'warning'
+}
+
+function encryptPhoneNumber(phoneNumber) {
+  return `${phoneNumber?.slice(0, 3)}****${phoneNumber?.slice(-4)}`
+}
 </script>
 
 <style scoped lang="scss">
+:deep(.el-drawer__header) {
+  padding-bottom: 20px !important;
+  margin-bottom: 10px !important;
+  border-bottom: 1px solid var(--el-border-color) !important;
+}
+
+:deep(.el-form-item__content > .el-image) {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+}
+
 .table-header {
   width: 100%;
   justify-content: space-between;

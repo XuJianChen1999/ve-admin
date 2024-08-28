@@ -66,3 +66,7 @@
 .el-popper.is-dark .el-text {
   color: var(--el-color-white) !important;
 }
+
+.el-col .el-card {
+  margin-bottom: $space-small;
+}
