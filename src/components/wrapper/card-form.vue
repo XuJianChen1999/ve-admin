@@ -13,7 +13,7 @@
     </template>
     <el-form
       ref="formRef"
-      :model="modelValue"
+      :model="formModel"
       :rules="rules"
       v-bind="{ ...formConfig, ...props }"
     >
@@ -35,6 +35,13 @@ const props = defineProps(cardFormProps)
 const { formConfig } = useForm()
 
 const formRef = ref(null)
+
+const formModel = computed({
+  get: () => modelValue.value,
+  set: (val) => {
+    modelValue.value = val
+  },
+})
 
 defineExpose({
   validate: () => formRef.value?.validate(),

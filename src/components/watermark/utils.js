@@ -44,6 +44,8 @@ export function fillTexts(
   FontGap,
 ) {
   const p = props
+  console.log(p.fontWeight)
+
   const ratio = getPixelRatio()
   const content = p.content
   const fontSize = p.fontSize
@@ -52,7 +54,7 @@ export function fillTexts(
   const fontStyle = p.fontStyle
   const color = p.color
   const mergedFontSize = Number(fontSize) * ratio
-  ctx.font = `${fontStyle} normal ${fontWeight} ${addUnit(mergedFontSize)}/${addUnit(drawHeight)} ${fontFamily}`
+  ctx.font = `${fontStyle} normal ${fontWeight} ${mergedFontSize}px/${drawHeight}px ${fontFamily}`
   ctx.fillStyle = color
   ctx.textAlign = 'center'
   ctx.textBaseline = 'top'

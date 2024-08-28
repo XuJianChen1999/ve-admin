@@ -131,14 +131,15 @@ function appendWatermark(base64Url, markWidth) {
 function renderWatermark() {
   const canvas = document.createElement('canvas')
   const ctx = canvas.getContext('2d')
-  const image = props.image
-  const rotate = props.rotate ?? -22
+  const p = props
+  const image = p.image
+  const rotate = p.rotate ?? -22
   if (ctx) {
     if (!watermarkRef.value) {
       watermarkRef.value = document.createElement('div')
     }
     const ratio = getPixelRatio()
-    const [markWidth, markHeight] = getMarkSize(ctx, props, FONT_GAP)
+    const [markWidth, markHeight] = getMarkSize(ctx, p, FONT_GAP)
     const canvasWidth = (gapX.value + markWidth) * ratio
     const canvasHeight = (gapY.value + markHeight) * ratio
     canvas.setAttribute('width', addUnit(canvasWidth * BaseSize.value))
@@ -170,10 +171,10 @@ function renderWatermark() {
       img.referrerPolicy = 'no-referrer'
       img.src = image
     } else {
-      fillTexts(ctx, drawX, drawY, drawWidth, drawHeight, props, FONT_GAP)
+      fillTexts(ctx, drawX, drawY, drawWidth, drawHeight, p, FONT_GAP)
       ctx.restore()
       rotateWatermark(ctx, alternateRotateX, alternateRotateY, rotate)
-      fillTexts(ctx, alternateDrawX, alternateDrawY, drawWidth, drawHeight, props, FONT_GAP)
+      fillTexts(ctx, alternateDrawX, alternateDrawY, drawWidth, drawHeight, p, FONT_GAP)
       appendWatermark(canvas.toDataURL(), markWidth)
     }
   }

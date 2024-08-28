@@ -232,10 +232,6 @@ function handleChange(val) {
 </script>
 
 <style scoped>
-:deep(.el-space) {
-  margin-bottom: 18px;
-}
-
 .segmented-box {
   display: flex;
   align-items: center;
