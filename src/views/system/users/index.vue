@@ -1,20 +1,46 @@
 <template>
   <Wrapper>
-    <el-row :gutter="30">
-      <el-col :lg="6">
-        <el-card shadow="never">
-          <el-tree
-            :data="departmentList"
-            :props="{
-              children: 'children',
-              label: 'name',
-            }"
-            default-expand-all
-          />
-        </el-card>
+    <el-row :gutter="20">
+      <el-col :lg="4">
+        <department-tree :list="departmentList" />
       </el-col>
-      <el-col :lg="18">
-        <el-card shadow="never">
+      <el-col :lg="20">
+        <card-form
+          class="card-form"
+          label-width="60"
+        >
+          <el-row :gutter="20">
+            <col-wrapper
+              label="姓名"
+              :lg="6"
+            >
+              <el-input placeholder="请输入姓名"></el-input>
+            </col-wrapper>
+            <col-wrapper
+              label="部门"
+              :lg="6"
+            >
+              <el-select placeholder="请选择部门"></el-select>
+            </col-wrapper>
+            <col-wrapper
+              label="类型"
+              :lg="6"
+            >
+              <el-select placeholder="请选择用户类型"></el-select>
+            </col-wrapper>
+            <col-wrapper
+              class="col-wrapper__btn"
+              :lg="6"
+            >
+              <el-button>重置</el-button>
+              <el-button type="primary">搜索</el-button>
+            </col-wrapper>
+          </el-row>
+        </card-form>
+        <el-card
+          shadow="never"
+          class="card-box"
+        >
           <div class="table-header flex">
             <span style="color: var(--el-text-color-regular)">共{{ tableData.length }}条数据</span>
             <el-space
@@ -25,13 +51,16 @@
                 type="primary"
                 size="small"
                 icon="Plus"
-                style="margin-right: 5px"
+                class="add-btn"
               >新增用户</el-button>
               <el-tooltip
                 content="刷新"
                 placement="top"
               >
-                <icon name="Refresh" />
+                <icon
+                  name="Refresh"
+                  @click="loadData"
+                />
               </el-tooltip>
               <el-divider direction="vertical" />
               <el-tooltip
@@ -45,152 +74,69 @@
                 content="下载数据"
                 placement="top"
               >
-                <icon name="Download" />
+                <icon
+                  name="Download"
+                  @click="download"
+                />
               </el-tooltip>
             </el-space>
           </div>
-          <data-table
-            :data="tableData"
-            :columns="columns"
-            :border="false"
-          >
-            <template #online="{ item }">
-              <indicator
-                :type="item.status ? 'success' : 'danger'"
-                :size="6"
-              />
-            </template>
-            <template #avatar="{ item }">
-              <el-avatar
-                :src="item.avatarUrl"
-                :size="40"
-              />
-            </template>
-            <template #enable="{ item }">
-              <el-switch
-                :model-value="item.enable"
-                :active-value="2"
-                :inactive-value="1"
-                active-text="禁用"
-                inactive-text="启用"
-                inline-prompt
-              />
-            </template>
-            <template #type="{ item }">
-              <el-tag :type="getTagType(item.type)">
-                {{ UserTypeText[item.type] || '未知' }}
-              </el-tag>
-            </template>
-            <template #phone="{ item, index }">
-              <el-popover
-                :content="item.phone"
-                :placement="index === 0 ? 'top' : index + 1 === tableData.length ? 'bottom' : 'left-start'"
-              >
-                <template #reference>
-                  <span style="cursor: pointer">{{ encryptPhoneNumber(item.phone) }}</span>
-                </template>
-              </el-popover>
-            </template>
-            <template #sex="{ item }">
-              <el-tag
-                :type="item.sex === 1 ? 'primary' : 'success'"
-                effect="plain"
-              >
-                {{ item.sex === 1 ? '男' : '女' }}
-              </el-tag>
-            </template>
-            <template #departmentName="{ item }">
-              {{ item.type !== UserType.Staff ? '-' : item.departmentName }}
-            </template>
-            <template #handler="{ item }">
-              <el-button
-                type="primary"
-                icon="Edit"
-                link
-                @click="open(item)"
-              >编辑</el-button>
-              <el-button
-                v-if="item.name === 'admin'"
-                type="primary"
-                icon="Plus"
-                link
-              >新增</el-button>
-              <el-popconfirm
-                :title="`确定要删除 ${item.name} 吗？`"
-                width="210"
-                confirm-button-type="danger"
-              >
-                <template #reference>
-                  <el-button
-                    link
-                    type="danger"
-                    icon="Delete"
-                  >删除</el-button>
-                </template>
-              </el-popconfirm>
-            </template>
-          </data-table>
+
+          <user-table :data="tableData" />
         </el-card>
       </el-col>
     </el-row>
-
-    <edit-user-drawer
-      v-model="visible"
-      :user="modalData"
-    />
   </Wrapper>
 </template>
 
 <script setup>
 import { getDepartmentList } from '@/apis/system'
 import { getUserList } from '@/apis/user'
-import { UserTypeText, UserType } from '@/const/user'
-import useModal from '@/hooks/useModal'
-import DataTable from '@/components/table'
-import Indicator from '@/components/indicator'
-import EditUserDrawer from './components/edit-user'
-
-const { visible, modalData, open } = useModal()
+import { parseTime } from '@/utils/date'
+import CardForm from '@/components/wrapper/card-form'
+import ColWrapper from '@/components/wrapper/col'
+import UserTable from './components/user-table'
+import DepartmentTree from './components/department-tree'
 
 const tableData = ref([])
 const departmentList = ref([])
-const columns = [
-  { label: '姓名', prop: 'name' },
-  { label: '头像', slot: 'avatar' },
-  { label: '是否在线', slot: 'online' },
-  { label: '部门', slot: 'departmentName' },
-  { label: '禁用', slot: 'enable' },
-  { label: '密码', prop: 'password' },
-  { label: '手机号', slot: 'phone', width: 120 },
-  { label: '性别', slot: 'sex' },
-  { label: '用户类型', slot: 'type', width: 120 },
-  { label: '操作', slot: 'handler', fixed: 'right', width: 210 },
-]
 
-onMounted(async () => {
+onMounted(() => loadData())
+
+function download() {
+  import('@/plugins/export-excel').then((excel) => {
+    const tHeader = ['姓名', '部门', '手机号', '性别', '密码']
+    const filterVal = ['name', 'departmentName', 'phone', 'sex', 'password']
+    const data = formatJson(filterVal, tableData.value)
+
+    excel.export_json_to_excel({
+      header: tHeader,
+      data,
+      filename: '用户列表',
+    })
+  })
+}
+
+async function loadData() {
   const res = await getDepartmentList()
   const resp = await getUserList()
 
   departmentList.value = res.list
   tableData.value = resp.list
-})
-
-function getTagType(type) {
-  const tagMap = {
-    [UserType.Staff]: 'primary',
-    [UserType.Service]: 'primary',
-    [UserType.Customer]: 'success',
-    [UserType.Supplier]: 'success',
-    [UserType.Visitor]: 'info',
-    [UserType.BlackList]: 'danger',
-  }
-
-  return tagMap[type] || 'warning'
 }
 
-function encryptPhoneNumber(phoneNumber) {
-  return `${phoneNumber?.slice(0, 3)}****${phoneNumber?.slice(-4)}`
+function formatJson(filterVal, jsonData) {
+  return jsonData.map((v) =>
+    filterVal.map((j) => {
+      if (j === 'timestamp') {
+        return parseTime(v[j])
+      } else {
+        return v[j]
+      }
+    }),
+  )
 }
+
 </script>
 
 <style scoped lang="scss">
@@ -206,9 +152,26 @@ function encryptPhoneNumber(phoneNumber) {
   border-radius: 50%;
 }
 
+:deep(.form-card__content) {
+  margin-bottom: 0;
+}
+
+.card-form {
+  margin-top: 0;
+}
+
+.col-wrapper__btn {
+  display: flex;
+  justify-content: flex-end;
+}
+
 .table-header {
   width: 100%;
   justify-content: space-between;
   margin-bottom: $space-small-s;
+}
+
+.add-btn {
+  margin-right: $space-small-s
 }
 </style>

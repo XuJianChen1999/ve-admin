@@ -19,7 +19,7 @@
     >
       <slot></slot>
     </el-form>
-    <div style="margin-bottom: calc(var(--el-card-padding) - 2px);">
+    <div class="form-card__content">
       <slot name="content" />
     </div>
   </el-card>
@@ -48,3 +48,9 @@ defineExpose({
   resetFields: () => formRef.value?.resetFields(),
 })
 </script>
+
+<style scoped lang="scss">
+.form-card__content {
+  margin-bottom: calc(var(--el-card-padding) - 2px)
+}
+</style>
