@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 10:59:06
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-20 16:38:47
+ * @LastEditTime: 2024-08-29 16:05:41
  * @Description: 路由守卫
  */
 import {
@@ -29,7 +29,7 @@ let isLoadRouter = false
 let routesNotFound = () => {}
 
 export default function createRouterGuard(router) {
-  router.beforeEach((to, from, next) => {
+  router.beforeEach(async (to, from, next) => {
     const token = useUserStore().token
     document.title = to.meta.title
     NProgress.start()
@@ -70,7 +70,8 @@ export default function createRouterGuard(router) {
 
     // 加载动态/静态路由
     if (!isLoadRouter) {
-      let dynamicRouter = generateRouter(getDynamicMenus())
+      const menus = await getDynamicMenus()
+      let dynamicRouter = generateRouter(menus)
       dynamicRouter = flatRoutes(dynamicRouter)
       dynamicRouter.forEach((item) => router.addRoute(LAYOUT_NAME, item))
       routesNotFound = router.addRoute(notfoundRoute)

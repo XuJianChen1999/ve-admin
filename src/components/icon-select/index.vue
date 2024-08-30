@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-29 09:52:00
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-18 16:22:59
+ * @LastEditTime: 2024-08-30 14:58:21
  * @Description: 图标选择组件
 -->
 <template>
@@ -196,7 +196,6 @@ function generateIcons(iconType = ICON_TYPE.SVG) {
   &-list {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
     max-height: 360px;
     overflow: auto;
 
@@ -210,7 +209,7 @@ function generateIcons(iconType = ICON_TYPE.SVG) {
       justify-content: center;
 
       &:hover {
-        box-shadow: 0 0 1px 4px var(--el-color-primary);
+        box-shadow: 0 0 1px 3px var(--el-color-primary);
         background-color: var(--el-color-primary-light-9);
 
         i {
@@ -231,7 +230,7 @@ function generateIcons(iconType = ICON_TYPE.SVG) {
     box-shadow: 0 0 0 1px #333;
 
     &:hover {
-      box-shadow: 0 0 1px 4px rgba(var(--el-color-primary), 1);
+      box-shadow: 0 0 1px 3px rgba(var(--el-color-primary), 1);
     }
 
     i {

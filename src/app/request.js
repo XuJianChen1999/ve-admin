@@ -1,14 +1,8 @@
-/*
- * @Author: Xujianchen
- * @Date: 2024-07-10 15:03:20
- * @LastEditors: xujianchen
- * @LastEditTime: 2024-08-27 16:29:18
- * @Description:
- */
-import { storeToRefs } from 'pinia'
 import { ElMessage, ElLoading, ElNotification } from 'element-plus'
+import { getToken, removeToken, removeUser } from '@/app/storage'
+import { LOGIN_NAME } from '@/const/router'
+import router from '@/router'
 import axios from 'axios'
-import useUserStore from '@/store/user'
 
 axios.defaults.withCredentials = true
 const instance = axios.create({
@@ -18,17 +12,18 @@ const instance = axios.create({
       : 'https://mock.mengxuegu.com/mock/66cd892d05e6fb352280e5c2/apis',
   timeout: 80000,
 })
-const userStore = useUserStore()
+// const userStore = useUserStore()
 let lodInstance = null
 
 // 请求拦截
 instance.interceptors.request.use(
   (config) => {
-    const { token } = storeToRefs(userStore)
-    const tToken = token.value
-    if (!tToken) {
+    const token = getToken()
+    if (!token) {
       ElMessage.warning('暂未登录或已过期')
-      userStore.logout()
+      removeToken()
+      removeUser()
+      setTimeout(() => router.replace(`/${LOGIN_NAME}`), 500)
       return Promise.reject(new Error('暂未登录或已过期'))
     }
 
@@ -40,8 +35,8 @@ instance.interceptors.request.use(
     } = config
     loading && (lodInstance = ElLoading.service({ lock, text, background }))
 
-    if (tToken) {
-      config.headers.token = tToken
+    if (token) {
+      config.headers.token = token
     }
 
     return config
@@ -57,7 +52,9 @@ instance.interceptors.response.use(
 
     if ([403, 401].includes(+data.code)) {
       ElMessage.warning('登录失效,请重新登录')
-      userStore.logout()
+      removeToken()
+      removeUser()
+      setTimeout(() => router.replace(`/${LOGIN_NAME}`), 500)
       return Promise.reject(data.message || '登录失效,请重新登录')
     }
 

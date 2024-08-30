@@ -1,10 +1,3 @@
-/*
- * @Author: Xujianchen
- * @Date: 2024-06-21 16:40:29
- * @LastEditors: xujianchen
- * @LastEditTime: 2024-08-27 16:28:53
- * @Description:
- */
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import { setupRouter } from './router'

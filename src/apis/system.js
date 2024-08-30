@@ -6,3 +6,18 @@ export function getDepartmentList() {
     url: '/system/getDepartments',
   })
 }
+
+// 获取路由菜单
+export function getRouteMenus() {
+  return request({
+    url: '/system/menus',
+    loading: false,
+  })
+}
+
+// 获取系统配置信息
+export function getSystemConfig() {
+  return request({
+    url: '/system/config',
+  })
+}

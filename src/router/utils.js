@@ -1,6 +1,6 @@
 import { getUser } from '@/app/storage'
+import { getRouteMenus } from '@/apis/system'
 import { ROUTE_TYPE } from '@/const/router'
-import apiMenu from './routes/index'
 
 const modules = import.meta.glob('./../views/**/*.vue')
 
@@ -106,16 +106,18 @@ export function filterUrl(map) {
 }
 
 // 处理动态路由菜单
-export function getDynamicMenus() {
+export async function getDynamicMenus() {
+  const res = await getRouteMenus()
   const userInfo = getUser()
   const userMenu = treeFilter([], (node) => {
     return node.meta.role
-      ? node.meta.role.filter((item) => userInfo.role.indexOf(item) > -1).length > 0
+      ? node.meta.role.filter((item) => userInfo.role.indexOf(item) > -1)
+          .length > 0
       : true
   })
-  const menu = [...userMenu, ...apiMenu]
+  const menus = [...userMenu, ...res.list]
 
-  return menu
+  return menus
 }
 
 // 处理children
@@ -128,14 +130,18 @@ export function processChildren(children, moduleName) {
     return {
       path: item?.meta?.type === ROUTE_TYPE.LINK ? item.path : path,
       name: item.name || `${moduleName}-${baseName || item?.name}`,
-      component: item.component || `/${moduleName}/${baseName || item?.component}`,
+      component:
+        item.component || `/${moduleName}/${baseName || item?.component}`,
       meta: {
         title: item.title,
         moduleName,
         ...item?.meta,
       },
       children: item?.children
-        ? processChildren(item.children, `${moduleName}/${item.baseName || item.path}`)
+        ? processChildren(
+            item.children,
+            `${moduleName}/${item.baseName || item.path}`,
+          )
         : null,
     }
   })

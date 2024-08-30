@@ -53,7 +53,7 @@ import PreviewMetaModal from './components/preview-meta-modal'
 
 const { visible, modalData, open } = useModal()
 
-const menus = processMenus(getDynamicMenus())
+const menus = ref([])
 const columns = [
   { slot: 'label', label: '菜单名称', showOverflowTooltip: true },
   { slot: 'type', label: '菜单类型' },
@@ -62,6 +62,11 @@ const columns = [
   { prop: 'component', label: '组件路径' },
   { slot: 'action', label: '查看meta说明' },
 ].map((item) => ({ ...item, align: 'left' }))
+
+onMounted(async () => {
+  const res = await getDynamicMenus()
+  menus.value = processMenus(res)
+})
 
 function processMenus(menuList) {
   return menuList.map((item) => {

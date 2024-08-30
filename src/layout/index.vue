@@ -55,8 +55,8 @@ onMounted(() => {
 
 onUnmounted(() => window.removeEventListener('resize', isMobileDevice))
 
-function getAsideMenus() {
-  const menus = getDynamicMenus()
+async function getAsideMenus() {
+  const menus = await getDynamicMenus()
   const filterMenus = filterUrl(menus)
   menuList.value = filterMenus
 

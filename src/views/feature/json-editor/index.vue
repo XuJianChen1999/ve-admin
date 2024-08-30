@@ -1,3 +1,10 @@
+<!--
+ * @Author: Xujianchen
+ * @Date: 2024-08-02 16:59:45
+ * @LastEditors: xujianchen
+ * @LastEditTime: 2024-08-29 15:40:47
+ * @Description: 
+-->
 <template>
   <Wrapper>
     <el-card shadow="never">
@@ -24,12 +31,12 @@
 <script setup>
 import { ElMessage } from 'element-plus'
 import VueJsonPretty from 'vue-json-pretty'
-import defaultData from './json-data.js'
+import routeMenus from '@/router/routes'
 import 'vue-json-pretty/lib/styles.css'
 
 const config = ref({
-  val: JSON.stringify(defaultData),
-  data: defaultData,
+  val: JSON.stringify(routeMenus),
+  data: routeMenus,
   showLine: true,
   showLineNumber: true,
   showDoubleQuotes: true,
@@ -37,7 +44,7 @@ const config = ref({
   editable: true,
   showIcon: true,
   editableTrigger: 'click',
-  deep: 3,
+  deep: 8,
 })
 
 function getValue() {
