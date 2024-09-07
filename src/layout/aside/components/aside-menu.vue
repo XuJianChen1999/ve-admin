@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 11:15:25
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-08-29 16:20:41
+ * @LastEditTime: 2024-08-31 15:05:35
  * @Description: pc、移动端菜单
 -->
 <template>
@@ -73,7 +73,6 @@ function handleClickMenu(item) {
   if (item.meta.type === ROUTE_TYPE.LINK) {
     return window.open(item.path, '_blank')
   }
-  console.log(item.path);
   router.push(item.path)
 }
 

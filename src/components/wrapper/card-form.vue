@@ -43,10 +43,19 @@ const formModel = computed({
   },
 })
 
-defineExpose({
-  validate: () => formRef.value?.validate(),
-  resetFields: () => formRef.value?.resetFields(),
-})
+defineExpose(
+  new Proxy(
+    {},
+    {
+      get(target, key) {
+        return formRef.value?.[key]
+      },
+      has(target, key) {
+        return key in formRef.value
+      },
+    },
+  ),
+)
 </script>
 
 <style scoped lang="scss">
