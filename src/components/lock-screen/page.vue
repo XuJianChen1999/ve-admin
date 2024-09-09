@@ -61,7 +61,6 @@
           :placeholder="placeholder"
           type="password"
           prefix-icon="Lock"
-          @keyup.enter="confirm"
         />
         <div
           class="flex"

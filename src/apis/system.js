@@ -4,6 +4,9 @@ import request from '@/app/request'
 export function getDepartmentList() {
   return request({
     url: '/system/getDepartments',
+    options: {
+      loading: false,
+    },
   })
 }
 

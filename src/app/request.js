@@ -26,14 +26,20 @@ instance.interceptors.request.use(
       setTimeout(() => router.replace(`/${LOGIN_NAME}`), 500)
       return Promise.reject(new Error('暂未登录或已过期'))
     }
-
+    // TODO: 指定target时，每次返回的都是单独的实例，需在service前进行关闭：lodInstance && lodInstance.close()
+    const options = config?.options || {}
     const {
       lock = true,
       loading = true,
-      text = '加载中...',
+      loadingText = '加载中...',
       background = 'rgba(0, 0, 0, 0.5)',
-    } = config
-    loading && (lodInstance = ElLoading.service({ lock, text, background }))
+    } = options
+    loading &&
+      (lodInstance = ElLoading.service({
+        lock,
+        text: loadingText,
+        background,
+      }))
 
     if (token) {
       config.headers.token = token
@@ -47,7 +53,10 @@ instance.interceptors.request.use(
 // 响应拦截
 instance.interceptors.response.use(
   (res) => {
-    const { data } = res.data
+    const {
+      data: { data },
+      config: { options },
+    } = res
     hideLoading()
 
     if ([403, 401].includes(+data.code)) {
@@ -59,11 +68,11 @@ instance.interceptors.response.use(
     }
 
     if (+res.status !== 200) {
-      ElMessage.error(res.config?.message || data.message)
-      return Promise.reject(data.message)
+      ElMessage.error(data.message || options?.errorText)
+      return Promise.reject(data.message || options?.errorText)
     }
 
-    res.config?.tips && ElMessage.success(res.config?.tips)
+    options?.successText && ElMessage.success(options?.successText)
     return data
   },
   (error) => {
