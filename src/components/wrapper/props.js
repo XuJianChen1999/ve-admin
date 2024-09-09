@@ -18,10 +18,6 @@ export const wrapperProps = {
 }
 
 export const cardFormProps = {
-  modelValue: {
-    type: Object,
-    default: () => ({}),
-  },
   rules: {
     type: Object,
     default: () => ({}),
