@@ -22,7 +22,7 @@
         title="配置项"
         border
         :column="1"
-        :style="{ width: isMobile ? '100%' : '50%' }"
+        class="descriptions"
       >
         <el-descriptions-item label="data {object}">需要筛选的数据列表，详情请查看代码</el-descriptions-item>
         <el-descriptions-item label="selectValues {array}">默认选中的值</el-descriptions-item>
@@ -35,7 +35,6 @@
 </template>
 
 <script setup>
-import useConfigStore from '@/store/config'
 import SelectFilter from '@/components/select-filter'
 
 const selectValues = ref({ state: '', type: ['1', '3'] })
@@ -102,10 +101,24 @@ const data = [
   },
 ]
 
-const isMobile = computed(() => useConfigStore().isMobile)
-
 function handleFilterChange(value) {
   selectValues.value = value
 }
 
 </script>
+
+<style scoped>
+@media (max-width: 1200px),
+(max-width: 1960px) {
+  .descriptions {
+    width: 50% !important;
+  }
+}
+
+@media (max-width: 900px),
+(max-width: 1024px) {
+  .descriptions {
+    width: 100% !important;
+  }
+}
+</style>
