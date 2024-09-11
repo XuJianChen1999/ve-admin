@@ -46,6 +46,10 @@ import {
   Upload,
   Download,
   Edit,
+  Filter,
+  ShoppingCart,
+  Van,
+  Guide,
 } from '@element-plus/icons-vue'
 
 export const ElIcons = {
@@ -96,6 +100,10 @@ export const ElIcons = {
   Upload,
   Download,
   Edit,
+  Filter,
+  ShoppingCart,
+  Van,
+  Guide,
 }
 
 export function setupElIcons(app) {
