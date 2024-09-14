@@ -2,11 +2,14 @@
  * @Author: Xujianchen
  * @Date: 2024-06-28 09:34:15
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-06-28 10:36:36
+ * @LastEditTime: 2024-09-14 17:00:36
  * @Description: 充电动画
 -->
 <template>
-  <div v-if="isSupported" class="charge">
+  <div
+    v-if="isSupported"
+    class="charge"
+  >
     <div class="charge-container">
       <div class="charge-number">{{ (level * 100).toFixed(0) }}%</div>
       <div class="charge-contrast">
@@ -42,7 +45,10 @@
       </template>
     </div>
   </div>
-  <div v-else class="not-support">当前浏览器不支持Battery Status API</div>
+  <div
+    v-else
+    class="not-support"
+  >当前浏览器不支持Battery Status API</div>
 </template>
 
 <script setup>
@@ -75,6 +81,7 @@ const calcDischargingTime = computed(() => {
 
 <style lang="scss" scoped>
 .charge {
+
   // 充电动画部分
   &-container {
     position: relative;
@@ -82,6 +89,7 @@ const calcDischargingTime = computed(() => {
     height: 400px;
     margin: auto;
   }
+
   &-number {
     position: absolute;
     width: 300px;
@@ -91,6 +99,7 @@ const calcDischargingTime = computed(() => {
     z-index: 10;
     color: var(--el-color-white);
   }
+
   &-contrast {
     filter: contrast(10) hue-rotate(0);
     width: 300px;
@@ -98,11 +107,13 @@ const calcDischargingTime = computed(() => {
     overflow: hidden;
     animation: hueRotate 10s infinite linear;
   }
+
   &-circle {
     position: relative;
     width: 300px;
     height: 300px;
     box-sizing: border-box;
+
     &::before {
       content: '';
       position: absolute;
@@ -115,6 +126,7 @@ const calcDischargingTime = computed(() => {
       background-color: #000;
       z-index: 10;
     }
+
     &::after {
       content: '';
       position: absolute;
@@ -128,6 +140,7 @@ const calcDischargingTime = computed(() => {
       animation: rotate 10s infinite linear;
     }
   }
+
   &-bubbles {
     position: absolute;
     left: 50%;
@@ -137,21 +150,25 @@ const calcDischargingTime = computed(() => {
     transform: translate(-50%, 0);
     border-radius: 100px 100px 0 0;
     background-color: #00ff6f;
+
     li {
       position: absolute;
       border-radius: 50%;
       background-color: #00ff6f;
     }
   }
+
   // 充电中
   .charging {
     font-size: $space-medium-s;
     text-align: center;
+
     .status {
       margin-top: $space-small;
     }
   }
 }
+
 .not-support {
   position: absolute;
   top: 50%;
@@ -169,7 +186,7 @@ const calcDischargingTime = computed(() => {
     transform: translate(-50%, -50%);
     width: $width;
     height: $width;
-    animation: moveToTop #{random(6) + 3}s ease-in-out -#{random(5000) / 1000}s infinite;
+    animation: moveToTop #{random(6) + 3}s ease-in-out -#{calc(random(5000) / 1000)}s infinite;
   }
 }
 
@@ -177,6 +194,7 @@ const calcDischargingTime = computed(() => {
   50% {
     border-radius: 45% / 42% 38% 58% 49%;
   }
+
   100% {
     transform: translate(-50%, -50%) rotate(720deg);
   }
@@ -186,6 +204,7 @@ const calcDischargingTime = computed(() => {
   90% {
     opacity: 1;
   }
+
   100% {
     opacity: 0.1;
     transform: translate(-50%, -180px);
