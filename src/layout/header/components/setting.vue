@@ -2,7 +2,7 @@
   <drawer
     :model-value="modelValue"
     :show-close="false"
-    :size="isMobile ? '90%' : '25%'"
+    :size="isMobile ? '90%' : '20%'"
     class="drawer"
     @close="close"
   >

@@ -1,10 +1,3 @@
-<!--
- * @Author: Xujianchen
- * @Date: 2024-08-20 10:39:02
- * @LastEditors: xujianchen
- * @LastEditTime: 2024-08-27 10:37:19
- * @Description: 
--->
 <template>
   <Wrapper title="上传（时间原因，该组件暂未完全开发完成）">
     <el-card

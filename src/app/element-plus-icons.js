@@ -50,6 +50,7 @@ import {
   ShoppingCart,
   Van,
   Guide,
+  CircleCheck,
 } from '@element-plus/icons-vue'
 
 export const ElIcons = {
@@ -104,6 +105,7 @@ export const ElIcons = {
   ShoppingCart,
   Van,
   Guide,
+  CircleCheck,
 }
 
 export function setupElIcons(app) {
