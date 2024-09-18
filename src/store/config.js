@@ -15,6 +15,7 @@ import {
   changePrimaryColor,
   changeThemeTransition,
   changeWeakOrGreyMode,
+  changeAsideStyle,
 } from '@/app/style'
 
 const dftConfig = {
@@ -51,6 +52,7 @@ export default defineStore(`${baseName}__config`, () => {
       isBlur: () => addBlurClass(value),
       isWeakMode: () => changeWeakOrGreyMode('weak', value),
       isGreyMode: () => changeWeakOrGreyMode('grey', value),
+      isDarkAside: () => changeAsideStyle(value),
       [PRIMARY_COLOR_KEY]: () => changePrimaryColor(value),
       [THEME_KEY]: () => changeThemeTransition(event, value),
     }

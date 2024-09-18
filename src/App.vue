@@ -9,7 +9,7 @@
 </template>
 
 <script setup>
-import { addThemeClass, changeWeakOrGreyMode } from './app/style'
+import { addThemeClass, changeWeakOrGreyMode, changeAsideStyle } from './app/style'
 import { DARK_THEME, PRIMARY_COLOR_KEY } from './const/theme'
 import useConfigStore from './store/config'
 import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
@@ -20,6 +20,7 @@ const globalConfig = computed(() => configStore.globalConfig)
 const isDark = computed(() => configStore.isDark)
 
 initStyle()
+changeAsideStyle(globalConfig.value.isDarkAside)
 
 function initStyle() {
   const config = globalConfig.value

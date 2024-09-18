@@ -82,6 +82,9 @@ html.dark {
       color: var(--el-color-white);
     }
   }
+  .el-page-header__content {
+    color: var(--el-text-color-primary);
+  }
   // Wrapper
   .page-title {
     color: var(--dark-font-color);
@@ -91,4 +94,32 @@ html.dark {
   --w-e-textarea-color: var(--el-color-white);
   --w-e-toolbar-bg-color: var(--el-bg-color-overlay);
   --w-e-toolbar-color: var(--el-color-white);
+}
+
+html.dark-aside {
+  --dark-aside-bg-color: #141414;
+  --dark-aside-text-color: #d0d0d0;
+  --dark-aside-active-color: #fff;
+
+  .el-aside {
+    background-color: var(--dark-aside-bg-color) !important;
+  }
+  .el-menu {
+    background-color: var(--dark-aside-bg-color) !important;
+    .el-menu-item,
+    .el-sub-menu__title {
+      color: var(--dark-aside-text-color) !important;
+      &:hover {
+        color: var(--dark-aside-active-color);
+        background-color: var(--el-color-primary);
+      }
+      .el-text {
+        color: var(--dark-aside-text-color) !important;
+      }
+    }
+    .el-menu-item.is-active {
+      color: var(--dark-aside-active-color) !important;
+      background-color: var(--el-color-primary) !important;
+    }
+  }
 }

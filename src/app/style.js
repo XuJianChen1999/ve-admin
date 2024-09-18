@@ -203,3 +203,9 @@ export function hexToRgba(hex, alpha = 1) {
   // 返回rgba格式
   return `rgba(${r}, ${g}, ${b}, ${alpha})`
 }
+
+export function changeAsideStyle(isDarkAside) {
+  document.documentElement.classList[isDarkAside ? 'add' : 'remove'](
+    'dark-aside',
+  )
+}
