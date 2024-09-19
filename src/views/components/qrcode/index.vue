@@ -1,7 +1,7 @@
 <template>
   <Wrapper>
     <el-row :gutter="30">
-      <el-col :lg="8">
+      <el-col :lg="6">
         <el-card
           shadow="never"
           header="常用"
@@ -9,7 +9,7 @@
           <QRcode value="这是常用的二维码" />
         </el-card>
       </el-col>
-      <el-col :lg="8">
+      <el-col :lg="6">
         <el-card
           shadow="never"
           header="带Logo"
@@ -20,7 +20,7 @@
           />
         </el-card>
       </el-col>
-      <el-col :lg="8">
+      <el-col :lg="6">
         <el-card
           shadow="never"
           header="自定义颜色大小"
@@ -33,7 +33,7 @@
           />
         </el-card>
       </el-col>
-      <el-col :lg="8">
+      <el-col :lg="6">
         <el-card
           shadow="never"
           header="动态"
