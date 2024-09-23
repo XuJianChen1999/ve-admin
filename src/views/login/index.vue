@@ -116,6 +116,8 @@ const isDark = computed(() => configStore.isDark)
 </script>
 
 <style lang="scss" scoped>
+@import '@/assets/styles/mixins.scss';
+
 :deep(.el-space) {
   width: 100%;
   justify-content: center;
@@ -218,22 +220,46 @@ const isDark = computed(() => configStore.isDark)
     left: 50%;
     z-index: 2;
     display: flex;
-    width: calc(100% - $space-large * 2);
     padding: $space-large;
     transform: translate(-50%, -50%);
     background-color: var(--el-bg-color);
     border-radius: 12px;
     box-shadow: var(--el-color-primary-light-9) 0 2px 10px 2px;
+
+    @include responsive-style('desktop') {
+      width: calc(100% - $space-large * 2 - 100px);
+    }
+
+    @include responsive-style('pad') {
+      width: 80%;
+    }
+
+    @include responsive-style('phone') {
+      display: block;
+    }
   }
 
   &-svg {
     padding-right: $space-large;
     justify-content: center;
     flex-direction: column;
+
+    @include responsive-style('phone') {
+      display: none;
+    }
   }
 
   &-form {
-    // width: 440px;
+    @include responsive-style('desktop') {
+      width: 440px;
+    }
+
+    @include responsive-style('phone') {
+      width: calc(100vw - $space-large * 2);
+      height: calc(100vh - $space-large * 2);
+      padding: $space-large;
+    }
+
     margin: auto;
 
     &-header {
@@ -248,33 +274,6 @@ const isDark = computed(() => configStore.isDark)
       font-size: $font-size-medium;
       margin-bottom: calc($space-large + $space-medium-s);
     }
-  }
-}
-
-@media (max-width: 1200px),
-(max-width: 1960px) {
-  .login-main {
-    width: auto;
-  }
-
-  .login-form {
-    width: 390px;
-  }
-}
-
-@media (max-width: 900px) {
-  .login-main {
-    display: block;
-  }
-
-  .login-form {
-    width: calc(100vw - $space-large * 2);
-    height: calc(100vh - $space-large * 2);
-    padding: $space-large;
-  }
-
-  .login-svg {
-    display: none;
   }
 }
 </style>

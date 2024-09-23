@@ -28,7 +28,6 @@ export default function useContextMenu(container) {
   }
 
   function closeMenu() {
-    console.log(111)
     visible.value = false
   }
 

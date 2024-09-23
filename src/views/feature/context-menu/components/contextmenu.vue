@@ -52,12 +52,14 @@ const { vw, vh } = useViewport()
 const pos = computed(() => {
   let posX = x.value
   let posY = y.value
+  const w = width.value
+  const h = height.value
   // 大于极限位置重新计算：鼠标位置 - 菜单宽度，纵向也是如此
-  if (posX > vw.value - width.value) {
-    posX -= width.value
+  if (posX > vw.value - w) {
+    posX -= w
   }
-  if (posY > vh.value - height.value) {
-    posX = vh.value - height.value
+  if (posY > vh.value - h) {
+    posX = vh.value - h
   }
 
   return {

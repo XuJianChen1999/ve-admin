@@ -107,17 +107,15 @@ function handleFilterChange(value) {
 
 </script>
 
-<style scoped>
-@media (max-width: 1200px),
-(max-width: 1960px) {
-  .descriptions {
+<style scoped lang="scss">
+@import '@/assets/styles/mixins.scss';
+
+.descriptions {
+  @include responsive-style('large-screen', 'desktop') {
     width: 50% !important;
   }
-}
 
-@media (max-width: 900px),
-(max-width: 1024px) {
-  .descriptions {
+  @include responsive-style('phone') {
     width: 100% !important;
   }
 }

@@ -143,7 +143,9 @@ async function submit() {
 }
 </script>
 
-<style lang="scss" scoped>
+<style scoped lang="scss">
+@import '@/assets/styles/mixins.scss';
+
 .forget {
   &-header {
     padding: $space-medium-s;
@@ -167,15 +169,12 @@ async function submit() {
   }
 }
 
-@media (max-width: 1200px),
-(max-width: 1960px) {
-  .card-form {
+.card-form {
+  @include responsive-style('large-screen') {
     width: 40%;
   }
-}
 
-@media (max-width: 900px) {
-  .card-form {
+  @include responsive-style('phone') {
     width: 90%;
   }
 }

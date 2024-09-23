@@ -155,20 +155,17 @@ async function nextStep() {
 </script>
 
 <style scoped lang="scss">
-@media (max-width: 1200px),
-(max-width: 1960px) {
-  .el-form {
-    width: 60%;
-  }
-}
-
-@media (max-width: 900px) {
-  .el-form {
-    width: 100%;
-  }
-}
+@import '@/assets/styles/mixins.scss';
 
 .el-form {
   margin: 30px auto 0;
+
+  @include responsive-style('large-screen', 'pad') {
+    width: 60%;
+  }
+
+  @include responsive-style('phone') {
+    width: 100%;
+  }
 }
 </style>
