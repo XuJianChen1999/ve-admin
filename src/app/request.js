@@ -72,7 +72,8 @@ instance.interceptors.response.use(
       return Promise.reject(data.message || options?.errorText)
     }
 
-    options?.successText && ElMessage.success(options?.successText)
+    options?.successText &&
+      ElMessage.success(data.message || options?.successText)
     return data
   },
   (error) => {
