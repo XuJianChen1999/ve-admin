@@ -15,6 +15,18 @@ export default {
       entryFileNames: 'js/[name]-[hash].js',
       assetFileNames: '[ext]/[name]-[hash].[ext]',
       manualChunks(id) {
+        const moduleMap = {
+          'node_modules/vuedraggable': 'vuedraggable',
+          'node_modules/modern-screenshot': 'modern-screenshot',
+          'node_modules/xlsx': 'xlsx',
+          'node_modules/vue-pdf-embed': 'vue-pdf-embed',
+        }
+
+        for (const [key, value] of Object.entries(moduleMap)) {
+          if (id.includes(key)) {
+            return value
+          }
+        }
         if (id.includes('node_modules')) {
           return id
             .toString()

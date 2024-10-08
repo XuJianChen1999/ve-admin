@@ -5,7 +5,7 @@ import vitePlugins from './vite/plugins'
 import viteBuild from './vite/build'
 
 export default defineConfig({
-  base: './',
+  base: '/vue-admin/',
   plugins: vitePlugins,
   resolve: {
     alias: {
