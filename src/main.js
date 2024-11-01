@@ -2,6 +2,7 @@ import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import { setupRouter } from './router'
 import { setupElIcons } from './app/element-plus-icons'
+import { update } from './app/update'
 import setupDirectives from './directives'
 import errorHandler from './plugins/error-handler'
 import VueTippy from 'vue-tippy'
@@ -34,3 +35,4 @@ async function setupApp() {
 }
 
 setupApp()
+update()
