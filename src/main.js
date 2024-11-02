@@ -19,6 +19,8 @@ import App from './App.vue'
 const app = createApp(App)
 
 async function setupApp() {
+  app.config.errorHandler = errorHandler
+
   app.use(createPinia())
   app.use(VueTippy)
 
@@ -28,7 +30,6 @@ async function setupApp() {
 
   setupElIcons(app)
   setupDirectives(app)
-  app.config.errorHandler = errorHandler
 
   await setupRouter(app)
   await app.mount('#app')

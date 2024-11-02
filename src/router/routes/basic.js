@@ -32,6 +32,14 @@ export const basicRoutes = [
       title: '注册新账号',
     },
   },
+  {
+    path: '/error',
+    name: 'error',
+    component: () => import('@/views/exception/error.vue'),
+    meta: {
+      title: '错误页面',
+    },
+  },
 ]
 
 export const notfoundRoute = {

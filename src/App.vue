@@ -1,3 +1,10 @@
+<!--
+ * @Author: Xujianchen
+ * @Date: 2024-11-01 09:48:57
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2024-11-02 15:22:38
+ * @Description: 
+-->
 <template>
   <el-config-provider
     :size="globalConfig.size"
@@ -9,7 +16,11 @@
 </template>
 
 <script setup>
-import { addThemeClass, changeWeakOrGreyMode, changeAsideStyle } from './app/style'
+import {
+  addThemeClass,
+  changeWeakOrGreyMode,
+  changeAsideStyle,
+} from './app/style'
 import { DARK_THEME, PRIMARY_COLOR_KEY } from './const/theme'
 import useConfigStore from './store/config'
 import zhCn from 'element-plus/dist/locale/zh-cn.mjs'

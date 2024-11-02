@@ -5,10 +5,7 @@
       <header-bar />
       <el-main class="main-box">
         <router-view v-slot="{ Component, route }">
-          <transition
-            name="fade-transform"
-            mode="out-in"
-          >
+          <transition name="fade-transform" mode="out-in">
             <keep-alive :include="keepAliveList">
               <component
                 :is="createComponentWrapper(Component, route)"
@@ -20,10 +17,9 @@
         </router-view>
         <iframe-view />
       </el-main>
-      <footer
-        v-show="globalConfig.isShowFooter"
-        class="footer"
-      >xxx版权所有</footer>
+      <footer v-show="globalConfig.isShowFooter" class="footer">
+        xxx版权所有
+      </footer>
     </el-container>
   </el-container>
 </template>
@@ -66,7 +62,10 @@ async function getAsideMenus() {
 function isMobileDevice() {
   const isMobile = isMobileDev()
   configStore.setIsMobile(isMobile)
-  configStore.setConfig('isCollapse', document.body.clientWidth <= 900 || isMobile)
+  configStore.setConfig(
+    'isCollapse',
+    document.body.clientWidth <= 900 || isMobile,
+  )
 }
 
 // FIXME: 详情页keep-alive问题
@@ -82,7 +81,10 @@ function createComponentWrapper(component, route) {
 }
 
 provide('globalConfig', globalConfig)
-provide('isMobile', computed(() => configStore.isMobile))
+provide(
+  'isMobile',
+  computed(() => configStore.isMobile),
+)
 </script>
 
 <style lang="scss" scoped>

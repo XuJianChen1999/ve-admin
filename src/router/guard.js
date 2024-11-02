@@ -1,8 +1,8 @@
 /*
  * @Author: Xujianchen
  * @Date: 2024-06-22 10:59:06
- * @LastEditors: xujianchen
- * @LastEditTime: 2024-08-29 16:05:41
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2024-11-02 15:56:34
  * @Description: 路由守卫
  */
 import {
@@ -70,15 +70,19 @@ export default function createRouterGuard(router) {
 
     // 加载动态/静态路由
     if (!isLoadRouter) {
-      const menus = await getDynamicMenus()
-      let dynamicRouter = generateRouter(menus)
-      dynamicRouter = flatRoutes(dynamicRouter)
-      dynamicRouter.forEach((item) => router.addRoute(LAYOUT_NAME, item))
-      routesNotFound = router.addRoute(notfoundRoute)
-      if (!to.matched.length) {
-        router.push(to.fullPath)
+      try {
+        const menus = await getDynamicMenus()
+        let dynamicRouter = generateRouter(menus)
+        dynamicRouter = flatRoutes(dynamicRouter)
+        dynamicRouter.forEach((item) => router.addRoute(LAYOUT_NAME, item))
+        routesNotFound = router.addRoute(notfoundRoute)
+        if (!to.matched.length) {
+          router.push(to.fullPath)
+        }
+        isLoadRouter = true
+      } catch (error) {
+        router.replace('error')
       }
-      isLoadRouter = true
     }
     next()
   })
