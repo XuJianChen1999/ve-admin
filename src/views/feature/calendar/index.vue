@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-11-02 15:09:32
  * @LastEditors: Xujianchen
- * @LastEditTime: 2024-11-07 11:55:47
+ * @LastEditTime: 2024-11-07 14:47:20
  * @Description: 日历
 -->
 <template>
@@ -30,11 +30,11 @@
             <span>早班</span>
           </div>
           <div class="calendar-content-item" :style="getStyle('success')">
-            <icon name="Sunrise" />
+            <icon name="Sunny" />
             <span>午班</span>
           </div>
           <div class="calendar-content-item" :style="getStyle('warning')">
-            <icon name="Sunrise" />
+            <icon name="Moon" />
             <span>晚班</span>
           </div>
         </div>
