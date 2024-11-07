@@ -1,5 +1,5 @@
 export const VITE_PROXY = [
-  ['/api', 'https://mock.mengxuegu.com/mock/66cd892d05e6fb352280e5c2/apis'],
+  ['/api', ' https://mock.presstime.cn/mock/67282170caf0b4e52f14102d/api'],
 ]
 
 export function createViteProxy() {

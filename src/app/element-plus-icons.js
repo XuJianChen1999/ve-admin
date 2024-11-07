@@ -51,6 +51,9 @@ import {
   Van,
   Guide,
   CircleCheck,
+  EditPen,
+  Calendar,
+  Promotion,
 } from '@element-plus/icons-vue'
 
 export const ElIcons = {
@@ -106,6 +109,9 @@ export const ElIcons = {
   Van,
   Guide,
   CircleCheck,
+  EditPen,
+  Calendar,
+  Promotion,
 }
 
 export function setupElIcons(app) {
