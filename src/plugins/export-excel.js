@@ -1,6 +1,7 @@
 /* eslint-disable */
 import { saveAs } from 'file-saver'
 import { utils, write, SSF } from 'xlsx'
+import { parseTime } from '@/utils/date'
 
 function generateArray(table) {
   var out = []
@@ -117,6 +118,18 @@ function s2ab(s) {
   return buf
 }
 
+function formatJson(filterVal, jsonData) {
+  return jsonData.map((v) =>
+    filterVal.map((j) => {
+      if (j === 'timestamp') {
+        return parseTime(v[j])
+      } else {
+        return v[j]
+      }
+    }),
+  )
+}
+
 export function export_table_to_excel(id) {
   var theTable = document.getElementById(id)
   var oo = generateArray(theTable)
@@ -228,4 +241,27 @@ export function export_json_to_excel({
     }),
     `${filename}.${bookType}`,
   )
+}
+
+/**
+ * @description: 导出excel
+ * @param {array} columns 表格配置项，分为label、prop，同el-table
+ * @param {array} list 需要导出的数据列表
+ * @param {string} filename 导出文件名
+ * @param {object} options 配置项，同export_json_to_excel函数
+ */
+export function exportToExcel(columns, list, filename, options) {
+  let header = []
+  let filterVal = []
+  columns.forEach((item) => {
+    header.push(item.label)
+    filterVal.push(item.prop)
+  })
+  const data = formatJson(filterVal, list)
+  export_json_to_excel({
+    header,
+    data,
+    filename,
+    ...options,
+  })
 }
