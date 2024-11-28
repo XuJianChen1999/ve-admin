@@ -9,7 +9,7 @@ const instance = axios.create({
   baseURL:
     import.meta.env.MODE === 'development'
       ? '/api'
-      : ' https://mock.presstime.cn/mock/67282170caf0b4e52f14102d/api',
+      : 'https://mock.presstime.cn/mock/67282170caf0b4e52f14102d/api',
   timeout: 80000,
 })
 // const userStore = useUserStore()
