@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-11-28 15:32:00
  * @LastEditors: Xujianchen
- * @LastEditTime: 2024-11-28 16:04:55
+ * @LastEditTime: 2024-12-05 10:08:34
  * @Description: 颜色转换
 -->
 <template>
@@ -11,15 +11,17 @@
       <span>请选择颜色</span>
       <el-color-picker v-model="color" @change="handleColorChange" />
     </el-space>
-    <el-space :size="12">
-      <div v-for="(item, index) in colorList" :key="index">
-        <span>{{ item.label }}:</span>
-        <div
-          class="color-item"
-          :style="{ 'background-color': item.value }"
-        ></div>
-      </div>
-    </el-space>
+    <el-row>
+      <el-space :size="18">
+        <div v-for="(item, index) in colorList" :key="index">
+          <span>{{ item.label }}:</span>
+          <div
+            class="color-item"
+            :style="{ 'background-color': item.value }"
+          ></div>
+        </div>
+      </el-space>
+    </el-row>
   </Wrapper>
 </template>
 
