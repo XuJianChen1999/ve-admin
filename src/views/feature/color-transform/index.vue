@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-11-28 15:32:00
  * @LastEditors: Xujianchen
- * @LastEditTime: 2024-12-05 10:08:34
+ * @LastEditTime: 2024-12-09 14:59:09
  * @Description: 颜色转换
 -->
 <template>
@@ -22,6 +22,36 @@
         </div>
       </el-space>
     </el-row>
+    <el-divider content-position="left"
+      >高度自动过渡展示（grid布局）</el-divider
+    >
+    <div class="wrapper">
+      <div class="btn">鼠标移过来看看啊</div>
+      <div class="content">
+        <span>我是内容1</span>
+        <span>我是内容2</span>
+        <span>我是内容3</span>
+        <span>我是内容4</span>
+        <span>我是内容5</span>
+      </div>
+    </div>
+
+    <el-divider content-position="left">高度自动过渡展示（js实现）</el-divider>
+    <el-button
+      type="primary"
+      class="button"
+      @mouseenter="enter"
+      @mouseleave="leave"
+    >
+      鼠标移入
+    </el-button>
+    <div ref="contentRef" class="detail">
+      <span>我是内容1</span>
+      <span>我是内容2</span>
+      <span>我是内容3</span>
+      <span>我是内容4</span>
+      <span>我是内容5</span>
+    </div>
   </Wrapper>
 </template>
 
@@ -33,6 +63,7 @@ const configStore = useConfigStore()
 
 const color = ref(configStore.globalConfig.primaryColor)
 const colorList = ref([])
+const contentRef = ref(null)
 
 function handleColorChange(value) {
   const tColor = tinycolor(value)
@@ -43,6 +74,20 @@ function handleColorChange(value) {
     { label: 'hex8', value: tColor.toHex8String().toString() },
   ]
   console.log(colorList.value)
+}
+
+function enter() {
+  const el = contentRef.value
+  el.style.height = 'auto'
+  const { height } = el.getBoundingClientRect()
+  el.style.height = 0
+  el.style.transition = '0.5s'
+  el.getBoundingClientRect()
+  el.style.height = height + 'px'
+}
+
+function leave() {
+  contentRef.value.style.height = 0
 }
 </script>
 
@@ -56,5 +101,56 @@ span {
   width: 120px;
   height: 120px;
   border-radius: 8rpx;
+}
+
+// 过渡
+:deep(.el-divider__text) {
+  background-color: #f0f2f5;
+}
+
+.wrapper {
+  display: grid;
+  grid-template-rows: $space-large 0fr;
+  border-radius: 8px;
+  transition: 0.3s;
+  padding: $space-small-s;
+  line-height: $space-large;
+  margin-bottom: $space-medium-s;
+  &:hover {
+    grid-template-rows: $space-large 1fr;
+    transition: 0.3s;
+  }
+}
+
+.btn {
+  margin-bottom: $space-medium-s;
+  cursor: pointer;
+}
+
+.content {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--el-color-primary);
+  span {
+    color: var(--el-color-white);
+  }
+}
+
+.detail {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  height: 0;
+  transition: 0.5s;
+  border-radius: 4px;
+  margin-top: $space-medium-s;
+  background-color: var(--el-color-primary);
+  span {
+    color: var(--el-color-white);
+    margin-bottom: $space-small-s;
+  }
 }
 </style>
