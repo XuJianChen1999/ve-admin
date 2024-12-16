@@ -5,7 +5,7 @@
       <header-bar />
       <el-main class="main-box">
         <router-view v-slot="{ Component, route }">
-          <transition name="fade-transform" mode="out-in">
+          <transition :name="globalConfig.transitionName" mode="out-in">
             <keep-alive :include="keepAliveList">
               <component
                 :is="createComponentWrapper(Component, route)"
@@ -46,6 +46,7 @@ const wrapperMap = new Map()
 onMounted(() => {
   getAsideMenus()
   isMobileDevice()
+  console.log(globalConfig.value)
   window.addEventListener('resize', isMobileDevice)
 })
 

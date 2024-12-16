@@ -23,6 +23,7 @@ const dftConfig = {
   theme: LIGHT_THEME,
   size: 'default',
   lang: 'zhCn',
+  transitionName: 'slide-right',
   type: ICON_TYPE.SVG,
   asideWidth: 210,
   maxMessageCount: 3,

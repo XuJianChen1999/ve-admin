@@ -2,7 +2,7 @@
   <drawer
     :model-value="modelValue"
     :show-close="false"
-    :size="isMobile ? '90%' : '20%'"
+    size="330px"
     class="drawer"
     @close="close"
   >
@@ -11,10 +11,9 @@
         <span>{{ title }}</span>
         <el-space>
           <el-button @click="close">关闭</el-button>
-          <el-button
-            type="primary"
-            @click="(event) => resetConfig(event)"
-          >重置</el-button>
+          <el-button type="primary" @click="(event) => resetConfig(event)"
+            >重置</el-button
+          >
         </el-space>
       </div>
     </template>
@@ -28,7 +27,14 @@
       <el-form-item label="主题颜色">
         <el-color-picker
           v-model="globalConfig.primaryColor"
-          :predefine="['#ff4500', '#ff8c00', '#ffd700', '#90ee90', '#00ced1', '#1e90ff']"
+          :predefine="[
+            '#ff4500',
+            '#ff8c00',
+            '#ffd700',
+            '#90ee90',
+            '#00ced1',
+            '#1e90ff',
+          ]"
           @change="(value) => setConfig(PRIMARY_COLOR_KEY, value)"
         />
       </el-form-item>
@@ -88,18 +94,9 @@
         </el-radio-group>
       </el-form-item>
       <el-form-item label="语言">
-        <el-radio-group
-          v-model="globalConfig.lang"
-          disabled
-        >
-          <el-radio-button
-            label="中文"
-            value="zhCn"
-          />
-          <el-radio-button
-            label="English"
-            value="enUs"
-          />
+        <el-radio-group v-model="globalConfig.lang" disabled>
+          <el-radio-button label="中文" value="zhCn" />
+          <el-radio-button label="English" value="enUs" />
         </el-radio-group>
       </el-form-item>
       <el-form-item label="菜单logo">
@@ -107,14 +104,17 @@
           v-model="globalConfig.type"
           @change="(value) => setConfig('type', value)"
         >
-          <el-radio-button
-            label="svg"
-            value="svg"
-          />
-          <el-radio-button
-            label="文字"
-            value="text"
-          />
+          <el-radio-button label="svg" value="svg" />
+          <el-radio-button label="文字" value="text" />
+        </el-radio-group>
+      </el-form-item>
+      <el-form-item label="页面切换动画">
+        <el-radio-group
+          v-model="globalConfig.transitionName"
+          @change="(value) => setConfig('transitionName', value)"
+        >
+          <el-radio-button label="右滑" value="slide-right" />
+          <el-radio-button label="透明" value="opacity" />
         </el-radio-group>
       </el-form-item>
       <el-form-item label="菜单宽度">
@@ -202,8 +202,16 @@
 </template>
 
 <script setup>
-import { componentSizes, componentSizeMap } from 'element-plus/es/constants/size'
-import { PRIMARY_COLOR_KEY, THEME_KEY, LIGHT_THEME, DARK_THEME } from '@/const/theme'
+import {
+  componentSizes,
+  componentSizeMap,
+} from 'element-plus/es/constants/size'
+import {
+  PRIMARY_COLOR_KEY,
+  THEME_KEY,
+  LIGHT_THEME,
+  DARK_THEME,
+} from '@/const/theme'
 import { ModalEmits } from '@/const/modal'
 import useConfigStore from '@/store/config'
 import Drawer from '@/components/modal/drawer'
@@ -220,7 +228,6 @@ const emit = defineEmits(ModalEmits)
 const { setConfig, resetConfig } = useConfigStore()
 
 const globalConfig = inject('globalConfig')
-const isMobile = inject('isMobile')
 const sizes = transformElSizes()
 
 function close() {
@@ -257,8 +264,6 @@ function transformElSizes() {
   return result
 }
 </script>
-
-
 
 <style lang="scss" scoped>
 :deep(.el-form-item) {

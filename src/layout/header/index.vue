@@ -1,6 +1,8 @@
 <template>
   <el-header class="app-header">
-    <div :class="['top', 'flex', { 'displayNone': globalConfig.contentFullScreen }]">
+    <div
+      :class="['top', 'flex', { displayNone: globalConfig.contentFullScreen }]"
+    >
       <div class="left flex">
         <template v-if="!isMobile">
           <icon
@@ -14,36 +16,17 @@
       </div>
       <div class="right flex">
         <el-space :size="15">
-          <icon
-            name="config"
-            size="20"
-            :type="ICON_TYPE.SVG"
-            @click="open"
-          />
-          <el-tooltip
-            class="text"
-            content="搜索页面"
-            :effect="effect"
-          >
+          <el-tooltip class="text" content="搜索页面" :effect="effect">
             <search-page />
           </el-tooltip>
-          <el-tooltip
-            class="text"
-            content="开启锁屏"
-            :effect="effect"
-          >
-            <icon
-              name="Lock"
-              @click="lockStore.setLock(true)"
-            />
+          <el-tooltip class="text" content="开启锁屏" :effect="effect">
+            <icon name="Lock" @click="lockStore.setLock(true)" />
           </el-tooltip>
-          <icon
-            name="FullScreen"
-            @click="toggleFullScreen"
-          />
+          <icon name="FullScreen" @click="toggleFullScreen" />
           <notice />
           <el-avatar
             src="https://fuss10.elemecdn.com/a/3f/3302e58f9a181d2509f3dc0fa68b0jpeg.jpeg"
+            style="margin-right: 15px"
             :size="40"
           />
         </el-space>
@@ -55,14 +38,22 @@
               <el-dropdown-item
                 icon="Lock"
                 @click="$router.push('/forgetPassword')"
-              > 修改密码 </el-dropdown-item>
-              <el-dropdown-item
-                icon="SwitchButton"
-                @click="userStore.logout()"
-              > 退出登录 </el-dropdown-item>
+              >
+                修改密码
+              </el-dropdown-item>
+              <el-dropdown-item icon="SwitchButton" @click="userStore.logout()">
+                退出登录
+              </el-dropdown-item>
             </el-dropdown-menu>
           </template>
         </el-dropdown>
+        <icon
+          class="setting-icon"
+          name="config"
+          size="20"
+          :type="ICON_TYPE.SVG"
+          @click="open"
+        />
       </div>
     </div>
 
@@ -95,7 +86,9 @@ const { visible, open } = useModal()
 const globalConfig = inject('globalConfig')
 
 const isMobile = computed(() => useConfigStore().isMobile)
-const effect = computed(() => globalConfig.value.theme === DARK_THEME ? LIGHT_THEME : DARK_THEME)
+const effect = computed(() =>
+  globalConfig.value.theme === DARK_THEME ? LIGHT_THEME : DARK_THEME,
+)
 </script>
 
 <style lang="scss" scoped>
@@ -140,11 +133,14 @@ const effect = computed(() => globalConfig.value.theme === DARK_THEME ? LIGHT_TH
   height: var(--el-header-height);
   line-height: var(--el-header-height);
   font-size: $font-size-medium;
-  padding: 0 $space-medium-s 0 $space-small;
+}
 
+.setting-icon {
+  height: var(--el-header-height);
+  line-height: var(--el-header-height);
+  padding: 0 $space-medium-s;
   &:hover {
     background-color: var(--el-color-primary-light-9);
-    color: var(--el-color-primary);
   }
 }
 </style>

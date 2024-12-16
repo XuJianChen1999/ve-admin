@@ -1,17 +1,28 @@
-/* 路由主视图过渡动画 */
-.fade-transform-enter-active,
-.fade-transform-leave-active {
+/* 路由主视图过渡动画---右滑 */
+.slide-right-enter-active,
+.slide-right-leave-active {
   transition: all 0.5s;
 }
 
-.fade-transform-enter-from {
+.slide-right-enter-from {
   opacity: 0;
   transform: translateX(-30px);
 }
 
-.fade-transform-leave-to {
+.slide-right-leave-to {
   opacity: 0;
   transform: translateX(30px);
+}
+
+/* 路由主视图过渡动画---透明 */
+.opacity-enter-active,
+.opacity-leave-active {
+  will-change: transform;
+  transition: all 0.3s ease;
+}
+.opacity-enter,
+.opacity-leave-active {
+  opacity: 0;
 }
 
 /* 面包屑动画 */
