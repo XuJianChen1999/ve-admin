@@ -3,7 +3,10 @@
     <card-form>
       <el-row :gutter="30">
         <col-wrapper label="文件名" :lg="6">
-          <el-input v-model="formData.filename" placeholder="请输入文件名，默认excel-export" />
+          <el-input
+            v-model="formData.filename"
+            placeholder="请输入文件名，默认excel-export"
+          />
         </col-wrapper>
         <col-wrapper label="列宽自动" :lg="6">
           <el-radio-group v-model="formData.autoWidth">
@@ -19,7 +22,9 @@
           </el-select>
         </col-wrapper>
         <col-wrapper :lg="6">
-          <el-button type="primary" :loading="loading" @click="handleExport">导出</el-button>
+          <el-button type="primary" :loading="loading" @click="handleExport"
+            >导出</el-button
+          >
         </col-wrapper>
       </el-row>
     </card-form>
@@ -42,7 +47,7 @@
 </template>
 
 <script setup>
-import { parseTime } from '@/utils/date'
+import { parseTime } from '@/utils/utils'
 import useForm from '@/hooks/useForm'
 import cardForm from '@/components/wrapper/card-form'
 import ColWrapper from '@/components/wrapper/col'

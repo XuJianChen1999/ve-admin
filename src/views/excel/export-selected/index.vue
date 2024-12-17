@@ -1,6 +1,9 @@
 <template>
   <Wrapper>
-    <el-button type="primary" :disabled="!selectList.length" @click="handleExport"
+    <el-button
+      type="primary"
+      :disabled="!selectList.length"
+      @click="handleExport"
       >导出已选择</el-button
     >
 
@@ -24,7 +27,7 @@
 </template>
 
 <script setup>
-import { parseTime } from '@/utils/date'
+import { parseTime } from '@/utils/utils'
 import DataTable from '@/components/table'
 import useForm from '@/hooks/useForm'
 

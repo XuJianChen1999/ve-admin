@@ -4,6 +4,21 @@ import { LOGIN_NAME } from '@/const/router'
 import router from '@/router'
 import axios from 'axios'
 
+/**
+ * @description: axios请求
+ * @param {object} option 请求配置
+ * @param {string} option.url 请求地址
+ * @param {string} option.method 请求方式
+ * @param {object} option.data 请求参数
+ * @param {object} option.headers 请求头
+ * @param {boolean} option.loading 是否显示加载动画
+ * @param {boolean} option.lock 是否锁定屏幕
+ * @param {string} option.loadingText 加载动画文字
+ * @param {string} option.background 加载动画背景颜色
+ * @param {boolean} option.error 是否显示错误提示
+ * @param {boolean} option.success 是否显示成功提示
+ * @return {*}
+ */
 axios.defaults.withCredentials = true
 const instance = axios.create({
   baseURL:

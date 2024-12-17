@@ -46,7 +46,6 @@ const wrapperMap = new Map()
 onMounted(() => {
   getAsideMenus()
   isMobileDevice()
-  console.log(globalConfig.value)
   window.addEventListener('resize', isMobileDevice)
 })
 

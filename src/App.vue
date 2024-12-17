@@ -1,10 +1,3 @@
-<!--
- * @Author: Xujianchen
- * @Date: 2024-11-01 09:48:57
- * @LastEditors: Xujianchen
- * @LastEditTime: 2024-11-02 15:22:38
- * @Description: 
--->
 <template>
   <el-config-provider
     :size="globalConfig.size"

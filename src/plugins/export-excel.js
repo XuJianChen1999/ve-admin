@@ -1,7 +1,7 @@
 /* eslint-disable */
 import { saveAs } from 'file-saver'
 import { utils, write, SSF } from 'xlsx'
-import { parseTime } from '@/utils/date'
+import { parseTime } from '@/utils/utils'
 
 function generateArray(table) {
   var out = []

@@ -1,6 +1,8 @@
 // 是否是移动端设备
 export function isMobileDev() {
-  return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+  return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+    navigator.userAgent,
+  )
 }
 
 // 是否是16进制颜色值
@@ -24,4 +26,19 @@ export function isEmail(email) {
 // 是否是合法的excel文件
 export function isExcel(name) {
   return /\.(xlsx|xls|csv)$/.test(name)
+}
+
+// 时间字符串是否是'YYYY-MM-DD'格式
+export function isYMDFormat(dateStr) {
+  const regex = /^\d{4}-\d{2}-\d{2}$/
+  return regex.test(dateStr)
+}
+
+// 是否是ios safari浏览器
+export function isIosSafari() {
+  const userAgent = window.navigator.userAgent
+  const isIOS = /iPad|iPhone|iPod/.test(userAgent) && !window.MSStream
+  const isSafari = /^((?!chrome|android).)*safari/i.test(userAgent)
+
+  return isIOS && isSafari
 }

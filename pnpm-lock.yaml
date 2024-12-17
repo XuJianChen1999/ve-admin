@@ -23,6 +23,9 @@ dependencies:
   cropperjs:
     specifier: ^1.6.2
     version: 1.6.2
+  dayjs:
+    specifier: ^1.11.13
+    version: 1.11.13
   element-plus:
     specifier: ^2.9.0
     version: 2.9.0(vue@3.5.12)

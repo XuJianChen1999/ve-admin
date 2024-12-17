@@ -1,6 +1,6 @@
 <template>
   <el-col :lg="lg">
-    <el-form-item :label="label" :prop="prop">
+    <el-form-item :label="label" :label-width="labelWidth" :prop="prop">
       <slot />
     </el-form-item>
   </el-col>

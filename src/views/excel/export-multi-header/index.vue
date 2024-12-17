@@ -15,7 +15,7 @@
 </template>
 
 <script setup>
-import { parseTime } from '@/utils/date'
+import { parseTime } from '@/utils/utils'
 
 const tableData = [
   {
