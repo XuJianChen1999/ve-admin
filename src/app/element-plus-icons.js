@@ -54,6 +54,7 @@ import {
   EditPen,
   Calendar,
   Promotion,
+  SwitchFilled,
 } from '@element-plus/icons-vue'
 
 export const ElIcons = {
@@ -112,6 +113,7 @@ export const ElIcons = {
   EditPen,
   Calendar,
   Promotion,
+  SwitchFilled,
 }
 
 export function setupElIcons(app) {
