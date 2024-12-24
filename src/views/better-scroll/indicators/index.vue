@@ -60,9 +60,14 @@ function initBScroll() {
 
 <style scoped lang="scss">
 .scroll {
+  &-container {
+    --wrapper-width: 640px;
+    --wrapper-height: 360px;
+  }
+
   &-wrapper {
-    width: 640px;
-    height: 360px;
+    width: var(--wrapper-width);
+    height: var(--wrapper-height);
     overflow: hidden;
   }
 
@@ -74,8 +79,8 @@ function initBScroll() {
   &-indicator {
     position: relative;
     margin-top: $space-small;
-    width: 640px;
-    height: 360px;
+    width: var(--wrapper-width);
+    height: var(--wrapper-height);
   }
 
   &-indicator-bg {
