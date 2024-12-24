@@ -1,19 +1,25 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2024-11-28 15:32:00
- * @LastEditors: Xujianchen
- * @LastEditTime: 2024-12-09 14:59:09
+ * @LastEditors: xujianchen
+ * @LastEditTime: 2024-12-24 15:17:26
  * @Description: 颜色转换
 -->
 <template>
   <Wrapper>
     <el-space :size="10">
       <span>请选择颜色</span>
-      <el-color-picker v-model="color" @change="handleColorChange" />
+      <el-color-picker
+        v-model="color"
+        @change="handleColorChange"
+      />
     </el-space>
     <el-row>
       <el-space :size="18">
-        <div v-for="(item, index) in colorList" :key="index">
+        <div
+          v-for="(item, index) in colorList"
+          :key="index"
+        >
           <span>{{ item.label }}:</span>
           <div
             class="color-item"
@@ -22,9 +28,7 @@
         </div>
       </el-space>
     </el-row>
-    <el-divider content-position="left"
-      >高度自动过渡展示（grid布局）</el-divider
-    >
+    <el-divider content-position="left">高度自动过渡展示（grid布局）</el-divider>
     <div class="wrapper">
       <div class="btn">鼠标移过来看看啊</div>
       <div class="content">
@@ -45,7 +49,10 @@
     >
       鼠标移入
     </el-button>
-    <div ref="contentRef" class="detail">
+    <div
+      ref="contentRef"
+      class="detail"
+    >
       <span>我是内容1</span>
       <span>我是内容2</span>
       <span>我是内容3</span>
@@ -105,7 +112,7 @@ span {
 
 // 过渡
 :deep(.el-divider__text) {
-  background-color: #f0f2f5;
+  background-color: $app-bg-color;
 }
 
 .wrapper {
@@ -116,6 +123,7 @@ span {
   padding: $space-small-s;
   line-height: $space-large;
   margin-bottom: $space-medium-s;
+
   &:hover {
     grid-template-rows: $space-large 1fr;
     transition: 0.3s;
@@ -133,6 +141,7 @@ span {
   display: flex;
   flex-direction: column;
   background-color: var(--el-color-primary);
+
   span {
     color: var(--el-color-white);
   }
@@ -148,6 +157,7 @@ span {
   border-radius: 4px;
   margin-top: $space-medium-s;
   background-color: var(--el-color-primary);
+
   span {
     color: var(--el-color-white);
     margin-bottom: $space-small-s;

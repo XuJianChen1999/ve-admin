@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-12-24 08:56:56
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-12-24 11:56:07
+ * @LastEditTime: 2024-12-24 15:17:19
  * @Description: better-scroll吸顶、下拉效果展示
 -->
 <template>
@@ -179,7 +179,7 @@ async function getMenuList() {
     width: 355px;
     height: 580px;
     border: 1px solid var(--el-card-border-color);
-    background-color: #f0f2f5;
+    background-color: $app-bg-color;
   }
 
   // 头部区域
