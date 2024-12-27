@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-11-28 15:32:00
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-12-24 15:17:26
+ * @LastEditTime: 2024-12-27 09:31:48
  * @Description: 颜色转换
 -->
 <template>
@@ -80,7 +80,6 @@ function handleColorChange(value) {
     { label: 'lighten', value: tColor.lighten().toString() },
     { label: 'hex8', value: tColor.toHex8String().toString() },
   ]
-  console.log(colorList.value)
 }
 
 function enter() {
