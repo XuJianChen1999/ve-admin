@@ -25,8 +25,8 @@
 
 #### 项目截图
 
-![登录页面](https://gitee.com/xujianchen/vue-admin/raw/master/src/assets/images/login-page-screenshot.png)
+![登录页面](https://gitee.com/xujianchen/vue-admin/raw/master/src/assets/images/screenshot1.png)
 
-![首页](https://gitee.com/xujianchen/vue-admin/raw/master/src/assets/images/home-page-screenshot.png)
+![首页](https://gitee.com/xujianchen/vue-admin/raw/master/src/assets/images/screenshot1.png)
 
-![其他](https://gitee.com/xujianchen/vue-admin/raw/master/src/assets/images/other-page-screenshot.png)
+![其他](https://gitee.com/xujianchen/vue-admin/raw/master/src/assets/images/screenshot1.png)
