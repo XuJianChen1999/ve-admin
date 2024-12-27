@@ -25,8 +25,8 @@
 
 #### 项目截图
 
-![截图1](C:\Users\mini\Downloads\1111.png)
+![登录页面](https://gitee.com/xujianchen/vue-admin/raw/master/src/assets/images/login-page-screenshot.png)
 
-![截图2](C:\Users\mini\Downloads\333.png)
+![首页](https://gitee.com/xujianchen/vue-admin/raw/master/src/assets/images/home-page-screenshot.png)
 
-![截图3](C:\Users\mini\Downloads\2222.png)
+![其他](https://gitee.com/xujianchen/vue-admin/raw/master/src/assets/images/other-page-screenshot.png)
