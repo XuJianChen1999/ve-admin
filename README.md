@@ -27,6 +27,4 @@
 
 ![登录页面](https://gitee.com/xujianchen/vue-admin/raw/master/src/assets/images/screenshot1.png)
 
-![首页](https://gitee.com/xujianchen/vue-admin/raw/master/src/assets/images/screenshot2.png)
-
 ![其他](https://gitee.com/xujianchen/vue-admin/raw/master/src/assets/images/screenshot3.png)
