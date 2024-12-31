@@ -1,10 +1,10 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
-import { basicRoutes } from './routes/basic'
-import createRouterGuard from './guard'
+import { basicRoutes, errorRoutes } from './routes/basic'
+import createRouterGuard from './helper/guard'
 
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
-  routes: basicRoutes,
+  routes: [...basicRoutes, ...errorRoutes],
 })
 
 export async function setupRouter(app) {

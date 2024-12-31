@@ -1,7 +1,5 @@
 import { defineStore } from 'pinia'
 import { ElLoading } from 'element-plus'
-import { baseName } from '@/const'
-import { LOGIN_NAME, REDIRECT_PATH } from '@/const/router'
 import {
   setToken as updateToken,
   getToken,
@@ -10,9 +8,14 @@ import {
   removeToken,
   removeUser,
 } from '@/app/storage'
+import { LOGIN_NAME, REDIRECT_PATH } from '@/const/router'
+import { USER_STORE_NAME } from '../const'
+import useAuthStore from './auth'
 import router from '@/router'
 
-export default defineStore(`${baseName}__user`, () => {
+export default defineStore(USER_STORE_NAME, () => {
+  const authStore = useAuthStore()
+
   const token = ref(getToken() || null)
   const userInfo = ref(getUser() || null)
 
@@ -29,6 +32,8 @@ export default defineStore(`${baseName}__user`, () => {
   function logout() {
     token.value = null
     userInfo.value = null
+    // FIXME: 解决退出登录后再次登录跳转404问题
+    authStore.clearAuthMenuList()
     removeToken()
     removeUser()
     setTimeout(() => router.replace(`/${LOGIN_NAME}`), 500)
@@ -40,7 +45,6 @@ export default defineStore(`${baseName}__user`, () => {
       text: '登录中...',
       background: 'rgba(0, 0, 0, 0.7)',
     })
-    console.log(data)
     data.isRemember && (await setToken(new Date().getTime()))
     await setUserInfo(data)
     await instance.close()

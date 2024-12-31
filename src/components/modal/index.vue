@@ -26,27 +26,15 @@
           :name="isFullscreen ? 'BottomRight' : 'FullScreen'"
           @click="isFullscreen = !isFullscreen"
         />
-        <icon
-          v-if="showClose"
-          name="Close"
-          @click="close"
-        />
+        <icon v-if="showClose" name="Close" @click="close" />
       </div>
     </template>
     <slot v-if="!scrollable"></slot>
-    <el-scrollbar
-      v-else
-      :height="height"
-      :max-height="height"
-      noresize
-    >
+    <el-scrollbar v-else :height="height" :max-height="height" noresize>
       <slot></slot>
     </el-scrollbar>
     <template #footer>
-      <slot
-        v-if="showFooter"
-        name="footer"
-      >
+      <slot v-if="showFooter" name="footer">
         <el-button @click="close">{{ cancelText }}</el-button>
       </slot>
     </template>
@@ -56,7 +44,7 @@
 <script setup name="Modal">
 import { ModalProps } from './props'
 import { ModalEmits } from '@/const/modal'
-import useConfigStore from '@/store/config'
+import useConfigStore from '@/store/modules/config'
 
 defineOptions({ name: 'Modal' })
 const modelValue = defineModel({ type: Boolean, default: false })

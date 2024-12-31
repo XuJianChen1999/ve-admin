@@ -1,8 +1,15 @@
+<!--
+ * @Author: Xujianchen
+ * @Date: 2024-11-01 09:48:57
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2024-12-31 11:09:56
+ * @Description: 
+-->
 <template>
   <el-config-provider
-    :size="globalConfig.size"
+    :size="globalConfig?.size"
     :locale="zhCn"
-    :message="{ max: globalConfig.maxMessageCount }"
+    :message="{ max: globalConfig?.maxMessageCount }"
   >
     <router-view />
   </el-config-provider>
@@ -15,7 +22,7 @@ import {
   changeAsideStyle,
 } from './app/style'
 import { DARK_THEME, PRIMARY_COLOR_KEY } from './const/theme'
-import useConfigStore from './store/config'
+import useConfigStore from './store/modules/config'
 import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
 
 const configStore = useConfigStore()
@@ -23,8 +30,11 @@ const configStore = useConfigStore()
 const globalConfig = computed(() => configStore.globalConfig)
 const isDark = computed(() => configStore.isDark)
 
-initStyle()
-changeAsideStyle(globalConfig.value.isDarkAside)
+onMounted(() => {
+  // console.log(globalConfig.value)
+  initStyle()
+  changeAsideStyle(globalConfig.value.isDarkAside)
+})
 
 function initStyle() {
   const config = globalConfig.value

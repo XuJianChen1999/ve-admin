@@ -3,9 +3,12 @@ import { REDIRECT_PATH, LAYOUT_NAME, LOGIN_NAME } from '@/const/router'
 export const basicRoutes = [
   {
     path: '/',
+    redirect: REDIRECT_PATH,
+  },
+  {
+    path: '/' + LAYOUT_NAME,
     name: LAYOUT_NAME,
     component: () => import('@/layout/index.vue'),
-    redirect: REDIRECT_PATH,
     children: [],
   },
   {
@@ -32,19 +35,25 @@ export const basicRoutes = [
       title: '注册新账号',
     },
   },
+]
+
+export const errorRoutes = [
   {
     path: '/error',
     name: 'error',
     component: () => import('@/views/exception/error.vue'),
     meta: {
       title: '错误页面',
+      hidden: true,
     },
   },
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'notfound',
+    meta: {
+      hidden: true,
+      title: '404',
+    },
+    component: () => import('@/views/exception/notfound.vue'),
+  },
 ]
-
-export const notfoundRoute = {
-  path: '/:pathMatch(.*)*',
-  name: 'notfound',
-  meta: { hidden: true, title: '404' },
-  component: () => import('@/views/exception/notfound.vue'),
-}

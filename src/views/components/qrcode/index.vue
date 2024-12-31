@@ -2,18 +2,12 @@
   <Wrapper>
     <el-row :gutter="30">
       <el-col :lg="6">
-        <el-card
-          shadow="never"
-          header="常用"
-        >
+        <el-card shadow="never" header="常用">
           <QRcode value="这是常用的二维码" />
         </el-card>
       </el-col>
       <el-col :lg="6">
-        <el-card
-          shadow="never"
-          header="带Logo"
-        >
+        <el-card shadow="never" header="带Logo">
           <QRcode
             value="logo"
             logo="https://fuss10.elemecdn.com/a/3f/3302e58f9a181d2509f3dc0fa68b0jpeg.jpeg"
@@ -21,10 +15,7 @@
         </el-card>
       </el-col>
       <el-col :lg="6">
-        <el-card
-          shadow="never"
-          header="自定义颜色大小"
-        >
+        <el-card shadow="never" header="自定义颜色大小">
           <QRcode
             value="custom color and size"
             size="100"
@@ -34,18 +25,9 @@
         </el-card>
       </el-col>
       <el-col :lg="6">
-        <el-card
-          shadow="never"
-          header="动态"
-        >
-          <QRcode
-            size="100"
-            :value="value"
-          />
-          <el-input
-            v-model="value"
-            placeholder="请输入"
-          />
+        <el-card shadow="never" header="动态">
+          <QRcode size="100" :value="value" />
+          <el-input v-model="value" placeholder="请输入" />
         </el-card>
       </el-col>
     </el-row>
@@ -54,7 +36,7 @@
 
 <script setup>
 import { getCssPropertyValue } from '@/app/style'
-import useConfigStore from '@/store/config'
+import useConfigStore from '@/store/modules/config'
 import QRcode from '@/components/qrcode'
 
 const primaryColor = computed(() => useConfigStore().globalConfig.primaryColor)

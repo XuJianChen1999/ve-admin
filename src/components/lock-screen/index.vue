@@ -6,7 +6,7 @@
 
 <script setup>
 import { LOGIN_NAME } from '@/const/router'
-import useLockStore from '@/store/lock-screen'
+import useLockStore from '@/store/modules/lock-screen'
 import Page from './page'
 
 const lockStore = useLockStore()

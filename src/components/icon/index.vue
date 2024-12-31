@@ -1,25 +1,14 @@
 <template>
-  <el-icon
-    :style="customStyle"
-    @click="emit('click')"
-  >
-    <component
-      :is="name"
-      v-if="type === ICON_TYPE.EL_ICON"
-    />
-    <svg-icon
-      v-else
-      :name="name"
-      :size="size"
-      :style="customStyle"
-    />
+  <el-icon :style="customStyle" @click="emit('click')">
+    <component :is="name" v-if="type === ICON_TYPE.EL_ICON" />
+    <svg-icon v-else :name="name" :size="size" :style="customStyle" />
   </el-icon>
 </template>
 
 <script setup name="Icon">
 import { ICON_TYPE } from '@/const'
 import { addUnit } from '@/app/style'
-import useConfigStore from '@/store/config'
+import useConfigStore from '@/store/modules/config'
 import SvgIcon from './svg-icon'
 
 defineOptions({ name: 'Icon' })
@@ -47,7 +36,9 @@ const customStyle = computed(() => {
   const p = props
   const style = {
     fontSize: addUnit(p.size),
-    color: p.color || (p.followTheme ? useConfigStore().globalConfig.primaryColor : ''),
+    color:
+      p.color ||
+      (p.followTheme ? useConfigStore().globalConfig.primaryColor : ''),
     ...p.style,
   }
 

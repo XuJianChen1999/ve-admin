@@ -1,12 +1,13 @@
 import { defineStore } from 'pinia'
-import { baseName } from '@/const'
+import { KEEP_ALIVE_STORE_NAME } from '../const'
 
-export default defineStore(`${baseName}__keep-alive`, () => {
+export default defineStore(KEEP_ALIVE_STORE_NAME, () => {
   const keepAliveList = ref([])
   const isShowRoute = ref(true)
 
   function addKeepAlive(component) {
-    !keepAliveList.value.includes(component) && keepAliveList.value.push(component)
+    !keepAliveList.value.includes(component) &&
+      keepAliveList.value.push(component)
   }
 
   function setKeepAlive(components) {
@@ -14,7 +15,9 @@ export default defineStore(`${baseName}__keep-alive`, () => {
   }
 
   function removeKeepAlive(component) {
-    keepAliveList.value = keepAliveList.value.filter((item) => item !== component)
+    keepAliveList.value = keepAliveList.value.filter(
+      (item) => item !== component,
+    )
   }
 
   function clearKeepAlive() {

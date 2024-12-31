@@ -10,7 +10,14 @@
       <el-button
         circle
         icon="Moon"
-        @click="(e) => configStore.setConfig(THEME_KEY, !isDark ? DARK_THEME : LIGHT_THEME, e)"
+        @click="
+          (e) =>
+            configStore.setConfig(
+              THEME_KEY,
+              !isDark ? DARK_THEME : LIGHT_THEME,
+              e,
+            )
+        "
       />
     </div>
 
@@ -25,25 +32,14 @@
 
       <div class="login-form">
         <div class="login-form-header flex">
-          <icon
-            name="logo"
-            size="35"
-            :type="ICON_TYPE.SVG"
-            follow-theme
-          />
+          <icon name="logo" size="35" :type="ICON_TYPE.SVG" follow-theme />
           <h2>Vue3 Admin</h2>
         </div>
         <el-tabs>
-          <el-tab-pane
-            label="账号登录"
-            lazy
-          >
+          <el-tab-pane label="账号登录" lazy>
             <account-form />
           </el-tab-pane>
-          <el-tab-pane
-            label="手机号登录"
-            lazy
-          >
+          <el-tab-pane label="手机号登录" lazy>
             <phone-form />
           </el-tab-pane>
         </el-tabs>
@@ -53,7 +49,8 @@
             type="primary"
             :underline="false"
             @click="$router.push('/register')"
-          >点击创建新账号</el-link>
+            >点击创建新账号</el-link
+          >
         </div>
         <el-divider>其他登录方式</el-divider>
         <el-space :size="20">
@@ -93,17 +90,14 @@
       </div>
     </div>
 
-    <qrcode-login-modal
-      v-model="visible"
-      :data="modalData"
-    />
+    <qrcode-login-modal v-model="visible" :data="modalData" />
   </div>
 </template>
 
 <script setup>
 import { ICON_TYPE } from '@/const'
 import { THEME_KEY, DARK_THEME, LIGHT_THEME } from '@/const/theme'
-import useConfigStore from '@/store/config'
+import useConfigStore from '@/store/modules/config'
 import useModal from '@/hooks/useModal'
 import AccountForm from './components/account-form'
 import PhoneForm from './components/phone-form'
@@ -140,7 +134,7 @@ const isDark = computed(() => configStore.isDark)
   height: calc(100% - 150px);
   overflow: hidden;
 
-  &>.div {
+  & > .div {
     position: absolute;
     opacity: 0.5;
   }

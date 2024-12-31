@@ -1,8 +1,10 @@
 import { getUser } from '@/app/storage'
 import { getRouteMenus } from '@/apis/system'
-import { ROUTE_TYPE } from '@/const/router'
+import { ROUTE_TYPE, LAYOUT_NAME } from '@/const/router'
+import useAuthStore from '@/store/modules/auth'
+import router from '../index'
 
-const modules = import.meta.glob('./../views/**/*.vue')
+const modules = import.meta.glob('@/views/**/*.vue')
 
 // 懒加载引入组件
 export function lazyLoadComponent(component) {
@@ -14,6 +16,7 @@ export function lazyLoadComponent(component) {
       }
     }
   }
+
   return () => import('@/views/exception/empty.vue')
 }
 
@@ -145,4 +148,20 @@ export function processChildren(children, moduleName) {
         : null,
     }
   })
+}
+
+// 初始化路由
+export async function initDynamicRouter(to) {
+  try {
+    const authStore = useAuthStore()
+    const menus = await authStore.getAuthMenuList()
+    let dynamicRouter = generateRouter(menus)
+    dynamicRouter = flatRoutes(dynamicRouter)
+    dynamicRouter.forEach((item) => router.addRoute(LAYOUT_NAME, item))
+    if (!to.matched.length) {
+      router.push(to.fullPath)
+    }
+  } catch (error) {
+    router.replace('error')
+  }
 }

@@ -1,9 +1,6 @@
 <template>
   <Wrapper>
-    <el-button
-      type="primary"
-      @click="sendMsg"
-    >点我试一下</el-button>
+    <el-button type="primary" @click="sendMsg">点我试一下</el-button>
   </Wrapper>
 </template>
 
@@ -41,8 +38,12 @@ async function sendNotification(title, options) {
     console.log('已授予通知权限')
     notify(title, options)
   } else if (permission === 'default') {
-    const [err, status] = await Notification.requestPermission().then((status) => [null, status]).catch((err) => [err, null])
-    return err || status === 'denied' ? Promise.reject() : notify(title, options)
+    const [err, status] = await Notification.requestPermission()
+      .then((status) => [null, status])
+      .catch((err) => [err, null])
+    return err || status === 'denied'
+      ? Promise.reject()
+      : notify(title, options)
   }
 
   function notify(title, options) {
@@ -55,7 +56,6 @@ async function sendNotification(title, options) {
       notification.close()
       const { data } = e.target
       options.click && options.click(data)
-
     }
 
     notification.onclose = (e) => {

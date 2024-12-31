@@ -23,49 +23,40 @@
         </template>
       </el-tab-pane>
     </el-tabs>
-    <el-dropdown
-      trigger="click"
-      @command="handleCommand"
-    >
+    <el-dropdown trigger="click" @command="handleCommand">
       <div class="tab-more-action flex">
         <icon name="CaretBottom" />
       </div>
       <template #dropdown>
         <el-dropdown-menu>
-          <el-dropdown-item
-            icon="Refresh"
-            command="refresh"
-          >刷新</el-dropdown-item>
-          <el-dropdown-item
-            icon="FullScreen"
-            command="toggleFullScreen"
-            divided
-          >全屏</el-dropdown-item>
+          <el-dropdown-item icon="Refresh" command="refresh"
+            >刷新</el-dropdown-item
+          >
+          <el-dropdown-item icon="FullScreen" command="toggleFullScreen" divided
+            >全屏</el-dropdown-item
+          >
           <el-dropdown-item
             icon="FullScreen"
             command="toggleContentFullScreen"
-          >{{ globalConfig.contentFullScreen ? '退出内容区全屏' : '内容区全屏' }}</el-dropdown-item>
-          <el-dropdown-item
-            icon="Remove"
-            command="closeTab"
-            divided
-          >关闭当前</el-dropdown-item>
-          <el-dropdown-item
-            icon="DArrowLeft"
-            command="closeLeftTabs"
-          >关闭左侧</el-dropdown-item>
-          <el-dropdown-item
-            icon="DArrowRight"
-            command="closeRightTabs"
-          >关闭右侧</el-dropdown-item>
-          <el-dropdown-item
-            icon="CircleClose"
-            command="closeOtherTabs"
-          >关闭其他</el-dropdown-item>
-          <el-dropdown-item
-            icon="Delete"
-            command="closeAllTabs"
-          >关闭全部</el-dropdown-item>
+            >{{
+              globalConfig.contentFullScreen ? '退出内容区全屏' : '内容区全屏'
+            }}</el-dropdown-item
+          >
+          <el-dropdown-item icon="Remove" command="closeTab" divided
+            >关闭当前</el-dropdown-item
+          >
+          <el-dropdown-item icon="DArrowLeft" command="closeLeftTabs"
+            >关闭左侧</el-dropdown-item
+          >
+          <el-dropdown-item icon="DArrowRight" command="closeRightTabs"
+            >关闭右侧</el-dropdown-item
+          >
+          <el-dropdown-item icon="CircleClose" command="closeOtherTabs"
+            >关闭其他</el-dropdown-item
+          >
+          <el-dropdown-item icon="Delete" command="closeAllTabs"
+            >关闭全部</el-dropdown-item
+          >
         </el-dropdown-menu>
       </template>
     </el-dropdown>
@@ -75,9 +66,9 @@
 <script setup>
 import { toggleFullScreen } from '@/utils/utils'
 import { ROUTE_TYPE } from '@/const/router'
-import useTabsViewStore from '@/store/tabs-view'
-import useKeepAliveStore from '@/store/keep-alive'
-import useConfigStore from '@/store/config'
+import useTabsViewStore from '@/store/modules/tabs-view'
+import useKeepAliveStore from '@/store/modules/keep-alive'
+import useConfigStore from '@/store/modules/config'
 
 const Icon = defineAsyncComponent(() => import('@/components/icon'))
 
@@ -120,7 +111,11 @@ function handleCommand(key) {
     closeLeftTabs: () => tabsViewStore.closeLeftRightTabs(fullPath, 'left'),
     closeRightTabs: () => tabsViewStore.closeLeftRightTabs(fullPath, 'right'),
     closeOtherTabs: () => tabsViewStore.closeOtherTabs(fullPath),
-    toggleContentFullScreen: () => configStore.setConfig('contentFullScreen', !globalConfig.value.contentFullScreen),
+    toggleContentFullScreen: () =>
+      configStore.setConfig(
+        'contentFullScreen',
+        !globalConfig.value.contentFullScreen,
+      ),
   }
 
   const command = commands[key]
@@ -166,18 +161,18 @@ function addTabView(tmpRoute) {
   padding: 0 $space-small-s;
 }
 
-:deep(.el-tabs--card>.el-tabs__header) {
+:deep(.el-tabs--card > .el-tabs__header) {
   display: flex;
   align-items: flex-end;
   border-bottom: none !important;
   margin-bottom: 1px;
 }
 
-:deep(.el-tabs--card>.el-tabs__header .el-tabs__nav) {
+:deep(.el-tabs--card > .el-tabs__header .el-tabs__nav) {
   border: none;
 }
 
-:deep(.el-tabs--card>.el-tabs__header .el-tabs__item.is-active) {
+:deep(.el-tabs--card > .el-tabs__header .el-tabs__item.is-active) {
   border: 1px solid var(--el-color-primary);
   border-bottom: none;
   background-color: var(--el-color-primary);
@@ -191,7 +186,7 @@ function addTabView(tmpRoute) {
   }
 }
 
-:deep(.el-tabs--card>.el-tabs__header .el-tabs__item) {
+:deep(.el-tabs--card > .el-tabs__header .el-tabs__item) {
   border-left: none;
   transition: none;
   height: 34px;
@@ -204,7 +199,10 @@ function addTabView(tmpRoute) {
   border-bottom: none;
   color: var(--el-text-color-secondary);
   margin-right: 8px;
-  transition: background-color .3s, border .3s, color .3s;
+  transition:
+    background-color 0.3s,
+    border 0.3s,
+    color 0.3s;
 
   &:last-child {
     margin-right: 4px;

@@ -6,10 +6,7 @@
  * @Description: pc、移动端菜单
 -->
 <template>
-  <template
-    v-for="(item, index) in menus"
-    :key="item.path"
-  >
+  <template v-for="(item, index) in menus" :key="item.path">
     <el-menu-item
       v-if="!hasChildren(item)"
       :index="item.path"
@@ -24,7 +21,7 @@
         <menu-title
           :tippyProps="{
             offset: [0, -5],
-            theme
+            theme,
           }"
           :text-type="item.path === $route.fullPath ? 'primary' : ''"
         >
@@ -32,10 +29,7 @@
         </menu-title>
       </template>
     </el-menu-item>
-    <el-sub-menu
-      v-else
-      :index="index + 1 + ''"
-    >
+    <el-sub-menu v-else :index="index + 1 + ''">
       <template #title>
         <icon
           v-show="item.meta.icon"
@@ -45,7 +39,7 @@
         <menu-title
           :tippyProps="{
             offset: [0, -5],
-            theme
+            theme,
           }"
           :text-type="item.path === $route.fullPath ? 'primary' : ''"
         >
@@ -59,7 +53,7 @@
 
 <script setup>
 import { ROUTE_TYPE } from '@/const/router'
-import useConfigStore from '@/store/config'
+import useConfigStore from '@/store/modules/config'
 import MenuTitle from '../../components/menu-title'
 
 defineProps({ menus: Array })

@@ -63,7 +63,7 @@
 
 <script setup>
 import useForm from '@/hooks/useForm'
-import useUserStore from '@/store/user'
+import useUserStore from '@/store/modules/user'
 import ImageVerifyCode from './image-verify-code'
 
 const { formData, formRef } = useForm({

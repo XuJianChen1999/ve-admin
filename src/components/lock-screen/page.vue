@@ -9,15 +9,8 @@
     <template v-if="!isShowForm">
       <div class="lock-box">
         <div class="lock">
-          <span
-            class="lock-icon"
-            title="解锁屏幕"
-            @click="isShowForm = true"
-          >
-            <icon
-              name="Lock"
-              size="30"
-            />
+          <span class="lock-icon" title="解锁屏幕" @click="isShowForm = true">
+            <icon name="Lock" size="30" />
           </span>
         </div>
         <h6 class="tips">点击解锁</h6>
@@ -29,22 +22,10 @@
           <div class="date">{{ month }}月{{ day }}号，星期{{ week }}</div>
         </div>
         <div class="computer-status">
-          <span
-            :class="{ offline: !online }"
-            class="network"
-          >
-            <icon
-              name="wifi"
-              :type="ICON_TYPE.SVG"
-              size="30"
-              class="network"
-            />
+          <span :class="{ offline: !online }" class="network">
+            <icon name="wifi" :type="ICON_TYPE.SVG" size="30" class="network" />
           </span>
-          <icon
-            name="api"
-            :type="ICON_TYPE.SVG"
-            size="30"
-          />
+          <icon name="api" :type="ICON_TYPE.SVG" size="30" />
         </div>
       </template>
     </template>
@@ -62,38 +43,19 @@
           type="password"
           prefix-icon="Lock"
         />
-        <div
-          class="flex"
-          style="width: 100%; justify-content: space-between"
-        >
+        <div class="flex" style="width: 100%; justify-content: space-between">
           <template v-if="lockPwd">
-            <el-button
-              link
-              type="primary"
-              @click="hideLockForm"
-            >返回</el-button>
-            <el-button
-              link
-              type="primary"
-              @click="backLogin"
-            >返回登录</el-button>
-            <el-button
-              link
-              type="primary"
-              @click="onLogin"
-            >进入系统</el-button>
+            <el-button link type="primary" @click="hideLockForm"
+              >返回</el-button
+            >
+            <el-button link type="primary" @click="backLogin"
+              >返回登录</el-button
+            >
+            <el-button link type="primary" @click="onLogin">进入系统</el-button>
           </template>
           <template v-else>
-            <el-button
-              link
-              type="primary"
-              @click="cancel"
-            >取消锁屏</el-button>
-            <el-button
-              link
-              type="primary"
-              @click="confirm"
-            >确定锁屏</el-button>
+            <el-button link type="primary" @click="cancel">取消锁屏</el-button>
+            <el-button link type="primary" @click="confirm">确定锁屏</el-button>
           </template>
         </div>
       </div>
@@ -106,9 +68,9 @@ import { ElMessage } from 'element-plus'
 import { ICON_TYPE } from '@/const'
 import useOnline from '@/hooks/useOnline'
 import useTime from '@/hooks/useTime'
-import useLockStore from '@/store/lock-screen'
-import useUserStore from '@/store/user'
-import useConfigStore from '@/store/config'
+import useLockStore from '@/store/modules/lock-screen'
+import useUserStore from '@/store/modules/user'
+import useConfigStore from '@/store/modules/config'
 import Charging from './charging'
 
 const { lockPwd, setLockPwd, setLock, verifyLockPwd } = useLockStore()
@@ -119,7 +81,9 @@ const { hour, minute, month, day, week } = useTime()
 const isShowForm = ref(!lockPwd)
 const password = ref('')
 
-const placeholder = computed(() => lockPwd ? '请输入锁屏密码或用户密码' : '请输入锁屏密码(可选)')
+const placeholder = computed(() =>
+  lockPwd ? '请输入锁屏密码或用户密码' : '请输入锁屏密码(可选)',
+)
 const isMobile = computed(() => useConfigStore().isMobile)
 
 function confirm() {
@@ -191,7 +155,7 @@ function unlock() {
     width: 260px;
     transform: translate(-50%, -50%);
 
-    >* {
+    > * {
       margin-bottom: 14px;
     }
 
@@ -255,7 +219,7 @@ function unlock() {
     bottom: 60px;
     font-size: 24px;
 
-    >* {
+    > * {
       margin-left: 14px;
     }
 

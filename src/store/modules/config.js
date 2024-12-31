@@ -1,5 +1,4 @@
 import { defineStore } from 'pinia'
-import { baseName } from '@/const'
 import { ICON_TYPE } from '@/const'
 import {
   PRIMARY_COLOR,
@@ -17,6 +16,7 @@ import {
   changeWeakOrGreyMode,
   changeAsideStyle,
 } from '@/app/style'
+import { CONFIG_STORE_NAME } from '../const'
 
 const dftConfig = {
   primaryColor: PRIMARY_COLOR,
@@ -39,7 +39,7 @@ const dftConfig = {
   isDarkAside: false,
 }
 
-export default defineStore(`${baseName}__config`, () => {
+export default defineStore(CONFIG_STORE_NAME, () => {
   const globalConfig = ref(getStorage(GLOBAL_CONFIG) || dftConfig)
   const isMobile = ref(isMobileDev())
 

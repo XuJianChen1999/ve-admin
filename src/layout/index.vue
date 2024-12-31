@@ -25,39 +25,32 @@
 </template>
 
 <script setup>
-import { getDynamicMenus, filterUrl } from '@/router/utils'
+import { filterUrl } from '@/router/helper/utils'
 import { isMobileDev } from '@/utils/regexp'
-import useConfigStore from '@/store/config'
-import useKeepAliveStore from '@/store/keep-alive'
+import useConfigStore from '@/store/modules/config'
+import useKeepAliveStore from '@/store/modules/keep-alive'
+import useAuthStore from '@/store/modules/auth'
 import HeaderBar from './header'
 import AsideBar from './aside'
 import IframeView from './components/iframe'
 
 const configStore = useConfigStore()
 const keepAliveStore = useKeepAliveStore()
+const authStore = useAuthStore()
 
 const globalConfig = computed(() => configStore.globalConfig)
 const keepAliveList = computed(() => keepAliveStore.keepAliveList)
 const isShowRoute = computed(() => keepAliveStore.isShowRoute)
+const menuList = computed(() => filterUrl(authStore.menuList))
 
-const menuList = ref([])
 const wrapperMap = new Map()
 
 onMounted(() => {
-  getAsideMenus()
   isMobileDevice()
   window.addEventListener('resize', isMobileDevice)
 })
 
 onUnmounted(() => window.removeEventListener('resize', isMobileDevice))
-
-async function getAsideMenus() {
-  const menus = await getDynamicMenus()
-  const filterMenus = filterUrl(menus)
-  menuList.value = filterMenus
-
-  return filterMenus
-}
 
 function isMobileDevice() {
   const isMobile = isMobileDev()

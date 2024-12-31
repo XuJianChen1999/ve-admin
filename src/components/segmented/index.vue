@@ -6,12 +6,14 @@
  * @Description: 分段控制器
 -->
 <template>
-  <div :class="{
-    segmented: true,
-    'segmented-block': block,
-    'segmented-large': size === 'large',
-    'segmented-small': size === 'small'
-  }">
+  <div
+    :class="{
+      segmented: true,
+      'segmented-block': block,
+      'segmented-large': size === 'large',
+      'segmented-small': size === 'small',
+    }"
+  >
     <div class="segmented-group">
       <div
         class="segmented-item-bar"
@@ -19,13 +21,11 @@
           width: `${width}px`,
           transform: `translateX(${translateX}px)`,
           display: initStatus ? 'block' : 'none',
-          backgroundColor: disabled || getDisabledItem() ? getDisabledColor(primaryColor) : ''
+          backgroundColor:
+            disabled || getDisabledItem() ? getDisabledColor(primaryColor) : '',
         }"
       />
-      <template
-        v-for="(item, index) in options"
-        :key="index"
-      >
+      <template v-for="(item, index) in options" :key="index">
         <div
           :ref="`itemRef${index}`"
           :class="[
@@ -45,10 +45,9 @@
               :type="item.iconType || ICON_TYPE.EL_ICON"
             />
           </span>
-          <span
-            class="segmented-item-text"
-            style="line-height: 1;"
-          >{{ item.label }}</span>
+          <span class="segmented-item-text" style="line-height: 1">{{
+            item.label
+          }}</span>
         </div>
       </template>
     </div>
@@ -59,7 +58,7 @@
 import { useResizeObserver } from '@vueuse/core'
 import { ICON_TYPE } from '@/const'
 import { getDisabledColor } from '@/app/style'
-import useConfigStore from '@/store/config'
+import useConfigStore from '@/store/modules/config'
 
 const modelValue = defineModel({ type: Number, default: 0 })
 const props = defineProps({
@@ -124,10 +123,12 @@ function handleResizeInit() {
 }
 
 function getDisabledItem() {
-  return props.options.find((item, index) => index === modelValue.value && item.disabled)
+  return props.options.find(
+    (item, index) => index === modelValue.value && item.disabled,
+  )
 }
 
-; (props.block || props.resize) && handleResizeInit()
+;(props.block || props.resize) && handleResizeInit()
 
 watch(
   () => modelValue.value,
@@ -138,11 +139,7 @@ watch(
   { immediate: true },
 )
 
-watch(
-  () => props.size,
-  handleResizeInit,
-  { immediate: true },
-)
+watch(() => props.size, handleResizeInit, { immediate: true })
 </script>
 
 <style scoped lang="scss">

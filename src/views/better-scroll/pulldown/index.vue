@@ -1,19 +1,16 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2024-12-23 14:59:48
- * @LastEditors: xujianchen
- * @LastEditTime: 2024-12-23 15:00:34
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2024-12-31 16:28:05
  * @Description: better-scroll 下拉刷新
 -->
 <template>
   <Wrapper>
     <div class="pulldown">
-      <div
-        ref="wrapperRef"
-        class="pulldown-wrapper"
-      >
+      <div ref="wrapperRef" class="pulldown-wrapper">
         <div class="pulldown-scroller">
-          <div class="pulldown-wrapper">
+          <div class="pulldown-scroller-wrapper">
             <div v-show="beforePullDown">
               <span>下拉刷新</span>
             </div>
@@ -27,11 +24,9 @@
             </div>
           </div>
           <ul class="pulldown-list">
-            <li
-              v-for="i of dataList"
-              :key="i"
-              class="pulldown-list-item"
-            >{{ `I am item ${i} ` }}</li>
+            <li v-for="i of dataList" :key="i" class="pulldown-list-item">
+              {{ `I am item ${i} ` }}
+            </li>
           </ul>
         </div>
       </div>
@@ -147,7 +142,7 @@ function generateData() {
     border-bottom: 1px solid #ccc;
   }
 
-  &-wrapper {
+  &-scroller-wrapper {
     position: absolute;
     width: 100%;
     padding: $space-medium-s;

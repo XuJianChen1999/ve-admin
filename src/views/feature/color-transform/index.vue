@@ -9,17 +9,11 @@
   <Wrapper>
     <el-space :size="10">
       <span>请选择颜色</span>
-      <el-color-picker
-        v-model="color"
-        @change="handleColorChange"
-      />
+      <el-color-picker v-model="color" @change="handleColorChange" />
     </el-space>
     <el-row>
       <el-space :size="18">
-        <div
-          v-for="(item, index) in colorList"
-          :key="index"
-        >
+        <div v-for="(item, index) in colorList" :key="index">
           <span>{{ item.label }}:</span>
           <div
             class="color-item"
@@ -28,7 +22,9 @@
         </div>
       </el-space>
     </el-row>
-    <el-divider content-position="left">高度自动过渡展示（grid布局）</el-divider>
+    <el-divider content-position="left"
+      >高度自动过渡展示（grid布局）</el-divider
+    >
     <div class="wrapper">
       <div class="btn">鼠标移过来看看啊</div>
       <div class="content">
@@ -49,10 +45,7 @@
     >
       鼠标移入
     </el-button>
-    <div
-      ref="contentRef"
-      class="detail"
-    >
+    <div ref="contentRef" class="detail">
       <span>我是内容1</span>
       <span>我是内容2</span>
       <span>我是内容3</span>
@@ -64,7 +57,7 @@
 
 <script setup>
 import tinycolor from 'tinycolor2'
-import useConfigStore from '@/store/config'
+import useConfigStore from '@/store/modules/config'
 
 const configStore = useConfigStore()
 

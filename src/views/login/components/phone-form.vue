@@ -1,20 +1,31 @@
 <template>
   <el-form ref="formRef" :model="formData" :rules="rules" size="large">
     <el-form-item prop="phone">
-      <el-input v-model="formData.phone" placeholder="请输入手机号" prefix-icon="Cellphone">
+      <el-input
+        v-model="formData.phone"
+        placeholder="请输入手机号"
+        prefix-icon="Cellphone"
+      >
         <template #prepend>+86</template>
       </el-input>
     </el-form-item>
     <el-form-item prop="code">
       <div class="send-code">
-        <el-input v-model="formData.code" placeholder="请输入验证码" prefix-icon="Lock" @keyup.enter="handleLogin" />
+        <el-input
+          v-model="formData.code"
+          placeholder="请输入验证码"
+          prefix-icon="Lock"
+          @keyup.enter="handleLogin"
+        />
         <el-button :disabled="countdown > 0" @click="sendCode">
           {{ countdown > 0 ? `${countdown} s` : '发送验证码' }}
         </el-button>
       </div>
     </el-form-item>
     <el-form-item>
-      <el-button type="primary" style="width: 100%" @click="handleLogin">登录</el-button>
+      <el-button type="primary" style="width: 100%" @click="handleLogin"
+        >登录</el-button
+      >
     </el-form-item>
   </el-form>
 </template>
@@ -23,7 +34,7 @@
 import { ElMessage } from 'element-plus'
 import { isPhone } from '@/utils/regexp'
 import useForm from '@/hooks/useForm'
-import useUserStore from '@/store/user'
+import useUserStore from '@/store/modules/user'
 
 const { formData, formRef } = useForm({
   phone: '',

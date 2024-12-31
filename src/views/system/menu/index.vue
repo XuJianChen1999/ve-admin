@@ -22,29 +22,27 @@
       <template #type="{ item }">
         <el-tag
           effect="plain"
-          :type="[ROUTE_TYPE.LINK, ROUTE_TYPE.IFRAME].includes(item.meta?.type) ? 'warning' : 'success'"
-        >{{
-          getMenuType(item.meta?.type) }}</el-tag>
+          :type="
+            [ROUTE_TYPE.LINK, ROUTE_TYPE.IFRAME].includes(item.meta?.type)
+              ? 'warning'
+              : 'success'
+          "
+          >{{ getMenuType(item.meta?.type) }}</el-tag
+        >
       </template>
       <template #action="{ item }">
-        <el-button
-          type="primary"
-          icon="View"
-          link
-          @click="open(item.meta)"
-        >meta配置</el-button>
+        <el-button type="primary" icon="View" link @click="open(item.meta)"
+          >meta配置</el-button
+        >
       </template>
     </data-table>
 
-    <preview-meta-modal
-      v-model="visible"
-      :meta="modalData"
-    />
+    <preview-meta-modal v-model="visible" :meta="modalData" />
   </Wrapper>
 </template>
 
 <script setup>
-import { getDynamicMenus } from '@/router/utils'
+import { getDynamicMenus } from '@/router/helper/utils'
 import { ICON_TYPE } from '@/const'
 import { ROUTE_TYPE } from '@/const/router'
 import useModal from '@/hooks/useModal'

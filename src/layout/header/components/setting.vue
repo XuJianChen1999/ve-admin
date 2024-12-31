@@ -213,7 +213,7 @@ import {
   DARK_THEME,
 } from '@/const/theme'
 import { ModalEmits } from '@/const/modal'
-import useConfigStore from '@/store/config'
+import useConfigStore from '@/store/modules/config'
 import Drawer from '@/components/modal/drawer'
 
 const modelValue = defineModel({ type: Boolean, default: false })

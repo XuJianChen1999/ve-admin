@@ -1,13 +1,13 @@
 import { defineStore } from 'pinia'
 import { useIdle } from '@vueuse/core'
-import { baseName } from '@/const'
 import { LOGIN_NAME } from '@/const/router'
 import { IS_LOCK, LOCK_PWD } from '@/const/storage'
 import { getStorage, setStorage } from '@/app/storage'
+import { LOCK_SCREEN_STORE_NAME } from '../const'
 
 const dftLockTime = 60 * 60 * 1000
 
-export default defineStore(`${baseName}__lock-screen`, () => {
+export default defineStore(LOCK_SCREEN_STORE_NAME, () => {
   const route = useRoute()
   const { idle } = useIdle(dftLockTime)
 

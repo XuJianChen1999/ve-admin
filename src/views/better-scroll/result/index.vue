@@ -1,25 +1,16 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2024-12-24 08:56:56
- * @LastEditors: xujianchen
- * @LastEditTime: 2024-12-24 15:17:19
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2024-12-31 11:27:48
  * @Description: better-scroll吸顶、下拉效果展示
 -->
 <template>
   <Wrapper>
-    <el-card
-      header="吸顶、下拉效果展示"
-      shadow="never"
-    >
-      <div
-        ref="containerRef"
-        class="result-container"
-      >
+    <el-card header="吸顶、下拉效果展示" shadow="never">
+      <div ref="containerRef" class="result-container">
         <div class="result-header">
-          <icon
-            class="icon"
-            name="ArrowLeft"
-          />
+          <icon class="icon" name="ArrowLeft" />
           <h4>{{ title }}</h4>
         </div>
         <div
@@ -27,10 +18,7 @@
           class="result-header-bg-image"
           :style="bgImageStyle"
         >
-          <div
-            class="result-header-filter"
-            :style="filterStyle"
-          ></div>
+          <div class="result-header-filter" :style="filterStyle"></div>
         </div>
         <scroll
           :probe-type="3"
@@ -62,7 +50,7 @@
 </template>
 
 <script setup>
-import { getDynamicMenus, filterUrl } from '@/router/utils'
+import { getDynamicMenus, filterUrl } from '@/router/helper/utils'
 import { cssVars } from '@/const'
 import bgImageURL from '@/assets/images/Director-General-Progress-Text.png'
 import Scroll from '../components/scroll'
@@ -124,7 +112,11 @@ const filterStyle = computed(() => {
   const value = state.value
   // scrollY大于0则代表向上推
   if (value.scrollY >= 0) {
-    blur = Math.min(value.maxTranslateY / value.imgHeight, value.scrollY / value.imgHeight) * 20
+    blur =
+      Math.min(
+        value.maxTranslateY / value.imgHeight,
+        value.scrollY / value.imgHeight,
+      ) * 20
   }
   return {
     backdropFilter: `blur(${blur}px)`,

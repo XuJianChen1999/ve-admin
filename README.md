@@ -1,3 +1,10 @@
+<!--
+ * @Author: Xujianchen
+ * @Date: 2024-12-30 08:56:29
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2024-12-30 16:00:49
+ * @Description: 
+-->
 # vue-admin
 
 #### 软件架构
@@ -22,6 +29,9 @@
 2.  新建 Feat_xxx 分支
 3.  提交代码
 4.  新建 Pull Request
+
+#### 注意
+  当前vite版本是v6, node版本需要大约v16
 
 #### 项目截图
 

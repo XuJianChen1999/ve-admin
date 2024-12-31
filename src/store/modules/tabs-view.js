@@ -1,14 +1,14 @@
 import { defineStore } from 'pinia'
-import { baseName } from '@/const'
-import { TABS_VIEW } from '@/const/storage'
 import { getUrlWithParams } from '@/utils/utils'
 import { setStorage, getStorage } from '@/app/storage'
+import { TABS_VIEW } from '@/const/storage'
+import { TABS_VIEW_STORE_NAME } from '../const'
 import router from '@/router'
 import useKeepAliveStore from './keep-alive'
 
-const keepAliveStore = useKeepAliveStore()
+export default defineStore(TABS_VIEW_STORE_NAME, () => {
+  const keepAliveStore = useKeepAliveStore()
 
-export default defineStore(`${baseName}__tabsView`, () => {
   const tabsList = ref(getStorage(TABS_VIEW) || [])
 
   // 添加tabs
@@ -16,7 +16,10 @@ export default defineStore(`${baseName}__tabsView`, () => {
     if (tabsList.value.every((item) => item.fullPath !== route.fullPath)) {
       tabsList.value.push(route)
     }
-    if (keepAliveStore.keepAliveList.includes(route.name) && route.isKeepAlive) {
+    if (
+      keepAliveStore.keepAliveList.includes(route.name) &&
+      route.isKeepAlive
+    ) {
       keepAliveStore.addKeepAlive(route.name)
     }
 
@@ -45,7 +48,8 @@ export default defineStore(`${baseName}__tabsView`, () => {
   function closeLeftRightTabs(fullPath, type) {
     const index = tabsList.value.findIndex((item) => item.fullPath === fullPath)
     if (index !== -1) {
-      const range = type === 'left' ? [0, index] : [index + 1, tabsList.value.length]
+      const range =
+        type === 'left' ? [0, index] : [index + 1, tabsList.value.length]
       tabsList.value = tabsList.value.filter(
         (item, index) => index < range[0] || index >= range[1] || !item.close,
       )
@@ -59,7 +63,9 @@ export default defineStore(`${baseName}__tabsView`, () => {
 
   // 关闭其他
   function closeOtherTabs(fullPath) {
-    const tabs = tabsList.value.filter((item) => item.fullPath === fullPath || !item.close)
+    const tabs = tabsList.value.filter(
+      (item) => item.fullPath === fullPath || !item.close,
+    )
     setStorage(TABS_VIEW, tabs)
     tabsList.value = tabs
     const keepAliveList = tabs.filter((item) => item.isKeepAlive)

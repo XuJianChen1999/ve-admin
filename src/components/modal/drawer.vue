@@ -7,15 +7,8 @@
     @open="emit('open')"
     @close="close"
   >
-    <template
-      v-for="(_, name) in $slots"
-      #[name]="slotData"
-      :key="name"
-    >
-      <slot
-        :name="name"
-        v-bind="slotData"
-      />
+    <template v-for="(_, name) in $slots" #[name]="slotData" :key="name">
+      <slot :name="name" v-bind="slotData" />
     </template>
   </el-drawer>
 </template>
@@ -23,7 +16,7 @@
 <script setup>
 import { ModalEmits } from '@/const/modal'
 import { DrawerProps } from './props'
-import useConfigStore from '@/store/config'
+import useConfigStore from '@/store/modules/config'
 
 const modelValue = defineModel({
   type: Boolean,
