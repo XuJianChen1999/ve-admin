@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 10:59:06
  * @LastEditors: Xujianchen
- * @LastEditTime: 2024-12-31 16:17:47
+ * @LastEditTime: 2024-12-31 16:59:49
  * @Description: 路由守卫
  */
 import { REDIRECT_PATH, LOGIN_NAME, ROUTE_WHITE_LIST } from '@/const/router'
@@ -29,11 +29,10 @@ export default function createRouterGuard(router) {
     document.title = to.meta.title
     NProgress.start()
 
-    console.log(to)
     // 访问登录页面有token就在当前页面，没有token重定向到登录页面
     if (to.path === `/${LOGIN_NAME}`) {
       if (userStore.token) {
-        next(REDIRECT_PATH)
+        next(from.fullPath || REDIRECT_PATH)
         return false
       }
 

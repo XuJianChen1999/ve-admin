@@ -123,33 +123,6 @@ export async function getDynamicMenus() {
   return menus
 }
 
-// 处理children
-export function processChildren(children, moduleName) {
-  if (!children.length) return children
-
-  return children.map((item) => {
-    const baseName = item?.baseName
-    const path = item.path || `/${moduleName}/${baseName || item?.path}`
-    return {
-      path: item?.meta?.type === ROUTE_TYPE.LINK ? item.path : path,
-      name: item.name || `${moduleName}-${baseName || item?.name}`,
-      component:
-        item.component || `/${moduleName}/${baseName || item?.component}`,
-      meta: {
-        title: item.title,
-        moduleName,
-        ...item?.meta,
-      },
-      children: item?.children
-        ? processChildren(
-            item.children,
-            `${moduleName}/${item.baseName || item.path}`,
-          )
-        : null,
-    }
-  })
-}
-
 // 初始化路由
 export async function initDynamicRouter(to) {
   try {

@@ -31,12 +31,15 @@
 <script setup>
 import { ElMessage } from 'element-plus'
 import VueJsonPretty from 'vue-json-pretty'
-import routeMenus from '@/router/routes'
+import useAuthStore from '@/store/modules/auth'
+// import routeMenus from './json-data'
 import 'vue-json-pretty/lib/styles.css'
 
+const authStore = useAuthStore()
+
 const config = ref({
-  val: JSON.stringify(routeMenus),
-  data: routeMenus,
+  val: JSON.stringify([]),
+  data: [],
   showLine: true,
   showLineNumber: true,
   showDoubleQuotes: true,
@@ -45,6 +48,14 @@ const config = ref({
   showIcon: true,
   editableTrigger: 'click',
   deep: 8,
+})
+
+onMounted(() => {
+  config.value = {
+    ...config.value,
+    val: JSON.stringify(authStore.menuList),
+    data: authStore.menuList,
+  }
 })
 
 function getValue() {
