@@ -120,6 +120,13 @@ const effect = computed(() =>
 
 .left .el-icon {
   margin-right: $space-medium-s;
+  &:hover {
+    color: var(--el-color-primary);
+  }
+}
+
+.right .el-icon:hover {
+  color: var(--el-color-primary);
 }
 
 .text {
@@ -141,6 +148,7 @@ const effect = computed(() =>
   padding: 0 $space-medium-s;
   &:hover {
     background-color: var(--el-color-primary-light-9);
+    color: var(--el-color-primary);
   }
 }
 </style>

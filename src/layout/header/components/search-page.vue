@@ -1,8 +1,8 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2024-07-01 10:53:45
- * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-19 10:49:41
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2024-12-31 17:20:09
  * @Description: 页面搜索
 -->
 <template>
@@ -50,10 +50,7 @@
               <span class="menu-title">{{ item.meta.title }}</span>
             </el-space>
           </div>
-          <icon
-            name="enter"
-            :type="ICON_TYPE.SVG"
-          />
+          <icon name="enter" :type="ICON_TYPE.SVG" />
         </div>
       </div>
       <el-empty v-else />
@@ -94,10 +91,10 @@ function search() {
   const keywordVal = keyword.value
   searchList.value = keywordVal
     ? menus.filter(
-      (item) =>
-        item.path.toLowerCase().includes(keywordVal.toLowerCase()) ||
-        item.meta.title.toLowerCase().includes(keywordVal.toLowerCase()),
-    )
+        (item) =>
+          item.path.toLowerCase().includes(keywordVal.toLowerCase()) ||
+          item.meta.title.toLowerCase().includes(keywordVal.toLowerCase()),
+      )
     : []
 }
 
@@ -125,7 +122,9 @@ function getMenuList() {
   // TODO: 这里应该做一个处理，筛选用户有权限的菜单
   const menuList = router.getRoutes()
   const res = menuList.filter(
-    (item) => !item.meta?.hidden && ![LAYOUT_NAME, LOGIN_NAME, 'notfound'].includes(item.name),
+    (item) =>
+      !item.meta?.hidden &&
+      ![LAYOUT_NAME, LOGIN_NAME, 'notfound'].includes(item.name),
   )
 
   return res
@@ -133,6 +132,10 @@ function getMenuList() {
 </script>
 
 <style lang="scss" scoped>
+.el-icon:hover {
+  color: var(--el-color-primary);
+}
+
 .menu {
   &-item {
     justify-content: space-between;

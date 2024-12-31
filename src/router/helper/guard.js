@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 10:59:06
  * @LastEditors: Xujianchen
- * @LastEditTime: 2024-12-31 16:59:49
+ * @LastEditTime: 2024-12-31 17:10:48
  * @Description: 路由守卫
  */
 import { REDIRECT_PATH, LOGIN_NAME, ROUTE_WHITE_LIST } from '@/const/router'
@@ -98,6 +98,7 @@ export default function createRouterGuard(router) {
       }
       return next({ path: to.fullPath, replace: true })
       // return next({ ...base, replace: true })
+      // return next({ ...to, replace: true })
     }
 
     next()

@@ -1,57 +1,38 @@
+<!--
+ * @Author: Xujianchen
+ * @Date: 2024-11-01 09:48:57
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2024-12-31 17:20:40
+ * @Description: 
+-->
 <template>
-  <el-popover
-    placement="bottom"
-    trigger="click"
-    :width="300"
-  >
+  <el-popover placement="bottom" trigger="click" :width="300">
     <template #reference>
-      <el-badge
-        :value="12"
-        class="item"
-      >
-        <icon
-          name="Bell"
-          :style="{ display: 'flex' }"
-        />
+      <el-badge :value="12" class="item">
+        <icon name="Bell" :style="{ display: 'flex' }" />
       </el-badge>
     </template>
-    <el-segmented
-      v-model="activeName"
-      :options="options"
-      block
-    >
+    <el-segmented v-model="activeName" :options="options" block>
       <template #default="{ item }">{{ item.label }}</template>
     </el-segmented>
     <div v-show="activeName === 'notice'">
       <div class="notice-list">
         <div class="notice-item flex">
-          <icon
-            name="View"
-            color="#f79484"
-            :style="iconStyle"
-          />
+          <icon name="View" color="#f79484" :style="iconStyle" />
           <div class="notice-content">
             <h1>中分头，背带裤，我是ikun你记住</h1>
             <span>不是小黑紫</span>
           </div>
         </div>
         <div class="notice-item flex">
-          <icon
-            name="Refresh"
-            color="#69c2f9"
-            :style="iconStyle"
-          />
+          <icon name="Refresh" color="#69c2f9" :style="iconStyle" />
           <div class="notice-content">
             <h1>哎呦你干嘛啊~~~</h1>
             <span>kun</span>
           </div>
         </div>
         <div class="notice-item flex">
-          <icon
-            name="Delete"
-            color="#4edd92"
-            :style="iconStyle"
-          />
+          <icon name="Delete" color="#4edd92" :style="iconStyle" />
           <div class="notice-content">
             <h1>我是练习时长两年半的个人练习生</h1>
             <span>唱跳rap</span>
@@ -60,10 +41,7 @@
       </div>
     </div>
     <div v-show="['message', 'todo'].includes(activeName)">
-      <el-empty
-        :description="`暂无${getLabel()}`"
-        :image-size="60"
-      ></el-empty>
+      <el-empty :description="`暂无${getLabel()}`" :image-size="60"></el-empty>
     </div>
   </el-popover>
 </template>
@@ -86,6 +64,10 @@ function getLabel() {
 </script>
 
 <style lang="scss" scoped>
+.el-icon:hover {
+  color: var(--el-color-primary);
+}
+
 .notice {
   &-item {
     width: 100%;
