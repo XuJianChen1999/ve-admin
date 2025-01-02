@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 10:59:06
  * @LastEditors: Xujianchen
- * @LastEditTime: 2024-12-31 17:10:48
+ * @LastEditTime: 2024-12-31 17:28:19
  * @Description: 路由守卫
  */
 import { REDIRECT_PATH, LOGIN_NAME, ROUTE_WHITE_LIST } from '@/const/router'
@@ -40,7 +40,7 @@ export default function createRouterGuard(router) {
       return next()
     }
 
-    const routeActions = new Map([
+    const routeActions = [
       // 基础路由直接放行
       [() => basicRoutes.some((r) => r.path === to.path), () => next()],
       // 白名单路由直接放行
@@ -55,7 +55,7 @@ export default function createRouterGuard(router) {
           next()
         },
       ],
-    ])
+    ]
 
     // // 基础路由直接放行
     // if (basicRoutes.findIndex((r) => r.path === to.path) >= 0) {
