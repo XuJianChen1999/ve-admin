@@ -24,6 +24,7 @@ const dftConfig = {
   size: 'default',
   lang: 'zhCn',
   transitionName: 'slide-right',
+  layout: 'default',
   type: ICON_TYPE.SVG,
   asideWidth: 210,
   maxMessageCount: 3,

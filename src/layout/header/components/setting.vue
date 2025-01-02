@@ -11,13 +11,21 @@
         <span>{{ title }}</span>
         <el-space>
           <el-button @click="close">关闭</el-button>
-          <el-button type="primary" @click="(event) => resetConfig(event)"
-            >重置</el-button
-          >
+          <el-button
+            type="primary"
+            @click="(event) => resetConfig(event)"
+          >重置</el-button>
         </el-space>
       </div>
     </template>
     <el-form>
+      <el-divider>
+        <div class="flex">
+          <icon name="SwitchFilled" />
+          <span class="subtitle">布局样式</span>
+        </div>
+      </el-divider>
+      <layout-style />
       <el-divider>
         <div class="flex">
           <icon name="Brush" />
@@ -94,9 +102,18 @@
         </el-radio-group>
       </el-form-item>
       <el-form-item label="语言">
-        <el-radio-group v-model="globalConfig.lang" disabled>
-          <el-radio-button label="中文" value="zhCn" />
-          <el-radio-button label="English" value="enUs" />
+        <el-radio-group
+          v-model="globalConfig.lang"
+          disabled
+        >
+          <el-radio-button
+            label="中文"
+            value="zhCn"
+          />
+          <el-radio-button
+            label="English"
+            value="enUs"
+          />
         </el-radio-group>
       </el-form-item>
       <el-form-item label="菜单logo">
@@ -104,8 +121,14 @@
           v-model="globalConfig.type"
           @change="(value) => setConfig('type', value)"
         >
-          <el-radio-button label="svg" value="svg" />
-          <el-radio-button label="文字" value="text" />
+          <el-radio-button
+            label="svg"
+            value="svg"
+          />
+          <el-radio-button
+            label="文字"
+            value="text"
+          />
         </el-radio-group>
       </el-form-item>
       <el-form-item label="页面切换动画">
@@ -113,8 +136,14 @@
           v-model="globalConfig.transitionName"
           @change="(value) => setConfig('transitionName', value)"
         >
-          <el-radio-button label="右滑" value="slide-right" />
-          <el-radio-button label="透明" value="opacity" />
+          <el-radio-button
+            label="右滑"
+            value="slide-right"
+          />
+          <el-radio-button
+            label="透明"
+            value="opacity"
+          />
         </el-radio-group>
       </el-form-item>
       <el-form-item label="菜单宽度">
@@ -215,6 +244,7 @@ import {
 import { ModalEmits } from '@/const/modal'
 import useConfigStore from '@/store/modules/config'
 import Drawer from '@/components/modal/drawer'
+import LayoutStyle from '../../components/layout-style'
 
 const modelValue = defineModel({ type: Boolean, default: false })
 defineProps({
@@ -265,7 +295,7 @@ function transformElSizes() {
 }
 </script>
 
-<style lang="scss" scoped>
+<style scoped lang="scss">
 :deep(.el-form-item) {
   align-items: center;
   justify-content: space-between;
@@ -275,12 +305,15 @@ function transformElSizes() {
   flex: none;
 }
 
-.el-drawer__header {
+:deep(.el-drawer__header) {
   margin-bottom: 0 !important;
+  padding: 0 !important;
 }
 
 .header {
   justify-content: space-between;
+  padding: $space-medium-s;
+  border-bottom: 1px solid var(--el-border-color);
 }
 
 .subtitle {
