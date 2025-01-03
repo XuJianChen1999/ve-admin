@@ -6,7 +6,10 @@
   >
     <div class="app-logo">
       <transition name="el-zoom-in-top">
-        <p v-show="globalConfig.type === 'text'" class="app-title">Vue Admin</p>
+        <p
+          v-show="globalConfig.type === 'text'"
+          class="app-title"
+        >Vue Admin</p>
       </transition>
       <transition name="el-zoom-in-bottom">
         <icon
@@ -31,7 +34,10 @@
     </el-scrollbar>
   </el-aside>
 
-  <mobile-menu v-show="isMobile" :menus="menus" />
+  <mobile-menu
+    v-show="isMobile"
+    :menus="menus"
+  />
 </template>
 
 <script setup>
@@ -90,6 +96,7 @@ $menu-base-height: 40px;
 }
 
 :deep(.el-menu--collapse .el-menu-item:hover) {
+
   svg,
   .el-icon {
     color: var(--el-color-primary);
@@ -99,6 +106,7 @@ $menu-base-height: 40px;
 :deep(.el-menu--collapse .el-sub-menu.is-active .el-sub-menu__title) {
   color: var(--el-color-white);
   background-color: var(--el-color-primary);
+
   &:hover {
     color: var(--el-color-white);
   }
@@ -113,10 +121,7 @@ $menu-base-height: 40px;
 }
 
 :deep(.el-sub-menu .el-menu--inline .el-menu-item) {
-  padding-left: calc(
-    var(--el-menu-base-level-padding) + var(--el-menu-level) *
-      var(--el-menu-level-padding) + var(--el-menu-base-level-padding) / 2
-  );
+  padding-left: calc(var(--el-menu-base-level-padding) + var(--el-menu-level) * var(--el-menu-level-padding) + var(--el-menu-base-level-padding) / 2);
 }
 
 // FIXME: el-menu--collapse subtitle not display

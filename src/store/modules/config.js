@@ -16,7 +16,7 @@ import {
   changeWeakOrGreyMode,
   changeAsideStyle,
 } from '@/app/style'
-import { CONFIG_STORE_NAME } from '../const'
+import { CONFIG_STORE_NAME, LAYOUTS } from '../const'
 
 const dftConfig = {
   primaryColor: PRIMARY_COLOR,
@@ -24,7 +24,7 @@ const dftConfig = {
   size: 'default',
   lang: 'zhCn',
   transitionName: 'slide-right',
-  layout: 'default',
+  layout: LAYOUTS.Default,
   type: ICON_TYPE.SVG,
   asideWidth: 210,
   maxMessageCount: 3,

@@ -2,11 +2,14 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 11:15:25
  * @LastEditors: xujianchen
- * @LastEditTime: 2024-08-31 15:05:35
+ * @LastEditTime: 2025-01-03 11:45:25
  * @Description: pc、移动端菜单
 -->
 <template>
-  <template v-for="(item, index) in menus" :key="item.path">
+  <template
+    v-for="(item, index) in menus"
+    :key="item.path"
+  >
     <el-menu-item
       v-if="!hasChildren(item)"
       :index="item.path"
@@ -29,7 +32,10 @@
         </menu-title>
       </template>
     </el-menu-item>
-    <el-sub-menu v-else :index="index + 1 + ''">
+    <el-sub-menu
+      v-else
+      :index="index + 1 + ''"
+    >
       <template #title>
         <icon
           v-show="item.meta.icon"
@@ -54,7 +60,7 @@
 <script setup>
 import { ROUTE_TYPE } from '@/const/router'
 import useConfigStore from '@/store/modules/config'
-import MenuTitle from '../../components/menu-title'
+import MenuTitle from '@/layout/components/menu-title'
 
 defineProps({ menus: Array })
 

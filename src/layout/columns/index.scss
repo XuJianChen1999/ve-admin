@@ -1,0 +1,107 @@
+:deep(.layout-columns-children-aside-top > .el-scrollbar__view) {
+  height: calc(100% - 50px) !important;
+}
+:deep(.layout-columns-children-aside-top > .el-menu) {
+  border-right: none !important;
+}
+:deep(.layout-columns-scroll > .el-menu-item) {
+  &:hover {
+    color: var(--el-color-primary) !important;
+    background-color: var(--el-color-primary-light-9) !important;
+  }
+}
+:deep(.el-menu-item) {
+  margin: 4px !important;
+  border-radius: 8px;
+  height: 46px;
+  line-height: 46px;
+}
+
+.layout-columns {
+  &-aside {
+    display: flex;
+    flex-flow: column;
+    width: 58px;
+    height: 100%;
+    flex-shrink: 0;
+    padding: 0 8px;
+    background-color: var(--el-menu-bg-color);
+    border-right: 1px solid var(--el-border-color);
+  }
+  &-logo {
+    width: 50px;
+    height: 50px;
+  }
+  &-scroll {
+    overflow-x: hidden;
+    height: 100%;
+    flex: 1;
+  }
+  &-children-aside {
+    display: flex;
+    flex-flow: column;
+    flex-shrink: 0;
+    width: 210px;
+    height: 100%;
+    border-right: 1px solid var(--el-border-color);
+    transition: width 0.3s;
+    background-color: var(--el-menu-bg-color);
+    &.isCollapse {
+      width: 60px;
+    }
+    &-top {
+      border-bottom: 1px solid var(--el-border-color);
+      height: 50px;
+      line-height: 50px;
+      h2 {
+        padding-left: $space-medium-s;
+      }
+    }
+  }
+}
+
+li {
+  cursor: pointer;
+  height: 60px;
+  color: var(--el-text-color-secondary);
+  border-radius: 4px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  span {
+    margin-top: calc($space-small-s / 2);
+    font-size: $font-size-medium;
+    color: var(--el-menu-text-color) !important;
+  }
+  .el-icon {
+    color: var(--el-menu-text-color);
+  }
+  &.active {
+    background-color: var(--el-color-primary);
+    span,
+    .el-icon {
+      color: var(--el-color-white) !important;
+    }
+    &:hover {
+      background-color: var(--el-color-primary);
+      span,
+      .el-icon {
+        color: var(--el-color-white) !important;
+      }
+    }
+  }
+  &:hover {
+    background-color: var(--el-color-primary-light-9);
+    transition: all 0.3s;
+    p,
+    .el-icon {
+      color: var(--el-color-primary);
+    }
+  }
+  &:first-child {
+    margin-top: 0;
+  }
+}

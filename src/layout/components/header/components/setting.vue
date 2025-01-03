@@ -244,7 +244,7 @@ import {
 import { ModalEmits } from '@/const/modal'
 import useConfigStore from '@/store/modules/config'
 import Drawer from '@/components/modal/drawer'
-import LayoutStyle from '../../components/layout-style'
+import LayoutStyle from '@/layout/components/layout-style'
 
 const modelValue = defineModel({ type: Boolean, default: false })
 defineProps({

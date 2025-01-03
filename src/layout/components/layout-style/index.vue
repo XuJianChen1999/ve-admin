@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-02 15:46:33
  * @LastEditors: xujianchen
- * @LastEditTime: 2025-01-02 17:03:13
+ * @LastEditTime: 2025-01-03 10:02:28
  * @Description: 布局样式
 -->
 <template>
@@ -56,6 +56,7 @@
 </template>
 
 <script setup>
+import { LAYOUTS } from '@/store/const'
 import useConfigStore from '@/store/modules/config'
 
 const configStore = useConfigStore()
@@ -63,10 +64,10 @@ const configStore = useConfigStore()
 const layout = computed(() => configStore.globalConfig.layout)
 
 const layoutList = [
-  { label: '默认', value: 'default', placement: 'top' },
-  { label: '经典', value: 'classic', placement: 'top' },
-  { label: '横向', value: 'horizontal', placement: 'bottom' },
-  { label: '分栏', value: 'columns', placement: 'bottom' },
+  { label: '默认', value: LAYOUTS.Default, placement: 'top' },
+  { label: '经典', value: LAYOUTS.Classic, placement: 'top' },
+  { label: '横向', value: LAYOUTS.Horizontal, placement: 'bottom' },
+  { label: '分栏', value: LAYOUTS.Columns, placement: 'bottom' },
 ]
 </script>
 
@@ -74,15 +75,14 @@ const layoutList = [
 .layout-box {
   position: relative;
   display: flex;
-  flex-wrap: wrap;
+  // flex-wrap: wrap;
   justify-content: space-between;
-  padding: $space-small 7px 0;
 
   .layout-item {
     position: relative;
     box-sizing: border-box;
-    width: 100px;
-    height: 70px;
+    width: 66px;
+    height: 58px;
     padding: 6px;
     cursor: pointer;
     border-radius: 5px;
