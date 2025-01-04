@@ -98,8 +98,7 @@ const lockStore = useLockStore()
 const { setConfig } = useConfigStore()
 const { visible, open } = useModal()
 
-const globalConfig = inject('globalConfig')
-
+const globalConfig = computed(() => inject('globalConfig').value)
 const isMobile = computed(() => useConfigStore().isMobile)
 const effect = computed(() =>
   globalConfig.value.theme === DARK_THEME ? LIGHT_THEME : DARK_THEME,

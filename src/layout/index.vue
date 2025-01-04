@@ -26,6 +26,7 @@ const globalConfig = computed(() => configStore.globalConfig)
 const keepAliveList = computed(() => keepAliveStore.keepAliveList)
 const isShowRoute = computed(() => keepAliveStore.isShowRoute)
 const menuList = computed(() => filterUrl(authStore.menuList))
+const isMobile = computed(() => configStore.isMobile)
 
 const layoutComponents = {
   [LAYOUTS.Default]: LayoutDefault,
@@ -49,8 +50,8 @@ function isMobileDevice() {
 }
 
 provide('globalConfig', globalConfig)
-provide(
-  'isMobile',
-  computed(() => configStore.isMobile),
-)
+provide('isMobile', isMobile)
+provide('isShowRoute', isShowRoute)
+provide('menuList', menuList)
+provide('keepAliveList', keepAliveList)
 </script>

@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-03 09:36:12
  * @LastEditors: xujianchen
- * @LastEditTime: 2025-01-04 16:27:01
+ * @LastEditTime: 2025-01-04 16:39:32
  * @Description: layout分栏布局
 -->
 <template>
@@ -78,26 +78,7 @@
       </div>
     </div>
     <!-- 主体 -->
-    <el-container style="display: flex; flex-direction: column">
-      <header-bar />
-      <el-main class="main-box">
-        <router-view v-slot="{ Component, route }">
-          <transition
-            :name="globalConfig.transitionName"
-            mode="out-in"
-          >
-            <keep-alive :include="keepAliveList">
-              <component
-                :is="createComponentWrapper(Component, route)"
-                v-if="isShowRoute"
-                :key="route.fullPath"
-              />
-            </keep-alive>
-          </transition>
-        </router-view>
-        <iframe-view />
-      </el-main>
-    </el-container>
+    <content />
   </el-container>
 </template>
 
@@ -106,33 +87,17 @@ import { REDIRECT_PATH } from '@/const/router'
 import { filterUrl } from '@/router/helper/utils'
 import AsideMenu from '@/layout/components/aside/components/aside-menu'
 import MenuTitle from '@/layout/components/menu-title'
-import HeaderBar from '@/layout/components/header'
-import IframeView from '@/layout/components/iframe'
-
-defineProps({
-  menuList: {
-    type: Array,
-    default: () => [],
-  },
-  globalConfig: {
-    type: Object,
-    default: () => ({}),
-  },
-  keepAliveList: {
-    type: Array,
-    default: () => [],
-  },
-  isShowRoute: Boolean,
-})
+import Content from '@/layout/components/content'
 
 const route = useRoute()
 
 const parentActiveMenu = ref({})
 const childrenMenus = ref([])
 const childrenActivePath = ref('')
-const wrapperMap = new Map()
 
 const isMobile = computed(() => inject('isMobile').value)
+const globalConfig = computed(() => inject('globalConfig').value)
+const menuList = computed(() => inject('menuList').value)
 
 watch(
   () => route,
@@ -151,18 +116,6 @@ watch(
 function initMenu(item) {
   parentActiveMenu.value = item
   childrenMenus.value = filterUrl(item.children)
-}
-
-// FIXME: 详情页keep-alive问题
-function createComponentWrapper(component, route) {
-  if (!component) return
-  const wrapperName = route.fullPath
-  let wrapper = wrapperMap.get(wrapperName)
-  if (!wrapper) {
-    wrapper = { name: wrapperName, render: () => h(component) }
-    wrapperMap.set(wrapperName, wrapper)
-  }
-  return h(wrapper)
 }
 </script>
 

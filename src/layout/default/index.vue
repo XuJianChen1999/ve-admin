@@ -2,75 +2,26 @@
  * @Author: Xujianchen
  * @Date: 2025-01-03 09:36:12
  * @LastEditors: xujianchen
- * @LastEditTime: 2025-01-03 09:44:19
+ * @LastEditTime: 2025-01-04 16:35:07
  * @Description: layout默认布局
 -->
 <template>
   <el-container>
     <aside-bar :menus="menuList" />
-    <el-container style="display: flex; flex-direction: column">
-      <header-bar />
-      <el-main class="main-box">
-        <router-view v-slot="{ Component, route }">
-          <transition
-            :name="globalConfig.transitionName"
-            mode="out-in"
-          >
-            <keep-alive :include="keepAliveList">
-              <component
-                :is="createComponentWrapper(Component, route)"
-                v-if="isShowRoute"
-                :key="route.fullPath"
-              />
-            </keep-alive>
-          </transition>
-        </router-view>
-        <iframe-view />
-      </el-main>
-      <footer
-        v-show="globalConfig.isShowFooter"
-        class="footer"
-      >
-        xxx版权所有
-      </footer>
-    </el-container>
+    <content />
   </el-container>
 </template>
 
 <script setup>
 import AsideBar from '../components/aside'
-import HeaderBar from '../components/header'
-import IframeView from '../components/iframe'
+import Content from '../components/content'
 
 defineProps({
   menuList: {
     type: Array,
     default: () => [],
   },
-  keepAliveList: {
-    type: Array,
-    default: () => [],
-  },
-  globalConfig: {
-    type: Object,
-    default: () => ({}),
-  },
-  isShowRoute: Boolean,
 })
-
-const wrapperMap = new Map()
-
-// FIXME: 详情页keep-alive问题
-function createComponentWrapper(component, route) {
-  if (!component) return
-  const wrapperName = route.fullPath
-  let wrapper = wrapperMap.get(wrapperName)
-  if (!wrapper) {
-    wrapper = { name: wrapperName, render: () => h(component) }
-    wrapperMap.set(wrapperName, wrapper)
-  }
-  return h(wrapper)
-}
 </script>
 
 <style lang="scss" scoped>
