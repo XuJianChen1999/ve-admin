@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-03 09:36:12
  * @LastEditors: xujianchen
- * @LastEditTime: 2025-01-04 16:39:32
+ * @LastEditTime: 2025-01-04 16:54:46
  * @Description: layout分栏布局
 -->
 <template>
@@ -77,6 +77,11 @@
         </el-scrollbar>
       </div>
     </div>
+    <!-- 移动端菜单 -->
+    <mobile-menu
+      v-if="isMobile"
+      :menus="menuList"
+    />
     <!-- 主体 -->
     <content />
   </el-container>
@@ -85,17 +90,20 @@
 <script setup>
 import { REDIRECT_PATH } from '@/const/router'
 import { filterUrl } from '@/router/helper/utils'
+import useConfigStore from '@/store/modules/config'
 import AsideMenu from '@/layout/components/aside/components/aside-menu'
+import MobileMenu from '@/layout/components/aside/components/mobile-menu'
 import MenuTitle from '@/layout/components/menu-title'
 import Content from '@/layout/components/content'
 
 const route = useRoute()
+const configStore = useConfigStore()
 
 const parentActiveMenu = ref({})
 const childrenMenus = ref([])
 const childrenActivePath = ref('')
 
-const isMobile = computed(() => inject('isMobile').value)
+const isMobile = computed(() => configStore.isMobile)
 const globalConfig = computed(() => inject('globalConfig').value)
 const menuList = computed(() => inject('menuList').value)
 

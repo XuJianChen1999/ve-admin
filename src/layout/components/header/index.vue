@@ -95,11 +95,12 @@ import Notice from './components/notice'
 
 const userStore = useUserStore()
 const lockStore = useLockStore()
+const configStore = useConfigStore()
 const { setConfig } = useConfigStore()
 const { visible, open } = useModal()
 
 const globalConfig = computed(() => inject('globalConfig').value)
-const isMobile = computed(() => useConfigStore().isMobile)
+const isMobile = computed(() => configStore.isMobile)
 const effect = computed(() =>
   globalConfig.value.theme === DARK_THEME ? LIGHT_THEME : DARK_THEME,
 )

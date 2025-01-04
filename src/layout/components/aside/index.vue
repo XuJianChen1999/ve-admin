@@ -33,7 +33,6 @@
       </el-menu>
     </el-scrollbar>
   </el-aside>
-
   <mobile-menu
     v-show="isMobile"
     :menus="menus"
@@ -42,13 +41,17 @@
 
 <script setup>
 import { ICON_TYPE } from '@/const'
+import useConfigStore from '@/store/modules/config'
 import AsideMenu from './components/aside-menu'
 import MobileMenu from './components/mobile-menu'
 
 defineProps({ menus: Array })
 
-const globalConfig = inject('globalConfig')
-const isMobile = inject('isMobile')
+const configStore = useConfigStore()
+
+const isMobile = computed(() => configStore.isMobile)
+
+const globalConfig = computed(() => inject('globalConfig').value)
 </script>
 
 <style lang="scss" scoped>
