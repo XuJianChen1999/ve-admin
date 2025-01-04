@@ -122,7 +122,7 @@ const effect = computed(() =>
 
 .app-header {
   width: 100%;
-  height: auto;
+  // height: auto;
   background-color: var(--el-bg-color);
   padding: 0;
 

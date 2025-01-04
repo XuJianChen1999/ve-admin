@@ -75,6 +75,7 @@ export function generateRouter(routes) {
         showTitle: item.meta?.showTitle || true,
         isSubMenu: item?.children ? true : false,
         ...item.meta,
+        icon: item.meta?.icon || 'ElementPlus',
       },
       redirect: item.redirect ? item.redirect : '',
       children: item.children ? generateRouter(item.children) : null,

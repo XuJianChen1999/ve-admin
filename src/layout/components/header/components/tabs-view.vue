@@ -23,40 +23,51 @@
         </template>
       </el-tab-pane>
     </el-tabs>
-    <el-dropdown trigger="click" @command="handleCommand">
+    <el-dropdown
+      trigger="click"
+      @command="handleCommand"
+    >
       <div class="tab-more-action flex">
         <icon name="CaretBottom" />
       </div>
       <template #dropdown>
         <el-dropdown-menu>
-          <el-dropdown-item icon="Refresh" command="refresh"
-            >刷新</el-dropdown-item
-          >
-          <el-dropdown-item icon="FullScreen" command="toggleFullScreen" divided
-            >全屏</el-dropdown-item
-          >
+          <el-dropdown-item
+            icon="Refresh"
+            command="refresh"
+          >刷新</el-dropdown-item>
+          <el-dropdown-item
+            icon="FullScreen"
+            command="toggleFullScreen"
+            divided
+          >全屏</el-dropdown-item>
           <el-dropdown-item
             icon="FullScreen"
             command="toggleContentFullScreen"
-            >{{
-              globalConfig.contentFullScreen ? '退出内容区全屏' : '内容区全屏'
-            }}</el-dropdown-item
-          >
-          <el-dropdown-item icon="Remove" command="closeTab" divided
-            >关闭当前</el-dropdown-item
-          >
-          <el-dropdown-item icon="DArrowLeft" command="closeLeftTabs"
-            >关闭左侧</el-dropdown-item
-          >
-          <el-dropdown-item icon="DArrowRight" command="closeRightTabs"
-            >关闭右侧</el-dropdown-item
-          >
-          <el-dropdown-item icon="CircleClose" command="closeOtherTabs"
-            >关闭其他</el-dropdown-item
-          >
-          <el-dropdown-item icon="Delete" command="closeAllTabs"
-            >关闭全部</el-dropdown-item
-          >
+          >{{
+            globalConfig.contentFullScreen ? '退出内容区全屏' : '内容区全屏'
+          }}</el-dropdown-item>
+          <el-dropdown-item
+            icon="Remove"
+            command="closeTab"
+            divided
+          >关闭当前</el-dropdown-item>
+          <el-dropdown-item
+            icon="DArrowLeft"
+            command="closeLeftTabs"
+          >关闭左侧</el-dropdown-item>
+          <el-dropdown-item
+            icon="DArrowRight"
+            command="closeRightTabs"
+          >关闭右侧</el-dropdown-item>
+          <el-dropdown-item
+            icon="CircleClose"
+            command="closeOtherTabs"
+          >关闭其他</el-dropdown-item>
+          <el-dropdown-item
+            icon="Delete"
+            command="closeAllTabs"
+          >关闭全部</el-dropdown-item>
         </el-dropdown-menu>
       </template>
     </el-dropdown>

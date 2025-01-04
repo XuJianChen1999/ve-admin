@@ -57,6 +57,7 @@ import {
   Promotion,
   SwitchFilled,
   CircleCheckFilled,
+  ElementPlus,
 } from '@element-plus/icons-vue'
 
 export const ElIcons = {
@@ -118,6 +119,7 @@ export const ElIcons = {
   Promotion,
   SwitchFilled,
   CircleCheckFilled,
+  ElementPlus,
 }
 
 export function setupElIcons(app) {

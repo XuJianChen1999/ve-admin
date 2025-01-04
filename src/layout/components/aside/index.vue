@@ -52,17 +52,13 @@ const isMobile = inject('isMobile')
 </script>
 
 <style lang="scss" scoped>
-$menu-base-margin: 8px;
-$menu-base-radius: 8px;
-$menu-base-height: 40px;
-
 /* el-menu */
 :deep(.el-menu) {
   display: flex;
   flex-direction: column;
-  gap: calc($menu-base-margin / 2) $menu-base-margin;
+  gap: calc($menu-margin / 2) $menu-margin;
   border-right: none;
-  margin: 0 $menu-base-margin;
+  margin: 0 $menu-margin;
   background-color: var(--el-bg-color) !important;
 }
 
@@ -76,15 +72,15 @@ $menu-base-height: 40px;
 }
 
 :deep(.el-sub-menu .el-menu-item:first-child) {
-  margin-top: calc($menu-base-margin / 2);
+  margin-top: calc($menu-margin / 2);
 }
 
 :deep(.el-menu-item),
 :deep(.el-sub-menu__title) {
   color: var(--el-text-color-primary);
-  height: $menu-base-height;
-  line-height: $menu-base-height;
-  border-radius: $menu-base-radius;
+  height: calc($menu-height - 6px);
+  line-height: calc($menu-height - 6px);
+  border-radius: $menu-radius;
 
   &:hover {
     color: var(--el-color-primary);
