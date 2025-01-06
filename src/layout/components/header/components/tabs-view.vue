@@ -79,8 +79,6 @@ const keepAliveStore = useKeepAliveStore()
 const configStore = useConfigStore()
 
 const tabsList = computed(() => tabsViewStore.tabsList)
-console.log(tabsList.value)
-console.log(tabsList.value.filter((item) => item.isAffix))
 
 const globalConfig = inject('globalConfig')
 
@@ -140,9 +138,11 @@ function closeCurrentTab(fullPath) {
   tabsViewStore.closeTab(fullPath, fullPath === route.fullPath)
 }
 
-function closeAllTabs() {
-  tabsViewStore.closeAllTabs()
-  router.push(REDIRECT_HOME_PATH)
+async function closeAllTabs() {
+  await tabsViewStore.closeAllTabs()
+  const tabs = tabsList.value
+  const path = tabs.length ? tabs[0].fullPath : REDIRECT_HOME_PATH
+  router.push(path)
 }
 
 function addTabView(tmpRoute) {

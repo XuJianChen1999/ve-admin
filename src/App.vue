@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-11-01 09:48:57
  * @LastEditors: Xujianchen
- * @LastEditTime: 2024-12-31 11:09:56
+ * @LastEditTime: 2025-01-06 15:55:40
  * @Description: 
 -->
 <template>
@@ -31,7 +31,6 @@ const globalConfig = computed(() => configStore.globalConfig)
 const isDark = computed(() => configStore.isDark)
 
 onMounted(() => {
-  // console.log(globalConfig.value)
   initStyle()
   changeAsideStyle(globalConfig.value.isDarkAside)
 })
@@ -44,5 +43,7 @@ function initStyle() {
   config.isWeakMode && changeWeakOrGreyMode('weak', true)
   config.isGreyMode && changeWeakOrGreyMode('grey', true)
   config.isBlur && configStore.addBlurClass(true)
+
+  configStore.changeLayoutHorizontalStyle(config.layout)
 }
 </script>

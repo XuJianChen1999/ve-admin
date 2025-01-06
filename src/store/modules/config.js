@@ -73,6 +73,15 @@ export default defineStore(CONFIG_STORE_NAME, () => {
     isMobile.value = val
   }
 
+  function changeLayoutHorizontalStyle(value) {
+    if (value === LAYOUTS.Horizontal) {
+      document.documentElement.style.setProperty(
+        '--el-menu-horizontal-sub-item-height',
+        '46px',
+      )
+    }
+  }
+
   // el-overlay添加blur样式
   function addBlurClass(isBlur) {
     const elements = document.querySelectorAll('.el-overlay')
@@ -92,5 +101,6 @@ export default defineStore(CONFIG_STORE_NAME, () => {
     resetConfig,
     setIsMobile,
     addBlurClass,
+    changeLayoutHorizontalStyle,
   }
 })

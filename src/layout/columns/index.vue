@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-03 09:36:12
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-06 11:50:46
+ * @LastEditTime: 2025-01-06 14:55:08
  * @Description: layout分栏布局
 -->
 <template>
@@ -121,7 +121,6 @@ watch(
 )
 
 function initMenu(item) {
-  console.log(item)
   parentActiveMenu.value = item
   childrenMenus.value = filterUrl(item.children)
 

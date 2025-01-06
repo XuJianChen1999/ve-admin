@@ -1,8 +1,8 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2025-01-02 15:46:33
- * @LastEditors: xujianchen
- * @LastEditTime: 2025-01-03 10:02:28
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2025-01-06 15:56:01
  * @Description: 布局样式
 -->
 <template>
@@ -16,8 +16,11 @@
       effect="dark"
     >
       <div
-        :class="[`layout-item layout-${item.value}`, { 'is-active': layout === item.value }]"
-        @click="() => configStore.setConfig('layout', item.value)"
+        :class="[
+          `layout-item layout-${item.value}`,
+          { 'is-active': layout === item.value },
+        ]"
+        @click="toggleLayout(item.value)"
       >
         <!-- default -->
         <template v-if="item.value === 'default'">
@@ -46,10 +49,7 @@
           <div class="layout-light"></div>
           <div class="layout-content"></div>
         </template>
-        <icon
-          v-show="layout === item.value"
-          name="CircleCheckFilled"
-        />
+        <icon v-show="layout === item.value" name="CircleCheckFilled" />
       </div>
     </el-tooltip>
   </div>
@@ -69,6 +69,11 @@ const layoutList = [
   { label: '横向', value: LAYOUTS.Horizontal, placement: 'bottom' },
   { label: '分栏', value: LAYOUTS.Columns, placement: 'bottom' },
 ]
+
+function toggleLayout(value) {
+  configStore.setConfig('layout', value)
+  configStore.changeLayoutHorizontalStyle(value)
+}
 </script>
 
 <style scoped lang="scss">

@@ -17,6 +17,7 @@ import useKeepAliveStore from '@/store/modules/keep-alive'
 import useAuthStore from '@/store/modules/auth'
 import LayoutDefault from './default'
 import LayoutColumns from './columns'
+import LayoutHorizontal from './horizontal'
 
 const configStore = useConfigStore()
 const keepAliveStore = useKeepAliveStore()
@@ -30,6 +31,7 @@ const menuList = computed(() => filterUrl(authStore.menuList))
 const layoutComponents = {
   [LAYOUTS.Default]: LayoutDefault,
   [LAYOUTS.Columns]: LayoutColumns,
+  [LAYOUTS.Horizontal]: LayoutHorizontal,
 }
 
 onMounted(() => {
