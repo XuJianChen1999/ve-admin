@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-03 09:36:12
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-06 14:55:08
+ * @LastEditTime: 2025-01-06 16:41:40
  * @Description: layout分栏布局
 -->
 <template>
@@ -62,7 +62,9 @@
         v-if="!globalConfig.isCollapse"
         class="layout-columns-children-aside-top"
       >
-        <h2>{{ parentActiveMenu?.meta?.title }}</h2>
+        <div class="layout-columns-title">
+          {{ parentActiveMenu?.meta?.title }}
+        </div>
       </div>
       <div class="layout-columns-scroll">
         <el-scrollbar>
@@ -89,8 +91,8 @@
 import { REDIRECT_HOME_PATH } from '@/const/router'
 import { filterUrl } from '@/router/helper/utils'
 import useConfigStore from '@/store/modules/config'
-import AsideMenu from '@/layout/components/aside/components/aside-menu'
-import MobileMenu from '@/layout/components/aside/components/mobile-menu'
+import AsideMenu from '@/layout/components/menu/aside-menu'
+import MobileMenu from '@/layout/components/menu/mobile-menu'
 import MenuTitle from '@/layout/components/menu-title'
 import Content from '@/layout/components/content'
 

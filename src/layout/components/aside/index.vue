@@ -36,8 +36,8 @@
 <script setup>
 import { ICON_TYPE } from '@/const'
 import useConfigStore from '@/store/modules/config'
-import AsideMenu from './components/aside-menu'
-import MobileMenu from './components/mobile-menu'
+import AsideMenu from '../menu/aside-menu'
+import MobileMenu from '../menu/mobile-menu'
 
 defineProps({ menus: Array })
 

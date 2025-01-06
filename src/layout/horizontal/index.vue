@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-06 14:42:14
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-06 16:13:48
+ * @LastEditTime: 2025-01-06 16:37:59
  * @Description: 横向通栏布局
 -->
 <template>
@@ -47,37 +47,7 @@
         </template>
       </el-menu>
       <div class="flex">
-        <el-space :size="15">
-          <el-tooltip class="text" content="搜索页面"> 123 </el-tooltip>
-          <el-tooltip class="text" content="开启锁屏">
-            <icon name="Lock" />
-          </el-tooltip>
-          <icon name="FullScreen" />
-          <notice />
-          <el-avatar
-            src="https://fuss10.elemecdn.com/a/3f/3302e58f9a181d2509f3dc0fa68b0jpeg.jpeg"
-            style="margin-right: 15px"
-            :size="40"
-          />
-        </el-space>
-
-        <el-dropdown>
-          <span class="user">Admin</span>
-          <template #dropdown>
-            <el-dropdown-menu>
-              <el-dropdown-item
-                icon="Lock"
-                @click="$router.push('/forgetPassword')"
-              >
-                修改密码
-              </el-dropdown-item>
-              <el-dropdown-item icon="SwitchButton">
-                退出登录
-              </el-dropdown-item>
-            </el-dropdown-menu>
-          </template>
-        </el-dropdown>
-        <icon class="setting-icon" name="config" size="20" />
+        <tool-bar />
       </div>
     </el-header>
     <el-main class="main-box">
@@ -100,9 +70,10 @@
 <script setup>
 import { ROUTE_TYPE } from '@/const/router'
 import useKeepAliveStore from '@/store/modules/keep-alive'
-import AsideMenu from '@/layout/components/aside/components/aside-menu'
+import AsideMenu from '@/layout/components/menu/aside-menu'
 import Notice from '@/layout/components/header/components/notice'
 import IframeView from '@/layout/components/iframe'
+import ToolBar from '@/layout/components/tool-bar'
 
 const router = useRouter()
 const keepAliveStore = useKeepAliveStore()
@@ -136,4 +107,9 @@ function handleClickMenu(item) {
 
 <style scoped lang="scss">
 @import './index.scss';
+
+:deep(.el-drawer__header) {
+  margin-bottom: 0 !important;
+  padding: 0 !important;
+}
 </style>

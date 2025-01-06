@@ -5,9 +5,9 @@
     box-sizing: border-box;
     justify-content: space-between;
     height: 55px;
-    padding: 0 15px 0 0;
     background-color: var(--el-bg-color);
     border-bottom: 1px solid var(--el-header-border-color);
+    padding: 0 !important;
   }
   &-logo {
     width: 50px;

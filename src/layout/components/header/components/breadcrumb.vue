@@ -1,10 +1,7 @@
 <template>
   <el-breadcrumb separator-icon="ArrowRight">
     <transition-group name="breadcrumb">
-      <template
-        v-for="item in $route.meta.breadcrumb"
-        :key="item.path"
-      >
+      <template v-for="item in $route.meta.breadcrumb" :key="item.path">
         <el-breadcrumb-item
           v-show="item.path !== '/' && !item.meta?.hiddenBreadcrumb"
           class="breadcrumb-item flex"
@@ -15,7 +12,7 @@
               :name="item.meta?.icon"
               :type="item.meta?.iconType"
             />
-            <span>{{ item.meta.title }}</span>
+            <span class="breadcrumb-item-title">{{ item.meta.title }}</span>
           </el-space>
         </el-breadcrumb-item>
       </template>
@@ -25,6 +22,8 @@
 
 <style scoped lang="scss">
 :deep(.el-breadcrumb) {
+  display: flex;
+  align-items: center;
   line-height: inherit !important;
 }
 
@@ -36,5 +35,13 @@
   &:hover {
     color: var(--el-color-primary);
   }
+}
+
+.breadcrumb-item-title {
+  display: block;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 </style>

@@ -16,6 +16,7 @@ export default defineStore(LOCK_SCREEN_STORE_NAME, () => {
   const lockPwd = ref(getStorage(LOCK_PWD) || '')
 
   function setLock(val) {
+    console.log(val)
     isLock.value = val
     setStorage(IS_LOCK, val)
     !val && resetLockPwd()
