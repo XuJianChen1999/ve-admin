@@ -6,10 +6,7 @@
   >
     <div class="app-logo">
       <transition name="el-zoom-in-top">
-        <p
-          v-show="globalConfig.type === 'text'"
-          class="app-title"
-        >Vue Admin</p>
+        <p v-show="globalConfig.type === 'text'" class="app-title">Vue Admin</p>
       </transition>
       <transition name="el-zoom-in-bottom">
         <icon
@@ -33,10 +30,7 @@
       </el-menu>
     </el-scrollbar>
   </el-aside>
-  <mobile-menu
-    v-show="isMobile"
-    :menus="menus"
-  />
+  <mobile-menu v-show="isMobile" :menus="menus" />
 </template>
 
 <script setup>
@@ -59,7 +53,7 @@ const globalConfig = computed(() => inject('globalConfig').value)
 :deep(.el-menu) {
   display: flex;
   flex-direction: column;
-  gap: calc($menu-margin / 2) $menu-margin;
+  gap: $menu-margin;
   border-right: none;
   margin: 0 $menu-margin;
   background-color: var(--el-bg-color) !important;
@@ -74,15 +68,20 @@ const globalConfig = computed(() => inject('globalConfig').value)
   background-color: var(--el-color-primary-light-9);
 }
 
+:deep(.el-menu--collapse > .el-menu-item.is-active) {
+  background-color: var(--el-color-primary) !important;
+  color: var(--el-color-white) !important;
+}
+
 :deep(.el-sub-menu .el-menu-item:first-child) {
-  margin-top: calc($menu-margin / 2);
+  margin-top: $menu-margin;
 }
 
 :deep(.el-menu-item),
 :deep(.el-sub-menu__title) {
   color: var(--el-text-color-primary);
-  height: calc($menu-height - 6px);
-  line-height: calc($menu-height - 6px);
+  height: $menu-height;
+  line-height: $menu-height;
   border-radius: $menu-radius;
 
   &:hover {
@@ -95,7 +94,6 @@ const globalConfig = computed(() => inject('globalConfig').value)
 }
 
 :deep(.el-menu--collapse .el-menu-item:hover) {
-
   svg,
   .el-icon {
     color: var(--el-color-primary);
@@ -120,7 +118,10 @@ const globalConfig = computed(() => inject('globalConfig').value)
 }
 
 :deep(.el-sub-menu .el-menu--inline .el-menu-item) {
-  padding-left: calc(var(--el-menu-base-level-padding) + var(--el-menu-level) * var(--el-menu-level-padding) + var(--el-menu-base-level-padding) / 2);
+  padding-left: calc(
+    var(--el-menu-base-level-padding) + var(--el-menu-level) *
+      var(--el-menu-level-padding)
+  );
 }
 
 // FIXME: el-menu--collapse subtitle not display

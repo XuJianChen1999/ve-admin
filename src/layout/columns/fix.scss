@@ -4,16 +4,10 @@
 :deep(.layout-columns-children-aside-top > .el-menu) {
   border-right: none !important;
 }
-:deep(.layout-columns-scroll > .el-menu-item) {
-  &:hover {
-    color: var(--el-color-primary) !important;
-    background-color: var(--el-color-primary-light-9) !important;
-  }
-}
 :deep(.el-menu) {
   display: flex;
   flex-direction: column;
-  gap: calc($menu-margin / 2) $menu-margin;
+  gap: $menu-margin;
   margin: 0 $menu-margin;
   border-right: none;
 }
@@ -23,27 +17,27 @@
   height: $menu-height;
   line-height: $menu-height;
   &:hover {
-    .el-icon,
-    span {
-      color: var(--el-color-primary) !important;
+    color: var(--el-color-primary);
+    .el-text {
+      color: var(--el-color-primary);
     }
   }
   &.is-active {
-    background-color: var(--el-color-primary-light-9) !important;
+    background-color: var(--el-color-primary-light-9);
   }
   & > .el-menu-tooltip__trigger {
     padding-left: calc(var(--el-menu-base-level-padding) / 2);
   }
 }
 :deep(.el-sub-menu__title) {
-  margin: $menu-margin !important;
+  margin: $menu-margin;
   border-radius: $menu-radius;
   height: $menu-height;
   line-height: $menu-height;
   &:hover {
-    background-color: var(--el-color-primary-light-9) !important;
-    span {
-      color: var(--el-color-primary) !important;
+    background-color: var(--el-color-primary-light-9);
+    .el-text, .el-icon {
+      color: var(--el-color-primary);
     }
   }
 }

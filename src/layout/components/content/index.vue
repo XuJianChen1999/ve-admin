@@ -1,8 +1,8 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2025-01-04 16:30:41
- * @LastEditors: xujianchen
- * @LastEditTime: 2025-01-04 16:37:01
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2025-01-06 11:16:06
  * @Description: layout主体内容
 -->
 <template>
@@ -10,10 +10,7 @@
     <header-bar />
     <el-main class="main-box">
       <router-view v-slot="{ Component, route }">
-        <transition
-          :name="globalConfig.transitionName"
-          mode="out-in"
-        >
+        <transition :name="globalConfig.transitionName" mode="out-in">
           <keep-alive :include="keepAliveList">
             <component
               :is="createComponentWrapper(Component, route)"
@@ -29,12 +26,15 @@
 </template>
 
 <script setup>
+import useKeepAliveStore from '@/store/modules/keep-alive'
 import HeaderBar from '../header'
 import IframeView from '../iframe'
 
+const keepAliveStore = useKeepAliveStore()
+
 const globalConfig = computed(() => inject('globalConfig').value)
-const keepAliveList = computed(() => inject('keepAliveList').value)
 const isShowRoute = computed(() => inject('isShowRoute').value)
+const keepAliveList = computed(() => keepAliveStore.keepAliveList)
 
 const wrapperMap = new Map()
 

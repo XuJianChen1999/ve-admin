@@ -47,7 +47,7 @@
   }
 }
 
-li {
+.layout-columns-li {
   cursor: pointer;
   height: 60px;
   color: var(--el-text-color-secondary);
@@ -83,12 +83,23 @@ li {
   &:hover {
     background-color: var(--el-color-primary-light-9);
     transition: all 0.3s;
-    span,
+    .el-text,
     .el-icon {
       color: var(--el-color-primary) !important;
     }
   }
   &:first-child {
     margin-top: 0;
+  }
+}
+
+html.dark {
+  .layout-columns-li {
+    &:hover {
+      background-color: var(--el-color-primary-light-7);
+      .el-icon, .el-text {
+        color: var(--el-color-white) !important;
+      }
+    }
   }
 }

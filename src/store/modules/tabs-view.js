@@ -33,6 +33,8 @@ export default defineStore(TABS_VIEW_STORE_NAME, () => {
         if (item.fullPath !== fullPath) return
         const nextTab = tabsList.value[index + 1] || tabsList.value[index - 1]
         if (!nextTab) return
+        console.log(nextTab)
+
         router.push({ path: nextTab.fullPath })
       })
     }
@@ -74,9 +76,10 @@ export default defineStore(TABS_VIEW_STORE_NAME, () => {
 
   // 关闭所有
   function closeAllTabs() {
-    tabsList.value = []
-    keepAliveStore.clearKeepAlive()
-    setStorage(TABS_VIEW, [])
+    const tabs = tabsList.value.filter((item) => item.isAffix)
+    tabsList.value = tabs
+    keepAliveStore.setKeepAlive(tabs.filter((item) => item.isKeepAlive))
+    setStorage(TABS_VIEW, tabs)
   }
 
   // 更新tabs

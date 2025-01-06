@@ -11,6 +11,7 @@ $breakpoint: (
   tv: 1201px
 );
 
+// 响应式样式
 @mixin responsive-style($devices...) {
   @each $device in $devices {
     $bp: map-get($breakpoint, $device);
@@ -25,4 +26,9 @@ $breakpoint: (
       }
     }
   }
+}
+
+// el-menu相关active hover样式
+@mixin common-menu-styles {
+  
 }

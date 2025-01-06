@@ -1,23 +1,17 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2025-01-03 09:36:12
- * @LastEditors: xujianchen
- * @LastEditTime: 2025-01-04 16:54:46
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2025-01-06 11:10:40
  * @Description: layout分栏布局
 -->
 <template>
   <el-container>
     <!-- 第一级菜单 -->
-    <div
-      v-if="!isMobile"
-      class="layout-columns-aside"
-    >
+    <div v-if="!isMobile" class="layout-columns-aside">
       <div class="layout-columns-logo-box">
         <router-link :to="REDIRECT_PATH">
-          <img
-            class="layout-columns-logo"
-            src="@/assets/images/logo.png"
-          >
+          <img class="layout-columns-logo" src="@/assets/images/logo.png" />
         </router-link>
       </div>
       <div class="layout-columns-scroll">
@@ -26,7 +20,10 @@
             <li
               v-for="item in menuList"
               :key="item"
-              :class="parentActiveMenu.path === item.path ? 'active' : ''"
+              :class="[
+                { active: parentActiveMenu.path === item.path },
+                'layout-columns-li',
+              ]"
               @click="initMenu(item)"
             >
               <icon
@@ -52,9 +49,14 @@
     <div
       v-if="!isMobile && childrenMenus.length > 0"
       :style="{
-        width: globalConfig.isCollapse ? '60px' : globalConfig.asideWidth + 'px'
+        width: globalConfig.isCollapse
+          ? '60px'
+          : globalConfig.asideWidth + 'px',
       }"
-      :class="['layout-columns-children-aside', { isCollapse: globalConfig.isCollapse }]"
+      :class="[
+        'layout-columns-children-aside',
+        { isCollapse: globalConfig.isCollapse },
+      ]"
     >
       <div
         v-if="!globalConfig.isCollapse"
@@ -65,7 +67,6 @@
       <div class="layout-columns-scroll">
         <el-scrollbar>
           <el-menu
-            router
             :default-active="childrenActivePath"
             :collapse="globalConfig.isCollapse"
             :unique-opened="globalConfig.accordionMode"
@@ -78,10 +79,7 @@
       </div>
     </div>
     <!-- 移动端菜单 -->
-    <mobile-menu
-      v-if="isMobile"
-      :menus="menuList"
-    />
+    <mobile-menu v-if="isMobile" :menus="menuList" />
     <!-- 主体 -->
     <content />
   </el-container>
@@ -97,6 +95,7 @@ import MenuTitle from '@/layout/components/menu-title'
 import Content from '@/layout/components/content'
 
 const route = useRoute()
+const router = useRouter()
 const configStore = useConfigStore()
 
 const parentActiveMenu = ref({})
@@ -122,8 +121,11 @@ watch(
 )
 
 function initMenu(item) {
+  console.log(item)
   parentActiveMenu.value = item
   childrenMenus.value = filterUrl(item.children)
+
+  !item.children.length && router.push(item.path)
 }
 </script>
 

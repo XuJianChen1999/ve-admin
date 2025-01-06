@@ -11,6 +11,7 @@ export default defineStore(KEEP_ALIVE_STORE_NAME, () => {
   }
 
   function setKeepAlive(components) {
+    console.log(components)
     keepAliveList.value = components
   }
 

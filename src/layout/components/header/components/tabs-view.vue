@@ -10,64 +10,55 @@
         v-for="item in tabsList"
         :key="item.name"
         :name="item.fullPath"
-        :closable="item.close && $route.fullPath === item.fullPath"
+        :closable="!item.isAffix"
       >
         <template #label>
-          <icon
-            v-show="item.icon"
-            :name="item.icon"
-            :type="item?.iconType"
-            :style="{ 'margin-right': '5px' }"
-          />
+          <icon v-show="item.icon" :name="item.icon" :type="item?.iconType" />
           <span class="tab-label-text">{{ item.title }}</span>
+          <!-- <icon
+            v-if="!item.isAffix"
+            name="Close"
+            class="tab-close"
+            :size="12"
+            @click="tabsViewStore.closeTab(item.fullPath)"
+          /> -->
         </template>
       </el-tab-pane>
     </el-tabs>
-    <el-dropdown
-      trigger="click"
-      @command="handleCommand"
-    >
+    <el-dropdown trigger="click" @command="handleCommand">
       <div class="tab-more-action flex">
         <icon name="CaretBottom" />
       </div>
       <template #dropdown>
         <el-dropdown-menu>
-          <el-dropdown-item
-            icon="Refresh"
-            command="refresh"
-          >刷新</el-dropdown-item>
-          <el-dropdown-item
-            icon="FullScreen"
-            command="toggleFullScreen"
-            divided
-          >全屏</el-dropdown-item>
+          <el-dropdown-item icon="Refresh" command="refresh"
+            >刷新</el-dropdown-item
+          >
+          <el-dropdown-item icon="FullScreen" command="toggleFullScreen" divided
+            >全屏</el-dropdown-item
+          >
           <el-dropdown-item
             icon="FullScreen"
             command="toggleContentFullScreen"
-          >{{
-            globalConfig.contentFullScreen ? '退出内容区全屏' : '内容区全屏'
-          }}</el-dropdown-item>
-          <el-dropdown-item
-            icon="Remove"
-            command="closeTab"
-            divided
-          >关闭当前</el-dropdown-item>
-          <el-dropdown-item
-            icon="DArrowLeft"
-            command="closeLeftTabs"
-          >关闭左侧</el-dropdown-item>
-          <el-dropdown-item
-            icon="DArrowRight"
-            command="closeRightTabs"
-          >关闭右侧</el-dropdown-item>
-          <el-dropdown-item
-            icon="CircleClose"
-            command="closeOtherTabs"
-          >关闭其他</el-dropdown-item>
-          <el-dropdown-item
-            icon="Delete"
-            command="closeAllTabs"
-          >关闭全部</el-dropdown-item>
+            >{{
+              globalConfig.contentFullScreen ? '退出内容区全屏' : '内容区全屏'
+            }}</el-dropdown-item
+          >
+          <el-dropdown-item icon="Remove" command="closeTab" divided
+            >关闭当前</el-dropdown-item
+          >
+          <el-dropdown-item icon="DArrowLeft" command="closeLeftTabs"
+            >关闭左侧</el-dropdown-item
+          >
+          <el-dropdown-item icon="DArrowRight" command="closeRightTabs"
+            >关闭右侧</el-dropdown-item
+          >
+          <el-dropdown-item icon="CircleClose" command="closeOtherTabs"
+            >关闭其他</el-dropdown-item
+          >
+          <el-dropdown-item icon="Delete" command="closeAllTabs"
+            >关闭全部</el-dropdown-item
+          >
         </el-dropdown-menu>
       </template>
     </el-dropdown>
@@ -81,8 +72,6 @@ import useTabsViewStore from '@/store/modules/tabs-view'
 import useKeepAliveStore from '@/store/modules/keep-alive'
 import useConfigStore from '@/store/modules/config'
 
-const Icon = defineAsyncComponent(() => import('@/components/icon'))
-
 const route = useRoute()
 const router = useRouter()
 const tabsViewStore = useTabsViewStore()
@@ -90,6 +79,8 @@ const keepAliveStore = useKeepAliveStore()
 const configStore = useConfigStore()
 
 const tabsList = computed(() => tabsViewStore.tabsList)
+console.log(tabsList.value)
+console.log(tabsList.value.filter((item) => item.isAffix))
 
 const globalConfig = inject('globalConfig')
 
@@ -122,6 +113,7 @@ function handleCommand(key) {
     closeLeftTabs: () => tabsViewStore.closeLeftRightTabs(fullPath, 'left'),
     closeRightTabs: () => tabsViewStore.closeLeftRightTabs(fullPath, 'right'),
     closeOtherTabs: () => tabsViewStore.closeOtherTabs(fullPath),
+    closeAllTabs: () => tabsViewStore.closeAllTabs(),
     toggleContentFullScreen: () =>
       configStore.setConfig(
         'contentFullScreen',
@@ -210,6 +202,7 @@ function addTabView(tmpRoute) {
   border-bottom: none;
   color: var(--el-text-color-secondary);
   margin-right: 8px;
+  padding: 0 $space-small-s;
   transition:
     background-color 0.3s,
     border 0.3s,
@@ -224,6 +217,21 @@ function addTabView(tmpRoute) {
     color: var(--el-color-primary);
     border: 1px solid var(--el-color-primary);
     border-bottom: none;
+  }
+}
+
+:deep(.el-tabs--top.el-tabs--card > .el-tabs__header .el-tabs__item) {
+  &:last-child {
+    padding-right: $space-small-s;
+  }
+  &:nth-child(2) {
+    padding-left: $space-small-s;
+  }
+  &.is-active.is-closable {
+    padding: 0 $space-small-s;
+  }
+  &.is-closable:hover {
+    padding: 0 $space-small-s;
   }
 }
 
@@ -269,5 +277,13 @@ function addTabView(tmpRoute) {
   &:hover {
     background-color: var(--el-color-info-light-9);
   }
+}
+
+.tab-label-text {
+  margin: 0 5px;
+}
+
+.tab-close {
+  margin-left: 5px;
 }
 </style>

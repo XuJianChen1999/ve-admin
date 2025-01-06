@@ -1,8 +1,8 @@
 /*
  * @Author: Xujianchen
  * @Date: 2024-06-22 10:59:06
- * @LastEditors: xujianchen
- * @LastEditTime: 2025-01-03 09:17:34
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2025-01-06 09:26:29
  * @Description: 路由守卫
  */
 import { REDIRECT_PATH, LOGIN_NAME, ROUTE_WHITE_LIST } from '@/const/router'
@@ -87,18 +87,7 @@ export default function createRouterGuard(router) {
     // 处理动态路由
     if (!authStore.authMenuList.length) {
       await initDynamicRouter(to)
-      // console.log('initDynamicRouter---', to)
-      const base = {
-        path: to.path,
-        meta: to.meta,
-        query: to.query,
-        params: to.params,
-        fullPath: to.fullPath,
-        href: to.href,
-      }
       return next({ path: to.fullPath, replace: true })
-      // return next({ ...base, replace: true })
-      // return next({ ...to, replace: true })
     }
 
     next()
