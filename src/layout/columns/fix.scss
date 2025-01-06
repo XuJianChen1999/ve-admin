@@ -23,6 +23,7 @@
   height: $menu-height;
   line-height: $menu-height;
   &:hover {
+    .el-icon,
     span {
       color: var(--el-color-primary) !important;
     }
