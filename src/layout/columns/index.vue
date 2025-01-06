@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-03 09:36:12
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-06 11:10:40
+ * @LastEditTime: 2025-01-06 11:50:46
  * @Description: layout分栏布局
 -->
 <template>
@@ -10,7 +10,7 @@
     <!-- 第一级菜单 -->
     <div v-if="!isMobile" class="layout-columns-aside">
       <div class="layout-columns-logo-box">
-        <router-link :to="REDIRECT_PATH">
+        <router-link :to="REDIRECT_HOME_PATH">
           <img class="layout-columns-logo" src="@/assets/images/logo.png" />
         </router-link>
       </div>
@@ -86,7 +86,7 @@
 </template>
 
 <script setup>
-import { REDIRECT_PATH } from '@/const/router'
+import { REDIRECT_HOME_PATH } from '@/const/router'
 import { filterUrl } from '@/router/helper/utils'
 import useConfigStore from '@/store/modules/config'
 import AsideMenu from '@/layout/components/aside/components/aside-menu'
@@ -125,7 +125,9 @@ function initMenu(item) {
   parentActiveMenu.value = item
   childrenMenus.value = filterUrl(item.children)
 
-  !item.children.length && router.push(item.path)
+  if (!item.children || !item?.children?.length) {
+    router.push(item.path)
+  }
 }
 </script>
 

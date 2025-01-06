@@ -1,6 +1,6 @@
 export const LAYOUT_NAME = 'layout'
 export const LOGIN_NAME = 'login'
-export const REDIRECT_PATH = '/home'
+export const REDIRECT_HOME_PATH = '/home'
 export const ROUTE_TYPE = {
   IFRAME: 'iframe',
   LINK: 'link',

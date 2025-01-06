@@ -33,8 +33,6 @@ export default defineStore(TABS_VIEW_STORE_NAME, () => {
         if (item.fullPath !== fullPath) return
         const nextTab = tabsList.value[index + 1] || tabsList.value[index - 1]
         if (!nextTab) return
-        console.log(nextTab)
-
         router.push({ path: nextTab.fullPath })
       })
     }

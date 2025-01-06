@@ -5,7 +5,11 @@
  * @LastEditTime: 2025-01-06 09:26:29
  * @Description: 路由守卫
  */
-import { REDIRECT_PATH, LOGIN_NAME, ROUTE_WHITE_LIST } from '@/const/router'
+import {
+  REDIRECT_HOME_PATH,
+  LOGIN_NAME,
+  ROUTE_WHITE_LIST,
+} from '@/const/router'
 import { basicRoutes } from '../routes/basic'
 import { flatRoutes, initDynamicRouter } from './utils'
 import useUserStore from '@/store/modules/user'
@@ -32,7 +36,7 @@ export default function createRouterGuard(router) {
     // 访问登录页面有token就在当前页面，没有token重定向到登录页面
     if (to.path === `/${LOGIN_NAME}`) {
       if (userStore.token) {
-        next(from.fullPath || REDIRECT_PATH)
+        next(from.fullPath || REDIRECT_HOME_PATH)
         return false
       }
 

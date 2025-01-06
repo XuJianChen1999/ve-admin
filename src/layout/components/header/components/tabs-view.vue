@@ -67,7 +67,7 @@
 
 <script setup>
 import { toggleFullScreen } from '@/utils/utils'
-import { ROUTE_TYPE } from '@/const/router'
+import { ROUTE_TYPE, REDIRECT_HOME_PATH } from '@/const/router'
 import useTabsViewStore from '@/store/modules/tabs-view'
 import useKeepAliveStore from '@/store/modules/keep-alive'
 import useConfigStore from '@/store/modules/config'
@@ -113,7 +113,7 @@ function handleCommand(key) {
     closeLeftTabs: () => tabsViewStore.closeLeftRightTabs(fullPath, 'left'),
     closeRightTabs: () => tabsViewStore.closeLeftRightTabs(fullPath, 'right'),
     closeOtherTabs: () => tabsViewStore.closeOtherTabs(fullPath),
-    closeAllTabs: () => tabsViewStore.closeAllTabs(),
+    closeAllTabs,
     toggleContentFullScreen: () =>
       configStore.setConfig(
         'contentFullScreen',
@@ -138,6 +138,11 @@ function refresh() {
 function closeCurrentTab(fullPath) {
   if (route.meta?.isAffix) return
   tabsViewStore.closeTab(fullPath, fullPath === route.fullPath)
+}
+
+function closeAllTabs() {
+  tabsViewStore.closeAllTabs()
+  router.push(REDIRECT_HOME_PATH)
 }
 
 function addTabView(tmpRoute) {

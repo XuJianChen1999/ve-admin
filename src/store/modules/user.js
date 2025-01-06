@@ -8,7 +8,7 @@ import {
   removeToken,
   removeUser,
 } from '@/app/storage'
-import { LOGIN_NAME, REDIRECT_PATH } from '@/const/router'
+import { LOGIN_NAME, REDIRECT_HOME_PATH } from '@/const/router'
 import { USER_STORE_NAME } from '../const'
 import useAuthStore from './auth'
 import router from '@/router'
@@ -48,7 +48,7 @@ export default defineStore(USER_STORE_NAME, () => {
     data.isRemember && (await setToken(new Date().getTime()))
     await setUserInfo(data)
     await instance.close()
-    router.push(REDIRECT_PATH)
+    router.push(REDIRECT_HOME_PATH)
   }
 
   return {

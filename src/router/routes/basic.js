@@ -1,9 +1,9 @@
-import { REDIRECT_PATH, LAYOUT_NAME, LOGIN_NAME } from '@/const/router'
+import { REDIRECT_HOME_PATH, LAYOUT_NAME, LOGIN_NAME } from '@/const/router'
 
 export const basicRoutes = [
   {
     path: '/',
-    redirect: REDIRECT_PATH,
+    redirect: REDIRECT_HOME_PATH,
   },
   {
     path: '/' + LAYOUT_NAME,
