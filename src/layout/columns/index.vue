@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-03 09:36:12
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-06 16:57:39
+ * @LastEditTime: 2025-01-06 17:08:35
  * @Description: layout分栏布局
 -->
 <template>
@@ -96,7 +96,7 @@ import { filterUrl } from '@/router/helper/utils'
 import useConfigStore from '@/store/modules/config'
 import AsideMenu from '@/layout/components/menu/aside-menu'
 import MobileMenu from '@/layout/components/menu/mobile-menu'
-import MenuTitle from '@/layout/components/menu-title'
+import MenuTitle from '@/layout/components/menu/menu-title'
 import HeaderBar from '@/layout/components/header'
 import Content from '@/layout/components/content'
 

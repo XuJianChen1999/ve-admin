@@ -49,7 +49,7 @@ import useLockStore from '@/store/modules/lock-screen'
 import useModal from '@/hooks/useModal'
 import LockScreen from '@/components/lock-screen'
 import SearchPage from '../header/components/search-page'
-import SettingModal from '../header/components/setting'
+import SettingModal from '../setting-modal'
 import Notice from '../header/components/notice'
 
 const userStore = useUserStore()

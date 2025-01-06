@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-06 14:42:14
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-06 16:58:10
+ * @LastEditTime: 2025-01-06 17:00:56
  * @Description: 横向通栏布局
 -->
 <template>
@@ -55,20 +55,7 @@
         <tool-bar />
       </div>
     </el-header>
-    <el-main class="main-box">
-      <router-view v-slot="{ Component, route }">
-        <transition :name="globalConfig.transitionName" mode="out-in">
-          <keep-alive :include="keepAliveList">
-            <component
-              :is="createComponentWrapper(Component, route)"
-              v-if="isShowRoute"
-              :key="route.fullPath"
-            />
-          </keep-alive>
-        </transition>
-      </router-view>
-      <iframe-view />
-    </el-main>
+    <content />
 
     <mobile-menu v-if="isMobile" :menus="menuList" />
   </el-container>
@@ -76,36 +63,17 @@
 
 <script setup>
 import { ROUTE_TYPE } from '@/const/router'
-import useKeepAliveStore from '@/store/modules/keep-alive'
 import useConfigStore from '@/store/modules/config'
 import AsideMenu from '@/layout/components/menu/aside-menu'
-import IframeView from '@/layout/components/iframe'
 import ToolBar from '@/layout/components/tool-bar'
 import MobileMenu from '@/layout/components/menu/mobile-menu'
+import Content from '@/layout/components/content'
 
 const router = useRouter()
-const keepAliveStore = useKeepAliveStore()
 const configStore = useConfigStore()
 
 const menuList = computed(() => inject('menuList').value)
-const globalConfig = computed(() => inject('globalConfig').value)
-const isShowRoute = computed(() => inject('isShowRoute').value)
 const isMobile = computed(() => configStore.isMobile)
-const keepAliveList = computed(() => keepAliveStore.keepAliveList)
-
-const wrapperMap = new Map()
-
-// FIXME: 详情页keep-alive问题
-function createComponentWrapper(component, route) {
-  if (!component) return
-  const wrapperName = route.fullPath
-  let wrapper = wrapperMap.get(wrapperName)
-  if (!wrapper) {
-    wrapper = { name: wrapperName, render: () => h(component) }
-    wrapperMap.set(wrapperName, wrapper)
-  }
-  return h(wrapper)
-}
 
 function handleClickMenu(item) {
   if (item.meta.type === ROUTE_TYPE.LINK) {

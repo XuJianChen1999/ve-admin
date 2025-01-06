@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 11:15:25
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-06 11:11:05
+ * @LastEditTime: 2025-01-06 17:08:45
  * @Description: pc、移动端菜单
 -->
 <template>
@@ -52,7 +52,7 @@
 <script setup>
 import { ROUTE_TYPE } from '@/const/router'
 import useConfigStore from '@/store/modules/config'
-import MenuTitle from '@/layout/components/menu-title'
+import MenuTitle from '@/layout/components/menu/menu-title'
 
 defineProps({ menus: Array })
 

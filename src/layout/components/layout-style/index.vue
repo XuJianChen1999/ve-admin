@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-02 15:46:33
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-06 15:56:01
+ * @LastEditTime: 2025-01-06 17:04:56
  * @Description: 布局样式
 -->
 <template>
@@ -13,7 +13,7 @@
       :content="item.label"
       :placement="item.placement"
       :show-after="200"
-      effect="dark"
+      :effect="effect"
     >
       <div
         :class="[
@@ -56,12 +56,16 @@
 </template>
 
 <script setup>
+import { DARK_THEME, LIGHT_THEME } from '@/const/theme'
 import { LAYOUTS } from '@/store/const'
 import useConfigStore from '@/store/modules/config'
 
 const configStore = useConfigStore()
 
 const layout = computed(() => configStore.globalConfig.layout)
+const effect = computed(() =>
+  configStore.globalConfig.theme === DARK_THEME ? LIGHT_THEME : DARK_THEME,
+)
 
 const layoutList = [
   { label: '默认', value: LAYOUTS.Default, placement: 'top' },
