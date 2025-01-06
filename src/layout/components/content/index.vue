@@ -2,32 +2,28 @@
  * @Author: Xujianchen
  * @Date: 2025-01-04 16:30:41
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-06 11:16:06
+ * @LastEditTime: 2025-01-06 16:56:39
  * @Description: layout主体内容
 -->
 <template>
-  <el-container style="display: flex; flex-direction: column">
-    <header-bar />
-    <el-main class="main-box">
-      <router-view v-slot="{ Component, route }">
-        <transition :name="globalConfig.transitionName" mode="out-in">
-          <keep-alive :include="keepAliveList">
-            <component
-              :is="createComponentWrapper(Component, route)"
-              v-if="isShowRoute"
-              :key="route.fullPath"
-            />
-          </keep-alive>
-        </transition>
-      </router-view>
-      <iframe-view />
-    </el-main>
-  </el-container>
+  <el-main class="main-box">
+    <router-view v-slot="{ Component, route }">
+      <transition :name="globalConfig.transitionName" mode="out-in">
+        <keep-alive :include="keepAliveList">
+          <component
+            :is="createComponentWrapper(Component, route)"
+            v-if="isShowRoute"
+            :key="route.fullPath"
+          />
+        </keep-alive>
+      </transition>
+    </router-view>
+    <iframe-view />
+  </el-main>
 </template>
 
 <script setup>
 import useKeepAliveStore from '@/store/modules/keep-alive'
-import HeaderBar from '../header'
 import IframeView from '../iframe'
 
 const keepAliveStore = useKeepAliveStore()

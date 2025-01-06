@@ -1,19 +1,23 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2025-01-03 09:36:12
- * @LastEditors: xujianchen
- * @LastEditTime: 2025-01-04 16:35:07
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2025-01-06 16:59:22
  * @Description: layout默认布局
 -->
 <template>
   <el-container>
     <aside-bar :menus="menuList" />
-    <content />
+    <el-container style="display: flex; flex-direction: column">
+      <header-bar />
+      <content />
+    </el-container>
   </el-container>
 </template>
 
 <script setup>
 import AsideBar from '../components/aside'
+import HeaderBar from '../components/header'
 import Content from '../components/content'
 
 defineProps({

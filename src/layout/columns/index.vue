@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-03 09:36:12
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-06 16:41:40
+ * @LastEditTime: 2025-01-06 16:57:39
  * @Description: layout分栏布局
 -->
 <template>
@@ -83,7 +83,10 @@
     <!-- 移动端菜单 -->
     <mobile-menu v-if="isMobile" :menus="menuList" />
     <!-- 主体 -->
-    <content />
+    <el-container style="display: flex; flex-direction: column">
+      <header-bar />
+      <content />
+    </el-container>
   </el-container>
 </template>
 
@@ -94,6 +97,7 @@ import useConfigStore from '@/store/modules/config'
 import AsideMenu from '@/layout/components/menu/aside-menu'
 import MobileMenu from '@/layout/components/menu/mobile-menu'
 import MenuTitle from '@/layout/components/menu-title'
+import HeaderBar from '@/layout/components/header'
 import Content from '@/layout/components/content'
 
 const route = useRoute()
