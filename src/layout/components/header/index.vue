@@ -1,10 +1,3 @@
-<!--
- * @Author: Xujianchen
- * @Date: 2025-01-06 08:34:30
- * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-06 16:38:15
- * @Description: 
--->
 <template>
   <el-header class="app-header">
     <div
@@ -26,11 +19,12 @@
       </div>
     </div>
 
-    <tabs-view v-show="globalConfig.isShowTab" />
+    <tabs-view v-show="isShowTab" />
   </el-header>
 </template>
 
 <script setup>
+import { LAYOUTS } from '@/store/const'
 import useConfigStore from '@/store/modules/config'
 import Breadcrumb from './components/breadcrumb'
 import tabsView from './components/tabs-view'
@@ -41,6 +35,11 @@ const { setConfig } = useConfigStore()
 
 const globalConfig = computed(() => inject('globalConfig').value)
 const isMobile = computed(() => configStore.isMobile)
+const isShowTab = computed(() => {
+  const config = globalConfig.value
+  if (config.layout === LAYOUTS.Classic) return false
+  return config.isShowTab
+})
 </script>
 
 <style lang="scss" scoped>

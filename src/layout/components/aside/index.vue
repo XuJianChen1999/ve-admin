@@ -4,7 +4,7 @@
     :width="`${!globalConfig.isCollapse ? globalConfig.asideWidth : 82}px`"
     :class="{ displayNone: globalConfig.contentFullScreen }"
   >
-    <div class="app-logo">
+    <div v-if="showLogo" class="app-logo">
       <transition name="el-zoom-in-top">
         <p v-show="globalConfig.type === 'text'" class="app-title">Vue Admin</p>
       </transition>
@@ -39,7 +39,13 @@ import useConfigStore from '@/store/modules/config'
 import AsideMenu from '../menu/aside-menu'
 import MobileMenu from '../menu/mobile-menu'
 
-defineProps({ menus: Array })
+defineProps({
+  menus: Array,
+  showLogo: {
+    type: Boolean,
+    default: true,
+  },
+})
 
 const configStore = useConfigStore()
 

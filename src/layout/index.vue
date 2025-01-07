@@ -18,6 +18,7 @@ import useAuthStore from '@/store/modules/auth'
 import LayoutDefault from './default'
 import LayoutColumns from './columns'
 import LayoutHorizontal from './horizontal'
+import LayoutClassic from './classic'
 
 const configStore = useConfigStore()
 const keepAliveStore = useKeepAliveStore()
@@ -32,6 +33,7 @@ const layoutComponents = {
   [LAYOUTS.Default]: LayoutDefault,
   [LAYOUTS.Columns]: LayoutColumns,
   [LAYOUTS.Horizontal]: LayoutHorizontal,
+  [LAYOUTS.Classic]: LayoutClassic,
 }
 
 onMounted(() => {

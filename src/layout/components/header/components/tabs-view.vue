@@ -268,7 +268,7 @@ function addTabView(tmpRoute) {
 .tabs-view {
   width: 100%;
   position: relative;
-  border-bottom: 1px solid #e4e7ed;
+  border-bottom: 1px solid var(--el-border-color);
   justify-content: space-between;
 }
 
