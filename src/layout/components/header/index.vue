@@ -27,7 +27,7 @@
 import { LAYOUTS } from '@/store/const'
 import useConfigStore from '@/store/modules/config'
 import Breadcrumb from './components/breadcrumb'
-import tabsView from './components/tabs-view'
+import tabsView from '../tabs-view'
 import ToolBar from '../tool-bar'
 
 const configStore = useConfigStore()

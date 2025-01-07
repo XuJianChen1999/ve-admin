@@ -1,7 +1,7 @@
 <template>
   <el-aside
     v-show="!isMobile"
-    :width="`${!globalConfig.isCollapse ? globalConfig.asideWidth : 82}px`"
+    :width="`${!globalConfig.isCollapse ? globalConfig.asideWidth : 74}px`"
     :class="{ displayNone: globalConfig.contentFullScreen }"
   >
     <div v-if="showLogo" class="app-logo">
@@ -96,13 +96,6 @@ const globalConfig = computed(() => inject('globalConfig').value)
     .el-text {
       color: var(--el-color-primary);
     }
-  }
-}
-
-:deep(.el-menu--collapse .el-menu-item:hover) {
-  svg,
-  .el-icon {
-    color: var(--el-color-primary);
   }
 }
 

@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-06 17:11:48
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-07 09:12:26
+ * @LastEditTime: 2025-01-07 10:09:00
  * @Description: layout经典布局
 -->
 <template>
@@ -11,7 +11,7 @@
   >
     <div class="layout-classic-header flex">
       <div class="layout-classic-logo">
-        <img src="@/assets/images/logo.png" alt="" />
+        <img src="@/assets/images/logo.png" alt="logo" />
       </div>
       <header-bar />
     </div>
@@ -29,7 +29,7 @@
 import HeaderBar from '../components/header'
 import AsideBar from '../components/aside'
 import Content from '../components/content'
-import TabsView from '../components/header/components/tabs-view'
+import TabsView from '../components/tabs-view'
 
 defineProps({
   menuList: {
@@ -52,6 +52,14 @@ defineProps({
 :deep(.el-scrollbar) {
   height: inherit !important;
 }
+:deep(.el-menu--collapse > .el-menu-item.is-active) {
+  &:hover {
+    color: var(--el-color-white);
+    .el-icon {
+      color: var(--el-color-white);
+    }
+  }
+}
 
 .layout-classic {
   &-header {
@@ -61,10 +69,7 @@ defineProps({
     border-bottom: 1px solid var(--el-border-color);
   }
   &-logo {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 30px;
+    height: 33px;
     padding-left: $space-medium-s;
     img {
       width: 100%;
