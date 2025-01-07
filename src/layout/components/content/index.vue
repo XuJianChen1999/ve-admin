@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-04 16:30:41
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-06 16:56:39
+ * @LastEditTime: 2025-01-07 10:37:16
  * @Description: layout主体内容
 -->
 <template>
@@ -23,13 +23,15 @@
 </template>
 
 <script setup>
+import useConfigStore from '@/store/modules/config'
 import useKeepAliveStore from '@/store/modules/keep-alive'
 import IframeView from '../iframe'
 
+const configStore = useConfigStore()
 const keepAliveStore = useKeepAliveStore()
 
-const globalConfig = computed(() => inject('globalConfig').value)
-const isShowRoute = computed(() => inject('isShowRoute').value)
+const globalConfig = computed(() => configStore.globalConfig)
+const isShowRoute = computed(() => keepAliveStore.isShowRoute)
 const keepAliveList = computed(() => keepAliveStore.keepAliveList)
 
 const wrapperMap = new Map()

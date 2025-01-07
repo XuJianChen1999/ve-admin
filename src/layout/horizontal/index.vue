@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-06 14:42:14
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-06 17:00:56
+ * @LastEditTime: 2025-01-07 10:51:32
  * @Description: 横向通栏布局
 -->
 <template>
@@ -18,6 +18,7 @@
         mode="horizontal"
         :router="false"
         :default-active="$route.path"
+        :unique-opened="globalConfig.accordionMode"
       >
         <template v-for="subItem in menuList" :key="subItem.path">
           <el-sub-menu
@@ -63,7 +64,9 @@
 
 <script setup>
 import { ROUTE_TYPE } from '@/const/router'
+import { filterUrl } from '@/router/helper/utils'
 import useConfigStore from '@/store/modules/config'
+import useAuthStore from '@/store/modules/auth'
 import AsideMenu from '@/layout/components/menu/aside-menu'
 import ToolBar from '@/layout/components/tool-bar'
 import MobileMenu from '@/layout/components/menu/mobile-menu'
@@ -71,9 +74,11 @@ import Content from '@/layout/components/content'
 
 const router = useRouter()
 const configStore = useConfigStore()
+const authStore = useAuthStore()
 
-const menuList = computed(() => inject('menuList').value)
+const menuList = computed(() => filterUrl(authStore.menuList))
 const isMobile = computed(() => configStore.isMobile)
+const globalConfig = computed(() => configStore.globalConfig)
 
 function handleClickMenu(item) {
   if (item.meta.type === ROUTE_TYPE.LINK) {

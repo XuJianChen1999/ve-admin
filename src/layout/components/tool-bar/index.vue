@@ -45,6 +45,7 @@ import { ICON_TYPE } from '@/const'
 import { toggleFullScreen } from '@/utils/utils'
 import useUserStore from '@/store/modules/user'
 import useLockStore from '@/store/modules/lock-screen'
+import useConfigStore from '@/store/modules/config'
 import useModal from '@/hooks/useModal'
 import LockScreen from '@/components/lock-screen'
 import SearchPage from '../header/components/search-page'
@@ -53,9 +54,10 @@ import Notice from '../header/components/notice'
 
 const userStore = useUserStore()
 const lockStore = useLockStore()
+const configStore = useConfigStore()
 const { visible, open } = useModal()
 
-const globalConfig = computed(() => inject('globalConfig').value)
+const globalConfig = computed(() => configStore.globalConfig)
 
 const effect = computed(() =>
   globalConfig.value.theme === DARK_THEME ? LIGHT_THEME : DARK_THEME,

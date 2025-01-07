@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-03 09:36:12
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-06 16:59:22
+ * @LastEditTime: 2025-01-07 10:39:21
  * @Description: layout默认布局
 -->
 <template>
@@ -16,16 +16,13 @@
 </template>
 
 <script setup>
+import { filterUrl } from '@/router/helper/utils'
+import useAuthStore from '@/store/modules/auth'
 import AsideBar from '../components/aside'
 import HeaderBar from '../components/header'
 import Content from '../components/content'
 
-defineProps({
-  menuList: {
-    type: Array,
-    default: () => [],
-  },
-})
+const menuList = computed(() => filterUrl(useAuthStore().menuList))
 </script>
 
 <style lang="scss" scoped>

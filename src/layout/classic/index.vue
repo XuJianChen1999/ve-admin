@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-06 17:11:48
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-07 10:09:00
+ * @LastEditTime: 2025-01-07 10:47:04
  * @Description: layout经典布局
 -->
 <template>
@@ -26,17 +26,14 @@
 </template>
 
 <script setup>
+import { filterUrl } from '@/router/helper/utils'
+import useAuthStore from '@/store/modules/auth'
 import HeaderBar from '../components/header'
 import AsideBar from '../components/aside'
 import Content from '../components/content'
 import TabsView from '../components/tabs-view'
 
-defineProps({
-  menuList: {
-    type: Array,
-    default: () => [],
-  },
-})
+const menuList = computed(() => filterUrl(useAuthStore().menuList))
 </script>
 
 <style scoped lang="scss">
@@ -52,13 +49,9 @@ defineProps({
 :deep(.el-scrollbar) {
   height: inherit !important;
 }
-:deep(.el-menu--collapse > .el-menu-item.is-active) {
-  &:hover {
-    color: var(--el-color-white);
-    .el-icon {
-      color: var(--el-color-white);
-    }
-  }
+:deep(.el-drawer__header) {
+  margin-bottom: 0 !important;
+  padding: 0 !important;
 }
 
 .layout-classic {

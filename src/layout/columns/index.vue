@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-03 09:36:12
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-06 17:08:35
+ * @LastEditTime: 2025-01-07 10:39:45
  * @Description: layout分栏布局
 -->
 <template>
@@ -94,6 +94,7 @@
 import { REDIRECT_HOME_PATH } from '@/const/router'
 import { filterUrl } from '@/router/helper/utils'
 import useConfigStore from '@/store/modules/config'
+import useAuthStore from '@/store/modules/auth'
 import AsideMenu from '@/layout/components/menu/aside-menu'
 import MobileMenu from '@/layout/components/menu/mobile-menu'
 import MenuTitle from '@/layout/components/menu/menu-title'
@@ -103,14 +104,15 @@ import Content from '@/layout/components/content'
 const route = useRoute()
 const router = useRouter()
 const configStore = useConfigStore()
+const authStore = useAuthStore()
 
 const parentActiveMenu = ref({})
 const childrenMenus = ref([])
 const childrenActivePath = ref('')
 
 const isMobile = computed(() => configStore.isMobile)
-const globalConfig = computed(() => inject('globalConfig').value)
-const menuList = computed(() => inject('menuList').value)
+const globalConfig = computed(() => configStore.globalConfig)
+const menuList = computed(() => filterUrl(authStore.menuList))
 
 watch(
   () => route,

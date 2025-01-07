@@ -33,7 +33,7 @@ import ToolBar from '../tool-bar'
 const configStore = useConfigStore()
 const { setConfig } = useConfigStore()
 
-const globalConfig = computed(() => inject('globalConfig').value)
+const globalConfig = computed(() => configStore.globalConfig)
 const isMobile = computed(() => configStore.isMobile)
 const isShowTab = computed(() => {
   const config = globalConfig.value

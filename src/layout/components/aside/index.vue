@@ -50,8 +50,7 @@ defineProps({
 const configStore = useConfigStore()
 
 const isMobile = computed(() => configStore.isMobile)
-
-const globalConfig = computed(() => inject('globalConfig').value)
+const globalConfig = computed(() => configStore.globalConfig)
 </script>
 
 <style lang="scss" scoped>

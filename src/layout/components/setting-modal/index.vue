@@ -13,8 +13,9 @@
           <el-button @click="close">关闭</el-button>
           <el-button
             type="primary"
-            @click="(event) => resetConfig(event)"
-          >重置</el-button>
+            @click="(event) => configStore.resetConfig(event)"
+            >重置</el-button
+          >
         </el-space>
       </div>
     </template>
@@ -43,11 +44,15 @@
             '#00ced1',
             '#1e90ff',
           ]"
-          @change="(value) => setConfig(PRIMARY_COLOR_KEY, value)"
+          @change="(value) => configStore.setConfig(PRIMARY_COLOR_KEY, value)"
         />
       </el-form-item>
       <el-form-item label="暗黑模式">
-        <div @click="(e) => setConfig(THEME_KEY, globalConfig.theme, e)">
+        <div
+          @click="
+            (e) => configStore.setConfig(THEME_KEY, globalConfig.theme, e)
+          "
+        >
           <el-switch
             v-model="globalConfig.theme"
             inline-prompt
@@ -64,7 +69,7 @@
           inline-prompt
           active-icon="MoonNight"
           inactive-icon="Sunrise"
-          @change="(value) => setConfig('isWeakMode', value)"
+          @change="(value) => configStore.setConfig('isWeakMode', value)"
         />
       </el-form-item>
       <el-form-item label="灰色模式">
@@ -73,13 +78,13 @@
           inline-prompt
           active-icon="View"
           inactive-icon="Hide"
-          @change="(value) => setConfig('isGreyMode', value)"
+          @change="(value) => configStore.setConfig('isGreyMode', value)"
         />
       </el-form-item>
       <el-form-item label="暗黑侧边栏">
         <el-switch
           v-model="globalConfig.isDarkAside"
-          @change="(value) => setConfig('isDarkAside', value)"
+          @change="(value) => configStore.setConfig('isDarkAside', value)"
         />
       </el-form-item>
       <el-divider style="margin-top: 40px; margin-bottom: 30px">
@@ -91,7 +96,7 @@
       <el-form-item label="控件大小">
         <el-radio-group
           v-model="globalConfig.size"
-          @change="(value) => setConfig('size', value)"
+          @change="(value) => configStore.setConfig('size', value)"
         >
           <el-radio-button
             v-for="item in sizes"
@@ -102,48 +107,27 @@
         </el-radio-group>
       </el-form-item>
       <el-form-item label="语言">
-        <el-radio-group
-          v-model="globalConfig.lang"
-          disabled
-        >
-          <el-radio-button
-            label="中文"
-            value="zhCn"
-          />
-          <el-radio-button
-            label="English"
-            value="enUs"
-          />
+        <el-radio-group v-model="globalConfig.lang" disabled>
+          <el-radio-button label="中文" value="zhCn" />
+          <el-radio-button label="English" value="enUs" />
         </el-radio-group>
       </el-form-item>
       <el-form-item label="菜单logo">
         <el-radio-group
           v-model="globalConfig.type"
-          @change="(value) => setConfig('type', value)"
+          @change="(value) => configStore.setConfig('type', value)"
         >
-          <el-radio-button
-            label="svg"
-            value="svg"
-          />
-          <el-radio-button
-            label="文字"
-            value="text"
-          />
+          <el-radio-button label="svg" value="svg" />
+          <el-radio-button label="文字" value="text" />
         </el-radio-group>
       </el-form-item>
       <el-form-item label="页面切换动画">
         <el-radio-group
           v-model="globalConfig.transitionName"
-          @change="(value) => setConfig('transitionName', value)"
+          @change="(value) => configStore.setConfig('transitionName', value)"
         >
-          <el-radio-button
-            label="右滑"
-            value="slide-right"
-          />
-          <el-radio-button
-            label="透明"
-            value="opacity"
-          />
+          <el-radio-button label="右滑" value="slide-right" />
+          <el-radio-button label="透明" value="opacity" />
         </el-radio-group>
       </el-form-item>
       <el-form-item label="菜单宽度">
@@ -151,7 +135,7 @@
           v-model.number="globalConfig.asideWidth"
           :min="200"
           style="width: 140px"
-          @change="(value) => setConfig('asideWidth', value)"
+          @change="(value) => configStore.setConfig('asideWidth', value)"
         />
       </el-form-item>
       <el-form-item label="消息最大展示数量">
@@ -168,7 +152,7 @@
           inline-prompt
           active-text="是"
           inactive-text="否"
-          @change="(value) => setConfig('isCollapse', value)"
+          @change="(value) => configStore.setConfig('isCollapse', value)"
         />
       </el-form-item>
       <el-form-item label="标签栏">
@@ -179,7 +163,7 @@
           inactive-text="否"
           :active-value="true"
           :inactive-value="false"
-          @change="(value) => setConfig('isShowTab', value)"
+          @change="(value) => configStore.setConfig('isShowTab', value)"
         />
       </el-form-item>
       <el-form-item label="面包屑">
@@ -190,7 +174,7 @@
           inactive-text="否"
           :active-value="true"
           :inactive-value="false"
-          @change="(value) => setConfig('isShowBreadcrumb', value)"
+          @change="(value) => configStore.setConfig('isShowBreadcrumb', value)"
         />
       </el-form-item>
       <el-form-item label="手风琴">
@@ -201,7 +185,7 @@
           inactive-text="否"
           :active-value="true"
           :inactive-value="false"
-          @change="(value) => setConfig('accordionMode', value)"
+          @change="(value) => configStore.setConfig('accordionMode', value)"
         />
       </el-form-item>
       <el-form-item label="背景模糊">
@@ -212,7 +196,7 @@
           inactive-text="否"
           :active-value="true"
           :inactive-value="false"
-          @change="(value) => setConfig('isBlur', value)"
+          @change="(value) => configStore.setConfig('isBlur', value)"
         />
       </el-form-item>
       <el-form-item label="展示页脚">
@@ -223,7 +207,7 @@
           inactive-text="否"
           :active-value="true"
           :inactive-value="false"
-          @change="(value) => setConfig('isShowFooter', value)"
+          @change="(value) => configStore.setConfig('isShowFooter', value)"
         />
       </el-form-item>
     </el-form>
@@ -255,9 +239,9 @@ defineProps({
 })
 const emit = defineEmits(ModalEmits)
 
-const { setConfig, resetConfig } = useConfigStore()
+const configStore = useConfigStore()
 
-const globalConfig = inject('globalConfig')
+const globalConfig = computed(() => configStore.globalConfig)
 const sizes = transformElSizes()
 
 function close() {
