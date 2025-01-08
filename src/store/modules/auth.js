@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { getDynamicMenus } from '@/router/helper/utils'
+import { getDynamicMenus, filterUrl } from '@/router/helper/utils'
 import { AUTH_STORE_NAME } from '../const'
 
 export default defineStore(AUTH_STORE_NAME, () => {
@@ -9,9 +9,10 @@ export default defineStore(AUTH_STORE_NAME, () => {
 
   async function getAuthMenuList() {
     const menus = await getDynamicMenus()
-    authMenuList.value = menus
+    const filterMenus = filterUrl(menus)
+    authMenuList.value = filterMenus
 
-    return menus
+    return filterMenus
   }
 
   function clearAuthMenuList() {

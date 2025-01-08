@@ -1,12 +1,5 @@
 import { defineStore } from 'pinia'
-import { ICON_TYPE } from '@/const'
-import {
-  PRIMARY_COLOR,
-  LIGHT_THEME,
-  DARK_THEME,
-  THEME_KEY,
-  PRIMARY_COLOR_KEY,
-} from '@/const/theme'
+import { DARK_THEME, THEME_KEY, PRIMARY_COLOR_KEY } from '@/const/theme'
 import { GLOBAL_CONFIG } from '@/const/storage'
 import { isMobileDev } from '@/utils/regexp'
 import { getStorage, setStorage } from '@/app/storage'
@@ -16,32 +9,10 @@ import {
   changeWeakOrGreyMode,
   changeAsideStyle,
 } from '@/app/style'
-import { CONFIG_STORE_NAME, LAYOUTS } from '../const'
-
-const dftConfig = {
-  primaryColor: PRIMARY_COLOR,
-  theme: LIGHT_THEME,
-  size: 'default',
-  lang: 'zhCn',
-  transitionName: 'slide-right',
-  layout: LAYOUTS.Default,
-  type: ICON_TYPE.SVG,
-  asideWidth: 210,
-  maxMessageCount: 3,
-  accordionMode: true,
-  contentFullScreen: false,
-  isCollapse: false,
-  isWeakMode: false,
-  isGreyMode: false,
-  isShowFooter: false,
-  isShowTab: true,
-  isShowBreadcrumb: true,
-  isBlur: false,
-  isDarkAside: false,
-}
+import { CONFIG_STORE_NAME, LAYOUTS, DefaultConfig } from '../const'
 
 export default defineStore(CONFIG_STORE_NAME, () => {
-  const globalConfig = ref(getStorage(GLOBAL_CONFIG) || dftConfig)
+  const globalConfig = ref(getStorage(GLOBAL_CONFIG) || DefaultConfig)
   const isMobile = ref(isMobileDev())
 
   const isDark = computed(() => globalConfig.value.theme === DARK_THEME)
@@ -62,11 +33,11 @@ export default defineStore(CONFIG_STORE_NAME, () => {
   }
 
   function resetConfig(event) {
-    setStorage(GLOBAL_CONFIG, dftConfig)
-    changePrimaryColor(dftConfig.primaryColor)
+    setStorage(GLOBAL_CONFIG, DefaultConfig)
+    changePrimaryColor(DefaultConfig.primaryColor)
     globalConfig.value.theme === DARK_THEME &&
-      changeThemeTransition(event, dftConfig.theme)
-    globalConfig.value = dftConfig
+      changeThemeTransition(event, DefaultConfig.theme)
+    globalConfig.value = DefaultConfig
   }
 
   function setIsMobile(val) {
@@ -96,7 +67,7 @@ export default defineStore(CONFIG_STORE_NAME, () => {
     globalConfig,
     isMobile,
     isDark,
-    dftConfig,
+    DefaultConfig,
     setConfig,
     resetConfig,
     setIsMobile,

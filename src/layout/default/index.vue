@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-03 09:36:12
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-07 10:39:21
+ * @LastEditTime: 2025-01-08 15:21:27
  * @Description: layout默认布局
 -->
 <template>
@@ -11,18 +11,19 @@
     <el-container style="display: flex; flex-direction: column">
       <header-bar />
       <content />
+      <footer-bar />
     </el-container>
   </el-container>
 </template>
 
 <script setup>
-import { filterUrl } from '@/router/helper/utils'
 import useAuthStore from '@/store/modules/auth'
-import AsideBar from '../components/aside'
-import HeaderBar from '../components/header'
-import Content from '../components/content'
+import AsideBar from '@/layout/components/aside'
+import HeaderBar from '@/layout/components/header'
+import Content from '@/layout/components/content'
+import FooterBar from '@/layout/components/footer'
 
-const menuList = computed(() => filterUrl(useAuthStore().menuList))
+const menuList = computed(() => useAuthStore().menuList)
 </script>
 
 <style lang="scss" scoped>
@@ -49,6 +50,11 @@ const menuList = computed(() => filterUrl(useAuthStore().menuList))
 
 :deep(.el-dropdown) {
   font-size: $font-size-medium-x;
+}
+
+:deep(.el-drawer__header) {
+  margin-bottom: 0 !important;
+  padding: 0 !important;
 }
 
 .footer {

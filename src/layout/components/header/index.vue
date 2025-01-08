@@ -54,7 +54,6 @@ const isShowTab = computed(() => {
 
   .top {
     justify-content: space-between;
-    border-bottom: 1px solid #e4e7ed;
     padding: var(--el-header-padding);
     padding-right: 0;
   }

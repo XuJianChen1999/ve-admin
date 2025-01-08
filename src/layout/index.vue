@@ -18,8 +18,8 @@ const globalConfig = computed(() => configStore.globalConfig)
 const layoutComponents = {
   [LAYOUTS.Default]: LayoutDefault,
   [LAYOUTS.Columns]: LayoutColumns,
-  [LAYOUTS.Horizontal]: LayoutHorizontal,
   [LAYOUTS.Classic]: LayoutClassic,
+  [LAYOUTS.Horizontal]: LayoutHorizontal,
 }
 
 onMounted(() => {

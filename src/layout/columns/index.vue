@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-03 09:36:12
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-07 10:39:45
+ * @LastEditTime: 2025-01-08 15:21:39
  * @Description: layout分栏布局
 -->
 <template>
@@ -86,6 +86,7 @@
     <el-container style="display: flex; flex-direction: column">
       <header-bar />
       <content />
+      <footer-bar />
     </el-container>
   </el-container>
 </template>
@@ -100,6 +101,7 @@ import MobileMenu from '@/layout/components/menu/mobile-menu'
 import MenuTitle from '@/layout/components/menu/menu-title'
 import HeaderBar from '@/layout/components/header'
 import Content from '@/layout/components/content'
+import FooterBar from '@/layout/components/footer'
 
 const route = useRoute()
 const router = useRouter()
@@ -112,7 +114,7 @@ const childrenActivePath = ref('')
 
 const isMobile = computed(() => configStore.isMobile)
 const globalConfig = computed(() => configStore.globalConfig)
-const menuList = computed(() => filterUrl(authStore.menuList))
+const menuList = computed(() => authStore.menuList)
 
 watch(
   () => route,
