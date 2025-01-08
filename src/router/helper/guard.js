@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 10:59:06
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-06 09:26:29
+ * @LastEditTime: 2025-01-08 17:09:09
  * @Description: 路由守卫
  */
 import {
@@ -60,26 +60,6 @@ export default function createRouterGuard(router) {
         },
       ],
     ]
-
-    // // 基础路由直接放行
-    // if (basicRoutes.findIndex((r) => r.path === to.path) >= 0) {
-    //   return next()
-    // }
-
-    // // 白名单路由直接放行
-    // if (ROUTE_WHITE_LIST.includes(to.path)) {
-    //   return next()
-    // }
-
-    // // 未登录拦截
-    // if (!userStore.token) {
-    //   return next(`/${LOGIN_NAME}`)
-    // }
-
-    // // 整页路由处理
-    // if (to.meta.fullPage) {
-    //   to.matched = [to.matched[to.matched.length - 1]]
-    // }
 
     for (const [condition, action] of routeActions) {
       if (condition()) {

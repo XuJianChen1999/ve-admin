@@ -1,8 +1,8 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2024-06-29 09:52:00
- * @LastEditors: xujianchen
- * @LastEditTime: 2024-08-30 14:58:21
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2025-01-08 17:23:38
  * @Description: 图标选择组件
 -->
 <template>
@@ -12,16 +12,9 @@
       :class="{ hasValue: modelValue }"
       @click="openModal"
     >
-      <el-input
-        v-model="modelValue"
-        :disabled="disabled"
-        readonly
-      >
+      <el-input v-model="modelValue" :disabled="disabled" readonly>
         <template #prefix>
-          <Icon
-            :name="modelValue || 'Plus'"
-            :type="type"
-          />
+          <icon :name="modelValue || 'Plus'" :type="type" />
         </template>
       </el-input>
     </div>
@@ -40,10 +33,7 @@
         placeholder="搜索图标"
         clearable
       />
-      <el-tabs
-        v-model="activeIndex"
-        class="icon-select-tabs"
-      >
+      <el-tabs v-model="activeIndex" class="icon-select-tabs">
         <el-tab-pane
           v-for="item in iconList"
           :key="item.name"
@@ -63,11 +53,7 @@
               class="icon-select-list-item flex"
               @click="selectIcon(iconItem)"
             >
-              <icon
-                :name="iconItem.value"
-                :type="item.iconType"
-                size="30"
-              />
+              <icon :name="iconItem.value" :type="item.iconType" size="30" />
             </div>
           </div>
         </el-tab-pane>
@@ -160,7 +146,7 @@ function generateIcons(iconType = ICON_TYPE.SVG) {
     })
   } else {
     iconList = Object.keys(ElIcons).map((item) => ({
-      name: `${item}`,
+      name: item,
       value: item,
       iconType: ICON_TYPE.EL_ICON,
     }))

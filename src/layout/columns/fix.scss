@@ -4,6 +4,11 @@
 :deep(.layout-columns-children-aside-top > .el-menu) {
   border-right: none !important;
 }
+:deep(.layout-columns-children-scrollbar-view) {
+  .el-scrollbar__view{
+    padding-top: $app-menu-margin;
+  }
+}
 :deep(.el-menu) {
   display: flex;
   flex-direction: column;
@@ -11,7 +16,7 @@
   border-right: none;
 }
 :deep(.el-menu-item) {
-  margin: $app-menu-margin !important;
+  margin: 0 $app-menu-margin !important;
   border-radius: $app-menu-radius;
   height: $app-menu-height;
   line-height: $app-menu-height;
@@ -31,6 +36,9 @@
   }
 }
 :deep(.el-sub-menu__title) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin: $app-menu-margin;
   border-radius: $app-menu-radius;
   height: $app-menu-height;

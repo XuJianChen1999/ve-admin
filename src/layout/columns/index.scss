@@ -13,19 +13,12 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    height: $app-header-height;
   }
   &-logo {
     width: 50px;
     height: 50px;
     transform: scale(0.7);
-  }
-  &-title {
-    width: calc(100% - $app-menu-margin * 4);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    overflow: hidden;
-    padding: 0 $app-menu-margin * 2;
-    font-weight: bold;
   }
   &-scroll {
     overflow-x: hidden;
@@ -41,16 +34,19 @@
     border-right: 1px solid var(--el-border-color);
     transition: width 0.3s;
     background-color: var(--el-menu-bg-color);
-    &.isCollapse {
+    &.is-collapse {
       width: 60px;
     }
-    &-top {
+    &-title {
+      width: calc(100% - $app-menu-margin * 4);
+      height: $app-header-height;
+      line-height: $app-header-height;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+      font-weight: bold;
       border-bottom: 1px solid var(--el-border-color);
-      height: 50px;
-      line-height: 50px;
-      h2 {
-        padding-left: $space-medium-s;
-      }
+      padding-left: calc(var(--el-menu-base-level-padding) + $app-menu-margin);
     }
   }
 }

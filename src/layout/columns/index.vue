@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-03 09:36:12
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-08 15:54:40
+ * @LastEditTime: 2025-01-08 16:29:19
  * @Description: layout分栏布局
 -->
 <template>
@@ -55,16 +55,15 @@
       }"
       :class="[
         'layout-columns-children-aside',
-        { isCollapse: globalConfig.isCollapse },
+        'layout-columns-children-scrollbar-view',
+        { 'is-collapse': globalConfig.isCollapse },
       ]"
     >
       <div
         v-if="!globalConfig.isCollapse"
-        class="layout-columns-children-aside-top"
+        class="layout-columns-children-aside-title"
       >
-        <div class="layout-columns-title">
-          {{ parentActiveMenu?.meta?.title }}
-        </div>
+        {{ parentActiveMenu?.meta?.title }}
       </div>
       <div class="layout-columns-scroll">
         <el-scrollbar>

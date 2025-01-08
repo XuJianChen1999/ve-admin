@@ -8,6 +8,7 @@
       />
     </template>
     <template #extra>
+      <el-button type="primary" @click="$router.back()">返回上一页</el-button>
       <el-button type="primary" @click="$router.replace(REDIRECT_HOME_PATH)"
         >返回首页</el-button
       >

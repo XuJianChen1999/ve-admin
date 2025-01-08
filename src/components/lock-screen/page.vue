@@ -82,7 +82,7 @@ const isShowForm = ref(!lockPwd)
 const password = ref('')
 
 const placeholder = computed(() =>
-  lockPwd ? '请输入锁屏密码或用户密码' : '请输入锁屏密码(可选)',
+  lockPwd ? '请输入锁屏密码或用户密码' : '请输入锁屏密码(随便填)',
 )
 const isMobile = computed(() => useConfigStore().isMobile)
 
@@ -170,11 +170,10 @@ function unlock() {
   .lock-box {
     font-size: 34px;
     margin-top: 5vh;
-
+    cursor: pointer;
     .tips {
       color: var(--el-color-white);
       text-align: center;
-      cursor: text;
       margin-bottom: calc(40px + $space-large-x);
     }
 
@@ -183,8 +182,6 @@ function unlock() {
       justify-content: center;
 
       .lock-icon {
-        cursor: pointer;
-
         .anticon-unlock {
           display: none;
         }
