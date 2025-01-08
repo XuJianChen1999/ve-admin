@@ -20,11 +20,11 @@
     transform: scale(0.7);
   }
   &-title {
-    width: calc(100% - $menu-margin * 4);
+    width: calc(100% - $app-menu-margin * 4);
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
-    padding: 0 $menu-margin * 2;
+    padding: 0 $app-menu-margin * 2;
     font-weight: bold;
   }
   &-scroll {

@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-06 17:11:48
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-08 15:23:40
+ * @LastEditTime: 2025-01-08 15:35:50
  * @Description: layout经典布局
 -->
 <template>
@@ -42,7 +42,9 @@ const menuList = computed(() => useAuthStore().menuList)
   border-right: 1px solid var(--el-border-color);
   box-shadow: none !important;
 }
-
+:deep(.el-header) {
+  height: $app-header-height !important;
+}
 :deep(.el-scrollbar) {
   height: inherit !important;
 }
@@ -57,7 +59,7 @@ const menuList = computed(() => useAuthStore().menuList)
 .layout-classic {
   &-header {
     width: 100%;
-    height: 60px !important;
+    height: $app-header-height !important;
     background-color: var(--el-bg-color-overlay);
     border-bottom: 1px solid var(--el-border-color);
   }
@@ -71,7 +73,7 @@ const menuList = computed(() => useAuthStore().menuList)
     }
   }
   &-container {
-    // FIXME: 61px = header + header-border-bottom
+    // FIXME: 61px = $app-header-height + header-border-bottom
     height: calc(100vh - 61px);
   }
 }

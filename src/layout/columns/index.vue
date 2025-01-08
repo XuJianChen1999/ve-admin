@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-03 09:36:12
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-08 15:21:39
+ * @LastEditTime: 2025-01-08 15:54:40
  * @Description: layout分栏布局
 -->
 <template>
@@ -50,7 +50,7 @@
       v-if="!isMobile && childrenMenus.length > 0"
       :style="{
         width: globalConfig.isCollapse
-          ? '60px'
+          ? '70px'
           : globalConfig.asideWidth + 'px',
       }"
       :class="[

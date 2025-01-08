@@ -14,7 +14,6 @@
 import useConfigStore from '@/store/modules/config'
 
 const isShowFooter = computed(() => useConfigStore().globalConfig.isShowFooter)
-console.log(isShowFooter.value)
 
 const year = new Date().getFullYear()
 </script>

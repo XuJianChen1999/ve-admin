@@ -134,6 +134,7 @@
         <el-input-number
           v-model.number="globalConfig.asideWidth"
           :min="200"
+          :disabled="isDisabled"
           style="width: 140px"
           @change="(value) => configStore.setConfig('asideWidth', value)"
         />
@@ -226,6 +227,7 @@ import {
   DARK_THEME,
 } from '@/const/theme'
 import { ModalEmits } from '@/const/modal'
+import { LAYOUTS } from '@/store/const'
 import useConfigStore from '@/store/modules/config'
 import Drawer from '@/components/modal/drawer'
 import LayoutStyle from '@/layout/components/layout-style'
@@ -242,6 +244,10 @@ const emit = defineEmits(ModalEmits)
 const configStore = useConfigStore()
 
 const globalConfig = computed(() => configStore.globalConfig)
+const isDisabled = computed(() =>
+  [LAYOUTS.Columns, LAYOUTS.Horizontal].includes(globalConfig.value.layout),
+)
+
 const sizes = transformElSizes()
 
 function close() {

@@ -1,7 +1,7 @@
 <template>
   <el-aside
     v-show="!isMobile"
-    :width="`${!globalConfig.isCollapse ? globalConfig.asideWidth : 74}px`"
+    :width="`${!globalConfig.isCollapse ? globalConfig.asideWidth : 80}px`"
     :class="{ displayNone: globalConfig.contentFullScreen }"
   >
     <div v-if="showLogo" class="app-logo">
@@ -58,9 +58,9 @@ const globalConfig = computed(() => configStore.globalConfig)
 :deep(.el-menu) {
   display: flex;
   flex-direction: column;
-  gap: $menu-margin;
+  gap: $app-menu-margin;
   border-right: none;
-  margin: 0 $menu-margin;
+  margin: 0 $app-menu-margin;
   background-color: var(--el-bg-color) !important;
 }
 
@@ -79,15 +79,15 @@ const globalConfig = computed(() => configStore.globalConfig)
 }
 
 :deep(.el-sub-menu .el-menu-item:first-child) {
-  margin-top: $menu-margin;
+  margin-top: $app-menu-margin;
 }
 
 :deep(.el-menu-item),
 :deep(.el-sub-menu__title) {
   color: var(--el-text-color-primary);
-  height: $menu-height;
-  line-height: $menu-height;
-  border-radius: $menu-radius;
+  height: $app-menu-height;
+  line-height: $app-menu-height;
+  border-radius: $app-menu-radius;
 
   &:hover {
     color: var(--el-color-primary);
@@ -147,7 +147,7 @@ const globalConfig = computed(() => configStore.globalConfig)
 
   img {
     width: 150px;
-    height: 60px;
+    height: $app-header-height;
     cursor: pointer;
   }
 }

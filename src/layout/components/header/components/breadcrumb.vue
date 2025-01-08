@@ -30,7 +30,7 @@
 :deep(.el-breadcrumb__inner) {
   cursor: pointer;
   color: var(--el-header-text-color);
-  line-height: var(--el-header-height);
+  line-height: $app-header-height;
 
   &:hover {
     color: var(--el-color-primary);

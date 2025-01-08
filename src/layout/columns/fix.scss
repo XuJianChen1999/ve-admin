@@ -7,15 +7,14 @@
 :deep(.el-menu) {
   display: flex;
   flex-direction: column;
-  gap: $menu-margin;
-  margin: 0 $menu-margin;
+  gap: $app-menu-margin;
   border-right: none;
 }
 :deep(.el-menu-item) {
-  margin: $menu-margin !important;
-  border-radius: $menu-radius;
-  height: $menu-height;
-  line-height: $menu-height;
+  margin: $app-menu-margin !important;
+  border-radius: $app-menu-radius;
+  height: $app-menu-height;
+  line-height: $app-menu-height;
   &:hover {
     color: var(--el-color-primary);
     .el-text {
@@ -26,14 +25,16 @@
     background-color: var(--el-color-primary-light-9);
   }
   & > .el-menu-tooltip__trigger {
-    padding-left: calc(var(--el-menu-base-level-padding) / 2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 }
 :deep(.el-sub-menu__title) {
-  margin: $menu-margin;
-  border-radius: $menu-radius;
-  height: $menu-height;
-  line-height: $menu-height;
+  margin: $app-menu-margin;
+  border-radius: $app-menu-radius;
+  height: $app-menu-height;
+  line-height: $app-menu-height;
   &:hover {
     background-color: var(--el-color-primary-light-9);
     .el-text, .el-icon {

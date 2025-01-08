@@ -1,9 +1,20 @@
+<!--
+ * @Author: Xujianchen
+ * @Date: 2025-01-06 08:34:30
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2025-01-08 15:47:57
+ * @Description: 
+-->
 <template>
   <el-header class="app-header">
     <div
-      :class="['top', 'flex', { displayNone: globalConfig.contentFullScreen }]"
+      :class="[
+        'app-header-top',
+        'flex',
+        { displayNone: globalConfig.contentFullScreen },
+      ]"
     >
-      <div class="left flex">
+      <div class="app-header-left flex">
         <template v-if="!isMobile">
           <icon
             :name="!globalConfig.isCollapse ? 'Fold' : 'Expand'"
@@ -14,7 +25,7 @@
           <breadcrumb v-show="globalConfig.isShowBreadcrumb" />
         </template>
       </div>
-      <div class="right flex">
+      <div class="app-header-right flex">
         <tool-bar />
       </div>
     </div>
@@ -43,6 +54,10 @@ const isShowTab = computed(() => {
 </script>
 
 <style lang="scss" scoped>
+:deep(.tabs-view) {
+  border-top: 1px solid var(--el-border-color);
+}
+
 :focus-visible {
   outline: none;
 }
@@ -52,18 +67,28 @@ const isShowTab = computed(() => {
   background-color: var(--el-bg-color);
   padding: 0;
 
-  .top {
+  &-top {
+    height: $app-header-height !important;
     justify-content: space-between;
     padding: var(--el-header-padding);
     padding-right: 0;
   }
-}
+  &-left {
+    .el-icon {
+      margin-right: $space-medium-s;
 
-.left .el-icon {
-  margin-right: $space-medium-s;
-
-  &:hover {
-    color: var(--el-color-primary);
+      &:hover {
+        color: var(--el-color-primary);
+      }
+    }
   }
 }
+
+// .left .el-icon {
+//   margin-right: $space-medium-s;
+
+//   &:hover {
+//     color: var(--el-color-primary);
+//   }
+// }
 </style>

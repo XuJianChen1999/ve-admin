@@ -4,9 +4,9 @@
   &-header {
     box-sizing: border-box;
     justify-content: space-between;
-    height: 55px;
+    height: $app-header-height !important;
     background-color: var(--el-bg-color);
-    border-bottom: 1px solid var(--el-header-border-color);
+    border-bottom: 1px solid var(--el-border-color);
     padding: 0 !important;
   }
   &-logo {

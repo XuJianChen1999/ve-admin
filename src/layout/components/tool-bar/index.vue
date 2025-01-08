@@ -15,7 +15,7 @@
   </el-space>
 
   <el-dropdown>
-    <span class="toolbar-user">Admin</span>
+    <span class="toolbar-user">{{ userInfo.username }}</span>
     <template #dropdown>
       <el-dropdown-menu>
         <el-dropdown-item icon="Lock" @click="$router.push('/forgetPassword')">
@@ -58,6 +58,7 @@ const configStore = useConfigStore()
 const { visible, open } = useModal()
 
 const globalConfig = computed(() => configStore.globalConfig)
+const userInfo = computed(() => userStore.userInfo)
 
 const effect = computed(() =>
   globalConfig.value.theme === DARK_THEME ? LIGHT_THEME : DARK_THEME,
@@ -65,7 +66,7 @@ const effect = computed(() =>
 </script>
 
 <style lang="scss" scoped>
-.right .el-icon:hover {
+:deep(.el-icon:hover) {
   color: var(--el-color-primary);
 }
 
@@ -78,8 +79,8 @@ const effect = computed(() =>
   &-user {
     display: block;
     cursor: pointer;
-    height: var(--el-header-height);
-    line-height: var(--el-header-height);
+    height: $app-header-height;
+    line-height: $app-header-height;
     font-size: $font-size-medium;
     text-align: center;
     padding: 0 $space-small-s;
@@ -89,9 +90,9 @@ const effect = computed(() =>
     }
   }
   &-setting-icon {
-    width: 40px;
-    height: var(--el-header-height);
-    line-height: var(--el-header-height);
+    width: $app-header-height;
+    height: $app-header-height;
+    line-height: $app-header-height;
     &:hover {
       background-color: var(--el-color-primary-light-9);
       color: var(--el-color-primary);
