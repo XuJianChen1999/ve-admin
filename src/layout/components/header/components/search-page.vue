@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-07-01 10:53:45
  * @LastEditors: Xujianchen
- * @LastEditTime: 2024-12-31 17:20:09
+ * @LastEditTime: 2025-01-13 16:34:31
  * @Description: 页面搜索
 -->
 <template>
@@ -62,7 +62,12 @@
 import { useDebounceFn } from '@vueuse/core'
 import { ICON_TYPE } from '@/const'
 import { ModalEmits } from '@/const/modal'
-import { LAYOUT_NAME, LOGIN_NAME, ROUTE_TYPE } from '@/const/router'
+import {
+  LAYOUT_NAME,
+  LOGIN_NAME,
+  NOTFOUND_NAME,
+  ROUTE_TYPE,
+} from '@/const/router'
 import useModal from '@/hooks/useModal'
 
 defineProps({
@@ -124,7 +129,7 @@ function getMenuList() {
   const res = menuList.filter(
     (item) =>
       !item.meta?.hidden &&
-      ![LAYOUT_NAME, LOGIN_NAME, 'notfound'].includes(item.name),
+      ![LAYOUT_NAME, LOGIN_NAME, NOTFOUND_NAME].includes(item.name),
   )
 
   return res

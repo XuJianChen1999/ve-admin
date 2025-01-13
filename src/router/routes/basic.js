@@ -1,4 +1,10 @@
-import { REDIRECT_HOME_PATH, LAYOUT_NAME, LOGIN_NAME } from '@/const/router'
+import {
+  REDIRECT_HOME_PATH,
+  LAYOUT_NAME,
+  LOGIN_NAME,
+  NOTFOUND_NAME,
+  ERROR_NAME,
+} from '@/const/router'
 
 export const basicRoutes = [
   {
@@ -6,7 +12,7 @@ export const basicRoutes = [
     redirect: REDIRECT_HOME_PATH,
   },
   {
-    path: '/' + LAYOUT_NAME,
+    path: `/${LAYOUT_NAME}`,
     name: LAYOUT_NAME,
     component: () => import('@/layout/index.vue'),
     children: [],
@@ -39,8 +45,8 @@ export const basicRoutes = [
 
 export const errorRoutes = [
   {
-    path: '/error',
-    name: 'error',
+    path: `/${ERROR_NAME}`,
+    name: ERROR_NAME,
     component: () => import('@/views/exception/error.vue'),
     meta: {
       title: '错误页面',
@@ -49,7 +55,7 @@ export const errorRoutes = [
   },
   {
     path: '/:pathMatch(.*)*',
-    name: 'notfound',
+    name: NOTFOUND_NAME,
     meta: {
       hidden: true,
       title: '404',

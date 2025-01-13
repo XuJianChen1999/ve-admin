@@ -1,6 +1,6 @@
 import { getUser } from '@/app/storage'
 import { getRouteMenus } from '@/apis/system'
-import { ROUTE_TYPE, LAYOUT_NAME } from '@/const/router'
+import { ROUTE_TYPE, LAYOUT_NAME, ERROR_NAME } from '@/const/router'
 import useAuthStore from '@/store/modules/auth'
 import router from '../index'
 
@@ -136,6 +136,6 @@ export async function initDynamicRouter(to) {
       router.push(to.fullPath)
     }
   } catch (error) {
-    router.replace('error')
+    router.replace(ERROR_NAME)
   }
 }
