@@ -1,6 +1,17 @@
 <template>
   <transition name="slide-up">
-    <page v-if="isLock && $route.name !== LOGIN_NAME" />
+    <page
+      v-if="
+        isLock &&
+        ![
+          LOGIN_NAME,
+          'forgetPassword',
+          'register',
+          'error',
+          'notfound',
+        ].includes($route.name)
+      "
+    />
   </transition>
 </template>
 
