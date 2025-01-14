@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-07-01 10:53:45
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-13 16:34:31
+ * @LastEditTime: 2025-01-14 09:50:20
  * @Description: 页面搜索
 -->
 <template>
@@ -126,10 +126,9 @@ function handleClose() {
 function getMenuList() {
   // TODO: 这里应该做一个处理，筛选用户有权限的菜单
   const menuList = router.getRoutes()
+  const specialRoutes = [LAYOUT_NAME, LOGIN_NAME, NOTFOUND_NAME]
   const res = menuList.filter(
-    (item) =>
-      !item.meta?.hidden &&
-      ![LAYOUT_NAME, LOGIN_NAME, NOTFOUND_NAME].includes(item.name),
+    (item) => !item.meta?.hidden && !specialRoutes.includes(item.name),
   )
 
   return res
