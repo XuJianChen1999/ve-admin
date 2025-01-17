@@ -2,11 +2,16 @@
  * @Author: Xujianchen
  * @Date: 2025-01-16 09:20:07
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-16 17:39:59
+ * @LastEditTime: 2025-01-17 09:24:01
  * @Description: 动态el-form表单
 -->
 <template>
-  <el-form ref="formRef" v-bind="$attrs" :model="formData" :rules="formRules">
+  <el-form
+    ref="formRef"
+    v-bind="bindValue"
+    :model="formData"
+    :rules="formRules"
+  >
     <slot name="header" />
     <template v-if="!slots.default">
       <el-form-item
@@ -50,6 +55,11 @@ const formRules = ref(attrs?.rules || {})
 const instance = getCurrentInstance()
 
 const formLabelIsVNode = computed(() => (item) => !isString(item.label))
+const bindValue = computed(() => ({
+  labelWidth: 80,
+  labelPosition: 'left',
+  ...attrs,
+}))
 
 onMounted(() => {
   const formInstance = formRef.value

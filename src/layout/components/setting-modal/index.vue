@@ -3,11 +3,10 @@
     :model-value="modelValue"
     :show-close="false"
     size="330px"
-    class="drawer"
     @close="close"
   >
     <template #header>
-      <div class="header flex">
+      <div class="flex" style="justify-content: space-between">
         <span>{{ title }}</span>
         <el-space>
           <el-button @click="close">关闭</el-button>
@@ -295,15 +294,11 @@ function transformElSizes() {
   flex: none;
 }
 
-:deep(.el-drawer__header) {
-  margin-bottom: 0 !important;
-  padding: 0 !important;
-}
-
-.header {
-  justify-content: space-between;
-  padding: $space-medium-s;
-  border-bottom: 1px solid var(--el-border-color);
+:deep(.drawer-header) {
+  .el-drawer__header {
+    margin-bottom: 0 !important;
+    padding: 0 !important;
+  }
 }
 
 .subtitle {

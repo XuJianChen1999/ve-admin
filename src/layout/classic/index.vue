@@ -2,11 +2,14 @@
  * @Author: Xujianchen
  * @Date: 2025-01-06 17:11:48
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-08 16:08:34
+ * @LastEditTime: 2025-01-17 11:14:42
  * @Description: layout经典布局
 -->
 <template>
-  <el-container style="display: flex; flex-direction: column">
+  <el-container
+    class="layout-classic"
+    style="display: flex; flex-direction: column"
+  >
     <div class="layout-classic-header flex">
       <div class="layout-classic-logo">
         <img src="@/assets/images/logo.png" alt="logo" />
@@ -48,10 +51,6 @@ const menuList = computed(() => useAuthStore().menuList)
 }
 :deep(.el-scrollbar) {
   height: inherit !important;
-}
-:deep(.el-drawer__header) {
-  margin-bottom: 0 !important;
-  padding: 0 !important;
 }
 :deep(.scrollbar) {
   margin-bottom: 0 !important;

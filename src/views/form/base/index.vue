@@ -1,6 +1,14 @@
 <template>
   <Wrapper>
-    <el-card shadow="never" header="基础表单，用法同el-form" :style="cardStyle">
+    <el-card shadow="never" header="基础表单，用法同el-form">
+      <template #header>
+        <el-space :size="30">
+          <h5>基础表单</h5>
+          <el-button link type="primary" icon="View" @click="open"
+            >查看文档</el-button
+          >
+        </el-space>
+      </template>
       <dynamic-form ref="formRef" :model="formData" :rules="rules">
         <el-form-item label="姓名" prop="name">
           <el-input v-model="formData.name" placeholder="请输入姓名"></el-input>
@@ -24,17 +32,17 @@
       <el-button type="primary" @click="getClick">获取</el-button>
       <el-button type="primary" @click="reset">重置</el-button>
     </el-card>
+
+    <docs-modal v-model="visible" />
   </Wrapper>
 </template>
 
 <script setup>
-import useConfigStore from '@/store/modules/config'
+import useModal from '@/hooks/useModal'
 import DynamicForm from '@/components/form'
+import DocsModal from '../components/docs-modal'
 
-const configStore = useConfigStore()
-
-const isMobile = computed(() => configStore.isMobile)
-const cardStyle = computed(() => ({ width: isMobile.value ? '100%' : '50%' }))
+const { visible, open } = useModal()
 
 const formRef = ref(null)
 const formData = ref({

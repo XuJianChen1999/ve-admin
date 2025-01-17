@@ -1,8 +1,8 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2024-06-24 15:26:44
- * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-19 10:56:23
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2025-01-17 11:07:47
  * @Description: 二次封装el-dialog
 -->
 <template>
@@ -72,14 +72,21 @@ function close() {
 </script>
 
 <style lang="scss" scoped>
+// :deep(.el-dialog__header) {
+//   display: flex;
+//   align-items: center;
+//   justify-content: space-between;
+// }
+
 .title {
   font-size: $font-size-large;
 }
 
 .header-btn {
-  position: absolute;
-  top: var(--el-dialog-padding-primary);
-  right: var(--el-dialog-padding-primary);
+  float: right;
+  // position: absolute;
+  // top: var(--el-dialog-padding-primary);
+  // right: var(--el-dialog-padding-primary);
 
   .el-icon {
     margin-left: $space-small;

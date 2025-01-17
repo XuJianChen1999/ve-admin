@@ -1,13 +1,14 @@
 <template>
   <Wrapper>
     <el-card shadow="never">
+      <el-button link type="primary" icon="View" @click="open"
+        >查看文档</el-button
+      >
       <dynamic-form
         ref="formRef"
         :items="items"
         :model="defaultValue"
         :rules="rules"
-        label-width="100"
-        label-position="left"
       ></dynamic-form>
       <el-button type="primary" @click="getValue">获取值</el-button>
       <el-button @click="reset">重置</el-button>
@@ -16,15 +17,23 @@
       <el-button type="danger" @click="removeItem"
         >删除一项(根据prop)</el-button
       >
+      <el-button @click="getAllFields">获取所有fields</el-button>
     </el-card>
     <el-card v-if="formData" shadow="never" style="margin-top: 13px">
       {{ formData }}
     </el-card>
+
+    <docs-modal v-model="visible" />
   </Wrapper>
 </template>
 
 <script setup>
+import { ElMessage } from 'element-plus'
+import useModal from '@/hooks/useModal'
 import DynamicForm from '@/components/form'
+import DocsModal from '../components/docs-modal'
+
+const { visible, open } = useModal()
 
 const formRef = ref(null)
 const formData = ref(null)
@@ -148,6 +157,11 @@ const rules = ref({
 function getValue() {
   console.log(formRef.value.getValues())
   formData.value = JSON.stringify(formRef.value.getValues())
+}
+
+function getAllFields() {
+  ElMessage.success('打开哦控制台查看')
+  console.log(formRef.value.fields)
 }
 
 function reset() {
