@@ -1,4 +1,4 @@
-import { MODEL_VALUE_KEY } from '@/const'
+import { MODEL_VALUE_KEY } from '@/components/modal/emit'
 
 export default function useModal() {
   const visible = ref(false)
@@ -14,7 +14,12 @@ export default function useModal() {
     visible.value = false
   }
 
-  function updateModelValue({ emit, key = MODEL_VALUE_KEY, value = false, isModal = true }) {
+  function updateModelValue({
+    emit,
+    key = MODEL_VALUE_KEY,
+    value = false,
+    isModal = true,
+  }) {
     emit(`update:${key}`, value)
     isModal && emit('close')
   }

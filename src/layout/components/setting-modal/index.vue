@@ -225,7 +225,7 @@ import {
   LIGHT_THEME,
   DARK_THEME,
 } from '@/const/theme'
-import { ModalEmits } from '@/const/modal'
+import { ModalEmits } from '@/components/modal/emit'
 import { LAYOUTS } from '@/store/const'
 import useConfigStore from '@/store/modules/config'
 import Drawer from '@/components/modal/drawer'

@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-29 09:52:00
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-08 17:23:38
+ * @LastEditTime: 2025-01-18 09:56:18
  * @Description: 图标选择组件
 -->
 <template>
@@ -65,7 +65,7 @@
 <script setup>
 import { ElIcons } from '@/app/element-plus-icons'
 import { ICON_TYPE } from '@/const'
-import { ModalEmits } from '@/const/modal'
+import { ModalEmits } from '@/components/modal/emit'
 
 const modelValue = defineModel({ type: String, default: '' })
 const props = defineProps({

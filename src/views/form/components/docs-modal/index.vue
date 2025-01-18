@@ -14,7 +14,7 @@
         el-form中model对象初始值
       </el-descriptions-item>
       <el-descriptions-item label="componentProps">
-        组件的props，对应component中各个el组件的参数
+        组件的props，对应component中各个el组件的参数，像el-select、el-radio只需在componentProps传入options即可
       </el-descriptions-item>
     </el-descriptions>
     <el-divider border-style="dashed" />

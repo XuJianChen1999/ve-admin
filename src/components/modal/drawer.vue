@@ -14,7 +14,7 @@
 </template>
 
 <script setup>
-import { ModalEmits } from '@/const/modal'
+import { ModalEmits } from '@/components/modal/emit'
 import { DrawerProps } from './props'
 import useConfigStore from '@/store/modules/config'
 

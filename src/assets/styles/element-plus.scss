@@ -68,11 +68,6 @@
   margin-bottom: $space-small;
 }
 
-.el-menu--horizontal .el-menu-item:hover .el-text,
-.el-menu--horizontal .el-sub-menu__title:hover .el-text {
-  color: var(--el-color-primary) !important;
-}
-
 .el-drawer {
   .el-drawer__header {
     padding: 16px $space-medium-s;

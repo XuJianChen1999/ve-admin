@@ -23,7 +23,9 @@
         <el-tag
           effect="plain"
           :type="
-            [ROUTE_TYPE.LINK, ROUTE_TYPE.IFRAME].includes(item.meta?.type)
+            [SPECIAL_ROUTE_TYPE.LINK, SPECIAL_ROUTE_TYPE.IFRAME].includes(
+              item.meta?.type,
+            )
               ? 'warning'
               : 'success'
           "
@@ -44,7 +46,7 @@
 <script setup>
 import { getDynamicMenus } from '@/router/helper/utils'
 import { ICON_TYPE } from '@/const'
-import { ROUTE_TYPE } from '@/const/router'
+import { SPECIAL_ROUTE_TYPE } from '@/const/router'
 import useModal from '@/hooks/useModal'
 import DataTable from '@/components/table'
 import PreviewMetaModal from './components/preview-meta-modal'
@@ -80,8 +82,8 @@ function processMenus(menuList) {
 
 function getMenuType(type) {
   const typeMap = {
-    [ROUTE_TYPE.LINK]: '外链',
-    [ROUTE_TYPE.IFRAME]: '内嵌',
+    [SPECIAL_ROUTE_TYPE.LINK]: '外链',
+    [SPECIAL_ROUTE_TYPE.IFRAME]: '内嵌',
   }
   return typeMap[type] || '菜单'
 }

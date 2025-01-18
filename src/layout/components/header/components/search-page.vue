@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-07-01 10:53:45
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-14 09:50:20
+ * @LastEditTime: 2025-01-18 15:50:22
  * @Description: 页面搜索
 -->
 <template>
@@ -61,12 +61,12 @@
 <script setup>
 import { useDebounceFn } from '@vueuse/core'
 import { ICON_TYPE } from '@/const'
-import { ModalEmits } from '@/const/modal'
+import { ModalEmits } from '@/components/modal/emit'
 import {
   LAYOUT_NAME,
   LOGIN_NAME,
   NOTFOUND_NAME,
-  ROUTE_TYPE,
+  SPECIAL_ROUTE_TYPE,
 } from '@/const/router'
 import useModal from '@/hooks/useModal'
 
@@ -104,7 +104,7 @@ function search() {
 }
 
 function goPath(item) {
-  if (item.meta.type === ROUTE_TYPE.LINK) {
+  if (item.meta.type === SPECIAL_ROUTE_TYPE.LINK) {
     return window.open(item.path, '_blank')
   }
 

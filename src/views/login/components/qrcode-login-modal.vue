@@ -1,16 +1,12 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2024-07-04 16:19:57
- * @LastEditors: xujianchen
- * @LastEditTime: 2024-07-18 16:29:37
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2025-01-18 15:50:11
  * @Description: 二维码登录模拟
 -->
 <template>
-  <Modal
-    :model-value="modelValue"
-    :title="data.value + '登录'"
-    @close="close"
-  >
+  <Modal :model-value="modelValue" :title="data.value + '登录'" @close="close">
     <div class="code-box flex">
       <qrcode
         :value="data.value"
@@ -22,7 +18,13 @@
       <icon
         :name="data.value"
         :type="ICON_TYPE.SVG"
-        :color="data.value === 'weixin' ? '#07c160' : data.value === 'alipay' ? '#0AE' : ''"
+        :color="
+          data.value === 'weixin'
+            ? '#07c160'
+            : data.value === 'alipay'
+              ? '#0AE'
+              : ''
+        "
         size="30"
       />
     </div>
@@ -30,7 +32,7 @@
 </template>
 
 <script setup>
-import { ModalEmits } from '@/const/modal'
+import { ModalEmits } from '@/components/modal/emit'
 import { ICON_TYPE } from '@/const'
 import Qrcode from '@/components/qrcode'
 import loginQrcode from '@/assets/images/login-qrcode.png'

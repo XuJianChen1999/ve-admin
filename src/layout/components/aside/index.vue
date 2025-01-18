@@ -20,11 +20,11 @@
     </div>
     <el-scrollbar class="scrollbar">
       <el-menu
+        :router="false"
         :default-active="$route.path"
         :collapse="globalConfig.isCollapse"
         :collapse-transition="false"
         :unique-opened="globalConfig.accordionMode"
-        popper-class="custom-popper"
       >
         <aside-menu :menus="menus" />
       </el-menu>
@@ -69,8 +69,12 @@ const globalConfig = computed(() => configStore.globalConfig)
 }
 
 :deep(.el-menu-item.is-active) {
-  color: var(--el-menu-active-color);
+  color: var(--el-color-primary);
   background-color: var(--el-color-primary-light-9);
+  .el-text,
+  .el-icon {
+    color: var(--el-color-primary);
+  }
 }
 
 :deep(.el-menu--collapse > .el-menu-item.is-active) {

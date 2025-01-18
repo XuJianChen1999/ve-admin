@@ -27,7 +27,11 @@
     }
   }
   &.is-active {
+    color: var(--el-color-primary);
     background-color: var(--el-color-primary-light-9);
+    .el-text, .el-icon {
+      color: var(--el-color-primary);
+    }
   }
   & > .el-menu-tooltip__trigger {
     display: flex;

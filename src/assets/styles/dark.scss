@@ -91,6 +91,13 @@ html.dark {
       color: var(--el-color-white);
     }
   }
+
+  .el-menu--horizontal .el-menu-item:not(.is-disabled):hover {
+    span {
+      color: var(--el-color-white) !important;
+    }
+  }
+
   .el-page-header__content {
     color: var(--el-text-color-primary);
   }

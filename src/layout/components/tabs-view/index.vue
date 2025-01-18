@@ -67,7 +67,7 @@
 
 <script setup>
 import { toggleFullScreen } from '@/utils/utils'
-import { ROUTE_TYPE, REDIRECT_HOME_PATH } from '@/const/router'
+import { SPECIAL_ROUTE_TYPE, REDIRECT_HOME_PATH } from '@/const/router'
 import useTabsViewStore from '@/store/modules/tabs-view'
 import useKeepAliveStore from '@/store/modules/keep-alive'
 import useConfigStore from '@/store/modules/config'
@@ -87,7 +87,7 @@ watch(
   () => route.fullPath,
   () => {
     const meta = route.meta
-    if (meta?.fullPage || meta?.type === ROUTE_TYPE.LINK) return
+    if (meta?.fullPage || meta?.type === SPECIAL_ROUTE_TYPE.LINK) return
     addTabView(route)
   },
   { immediate: true },

@@ -1,6 +1,6 @@
 import { getUser } from '@/app/storage'
 import { getRouteMenus } from '@/apis/system'
-import { ROUTE_TYPE, LAYOUT_NAME, ERROR_NAME } from '@/const/router'
+import { SPECIAL_ROUTE_TYPE, LAYOUT_NAME, ERROR_NAME } from '@/const/router'
 import useAuthStore from '@/store/modules/auth'
 import router from '../index'
 
@@ -61,12 +61,6 @@ export function generateRouter(routes) {
 
   routes.forEach((item) => {
     item.meta = item.meta ? item.meta : {}
-    // 处理外部链接特殊路由
-    if (item.meta.type === ROUTE_TYPE.IFRAME) {
-      item.meta.url = item.path
-      item.path = `/${ROUTE_TYPE.IFRAME}/${item.name}`
-    }
-
     // MAP转路由对象
     const route = {
       path: item.path,
@@ -96,8 +90,8 @@ export function filterUrl(map) {
       // 处理隐藏
       if (item.meta.hidden) return false
       // 处理https
-      if (item.meta.type === ROUTE_TYPE.IFRAME) {
-        item.path = `/${ROUTE_TYPE.IFRAME}/${item.name}`
+      if (item.meta.type === SPECIAL_ROUTE_TYPE.IFRAME) {
+        item.path = `/${SPECIAL_ROUTE_TYPE.IFRAME}/${item.name}`
       }
       // 递归循环
       if (item.children && item.children.length > 0) {

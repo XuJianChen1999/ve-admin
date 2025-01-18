@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-24 15:26:44
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-17 11:07:47
+ * @LastEditTime: 2025-01-18 15:49:22
  * @Description: 二次封装el-dialog
 -->
 <template>
@@ -43,7 +43,7 @@
 
 <script setup name="Modal">
 import { ModalProps } from './props'
-import { ModalEmits } from '@/const/modal'
+import { ModalEmits } from './emit'
 import useConfigStore from '@/store/modules/config'
 
 defineOptions({ name: 'Modal' })

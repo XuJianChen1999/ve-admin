@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-03 09:36:12
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-08 16:29:19
+ * @LastEditTime: 2025-01-18 16:49:03
  * @Description: layout分栏布局
 -->
 <template>
@@ -68,6 +68,7 @@
       <div class="layout-columns-scroll">
         <el-scrollbar>
           <el-menu
+            :router="false"
             :default-active="childrenActivePath"
             :collapse="globalConfig.isCollapse"
             :unique-opened="globalConfig.accordionMode"
@@ -92,7 +93,6 @@
 
 <script setup>
 import { REDIRECT_HOME_PATH } from '@/const/router'
-import { filterUrl } from '@/router/helper/utils'
 import useConfigStore from '@/store/modules/config'
 import useAuthStore from '@/store/modules/auth'
 import AsideMenu from '@/layout/components/menu/aside-menu'
@@ -120,7 +120,7 @@ watch(
   (newVal) => {
     const first = newVal.meta.breadcrumb ? newVal.meta.breadcrumb[0] : {}
     parentActiveMenu.value = first
-    childrenMenus.value = filterUrl(first?.children)
+    childrenMenus.value = first?.children
     childrenActivePath.value = newVal.path
   },
   {
@@ -131,7 +131,7 @@ watch(
 
 function initMenu(item) {
   parentActiveMenu.value = item
-  childrenMenus.value = filterUrl(item.children)
+  childrenMenus.value = item.children
 
   if (!item.children || !item?.children?.length) {
     router.push(item.path)

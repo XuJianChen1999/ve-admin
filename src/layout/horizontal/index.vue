@@ -64,7 +64,7 @@
 </template>
 
 <script setup>
-import { ROUTE_TYPE } from '@/const/router'
+import { SPECIAL_ROUTE_TYPE } from '@/const/router'
 import useConfigStore from '@/store/modules/config'
 import useAuthStore from '@/store/modules/auth'
 import AsideMenu from '@/layout/components/menu/aside-menu'
@@ -82,7 +82,7 @@ const isMobile = computed(() => configStore.isMobile)
 const globalConfig = computed(() => configStore.globalConfig)
 
 function handleClickMenu(item) {
-  if (item.meta.type === ROUTE_TYPE.LINK) {
+  if (item.meta.type === SPECIAL_ROUTE_TYPE.LINK) {
     return window.open(item.path, '_blank')
   }
   router.push(item.path)

@@ -63,7 +63,6 @@ export default function createRouterGuard(router) {
 
     for (const [condition, action] of routeActions) {
       if (condition()) {
-        console.log(condition, '---', action)
         return action()
       }
     }

@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-12-24 08:56:56
  * @LastEditors: Xujianchen
- * @LastEditTime: 2024-12-31 11:27:48
+ * @LastEditTime: 2025-01-18 16:09:23
  * @Description: better-scroll吸顶、下拉效果展示
 -->
 <template>
@@ -28,7 +28,7 @@
         >
           <div class="result-list-wrapper">
             <div
-              v-for="(item, index) in list"
+              v-for="(item, index) in menuList"
               :key="item.path"
               :data-index="index"
               class="result-list-item"
@@ -50,10 +50,12 @@
 </template>
 
 <script setup>
-import { getDynamicMenus, filterUrl } from '@/router/helper/utils'
 import { cssVars } from '@/const'
+import useAuthStore from '@/store/modules/auth'
 import bgImageURL from '@/assets/images/Director-General-Progress-Text.png'
 import Scroll from '../components/scroll'
+
+const menuList = computed(() => useAuthStore().menuList)
 
 const bgImageRef = ref(null)
 const containerRef = ref(null)
@@ -67,10 +69,9 @@ const state = ref({
 const HEIGHT = 40
 let observer
 
-onMounted(async () => {
+onMounted(() => {
   state.value.imgHeight = bgImageRef.value.clientHeight || 265
   state.value.maxTranslateY = state.value.imgHeight - HEIGHT
-  await getMenuList()
 })
 
 onBeforeUnmount(() => {
@@ -154,12 +155,6 @@ function handleScroll(pos) {
   if (value.scrollY < 1) {
     title.value = '老师，我太想进步了'
   }
-}
-
-async function getMenuList() {
-  const menus = await getDynamicMenus()
-  const filterMenus = filterUrl(menus)
-  list.value = filterMenus.concat(filterMenus)
 }
 </script>
 

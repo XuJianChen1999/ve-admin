@@ -5,11 +5,11 @@
 </template>
 
 <script setup>
-import { ROUTE_TYPE } from '@/const/router'
+import { SPECIAL_ROUTE_TYPE } from '@/const/router'
 
 const route = useRoute()
 
-const isIframe = computed(() => route?.meta?.type === ROUTE_TYPE.IFRAME)
+const isIframe = computed(() => route?.meta?.type === SPECIAL_ROUTE_TYPE.IFRAME)
 </script>
 
 <style lang="scss" scoped>

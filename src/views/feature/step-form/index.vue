@@ -1,24 +1,10 @@
 <template>
   <Wrapper>
     <el-card shadow="never">
-      <el-steps
-        :active="active"
-        align-center
-      >
-        <el-step
-          title="填写信息"
-          icon="Edit"
-        >
-
-        </el-step>
-        <el-step
-          title="上传附件"
-          icon="Upload"
-        ></el-step>
-        <el-step
-          title="完成"
-          icon="CircleCheck"
-        ></el-step>
+      <el-steps :active="active" align-center>
+        <el-step title="填写信息" icon="Edit"> </el-step>
+        <el-step title="上传附件" icon="Upload"></el-step>
+        <el-step title="完成" icon="CircleCheck"></el-step>
       </el-steps>
 
       <el-form
@@ -29,35 +15,14 @@
         :model="step1Form"
         :rules="step1Rules"
       >
-        <el-form-item
-          label="姓名"
-          prop="name"
-        >
-          <el-input
-            v-model="step1Form.name"
-            placeholder="请输入姓名"
-          />
+        <el-form-item label="姓名" prop="name">
+          <el-input v-model="step1Form.name" placeholder="请输入姓名" />
         </el-form-item>
-        <el-form-item
-          label="选择院校"
-          prop="school"
-        >
-          <el-select
-            v-model="step1Form.school"
-            placeholder="请选择院校"
-          >
-            <el-option
-              label="北京大学"
-              value="1"
-            />
-            <el-option
-              label="清华大学"
-              value="2"
-            />
-            <el-option
-              label="复旦大学"
-              value="3"
-            />
+        <el-form-item label="选择院校" prop="school">
+          <el-select v-model="step1Form.school" placeholder="请选择院校">
+            <el-option label="北京大学" value="1" />
+            <el-option label="清华大学" value="2" />
+            <el-option label="复旦大学" value="3" />
           </el-select>
         </el-form-item>
         <el-form-item label="是否已就业">
@@ -69,10 +34,7 @@
           />
         </el-form-item>
         <el-form-item>
-          <el-button
-            type="primary"
-            @click="nextStep"
-          >下一步</el-button>
+          <el-button type="primary" @click="nextStep">下一步</el-button>
         </el-form-item>
       </el-form>
       <el-form
@@ -86,10 +48,7 @@
         <el-form-item label="上传毕业证书">
           <upload v-model="step2Form.images" />
         </el-form-item>
-        <el-form-item
-          label="选择毕业时间"
-          prop="date"
-        >
+        <el-form-item label="选择毕业时间" prop="date">
           <el-date-picker
             v-model="step2Form.date"
             type="date"
@@ -98,10 +57,7 @@
         </el-form-item>
         <el-form-item>
           <el-button @click="active--">上一步</el-button>
-          <el-button
-            type="primary"
-            @click="nextStep"
-          >下一步</el-button>
+          <el-button type="primary" @click="nextStep">下一步</el-button>
         </el-form-item>
       </el-form>
       <el-result
@@ -111,10 +67,7 @@
         sub-title="请留意手机短信通知"
       >
         <template #extra>
-          <el-button
-            type="primary"
-            @click="active = 1"
-          >继续申请</el-button>
+          <el-button type="primary" @click="active = 1">继续申请</el-button>
         </template>
       </el-result>
     </el-card>

@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 11:15:25
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-06 17:08:45
+ * @LastEditTime: 2025-01-18 16:52:48
  * @Description: pc、移动端菜单
 -->
 <template>
@@ -22,7 +22,6 @@
             offset: [0, -5],
             theme,
           }"
-          :text-type="item.path === $route.fullPath ? 'primary' : ''"
         >
           {{ item.meta.title }}
         </menu-title>
@@ -39,7 +38,6 @@
             offset: [0, -5],
             theme,
           }"
-          :text-type="item.path === $route.fullPath ? 'primary' : ''"
         >
           {{ item.meta.title }}
         </menu-title>
@@ -50,7 +48,7 @@
 </template>
 
 <script setup>
-import { ROUTE_TYPE } from '@/const/router'
+import { SPECIAL_ROUTE_TYPE } from '@/const/router'
 import useConfigStore from '@/store/modules/config'
 import MenuTitle from '@/layout/components/menu/menu-title'
 
@@ -62,8 +60,8 @@ const configStore = useConfigStore()
 const theme = computed(() => configStore.globalConfig.theme)
 
 function handleClickMenu(item) {
-  if (item.meta.type === ROUTE_TYPE.LINK) {
-    return window.open(item.path, '_blank')
+  if (item.meta.type === SPECIAL_ROUTE_TYPE.LINK) {
+    return window.open(item.meta.url, '_blank')
   }
   router.push(item.path)
 }
