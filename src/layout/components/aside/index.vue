@@ -58,7 +58,7 @@ const globalConfig = computed(() => configStore.globalConfig)
 :deep(.el-menu) {
   display: flex;
   flex-direction: column;
-  gap: $app-menu-margin;
+  gap: calc($app-menu-margin / 2) $app-menu-margin;
   border-right: none;
   margin: 0 $app-menu-margin;
   background-color: var(--el-bg-color) !important;

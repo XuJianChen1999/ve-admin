@@ -15,7 +15,7 @@
   </el-space>
 
   <el-dropdown>
-    <span class="toolbar-user">{{ userInfo.username }}</span>
+    <span class="toolbar-user">{{ userInfo?.username }}</span>
     <template #dropdown>
       <el-dropdown-menu>
         <el-dropdown-item icon="Lock" @click="$router.push('/forgetPassword')">
@@ -79,9 +79,10 @@ const effect = computed(() =>
   &-user {
     display: block;
     cursor: pointer;
-    height: $app-header-height;
-    line-height: $app-header-height;
+    height: calc($app-header-height - 1px);
+    line-height: calc($app-header-height - 1px);
     font-size: $font-size-medium;
+    color: inherit;
     text-align: center;
     padding: 0 $space-small-s;
     &:hover {
@@ -91,8 +92,8 @@ const effect = computed(() =>
   }
   &-setting-icon {
     width: $app-header-height;
-    height: $app-header-height;
-    line-height: $app-header-height;
+    height: calc($app-header-height - 1px);
+    line-height: calc($app-header-height - 1px);
     &:hover {
       background-color: var(--el-color-primary-light-9);
       color: var(--el-color-primary);

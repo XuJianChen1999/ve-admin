@@ -34,5 +34,5 @@ export const DefaultConfig = {
   isShowTab: true, // 是否显示tabs-view
   isShowBreadcrumb: true, // 是否显示面包屑
   isBlur: false, // element-plus相关弹出层组件是否开启背景模糊
-  // isDarkAside: false,
+  isDarkAside: false,
 }

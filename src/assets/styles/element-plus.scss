@@ -5,6 +5,100 @@
 @import 'element-plus/theme-chalk/el-date-picker.css';
 @import 'element-plus/theme-chalk/el-time-picker.css';
 
+html.dark-aside {
+  --bg-color: #141414;
+  --text-color: #d0d0d0;
+  --text-color-white: #fff;
+
+  .el-aside,
+  .el-menu,
+  .layout-columns-aside,
+  .layout-columns-children-aside,
+  .layout-columns-aside,
+  .layout-horizontal-header {
+    background-color: var(--bg-color) !important;
+  }
+  .el-menu-item, .el-sub-menu__title {
+    .el-text, .el-icon {
+      color: var(--text-color) !important;
+    }
+    &:hover {
+      background-color: var(--el-color-primary-darken-7) !important;
+      .el-text, .el-icon {
+        color: var(--text-color-white) !important;
+      }
+    }
+  }
+  .el-menu-item {
+    &.is-active {
+      color: var(--text-color-white) !important;
+      background-color: var(--el-color-primary) !important;
+      .el-text, .el-icon {
+        color: var(--text-color-white) !important;
+      }
+      &:hover {
+        background-color: var(--el-color-primary) !important;
+      }
+    }
+  }
+  // layout-columns
+  .layout-columns-children-aside-title {
+    color: var(--text-color);
+  }
+  .layout-columns-li {
+    .el-text, .el-icon {
+      color: var(--text-color) !important;
+    }
+    &:hover {
+      background-color: var(--el-color-primary-darken-7) !important;
+      .el-text, .el-icon {
+        color: var(--text-color-white) !important;
+      }
+    }
+    &.is-active:hover {
+      background-color: var(--el-color-primary) !important;
+    }
+  }
+  // layout-horizontal
+  .el-menu--horizontal>.el-menu-item {
+    color: var(--text-color) !important;
+    .el-text, .el-icon {
+      color: var(--text-color) !important;
+    }
+  }
+  .el-menu--horizontal .el-menu .el-menu-item {
+    background-color: transparent !important;
+    color: var(--text-color) !important;
+  }
+  .el-menu--horizontal>.el-sub-menu .el-sub-menu__title {
+    color: var(--text-color) !important;
+  }
+  .el-menu--horizontal .el-menu-item:not(.is-disabled):hover {
+    color: var(--text-color) !important;
+    span {
+      color: var(--text-color) !important;
+    }
+  }
+  .el-menu--horizontal>.el-sub-menu .el-sub-menu__title:hover {
+    background-color: var(--el-color-primary-darken-7) !important;
+  }
+  .el-menu--horizontal .el-menu .el-sub-menu__title {
+    background-color: var(--bg-color) !important;
+    span, .el-icon {
+      color: var(--text-color) !important;
+    }
+  }
+  .layout-horizontal-header {
+    .toolbar-user, .toolbar-setting-icon {
+      color: var(--text-color) !important;
+    }
+    .toolbar-setting-icon:hover, .toolbar-user:hover {
+      background-color: var(--el-color-primary-darken-7) !important;
+    }
+  }
+  
+}
+
 .el-container {
   height: 100%;
   transition: all 0.5s;

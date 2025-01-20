@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-03 09:36:12
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-18 16:49:03
+ * @LastEditTime: 2025-01-20 11:51:48
  * @Description: layout分栏布局
 -->
 <template>
@@ -21,7 +21,7 @@
               v-for="item in menuList"
               :key="item"
               :class="[
-                { active: parentActiveMenu.path === item.path },
+                { 'is-active': parentActiveMenu.path === item.path },
                 'layout-columns-li',
               ]"
               @click="initMenu(item)"

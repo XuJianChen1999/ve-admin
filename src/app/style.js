@@ -205,6 +205,7 @@ export function hexToRgba(hex, alpha = 1) {
 }
 
 export function changeAsideStyle(isDarkAside) {
+  console.log(isDarkAside)
   document.documentElement.classList[isDarkAside ? 'add' : 'remove'](
     'dark-aside',
   )

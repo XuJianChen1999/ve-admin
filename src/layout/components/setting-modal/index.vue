@@ -6,7 +6,7 @@
     @close="close"
   >
     <template #header>
-      <div class="flex" style="justify-content: space-between">
+      <div class="setting-header flex" style="justify-content: space-between">
         <span>{{ title }}</span>
         <el-space>
           <el-button @click="close">关闭</el-button>
@@ -22,14 +22,14 @@
       <el-divider>
         <div class="flex">
           <icon name="SwitchFilled" />
-          <span class="subtitle">布局样式</span>
+          <span class="setting-subtitle">布局样式</span>
         </div>
       </el-divider>
       <layout-style />
       <el-divider>
         <div class="flex">
           <icon name="Brush" />
-          <span class="subtitle">全局主题</span>
+          <span class="setting-subtitle">全局主题</span>
         </div>
       </el-divider>
       <el-form-item label="主题颜色">
@@ -80,16 +80,16 @@
           @change="(value) => configStore.setConfig('isGreyMode', value)"
         />
       </el-form-item>
-      <!-- <el-form-item label="暗黑侧边栏">
+      <el-form-item label="暗黑侧边栏">
         <el-switch
           v-model="globalConfig.isDarkAside"
           @change="(value) => configStore.setConfig('isDarkAside', value)"
         />
-      </el-form-item> -->
+      </el-form-item>
       <el-divider style="margin-top: 40px; margin-bottom: 30px">
         <div class="flex">
           <icon name="Setting" />
-          <span class="subtitle">界面设置</span>
+          <span class="setting-subtitle">界面设置</span>
         </div>
       </el-divider>
       <el-form-item label="控件大小">
@@ -301,7 +301,12 @@ function transformElSizes() {
   }
 }
 
-.subtitle {
-  margin-left: $space-small-s;
+.setting {
+  &-header {
+    padding: var(--el-drawer-padding-primary);
+  }
+  &-subtitle {
+    margin-left: $space-small-s;
+  }
 }
 </style>

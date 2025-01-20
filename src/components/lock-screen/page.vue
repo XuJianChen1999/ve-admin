@@ -35,7 +35,7 @@
           :size="80"
           src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
         />
-        <div class="username">{{ userInfo.username }}</div>
+        <div class="username">{{ userInfo?.username }}</div>
         <el-input
           v-model="password"
           autofocus

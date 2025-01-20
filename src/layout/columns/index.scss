@@ -70,7 +70,7 @@
   .el-icon {
     color: var(--el-menu-text-color);
   }
-  &.active {
+  &.is-active {
     background-color: var(--el-color-primary);
     span,
     .el-icon {
