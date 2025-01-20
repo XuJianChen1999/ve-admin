@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 11:15:25
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-18 16:52:48
+ * @LastEditTime: 2025-01-20 17:10:47
  * @Description: pc、移动端菜单
 -->
 <template>
@@ -12,10 +12,7 @@
       :index="item.path"
       @click="handleClickMenu(item)"
     >
-      <icon
-        :name="item.meta?.icon || 'ElementPlus'"
-        :type="item.meta?.iconType"
-      />
+      <icon :name="item.meta?.icon" :type="item.meta?.iconType" />
       <template #title>
         <menu-title
           :tippyProps="{
@@ -29,10 +26,7 @@
     </el-menu-item>
     <el-sub-menu v-else :index="index + 1 + ''">
       <template #title>
-        <icon
-          :name="item.meta?.icon || 'ElementPlus'"
-          :type="item.meta?.iconType"
-        />
+        <icon :name="item.meta?.icon" :type="item.meta?.iconType" />
         <menu-title
           :tippyProps="{
             offset: [0, -5],

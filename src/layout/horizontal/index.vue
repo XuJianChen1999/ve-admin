@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-06 14:42:14
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-20 15:34:21
+ * @LastEditTime: 2025-01-20 17:10:51
  * @Description: layout横向通栏布局
 -->
 <template>
@@ -27,10 +27,7 @@
             :index="subItem.path + 'el-sub-menu'"
           >
             <template #title>
-              <icon
-                :name="subItem.meta.icon || 'ElementPlus'"
-                :type="subItem.meta?.iconType"
-              />
+              <icon :name="subItem.meta.icon" :type="subItem.meta?.iconType" />
               <span>{{ subItem.meta.title }}</span>
             </template>
             <aside-menu :menus="subItem.children" />
@@ -41,10 +38,7 @@
             :index="subItem.path"
             @click="handleClickMenu(subItem)"
           >
-            <icon
-              :name="subItem.meta.icon || 'ElementPlus'"
-              :type="subItem.meta?.iconType"
-            />
+            <icon :name="subItem.meta.icon" :type="subItem.meta?.iconType" />
 
             <template #title>
               <span>{{ subItem.meta.title }}</span>

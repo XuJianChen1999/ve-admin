@@ -1,6 +1,6 @@
 import { getUser } from '@/app/storage'
 import { getRouteMenus } from '@/apis/system'
-import { SPECIAL_ROUTE_TYPE, LAYOUT_NAME, ERROR_NAME } from '@/const/router'
+import { LAYOUT_NAME, ERROR_NAME } from '@/const/router'
 import useAuthStore from '@/store/modules/auth'
 import router from '../index'
 
@@ -63,39 +63,13 @@ export function generateRouter(routes) {
     const route = {
       path: item.path,
       name: item.name,
-      meta: {
-        ...item.meta,
-        showTitle: item.meta?.showTitle || true,
-        icon: item.meta?.icon || 'ElementPlus',
-      },
+      meta: item?.meta || {},
       redirect: item.redirect ? item.redirect : '',
       children: item.children ? generateRouter(item.children) : null,
       component: lazyLoadComponent(item.component),
     }
     result.push(route)
   })
-
-  return result
-}
-
-// 转换外部链接的路由
-export function filterUrl(map) {
-  let result = []
-  map &&
-    map.forEach((item) => {
-      item.meta = item.meta ? item.meta : {}
-      // 处理隐藏
-      if (item.meta.hidden) return false
-      // 处理https
-      if (item.meta.type === SPECIAL_ROUTE_TYPE.IFRAME) {
-        item.path = `/${SPECIAL_ROUTE_TYPE.IFRAME}/${item.name}`
-      }
-      // 递归循环
-      if (item.children && item.children.length > 0) {
-        item.children = filterUrl(item.children)
-      }
-      result.push(item)
-    })
 
   return result
 }
@@ -116,16 +90,13 @@ export async function getDynamicMenus() {
 }
 
 // 初始化路由
-export async function initDynamicRouter(to) {
+export async function initDynamicRouter() {
   try {
     const authStore = useAuthStore()
     const menus = await authStore.getAuthMenuList()
     let dynamicRouter = generateRouter(menus)
     dynamicRouter = flatRoutes(dynamicRouter)
     dynamicRouter.forEach((item) => router.addRoute(LAYOUT_NAME, item))
-    if (!to.matched.length) {
-      router.push(to.fullPath)
-    }
   } catch (error) {
     router.replace(ERROR_NAME)
   }
