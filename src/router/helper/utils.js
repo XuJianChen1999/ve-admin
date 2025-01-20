@@ -58,17 +58,14 @@ export function flatRoutes(routes, breadcrumb = []) {
 // 生成路由
 export function generateRouter(routes) {
   const result = []
-
   routes.forEach((item) => {
-    item.meta = item.meta ? item.meta : {}
     // MAP转路由对象
     const route = {
       path: item.path,
       name: item.name,
       meta: {
-        showTitle: item.meta?.showTitle || true,
-        isSubMenu: item?.children ? true : false,
         ...item.meta,
+        showTitle: item.meta?.showTitle || true,
         icon: item.meta?.icon || 'ElementPlus',
       },
       redirect: item.redirect ? item.redirect : '',

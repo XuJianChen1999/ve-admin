@@ -3,43 +3,20 @@
     <el-row :gutter="30">
       <el-col :lg="5">
         <el-card shadow="never">
-          <el-tree
-            :data="data"
-            :props="defaultProps"
-            style="width: 100%"
-          />
+          <el-tree :data="data" :props="defaultProps" style="width: 100%" />
         </el-card>
       </el-col>
       <el-col :lg="19">
         <!-- 搜索区 -->
-        <card-form
-          ref="formRef"
-          v-model="formData"
-          :rules="rules"
-        >
+        <card-form ref="formRef" v-model="formData" :rules="rules">
           <el-row :gutter="30">
-            <col-wrapper
-              label="日志名称"
-              prop="name"
-            >
-              <el-input
-                v-model="formData.name"
-                placeholder="请输入日志名称"
-              />
+            <col-wrapper label="日志名称" prop="name">
+              <el-input v-model="formData.name" placeholder="请输入日志名称" />
             </col-wrapper>
-            <col-wrapper
-              label="操作类型"
-              prop="type"
-            >
-              <el-select
-                v-model="formData.type"
-                placeholder="请选择操作类型"
-              />
+            <col-wrapper label="操作类型" prop="type">
+              <el-select v-model="formData.type" placeholder="请选择操作类型" />
             </col-wrapper>
-            <col-wrapper
-              label="操作人"
-              prop="operator"
-            >
+            <col-wrapper label="操作人" prop="operator">
               <el-select
                 v-model="formData.operator"
                 placeholder="请选择操作人"
@@ -47,10 +24,7 @@
             </col-wrapper>
           </el-row>
           <el-row :gutter="30">
-            <col-wrapper
-              label="操作时间"
-              prop="time"
-            >
+            <col-wrapper label="操作时间" prop="time">
               <el-date-picker
                 v-model="formData.time"
                 format="YYYY-MM-DD"
@@ -59,29 +33,20 @@
                 placeholder="请选择操作时间"
               />
             </col-wrapper>
-            <col-wrapper
-              label="操作内容"
-              prop="content"
-            >
+            <col-wrapper label="操作内容" prop="content">
               <el-select
                 v-model="formData.content"
                 placeholder="请选择操作内容"
               />
             </col-wrapper>
             <col-wrapper>
-              <el-button
-                type="primary"
-                @click="search"
-              >搜索</el-button>
+              <el-button type="primary" @click="search">搜索</el-button>
               <el-button @click="reset">重置</el-button>
             </col-wrapper>
           </el-row>
           <template #content>
             <!-- 表格展示 -->
-            <data-table
-              :data="tableData"
-              :columns="columns"
-            >
+            <data-table :data="tableData" :columns="columns">
               <template #tags="{ item }">
                 <el-tag
                   v-for="tag in item.tags"
@@ -97,23 +62,25 @@
                 }}</el-tag>
               </template>
               <template #skill="{ item }">
-                <el-tag
-                  v-for="tag in item.skill"
-                  :key="tag"
-                >
+                <el-tag v-for="tag in item.skill" :key="tag">
                   {{ tag }}
                 </el-tag>
               </template>
               <template #action="{ item }">
                 <el-space>
+                  <el-button size="small" type="primary">编辑</el-button>
                   <el-button
                     size="small"
-                    type="primary"
-                  >编辑</el-button>
-                  <el-button
-                    size="small"
-                    @click="$router.push({ path: '/system/logDetail', query: item })"
-                  >详情</el-button>
+                    @click="
+                      $router.push({
+                        path: '/system/logDetail',
+                        query: {
+                          item: encodeURIComponent(JSON.stringify(item)),
+                        },
+                      })
+                    "
+                    >详情</el-button
+                  >
                 </el-space>
               </template>
             </data-table>
@@ -125,7 +92,6 @@
 </template>
 
 <script setup>
-import { getUserList } from '@/apis/user'
 import useForm from '@/hooks/useForm'
 import CardForm from '@/components/wrapper/card-form'
 import ColWrapper from '@/components/wrapper/col'
@@ -225,7 +191,9 @@ const tableData = [
     ...item,
     name: `ikun练习生${index + 1}号`,
     date: '2024-10-03',
-    tips: isOldNum ? '你已经出道，请发扬光大' : '我是练习时长两年半的个人练习生',
+    tips: isOldNum
+      ? '你已经出道，请发扬光大'
+      : '我是练习时长两年半的个人练习生',
     isDebut: isOldNum ? 1 : 0,
     skill: isOldNum ? ['篮球', '坤拳', '唱跳rap'] : ['鸡你太美', '坤坤'],
     saying: isOldNum ? '中分头，背带裤，我是ikun你记住' : '我真的不是小黑紫',
@@ -250,11 +218,6 @@ const defaultProps = {
   children: 'children',
   label: 'label',
 }
-
-onMounted(async () => {
-  const res = await getUserList()
-  console.log(res);
-})
 
 async function search() {
   await formRef.value.formRef.validate()

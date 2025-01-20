@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-22 10:59:06
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-08 17:09:09
+ * @LastEditTime: 2025-01-20 16:51:21
  * @Description: 路由守卫
  */
 import {
@@ -69,8 +69,8 @@ export default function createRouterGuard(router) {
 
     // 处理动态路由
     if (!authStore.authMenuList.length) {
-      await initDynamicRouter(to)
-      return next({ path: to.fullPath, replace: true })
+      await initDynamicRouter()
+      return next({ ...to, replace: true })
     }
 
     next()

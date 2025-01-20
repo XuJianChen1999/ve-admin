@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-06 14:42:14
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-08 15:20:01
+ * @LastEditTime: 2025-01-20 15:34:21
  * @Description: layout横向通栏布局
 -->
 <template>
@@ -77,7 +77,7 @@ const router = useRouter()
 const configStore = useConfigStore()
 const authStore = useAuthStore()
 
-const menuList = computed(() => authStore.menuList)
+const menuList = computed(() => authStore.fltMenus)
 const isMobile = computed(() => configStore.isMobile)
 const globalConfig = computed(() => configStore.globalConfig)
 

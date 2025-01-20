@@ -54,12 +54,16 @@ export const errorRoutes = [
     },
   },
   {
-    path: '/:pathMatch(.*)*',
+    path: `/${NOTFOUND_NAME}`,
     name: NOTFOUND_NAME,
     meta: {
       hidden: true,
       title: '404',
     },
+    component: () => import('@/views/exception/notfound.vue'),
+  },
+  {
+    path: '/:pathMatch(.*)*',
     component: () => import('@/views/exception/notfound.vue'),
   },
 ]

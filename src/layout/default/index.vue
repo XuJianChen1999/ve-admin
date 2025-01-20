@@ -23,7 +23,7 @@ import HeaderBar from '@/layout/components/header'
 import Content from '@/layout/components/content'
 import FooterBar from '@/layout/components/footer'
 
-const menuList = computed(() => useAuthStore().menuList)
+const menuList = computed(() => useAuthStore().fltMenus)
 </script>
 
 <style lang="scss" scoped>

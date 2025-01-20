@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-03 09:36:12
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-20 11:51:48
+ * @LastEditTime: 2025-01-20 15:33:42
  * @Description: layout分栏布局
 -->
 <template>
@@ -113,7 +113,7 @@ const childrenActivePath = ref('')
 
 const isMobile = computed(() => configStore.isMobile)
 const globalConfig = computed(() => configStore.globalConfig)
-const menuList = computed(() => authStore.menuList)
+const menuList = computed(() => authStore.fltMenus)
 
 watch(
   () => route,

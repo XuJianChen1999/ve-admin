@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-06 17:11:48
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-17 11:14:42
+ * @LastEditTime: 2025-01-20 15:33:32
  * @Description: layout经典布局
 -->
 <template>
@@ -35,7 +35,7 @@ import Content from '@/layout/components/content'
 import TabsView from '@/layout/components/tabs-view'
 import FooterBar from '@/layout/components/footer'
 
-const menuList = computed(() => useAuthStore().menuList)
+const menuList = computed(() => useAuthStore().fltMenus)
 </script>
 
 <style scoped lang="scss">
