@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-03 09:36:12
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-20 15:33:42
+ * @LastEditTime: 2025-01-21 17:53:52
  * @Description: layout分栏布局
 -->
 <template>
@@ -51,7 +51,7 @@
       :style="{
         width: globalConfig.isCollapse
           ? '70px'
-          : globalConfig.asideWidth + 'px',
+          : addUnit(globalConfig.asideWidth),
       }"
       :class="[
         'layout-columns-children-aside',
@@ -60,7 +60,7 @@
       ]"
     >
       <div
-        v-if="!globalConfig.isCollapse"
+        v-show="!globalConfig.isCollapse"
         class="layout-columns-children-aside-title"
       >
         {{ parentActiveMenu?.meta?.title }}
@@ -93,6 +93,7 @@
 
 <script setup>
 import { REDIRECT_HOME_PATH } from '@/const/router'
+import { addUnit } from '@/app/style'
 import useConfigStore from '@/store/modules/config'
 import useAuthStore from '@/store/modules/auth'
 import AsideMenu from '@/layout/components/menu/aside-menu'
@@ -120,7 +121,7 @@ watch(
   (newVal) => {
     const first = newVal.meta.breadcrumb ? newVal.meta.breadcrumb[0] : {}
     parentActiveMenu.value = first
-    childrenMenus.value = first?.children
+    childrenMenus.value = authStore._addDefaultIcon(first?.children)
     childrenActivePath.value = newVal.path
   },
   {

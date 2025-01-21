@@ -58,5 +58,6 @@ export default defineStore(AUTH_STORE_NAME, () => {
     menuList,
     getAuthMenuList,
     clearAuthMenuList,
+    _addDefaultIcon,
   }
 })

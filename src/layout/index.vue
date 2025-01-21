@@ -1,5 +1,5 @@
 <template>
-  <component :is="layoutComponents[globalConfig.layout]" />
+  <component :is="LayoutComponents[globalConfig.layout]" />
 </template>
 
 <script setup>
@@ -15,7 +15,7 @@ const configStore = useConfigStore()
 
 const globalConfig = computed(() => configStore.globalConfig)
 
-const layoutComponents = {
+const LayoutComponents = {
   [LAYOUTS.Default]: LayoutDefault,
   [LAYOUTS.Columns]: LayoutColumns,
   [LAYOUTS.Classic]: LayoutClassic,
