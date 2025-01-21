@@ -1,15 +1,9 @@
 <template>
   <Wrapper>
-    <el-alert
-      type="warning"
-      effect="dark"
-      :closable="false"
-    >全局开始模糊背景后，无论是否传入isBlur都会跟随全局配置生效，想不跟随生效传入followConfigBlur为false即可</el-alert>
-    <el-card
-      shadow="never"
-      header="Modal组件"
-      class="card-box"
+    <el-alert type="warning" effect="dark" :closable="false"
+      >全局开始模糊背景后，无论是否传入isBlur都会跟随全局配置生效，想不跟随生效传入followConfigBlur为false即可</el-alert
     >
+    <el-card shadow="never" header="Modal组件" class="card-box">
       <el-space wrap>
         <el-button @click="isShow1 = true">普通的</el-button>
         <el-button @click="isShow2 = true">直接全屏</el-button>
@@ -21,11 +15,8 @@
         <el-button @click="isShow8 = true">模糊背景不跟随全局配置</el-button>
       </el-space>
     </el-card>
-    <el-card
-      shadow="never"
-      header=""
-      class="card-box"
-    >
+
+    <el-card shadow="never" header="" class="card-box">
       <template #header>
         <el-space>
           <span>Drawer组件</span>
@@ -73,7 +64,12 @@
           :options="[
             { label: '选项1', value: 1, icon: 'Search' },
             { label: '选项2', value: 2 },
-            { label: '选项3', value: 3, icon: 'alipay', iconType: ICON_TYPE.SVG },
+            {
+              label: '选项3',
+              value: 3,
+              icon: 'alipay',
+              iconType: ICON_TYPE.SVG,
+            },
           ]"
           @change="handleChange"
         />
@@ -134,67 +130,40 @@
       </div>
     </el-card>
 
-    <modal
-      v-model="isShow1"
-      title="普通的"
-    />
-    <modal
-      v-model="isShow2"
-      title="直接全屏"
-      fullscreen
-    />
-    <modal
-      v-model="isShow3"
-      title="可拖拽"
-      draggable
-    />
-    <modal
-      v-model="isShow4"
-      title="拖拽超出可视区"
-      draggable
-      overflow
-    />
-    <modal
-      v-model="isShow5"
-      title="没有全屏按钮"
-      :show-fullscreen="false"
-    />
-    <modal
-      v-model="isShow6"
-      title="没有关闭按钮"
-      :show-close="false"
-    />
-    <modal
-      v-model="isShow7"
-      title="模糊背景"
-      is-blur
-    />
+    <el-card header="b站按钮点击效果" shadow="never" class="card-box">
+      <button
+        class="bilibili-button"
+        @mousedown="handleMouseDown"
+        @mouseup="handleMouseUp"
+        @mouseleave="handleMouseUp"
+      >
+        点击一下看看
+      </button>
+    </el-card>
+
+    <modal v-model="isShow1" title="普通的" />
+    <modal v-model="isShow2" title="直接全屏" fullscreen />
+    <modal v-model="isShow3" title="可拖拽" draggable />
+    <modal v-model="isShow4" title="拖拽超出可视区" draggable overflow />
+    <modal v-model="isShow5" title="没有全屏按钮" :show-fullscreen="false" />
+    <modal v-model="isShow6" title="没有关闭按钮" :show-close="false" />
+    <modal v-model="isShow7" title="模糊背景" is-blur />
     <modal
       v-model="isShow8"
       :follow-config-blur="false"
       title="模糊背景不跟随全局配置生效"
     />
 
-    <drawer
-      v-model="drawer1"
-      title="普通的"
-    />
+    <drawer v-model="drawer1" title="普通的" />
     <drawer v-model="drawer2">
       <template #header>
         <el-button type="primary">我是自定义的header</el-button>
       </template>
     </drawer>
-    <drawer
-      v-model="drawer3"
-      title="自定义content"
-    >
+    <drawer v-model="drawer3" title="自定义content">
       中分头，背带裤，我是ikun你记住
     </drawer>
-    <drawer
-      v-model="drawer4"
-      is-blur
-      title="模糊背景"
-    />
+    <drawer v-model="drawer4" is-blur title="模糊背景" />
     <drawer
       v-model="drawer5"
       :follow-config-blur="false"
@@ -224,10 +193,19 @@ const drawer2 = ref(false)
 const drawer3 = ref(false)
 const drawer4 = ref(false)
 const drawer5 = ref(false)
+const isPressed = ref(false)
 const size = ref('default')
 
 function handleChange(val) {
   console.log(val)
+}
+
+const handleMouseDown = () => {
+  isPressed.value = true
+}
+
+const handleMouseUp = () => {
+  isPressed.value = false
 }
 </script>
 
@@ -241,5 +219,24 @@ function handleChange(val) {
     display: inline-block;
     width: 100px;
   }
+}
+
+.bilibili-button {
+  padding: 10px 20px;
+  font-size: 16px;
+  color: white;
+  background-color: #ff4d4f; /* Bilibili button color */
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+  outline: none;
+}
+
+.bilibili-button:active {
+  transform: scale(0.95); /* Scale down when pressed */
+  background-color: #e03e3e;
 }
 </style>
