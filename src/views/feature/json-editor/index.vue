@@ -1,20 +1,18 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2024-08-02 16:59:45
- * @LastEditors: xujianchen
- * @LastEditTime: 2024-08-29 15:40:47
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2025-01-21 10:27:28
  * @Description: 
 -->
 <template>
   <Wrapper>
     <el-card shadow="never">
-      <el-button
-        type="primary"
-        style="margin-bottom: 22px;"
-        @click="getValue"
-      >获取值</el-button>
-      <vue-json-pretty
-        v-model:data="config.data"
+      <el-button type="primary" style="margin-bottom: 22px" @click="getValue"
+        >获取值</el-button
+      >
+      <json-editor
+        v-model="config.data"
         :deep="config.deep"
         :show-double-quotes="config.showDoubleQuotes"
         :show-line="config.showLine"
@@ -30,15 +28,12 @@
 
 <script setup>
 import { ElMessage } from 'element-plus'
-import VueJsonPretty from 'vue-json-pretty'
+import JsonEditor from '@/components/json-editor'
 import useAuthStore from '@/store/modules/auth'
-// import routeMenus from './json-data'
-import 'vue-json-pretty/lib/styles.css'
 
 const authStore = useAuthStore()
 
 const config = ref({
-  val: JSON.stringify([]),
   data: [],
   showLine: true,
   showLineNumber: true,

@@ -62,6 +62,7 @@ export const errorRoutes = [
     },
     component: () => import('@/views/exception/notfound.vue'),
   },
+  // FIXME: 修复路由首次加载时，会先加载404页面
   {
     path: '/:pathMatch(.*)*',
     component: () => import('@/views/exception/notfound.vue'),
