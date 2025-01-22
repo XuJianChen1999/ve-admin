@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2025-01-16 09:20:07
  * @LastEditors: Xujianchen
- * @LastEditTime: 2025-01-17 09:24:01
+ * @LastEditTime: 2025-01-22 15:13:01
  * @Description: 动态el-form表单
 -->
 <template>
@@ -14,23 +14,11 @@
   >
     <slot name="header" />
     <template v-if="!slots.default">
-      <el-form-item
-        v-for="item in dynamicItems"
-        :key="item.prop"
-        :label="item.label"
-        :prop="item.prop"
-        v-bind="item.formItemProps"
-      >
-        <template v-if="formLabelIsVNode(item)" #label>
-          <component :is="label" />
-        </template>
-        <component
-          :is="renderComponent(item)"
-          v-model="formData[item.prop]"
-          v-bind="item.componentProps"
-          @change="(value) => handleChange(value, item)"
-        />
-      </el-form-item>
+      <form-item
+        v-model="formData"
+        :items="dynamicItems"
+        @change="(value) => handleChange(value, item)"
+      />
     </template>
     <slot v-else />
     <slot name="footer" />
@@ -38,9 +26,8 @@
 </template>
 
 <script setup>
-import { isString } from '@/utils/type'
-import { componentMap } from './component'
 import { ElMessage } from 'element-plus'
+import FormItem from './form-item'
 
 const props = defineProps({ items: Array })
 const emit = defineEmits(['change'])
@@ -54,7 +41,6 @@ const dynamicItems = ref(props.items)
 const formRules = ref(attrs?.rules || {})
 const instance = getCurrentInstance()
 
-const formLabelIsVNode = computed(() => (item) => !isString(item.label))
 const bindValue = computed(() => ({
   labelWidth: 80,
   labelPosition: 'left',
@@ -83,13 +69,6 @@ function initValue() {
 // 获取表单值
 function getValues() {
   return formData.value
-}
-
-// 渲染form-item对应组件
-function renderComponent(item) {
-  if (item.render) return item.render
-
-  return componentMap.get(item.component)
 }
 
 // 增加表单项

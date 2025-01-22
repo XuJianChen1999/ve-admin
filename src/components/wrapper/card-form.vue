@@ -5,10 +5,7 @@
     :body-style="{ 'padding-bottom': 0 }"
     class="card-box"
   >
-    <template
-      v-if="$slots.header"
-      #header
-    >
+    <template v-if="$slots.header" #header>
       <slot name="header"></slot>
     </template>
     <el-form
@@ -29,7 +26,7 @@
 import { cardFormProps } from './props'
 import useForm from '@/hooks/useForm'
 
-const modelValue = defineModel({ type: Object, default: () => { } })
+const modelValue = defineModel({ type: Object, default: () => {} })
 const props = defineProps(cardFormProps)
 
 const { formConfig } = useForm()
@@ -38,9 +35,7 @@ const formRef = ref(null)
 
 const formModel = computed({
   get: () => modelValue.value,
-  set: (val) => {
-    modelValue.value = val
-  },
+  set: (val) => (modelValue.value = val),
 })
 
 defineExpose(
@@ -60,6 +55,6 @@ defineExpose(
 
 <style scoped lang="scss">
 .form-card__content {
-  margin-bottom: calc(var(--el-card-padding) - 2px)
+  margin-bottom: calc(var(--el-card-padding) - 2px);
 }
 </style>
