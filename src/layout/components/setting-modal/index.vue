@@ -3,6 +3,7 @@
     :model-value="modelValue"
     :show-close="false"
     size="330px"
+    style="position: absolute"
     @close="close"
   >
     <template #header>
@@ -211,6 +212,9 @@
         />
       </el-form-item>
     </el-form>
+    <div class="setting-close flex" @click="close">
+      <icon name="Close" />
+    </div>
   </drawer>
 </template>
 
@@ -307,6 +311,20 @@ function transformElSizes() {
   }
   &-subtitle {
     margin-left: $space-small-s;
+  }
+  &-close {
+    position: fixed;
+    top: 200px;
+    left: calc(100% - 370px);
+    width: 40px;
+    height: 40px;
+    z-index: 1001;
+    cursor: pointer;
+    transition: all 0.3s;
+    background-color: var(--el-color-primary);
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+    justify-content: center;
   }
 }
 </style>

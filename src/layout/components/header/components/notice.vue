@@ -1,10 +1,3 @@
-<!--
- * @Author: Xujianchen
- * @Date: 2024-11-01 09:48:57
- * @LastEditors: Xujianchen
- * @LastEditTime: 2024-12-31 17:20:40
- * @Description: 
--->
 <template>
   <el-popover placement="bottom" trigger="click" :width="300">
     <template #reference>

@@ -79,8 +79,8 @@ const effect = computed(() =>
   &-user {
     display: block;
     cursor: pointer;
-    height: calc($app-header-height - 1px);
-    line-height: calc($app-header-height - 1px);
+    height: $app-header-height;
+    line-height: $app-header-height;
     font-size: $font-size-medium;
     color: inherit;
     text-align: center;
@@ -92,8 +92,8 @@ const effect = computed(() =>
   }
   &-setting-icon {
     width: $app-header-height;
-    height: calc($app-header-height - 1px);
-    line-height: calc($app-header-height - 1px);
+    height: $app-header-height;
+    line-height: $app-header-height;
     &:hover {
       background-color: var(--el-color-primary-light-9);
       color: var(--el-color-primary);

@@ -16,6 +16,10 @@
       </el-space>
     </el-card>
 
+    <el-card shadow="never" header="命令式调用" class="card-box">
+      <el-button @click="openDialog">打开</el-button>
+    </el-card>
+
     <el-card shadow="never" header="" class="card-box">
       <template #header>
         <el-space>
@@ -174,6 +178,8 @@
 
 <script setup>
 import { ICON_TYPE } from '@/const'
+import renderDialog2 from '@/app/dialog'
+import BaseForm from './components/form'
 
 const Modal = defineAsyncComponent(() => import('@/components/modal'))
 const Drawer = defineAsyncComponent(() => import('@/components/modal/drawer'))
@@ -200,12 +206,20 @@ function handleChange(val) {
   console.log(val)
 }
 
-const handleMouseDown = () => {
+function handleMouseDown() {
   isPressed.value = true
 }
 
-const handleMouseUp = () => {
+function handleMouseUp() {
   isPressed.value = false
+}
+
+async function openDialog() {
+  renderDialog2({
+    component: BaseForm,
+    modalProps: { title: '这是表单title' },
+    props: { title: '这是弹窗title' },
+  })
 }
 </script>
 

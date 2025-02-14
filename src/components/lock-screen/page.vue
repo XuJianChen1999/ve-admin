@@ -132,7 +132,7 @@ function unlock() {
   display: flex;
   flex-direction: column;
   position: fixed;
-  z-index: 999;
+  z-index: 9999;
   inset: 0;
   overflow: hidden;
   background-color: #141414;
