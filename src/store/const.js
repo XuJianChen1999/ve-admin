@@ -1,5 +1,5 @@
 import { baseName, ICON_TYPE } from '@/const'
-import { PRIMARY_COLOR, LIGHT_THEME } from '@/const/theme'
+import { PRIMARY_COLOR_KEY, PRIMARY_COLOR, LIGHT_THEME } from '@/const/theme'
 
 export const AUTH_STORE_NAME = `${baseName}__auth`
 export const CONFIG_STORE_NAME = `${baseName}__config`
@@ -16,7 +16,7 @@ export const LAYOUTS = {
 }
 
 export const DefaultConfig = {
-  primaryColor: PRIMARY_COLOR,
+  [PRIMARY_COLOR_KEY]: PRIMARY_COLOR,
   theme: LIGHT_THEME,
   size: 'default',
   lang: 'zhCn',

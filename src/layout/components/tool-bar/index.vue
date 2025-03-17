@@ -35,7 +35,7 @@
     @click="open"
   />
 
-  <setting-modal v-model="visible" />
+  <setting-drawer v-model="visible" />
   <lock-screen />
 </template>
 
@@ -49,7 +49,7 @@ import useConfigStore from '@/store/modules/config'
 import useModal from '@/hooks/useModal'
 import LockScreen from '@/components/lock-screen'
 import SearchPage from '../header/components/search-page'
-import SettingModal from '../setting-modal'
+import SettingDrawer from '../setting-drawer'
 import Notice from '../header/components/notice'
 
 const userStore = useUserStore()
