@@ -1,7 +1,6 @@
 import { resolve } from 'node:path'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
-// import { createHtmlPlugin } from 'vite-plugin-html'
 import { visualizer } from 'rollup-plugin-visualizer'
 import { webUpdateNotice } from '@plugin-web-update-notification/vite'
 import AutoImport from 'unplugin-auto-import/vite'

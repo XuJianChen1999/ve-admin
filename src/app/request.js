@@ -27,7 +27,7 @@ const instance = axios.create({
       : 'https://mock.presstime.cn/mock/67282170caf0b4e52f14102d/api',
   timeout: 80000,
 })
-// const userStore = useUserStore()
+const LOGIN_LOSE_EFFICACY_TEXT = '登录状态失效，请重新登录'
 let lodInstance = null
 
 // 请求拦截
@@ -35,11 +35,11 @@ instance.interceptors.request.use(
   (config) => {
     const token = getToken()
     if (!token) {
-      ElMessage.warning('暂未登录或已过期')
+      ElMessage.warning(LOGIN_LOSE_EFFICACY_TEXT)
       removeToken()
       removeUser()
       setTimeout(() => router.replace(`/${LOGIN_NAME}`), 500)
-      return Promise.reject(new Error('暂未登录或已过期'))
+      return Promise.reject(new Error(LOGIN_LOSE_EFFICACY_TEXT))
     }
     // TODO: 指定target时，每次返回的都是单独的实例，需在service前进行关闭：lodInstance && lodInstance.close()
     const options = config?.options || {}
@@ -75,11 +75,11 @@ instance.interceptors.response.use(
     hideLoading()
 
     if ([403, 401].includes(+data.code)) {
-      ElMessage.warning('登录失效,请重新登录')
+      ElMessage.warning(LOGIN_LOSE_EFFICACY_TEXT)
       removeToken()
       removeUser()
       setTimeout(() => router.replace(`/${LOGIN_NAME}`), 500)
-      return Promise.reject(data.message || '登录失效,请重新登录')
+      return Promise.reject(data.message || LOGIN_LOSE_EFFICACY_TEXT)
     }
 
     if (+res.status !== 200) {
@@ -94,7 +94,7 @@ instance.interceptors.response.use(
   (error) => {
     const ERROR_CODES_MAP = {
       400: '请求错误',
-      401: '登录状态失效，请重新登录',
+      401: '未授权，请登录',
       403: '拒绝访问',
       404: '请求地址不存在',
       500: '服务器繁忙',

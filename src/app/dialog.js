@@ -3,58 +3,9 @@
  * @param {object} component 需要渲染的组件
  * @param {object} props 需要渲染的组件参数
  * @param {object} modalProps el-dialog配置项
- * @return {*}
+ * @return {object}
  */
 import { ElDialog, ElButton } from 'element-plus'
-
-// export default function renderDialog(component, props, modalProps) {
-//   const modelValue = ref(true)
-//   const instance = ref(null)
-//   const renderDftFooter = () =>
-//     h('div', { class: 'dialog-footer' }, [
-//       h(ElButton, { onClick: unmount }, '取消'),
-//       h(
-//         ElButton,
-//         {
-//           type: 'primary',
-//           onClick: unmount,
-//         },
-//         '确定',
-//       ),
-//     ])
-//   const dialogSlots = {
-//     default: () => h(component, { ref: instance, ...props }),
-//     footer: () => renderDftFooter(),
-//   }
-//   // EXPLAIN: 响应式数据依赖effect工作
-//   const dialog = () =>
-//     h(
-//       ElDialog,
-//       {
-//         ...modalProps,
-//         modelValue: modelValue.value,
-//         closed() {
-//           unmount()
-//         },
-//       },
-//       dialogSlots,
-//     )
-//   const app = createApp(dialog)
-//   const div = document.createElement('div')
-
-//   document.body.appendChild(div)
-//   app.mount(div)
-
-//   function unmount() {
-//     modelValue.value = false
-//     setTimeout(() => {
-//       app.unmount()
-//       document.body.removeChild(div)
-//     })
-//   }
-
-//   return { unmount, instance }
-// }
 
 export default function renderDialog2(options) {
   return new Promise((resolve) => {
