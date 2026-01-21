@@ -1,15 +1,12 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2024-06-28 09:34:15
- * @LastEditors: xujianchen
- * @LastEditTime: 2024-09-14 17:00:36
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2026-01-19 16:57:01
  * @Description: 充电动画
 -->
 <template>
-  <div
-    v-if="isSupported"
-    class="charge"
-  >
+  <div v-if="isSupported" class="charge">
     <div class="charge-container">
       <div class="charge-number">{{ (level * 100).toFixed(0) }}%</div>
       <div class="charge-contrast">
@@ -37,51 +34,63 @@
       <div class="status">{{ batteryStatus }}</div>
       <template v-if="!isMobile">
         <div v-show="Number.isFinite(dischargingTime) && dischargingTime !== 0">
-          剩余可使用时间：{{ calcDischargingTime }}
+          {{
+            $t('layouts.remainTime', {
+              hour: batteryChargingTime.hour,
+              minute: batteryChargingTime.minute,
+            })
+          }}
         </div>
         <span v-show="Number.isFinite(chargingTime) && chargingTime !== 0">
-          距离电池充满需要：{{ calcDischargingTime }}
+          {{
+            $t('layouts.dischargingTime', {
+              hour: batteryChargingTime.hour,
+              minute: batteryChargingTime.minute,
+            })
+          }}
         </span>
       </template>
     </div>
   </div>
-  <div
-    v-else
-    class="not-support"
-  >当前浏览器不支持Battery Status API</div>
+  <div v-else class="not-support">{{ $t('layouts.browserNotSupport') }}</div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { useBattery } from '@vueuse/core'
+import { useI18n } from 'vue-i18n'
 
 defineProps({ isMobile: Boolean })
 
 const { charging, chargingTime, dischargingTime, level, isSupported } = useBattery()
+const { t } = useI18n()
 
 // 电池状态
-const batteryStatus = computed(() => {
+const batteryStatus = computed((): string => {
   const chargingVal = charging.value
+  let key: string
   if (chargingVal && level.value * 100 >= 100) {
-    return '已充满'
+    key = 'chargingFull'
   } else if (chargingVal) {
-    return '充电中'
+    key = 'charging'
   } else {
-    return '已断开电源'
+    key = 'powerSupply'
   }
+
+  return t(`layouts.${key}`) as string
 })
 
 // 计算电池剩余可用时间
-const calcDischargingTime = computed(() => {
+const batteryChargingTime = computed((): { hour: number; minute: number } => {
   const disTime = dischargingTime.value
   const hour = disTime / 3600
   const minute = (disTime / 60) % 60
-  return `${~~hour}小时${~~minute}分钟`
+
+  return { hour: ~~hour, minute: ~~minute }
 })
 </script>
 
-<style lang="scss" scoped>
+<style scoped lang="scss">
 .charge {
-
   // 充电动画部分
   &-container {
     position: relative;
@@ -160,11 +169,11 @@ const calcDischargingTime = computed(() => {
 
   // 充电中
   .charging {
-    font-size: $space-medium-s;
+    font-size: 20px;
     text-align: center;
 
     .status {
-      margin-top: $space-small;
+      margin-top: 15px;
     }
   }
 }

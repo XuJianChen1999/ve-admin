@@ -1,0 +1,144 @@
+// 基础圆角和间距 (用于侧边栏项)
+@mixin menu-item-base {
+  position: relative;
+  border-radius: var(--el-border-radius-base);
+  margin-bottom: var(--app-aside-padding);
+}
+
+// 激活态的通用颜色逻辑 (保持你原始代码的每个 !important)
+@mixin active-color-logic($active-color: var(--el-color-primary-light-9)) {
+  color: var(--el-color-primary) !important;
+  background-color: var(--el-color-primary-light-9) !important;
+  span {
+    color: var(--el-color-primary) !important;
+  }
+}
+
+@mixin menu-popup-shadow {
+  box-shadow:
+    0 6px 16px 0 rgba(0, 0, 0, 0.08),
+    0 3px 6px -4px rgba(0, 0, 0, 0.12),
+    0 9px 28px 8px rgba(0, 0, 0, 0.05);
+}
+
+.el-menu {
+  border-right: none !important;
+
+  // 弹出层菜单
+  &--popup {
+    min-width: 150px !important;
+    border-radius: 8px !important;
+    padding: 8px !important;
+    @include menu-popup-shadow;
+
+    &-container {
+      border-radius: 8px !important;
+    }
+
+    .el-menu-item {
+      border-radius: var(--el-border-radius-base) !important;
+      &.is-active {
+        @include active-color-logic('#fff');
+      }
+      &:last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+  }
+
+  // 水平菜单
+  &--horizontal {
+    gap: var(--app-menu-space);
+    --el-menu-base-level-padding: 12px !important;
+
+    .el-menu .el-sub-menu__title {
+      background-color: var(--el-bg-color-overlay) !important;
+      border-bottom: none !important;
+    }
+
+    > .el-sub-menu {
+      .el-sub-menu__title {
+        padding-right: var(--el-menu-base-level-padding) !important;
+        &:hover {
+          color: inherit !important;
+          background-color: var(--el-menu-hover-bg-color) !important;
+        }
+      }
+      &.is-active .el-sub-menu__title {
+        border-bottom: none !important;
+        // &:hover {
+        //   background-color: var(--el-color-primary-light-9) !important;
+        // }
+      }
+    }
+
+    .el-menu-item,
+    .el-sub-menu,
+    .el-sub-menu__title {
+      border-bottom: none !important;
+      color: inherit !important;
+      border-radius: var(--el-border-radius-base) !important;
+      &.is-active {
+        @include active-color-logic;
+        &:hover {
+          @include active-color-logic;
+        }
+      }
+    }
+
+    .el-sub-menu {
+      .el-sub-menu__title:hover {
+        background-color: var(--el-menu-hover-bg-color) !important;
+      }
+      &.is-active {
+        .el-sub-menu__title:hover {
+          background-color: var(--el-color-primary-light-9) !important;
+        }
+      }
+    }
+  }
+
+  // 垂直
+  &--vertical .el-menu-item {
+    height: var(--el-menu-item-height) !important;
+    line-height: var(--el-menu-item-height) !important;
+  }
+}
+
+// el-sub-menu
+.el-sub-menu {
+  .el-sub-menu__icon-arrow {
+    display: none !important;
+  }
+
+  &.is-opened {
+    > .el-sub-menu__title .sub-menu__icon-arrow {
+      transform: rotateX(180deg) !important;
+    }
+  }
+
+  &.is-active .el-sub-menu__title {
+    .el-icon,
+    span,
+    svg {
+      color: var(--el-color-primary) !important;
+    }
+  }
+}
+
+// 菜单项与标题通用样式
+.el-sub-menu__title,
+.el-menu-item {
+  @include menu-item-base;
+
+  span {
+    color: var(--el-menu-text-color);
+  }
+
+  &.is-active {
+    @include active-color-logic;
+    &:hover {
+      background-color: var(--el-color-primary-light-9) !important;
+    }
+  }
+}

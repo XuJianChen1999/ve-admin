@@ -1,0 +1,48 @@
+import type { RouteIconType, ExternalRouteType, ComponentType } from '@/router/types'
+
+export interface RouteMeta extends Record<PropertyKey, unknown> {
+  // 页面标题
+  title?: string
+  // 菜单图标
+  icon?: string
+  // 图标类型
+  iconType?: RouteIconType
+  // 图标大小
+  iconSize?: number
+  // 路由类型
+  type?: ExternalRouteType
+  // 路由地址（外部路由需要）
+  url?: string
+  // 是否固定在标签页
+  isAffix?: boolean
+  // 是否隐藏
+  hidden?: boolean
+  // 是否缓存
+  isKeepAlive?: boolean
+  // 是否全屏
+  fullPage?: boolean
+  // 是否隐藏面包屑
+  hiddenBreadcrumb?: boolean
+  // 面包屑
+  breadcrumb?: any[]
+}
+export interface RouteItem {
+  // 路由路径
+  path?: string
+  // 路由名称
+  name?: string
+  // 组件
+  component?: ComponentType
+  // 重定向地址
+  redirect?: string
+  // 子路由
+  children?: RouteItem[] | null | []
+  // 路由元信息
+  meta?: RouteMeta
+}
+export interface RouteBreadcrumbItem {
+  path: string
+  name?: string
+  meta?: RouteMeta
+  type?: RouteIconType
+}

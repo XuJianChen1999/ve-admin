@@ -1,8 +1,10 @@
 $app-bg-color: #f0f2f5;
 $app-header-height: 52px;
-$app-menu-margin: 8px;
+$app-menu-space: 4px;
 $app-menu-radius: 8px;
-$app-menu-height: 44px;
+$app-menu-height: 40px;
+
+$color-white: var(--el-color-white);
 
 // 字体大小
 $font-size-small-s: 10px;
@@ -13,9 +15,24 @@ $font-size-large: 18px;
 $font-size-large-x: 22px;
 
 // 间距大小
-$space-small-s: 10px;
-$space-small: 15px;
-$space-medium-s: 20px;
-$space-medium-x: 25px;
-$space-large: 30px;
-$space-large-x: 35px;
+// $space-small-s: 10px;
+// $space-small: 15px;
+// $space-medium-s: 20px;
+// $space-medium-x: 25px;
+// $space-large: 30px;
+// $space-large-x: 35px;
+
+:export {
+  appColor: $app-bg-color;
+  colorWhite: $color-white;
+}
+
+:root {
+  --el-color-danger: #ff4d4f;
+  --el-menu-hover-bg-color: #f5f5f5;
+  --el-menu-item-height: #{$app-menu-height};
+  --el-menu-base-level-padding: 16px;
+  --el-menu-text-color: rgba(0, 0, 0, 0.92);
+  --app-aside-padding: #{$app-menu-space};
+  --app-menu-space: #{$app-menu-space};
+}

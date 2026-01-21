@@ -1,21 +1,8 @@
 <template>
-  <el-result title="500" sub-title="服务器异常">
-    <template #icon>
-      <icon
-        :type="ICON_TYPE.SVG"
-        style="width: 280px; height: 280px"
-        name="500"
-      />
-    </template>
-    <template #extra>
-      <el-button type="primary" @click="$router.replace(REDIRECT_HOME_PATH)"
-        >刷新</el-button
-      >
-    </template>
-  </el-result>
+error
 </template>
 
-<script setup>
-import { ICON_TYPE } from '@/const'
-import { REDIRECT_HOME_PATH } from '@/const/router'
+<script setup lang="ts">
 </script>
+
+<style scoped lang="scss"></style>

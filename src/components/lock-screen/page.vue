@@ -9,23 +9,23 @@
     <template v-if="!isShowForm">
       <div class="lock-box">
         <div class="lock">
-          <span class="lock-icon" title="解锁屏幕" @click="isShowForm = true">
+          <span class="lock-icon" :title="t('layouts.unlock')" @click="isShowForm = true">
             <icon name="Lock" size="30" />
           </span>
         </div>
-        <h6 class="tips">点击解锁</h6>
+        <h6 class="tips">{{ t('layouts.clickToUnlock') }}</h6>
       </div>
       <charging :is-mobile="isMobile" />
       <template v-if="!isMobile">
         <div class="local-time">
           <div class="time">{{ hour }}:{{ minute }}</div>
-          <div class="date">{{ month }}月{{ day }}号，星期{{ week }}</div>
+          <div class="date">{{ `${year}-${month}-${day}` }}</div>
         </div>
         <div class="computer-status">
           <span :class="{ offline: !online }" class="network">
-            <icon name="wifi" :type="ICON_TYPE.SVG" size="30" class="network" />
+            <icon name="wifi" svg size="30" class="network" />
           </span>
-          <icon name="api" :type="ICON_TYPE.SVG" size="30" />
+          <icon name="api" svg size="30" />
         </div>
       </template>
     </template>
@@ -35,7 +35,7 @@
           :size="80"
           src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
         />
-        <div class="username">{{ userInfo?.username }}</div>
+        <div class="username">{{ t('layouts.username') }}</div>
         <el-input
           v-model="password"
           autofocus
@@ -44,18 +44,22 @@
           prefix-icon="Lock"
         />
         <div class="flex" style="width: 100%; justify-content: space-between">
-          <template v-if="lockPwd">
-            <el-button link type="primary" @click="hideLockForm"
-              >返回</el-button
-            >
+          <template v-if="lockPassword">
+            <el-button link type="primary" @click="hideLockForm">{{ t('common.back') }}</el-button>
             <el-button link type="primary" @click="backLogin"
-              >返回登录</el-button
+              >{{ t('common.back') }}{{ t('common.login') }}</el-button
             >
-            <el-button link type="primary" @click="onLogin">进入系统</el-button>
+            <el-button link type="primary" @click="onLogin">{{
+              t('layouts.enterSystem')
+            }}</el-button>
           </template>
           <template v-else>
-            <el-button link type="primary" @click="cancel">取消锁屏</el-button>
-            <el-button link type="primary" @click="confirm">确定锁屏</el-button>
+            <el-button link type="primary" @click="cancel"
+              >{{ t('common.cancel') }} {{ t('layouts.lock') }}</el-button
+            >
+            <el-button link type="primary" @click="confirm"
+              >{{ t('common.confirm') }} {{ t('layouts.lock') }}</el-button
+            >
           </template>
         </div>
       </div>
@@ -63,67 +67,68 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ElMessage } from 'element-plus'
-import { ICON_TYPE } from '@/const'
+import { useI18n } from 'vue-i18n'
 import useOnline from '@/hooks/useOnline'
 import useTime from '@/hooks/useTime'
-import useLockStore from '@/store/modules/lock-screen'
-import useUserStore from '@/store/modules/user'
-import useConfigStore from '@/store/modules/config'
-import Charging from './charging'
+import useLockStore from '@/stores/modules/lock-screen'
+import useUserStore from '@/stores/modules/user'
+import useConfigStore from '@/stores/modules/config'
+import Charging from './charging.vue'
 
-const { lockPwd, setLockPwd, setLock, verifyLockPwd } = useLockStore()
-const { userInfo, logout } = useUserStore()
+const { t } = useI18n()
+const { lockPassword, setLockPassword, toggleLock, verifyLockPassword } = useLockStore()
+const { logout } = useUserStore()
 const { online } = useOnline()
-const { hour, minute, month, day, week } = useTime()
+const { hour, minute, month, day, year } = useTime()
 
-const isShowForm = ref(!lockPwd)
-const password = ref('')
+const isShowForm = ref<boolean>(!lockPassword)
+const password = ref<string>('')
 
 const placeholder = computed(() =>
-  lockPwd ? '请输入锁屏密码或用户密码' : '请输入锁屏密码(随便填)',
+  t(`layouts.${lockPassword ? 'lockedPasswordPlaceholder' : 'unlockedPasswordPlaceholder'}`)
 )
 const isMobile = computed(() => useConfigStore().isMobile)
 
-function confirm() {
+const confirm = () => {
   const pwd = password.value.trim()
-  setLockPwd(pwd)
+  setLockPassword(pwd)
   hideLockForm()
 }
 
-function cancel() {
+const cancel = () => {
   isShowForm.value = false
-  setLock(false)
+  toggleLock(false)
 }
 
-function hideLockForm() {
+const hideLockForm = () => {
   isShowForm.value = false
   password.value = ''
 }
 
-function onLogin() {
+const onLogin = () => {
   const pwd = password.value.trim()
   if (!pwd) {
-    return ElMessage.warning('密码不能为空')
+    return ElMessage.warning('password is required')
   }
 
-  if (verifyLockPwd(pwd)) {
+  if (verifyLockPassword(pwd)) {
     unlock()
   } else {
-    return ElMessage.warning('密码错误，请重新输入')
+    return ElMessage.warning('password error')
   }
 }
 
-function backLogin() {
+const backLogin = () => {
   isShowForm.value = false
-  setLock(false)
+  toggleLock(false)
   logout()
 }
 
-function unlock() {
+const unlock = () => {
   isShowForm.value = false
-  setLock(false)
+  toggleLock(false)
 }
 </script>
 
@@ -174,7 +179,7 @@ function unlock() {
     .tips {
       color: var(--el-color-white);
       text-align: center;
-      margin-bottom: calc(40px + $space-large-x);
+      margin-bottom: 75px;
     }
 
     .lock {
@@ -202,7 +207,7 @@ function unlock() {
     .time {
       font-size: 70px;
       height: 60px;
-      margin-bottom: $space-small;
+      margin-bottom: 15px;
     }
 
     .date {

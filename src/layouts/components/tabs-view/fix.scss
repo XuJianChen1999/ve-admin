@@ -1,0 +1,106 @@
+@use '@/assets/styles/var.scss';
+
+/* el-tabs */
+:deep(.el-tabs--card) {
+  & > .el-tabs__header {
+    display: flex;
+    align-items: flex-end;
+    border-bottom: none !important;
+    border-top: 1px solid var(--el-border-color);
+    margin-bottom: 1px;
+    padding: 0 20px;
+    .el-tabs__nav {
+      border: none;
+    }
+    .el-tabs__item {
+      border-left: none;
+      transition: none;
+      height: 34px;
+      line-height: 34px;
+      font-size: var.$font-size-small;
+      border-top-left-radius: var(--el-border-radius-base);
+      border-top-right-radius: var(--el-border-radius-base);
+      background-color: var(--el-fill-color-lighter);
+      border: 1px solid var(--el-border-color);
+      border-bottom: none;
+      color: var(--el-text-color-secondary);
+      margin-right: 8px;
+      padding: 0 10px;
+      transition:
+        background-color 0.3s,
+        border 0.3s,
+        color 0.3s;
+      &:last-child {
+        margin-right: 4px;
+      }
+      &:hover {
+        background-color: var(--el-color-primary-light-9);
+        color: var(--el-color-primary);
+        border: 1px solid var(--el-color-primary);
+        border-bottom: none;
+      }
+      &.is-active {
+        border: 1px solid var(--el-color-primary);
+        border-bottom: none;
+        background-color: var(--el-color-primary);
+        color: var(--el-color-white);
+        &:hover {
+          background-color: var(--el-color-primary);
+          color: var(--el-color-white);
+          border: 1px solid var(--el-color-primary);
+          border-bottom: none;
+        }
+      }
+    }
+  }
+}
+
+:deep(.el-tabs__nav-wrap),
+:deep(.el-tabs__nav-scroll) {
+  overflow: visible !important;
+}
+
+:deep(.el-tabs--top.el-tabs--card > .el-tabs__header .el-tabs__item) {
+  &:last-child {
+    padding-right: 10px;
+  }
+  &:nth-child(2) {
+    padding-left: 10px;
+  }
+  &.is-active.is-closable {
+    padding: 0 10px;
+  }
+  &.is-closable:hover {
+    padding: 0 10px;
+  }
+}
+
+:deep(.el-tabs) {
+  width: 100%;
+
+  .el-tabs__nav-scroll {
+    width: calc(100% - 40px);
+  }
+
+  .el-tabs__nav-prev,
+  .el-tabs__nav-next {
+    line-height: 34px;
+  }
+
+  .el-tabs__nav-next {
+    right: 34px;
+  }
+}
+
+/* dropdown */
+:deep(.el-dropdown) {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  bottom: 0;
+  justify-content: center;
+}
+
+:deep(.el-dropdown-menu__item:last-child) {
+  color: var(--el-color-danger);
+}

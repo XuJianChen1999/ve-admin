@@ -1,7 +1,77 @@
-@import 'element-plus/theme-chalk/dark/css-vars.css';
+@use 'element-plus/theme-chalk/dark/css-vars.css';
+
+$color-text-light: rgba(255, 255, 255, 0.85);
+$color-bg-hover: rgba(255, 255, 255, 0.12);
+$color-bg-dark: #141414;
+
+// 深色模式基础样式
+@mixin dark-css-vars {
+  --dark-font-color: #{$color-text-light};
+  --dark-hover-bg-color: #{$color-bg-hover};
+}
+
+// 交互样式(hover & active)
+@mixin interactive-colors {
+  &:hover {
+    background-color: var(--dark-hover-bg-color) !important;
+    // .el-icon,
+    // .el-text,
+    // span,
+    // svg {
+    //   color: var(--el-color-white) !important;
+    // }
+  }
+
+  &.is-active {
+    background-color: var(--el-color-primary) !important;
+    .el-icon,
+    .el-text,
+    span {
+      color: var(--el-color-white) !important;
+    }
+    // FIXME: 防止 active 状态下 hover 文字变色
+    &:hover span {
+      color: var(--el-color-white) !important;
+    }
+  }
+}
+
+// el-menu公共样式
+@mixin menu-item-style($text-color: null) {
+  .el-menu-item,
+  .el-sub-menu__title {
+    @if $text-color {
+      span,
+      .el-icon,
+      .el-text {
+        color: $text-color !important;
+      }
+    }
+    @include interactive-colors;
+  }
+}
+
+// icon包裹容器样式
+@mixin icon-box-context($wrapper: null) {
+  @if $wrapper {
+    #{$wrapper} {
+      @content;
+    }
+  } @else {
+    @content;
+  }
+}
+
+@mixin icon-box-style($wrapper-selector: null) {
+  .icon-box {
+    color: var(--dark-font-color) !important;
+    &:hover:not(.disabled)::before {
+      background-color: #39393a;
+    }
+  }
+}
 
 html.dark {
-  // 变量
   --el-text-color-primary: #d0d0d0;
   --el-color-primary-dark-2: var(--el-color-primary-light-2) !important;
   --el-color-primary-light-9: var(--el-color-primary-darken-8) !important;
@@ -9,105 +79,81 @@ html.dark {
   --el-color-primary-light-7: var(--el-color-primary-darken-6) !important;
   --el-color-primary-light-5: var(--el-color-primary-darken-4) !important;
   --el-color-primary-light-3: var(--el-color-primary-darken-3) !important;
-  --dark-font-color: rgba(255, 255, 255, 0.85);
-  --dark-header-color: #2d2e2e;
+  --el-menu-hover-bg-color: var(--dark-hover-bg-color) !important;
+  --el-menu-text-color: var(--dark-font-color) !important;
 
-  // 背景
-  #app {
-    background-color: var(--el-bg-color);
-  }
-  p,
-  span {
-    color: var(--el-text-color-primary) !important;
-  }
-  .table-title {
-    background-color: var(--dark-header-color);
-    color: var(--dark-font-color);
-  }
-  // 字体
-  h1,
-  h2,
-  h3,
-  h4,
-  h5 {
-    color: var(--el-text-color-primary);
-  }
-  // 组件
-  .el-popper.is-dark .el-text {
-    color: #606266 !important;
-  }
+  @include dark-css-vars;
+
+  // 基础背景色
+  body,
+  #app,
+  .el-aside,
   .el-header,
-  .el-footer {
+  .el-footer,
+  .el-menu {
     background-color: var(--el-bg-color-overlay);
-    border-color: var(--el-border-color-light);
-  }
-  .el-main {
-    background-color: var(--el-bg-color);
-  }
-  .el-aside {
-    background-color: var(--el-bg-color-overlay);
-    border-color: var(--el-border-color-light);
-    box-shadow: 0 0 5px 0 var(--el-color-primary-darken-5);
-  }
-  .el-table .el-table__body-wrapper {
-    background-color: var(--el-bg-color);
-  }
-  .el-table th.is-sortable:hover {
-    background-color: #111;
-  }
-  .el-table th {
-    background-color: var(--dark-header-color) !important;
-    color: var(--dark-font-color);
-  }
-  // menu
-  .el-menu-item.is-active {
-    color: var(--el-color-white) !important;
-    background-color: var(--el-color-primary) !important;
-    .el-icon, span {
-      color: var(--el-color-white) !important;
-    }
-    &:hover {
-      background-color: var(--el-color-primary) !important;
-      .el-icon, span {
-        color: var(--el-color-white) !important;
-      }
-    }
-  }
-  .el-menu-item,
-  .el-sub-menu__title {
-    color: var(--el-text-color-regular);
-    &:hover {
-      color: var(--el-color-white) !important;
-      background-color: var(--el-color-primary-light-7) !important;
-      .el-icon {
-        color: var(--el-color-white) !important;
-      }
-    }
-  }
-  .el-menu--collapse .el-menu-item:hover,
-  .el-menu--collapse .el-sub-menu:hover {
-    svg,
-    .el-icon {
-      color: var(--el-color-white);
-    }
   }
 
-  .el-menu--horizontal .el-menu-item:not(.is-disabled):hover {
+  @include menu-item-style(var(--dark-font-color));
+  @include icon-box-style;
+
+  .el-menu--horizontal {
+    .el-menu-item {
+      background-color: var(--el-bg-color-overlay) !important;
+      &.is-active {
+        background-color: var(--el-color-primary) !important;
+      }
+      &:hover {
+        background-color: var(--dark-hover-bg-color) !important;
+      }
+    }
+    // .el-sub-menu__title {
+    //   background-color: var(--el-bg-color-overlay) !important;
+    // }
+  }
+}
+
+html.dark-aside {
+  @include dark-css-vars;
+
+  .el-aside,
+  .el-menu,
+  .layout-aside,
+  .layout-columns__children-aside,
+  .layout-columns__aside,
+  .layout-horizontal__header {
+    background-color: $color-bg-dark !important;
+  }
+
+  @include menu-item-style(var(--dark-font-color));
+  @include icon-box-context('.layout-horizontal__header') {
+    @include icon-box-style;
+  }
+
+  .layout-columns__li {
+    color: var(--dark-font-color) !important;
+    .el-icon,
     span {
-      color: var(--el-color-white) !important;
+      color: var(--dark-font-color) !important;
     }
+    @include interactive-colors;
   }
 
-  .el-page-header__content {
-    color: var(--el-text-color-primary);
+  .layout-columns__children-aside-title {
+    color: var(--el-color-white);
   }
-  // Wrapper
-  .page-title {
-    color: var(--dark-font-color);
+
+  .el-menu--horizontal {
+    .el-sub-menu,
+    .el-menu-item {
+      height: 100% !important;
+      background-color: var(--bg-color) !important;
+      &.is-active {
+        background-color: var(--el-color-primary) !important;
+      }
+      &:hover {
+        background-color: var(--dark-hover-bg-color) !important;
+      }
+    }
   }
-  // wangEditor
-  --w-e-textarea-bg-color: #333;
-  --w-e-textarea-color: var(--el-color-white);
-  --w-e-toolbar-bg-color: var(--el-bg-color-overlay);
-  --w-e-toolbar-color: var(--el-color-white);
 }

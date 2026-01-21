@@ -1,42 +1,43 @@
 <template>
   <el-config-provider
-    :size="globalConfig?.size"
-    :locale="zhCn"
-    :message="{ max: globalConfig?.maxMessageCount }"
+    :size="config.size"
+    :locale="locale"
+    :message="{ max: config.maxMessageCount, plain: true }"
   >
     <router-view />
   </el-config-provider>
 </template>
 
-<script setup>
+<script setup lang="ts">
+import { ThemeKeys, SupportLanguages } from '@/constant'
 import {
-  addThemeClass,
-  changeWeakOrGreyMode,
-  changeAsideStyle,
-} from './app/style'
-import { DARK_THEME, PRIMARY_COLOR_KEY } from './const/theme'
-import useConfigStore from './store/modules/config'
-import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
+  addDarkClass,
+  addDarkAsideClass,
+  toggleWeakOrGreyMode,
+  setCssPropertyValue,
+} from '@/utils/style'
+import useConfigStore from '@/stores/modules/config'
+import zhCn from 'element-plus/es/locale/lang/zh-cn.mjs'
+import en from 'element-plus/es/locale/lang/en.mjs'
 
 const configStore = useConfigStore()
 
-const globalConfig = computed(() => configStore.globalConfig)
+const config = computed(() => configStore.config)
 const isDark = computed(() => configStore.isDark)
+const locale = computed(() => (config.value.lang === SupportLanguages.Zh ? zhCn : en))
 
-onMounted(() => {
-  initStyle()
-  changeAsideStyle(globalConfig.value.isDarkAside)
-})
+onMounted(() => initStyle())
 
-function initStyle() {
-  const config = globalConfig.value
+const initStyle = () => {
+  const globalConfig = config.value
 
-  configStore.setConfig(PRIMARY_COLOR_KEY, config.primaryColor)
-  isDark.value && addThemeClass(DARK_THEME)
-  config.isWeakMode && changeWeakOrGreyMode('weak', true)
-  config.isGreyMode && changeWeakOrGreyMode('grey', true)
-  config.isBlur && configStore.addBlurClass(true)
+  setCssPropertyValue('--el-border-radius-base', `${globalConfig.componentRadius}px`)
+  configStore.setConfig(ThemeKeys.PrimaryColorKey, globalConfig[ThemeKeys.PrimaryColorKey])
+  isDark.value && addDarkClass(ThemeKeys.DarkKey)
+  addDarkAsideClass(globalConfig.isDarkAside)
 
-  configStore.changeLayoutHorizontalStyle(config.layout)
+  globalConfig.isWeakMode && toggleWeakOrGreyMode('weak', true)
+  globalConfig.isGreyMode && toggleWeakOrGreyMode('grey', true)
+  globalConfig.isBlur && configStore.addBlurClass(true)
 }
 </script>

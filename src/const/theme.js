@@ -1,5 +1,0 @@
-export const LIGHT_THEME = 'light'
-export const DARK_THEME = 'dark'
-export const PRIMARY_COLOR = '#0d53ff'
-export const PRIMARY_COLOR_KEY = 'primaryColor'
-export const THEME_KEY = 'theme'

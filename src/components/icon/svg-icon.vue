@@ -4,25 +4,22 @@
   </svg>
 </template>
 
-<script setup>
+<script setup lang="ts">
+import type { CSSProperties } from 'vue'
+
 defineOptions({ name: 'SvgIcon' })
-const props = defineProps({
-  prefix: {
-    type: String,
-    default: 'svg-icon',
-  },
-  name: {
-    type: [Object, Function, String],
-    required: true,
-  },
-  size: {
-    type: [Number, String],
-    default: 18,
-  },
-  style: Object,
+const props = withDefaults(defineProps<{
+  prefix?: string,
+  name: string | Function | object,
+  size?: number | string,
+  style?: CSSProperties,
+}>(), {
+  prefix: 'svg-icon',
+  size: 18,
+  style: () => ({})
 })
 
-const symbolId = computed(() => {
+const symbolId = computed((): string => {
   const p = props
   return `#${p.prefix}-${p.name}`
 })

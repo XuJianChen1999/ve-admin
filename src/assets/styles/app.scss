@@ -1,25 +1,13 @@
+@use './var.scss';
+
 /* 全局 */
 #app,
 body,
 html {
   width: 100%;
   height: 100%;
-  background-color: $app-bg-color;
-}
-
-.displayNone {
-  display: none !important;
-}
-
-/* flex布局 */
-.flex {
-  display: flex;
-  align-items: center;
-}
-
-/* el-card */
-.card-box {
-  margin-top: $space-medium-s;
+  background-color: var.$app-bg-color;
+  overflow-x: hidden;
 }
 
 /* nprogress */
@@ -36,14 +24,64 @@ html {
     0 0 5px var(--el-color-primary) !important;
 }
 
-/* main-box */
-.main-box {
-  padding: 0 !important;
-  overflow-x: hidden;
-}
-
 /* el-overlay模糊背景 */
 .blur-overlay {
-  background-color: rgba(0, 0, 0, 0.3) !important;
-  backdrop-filter: blur(5px) !important;
+  background-color: rgba(0, 0, 0, 0.2) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+/* 通用样式 */
+.flex {
+  display: flex;
+  align-items: center;
+}
+
+.display-none {
+  display: none;
+}
+
+.sub-menu__icon-arrow {
+  transition: transform 0.3s ease-in-out;
+  transform-origin: center center;
+}
+
+/* icon组件包裹 */
+.icon-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #575757 !important;
+  border-radius: var(--el-border-radius-base);
+
+  &:hover:not(.disabled) {
+    color: #333;
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 28px;
+      height: 28px;
+      background-color: #ebedf0;
+      border-radius: var(--el-border-radius-base);
+      // z-index: -1;
+    }
+  }
+
+  &:active:not(.disabled) {
+    transform: scale(0.95);
+  }
+
+  &.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none !important;
+    background: none !important;
+  }
 }

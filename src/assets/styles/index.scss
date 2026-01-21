@@ -1,7 +1,7 @@
-@import './app.scss';
-@import './dark.scss';
-@import './reset.scss';
-@import './tippy.scss';
-@import './scrollbar.scss';
-@import './transition.scss';
-@import './element-plus.scss';
+@use './reset.scss';
+@use './var.scss' as *;
+@use './app.scss';
+@use './dark.scss';
+@use './element-plus.scss';
+@use './el-menu.scss';
+@use './transition.scss';
