@@ -51,7 +51,7 @@ export interface BaseConfigState {
 
 export interface ConfigState {
   config: Ref<BaseConfigState>
-  isMobile: ComputedRef<boolean>
+  isMobile: Ref<boolean>
   isDark: ComputedRef<boolean>
   isEn: ComputedRef<boolean>
   popperEffect: ComputedRef<ThemeType>
@@ -60,7 +60,7 @@ export interface ConfigState {
     value: BaseConfigState[K],
     event?: MouseEvent
   ) => void
-  // setIsMobile: (val: boolean) => void
+  setIsMobile: (val: boolean) => void
   resetConfig: (event?: MouseEvent) => void
   addBlurClass: (val: boolean) => void
   setLanguage: (lang: SupportLanguagesType) => Promise<void>

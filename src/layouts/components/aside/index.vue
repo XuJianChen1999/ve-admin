@@ -1,15 +1,15 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-13 17:42:29
- * @LastEditTime: 2026-01-21 16:04:17
+ * @LastEditTime: 2026-01-21 21:46:20
  * @LastEditors: Xujianchen
  * @Description: 侧边栏
 -->
 <template>
   <el-aside
     v-show="!isMobile"
-    :width="`${!config.collapsed ? config.asideWidth : 68}px`"
-    :class="['layout-aside__wrapper', { 'display-none': config.contentFullScreen }]"
+    :width="`${!config.collapsed ? config.asideWidth : 56}px`"
+    :class="[{ 'display-none': config.contentFullScreen }]"
   >
     <div v-if="config.layout !== Layouts.Classic" class="layout-aside__logo">
       <icon svg size="36" name="vite" follow-theme />
@@ -62,9 +62,6 @@ const popperEffect = computed(() => configStore.popperEffect)
     overflow: hidden;
     text-align: center;
     cursor: pointer;
-    .el-icon {
-      margin-right: calc($app-menu-space * 2);
-    }
   }
   &__title {
     font-size: 20px;

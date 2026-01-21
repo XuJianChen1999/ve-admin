@@ -3,6 +3,7 @@
 </template>
 
 <script setup lang="ts">
+import { breakpointsTailwind, useBreakpoints } from '@vueuse/core'
 import { Layouts } from '@/constant'
 import type { LayoutsType } from '@/stores/interface/config'
 import useConfigStore from '@/stores/modules/config'
@@ -12,9 +13,10 @@ import LayoutClassic from './classic/index.vue'
 import LayoutHorizontal from './horizontal/index.vue'
 
 const configStore = useConfigStore()
+const breakpoints = useBreakpoints(breakpointsTailwind)
 
 const config = computed(() => configStore.config)
-const isMobile = computed(() => configStore.isMobile)
+// const isMobile = computed(() => configStore.isMobile)
 
 const LayoutComponents: Partial<Record<LayoutsType, Component>> = {
   [Layouts.Default]: LayoutDefault,
@@ -23,5 +25,15 @@ const LayoutComponents: Partial<Record<LayoutsType, Component>> = {
   [Layouts.Horizontal]: LayoutHorizontal,
 }
 
-onMounted(() => configStore.setConfig('collapsed', isMobile.value))
+onMounted(() => window.addEventListener('resize', handleResize))
+onUnmounted(() => window.removeEventListener('resize', handleResize))
+
+const handleResize = () => {
+  const isMobileDevice = computed((): boolean => breakpoints.smaller('md').value)
+  configStore.setIsMobile(isMobileDevice.value)
+  configStore.setConfig(
+    'collapsed',
+    document.body.clientWidth <= 900 || isMobileDevice.value,
+  )
+}
 </script>

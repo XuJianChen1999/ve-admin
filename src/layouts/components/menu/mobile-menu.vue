@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-13 17:22:55
- * @LastEditTime: 2026-01-15 17:11:05
+ * @LastEditTime: 2026-01-21 21:54:31
  * @LastEditors: Xujianchen
  * @Description: 移动端菜单
 -->
@@ -60,5 +60,6 @@ const isMobile = computed(() => useConfigStore().isMobile)
   background-color: var(--el-color-primary);
   box-shadow: 0 2px 12px 0 var(--el-color-primary);
   border-radius: 50%;
+  cursor: pointer;
 }
 </style>

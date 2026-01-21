@@ -43,8 +43,9 @@ const configStore = defineStore(`${baseName}/config`, (): ConfigState => {
   const breakpoints = useBreakpoints(breakpointsTailwind)
 
   const config = ref<BaseConfigState>(getStorage(STORAGE_CONFIG) || DefaultConfig)
+  const isMobile = ref<boolean>(breakpoints.smaller('md').value)
 
-  const isMobile = computed((): boolean => breakpoints.smaller('md').value)
+  // const isMobile = computed((): boolean => breakpoints.smaller('md').value)
   const isDark = computed((): boolean => config.value.theme === ThemeKeys.DarkKey)
   const isEn = computed((): boolean => config.value.lang === SupportLanguages.En)
   const popperEffect = computed(
@@ -79,9 +80,9 @@ const configStore = defineStore(`${baseName}/config`, (): ConfigState => {
     }
   }
 
-  // const setIsMobile = (val: boolean) => {
-  //   isMobile.value = val
-  // }
+  const setIsMobile = (val: boolean) => {
+    isMobile.value = val
+  }
 
   const addBlurClass = (isBlur: boolean) => {
     const elements = document.querySelectorAll('.el-overlay')
@@ -113,6 +114,7 @@ const configStore = defineStore(`${baseName}/config`, (): ConfigState => {
     resetConfig,
     addBlurClass,
     setLanguage,
+    setIsMobile,
   }
 })
 

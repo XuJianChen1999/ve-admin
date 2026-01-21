@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-15 15:10:34
- * @LastEditTime: 2026-01-21 17:10:44
+ * @LastEditTime: 2026-01-21 22:00:56
  * @LastEditors: Xujianchen
  * @Description: 经典布局
 -->
@@ -9,11 +9,10 @@
   <el-container class="layout-classic" style="display: flex; flex-direction: column">
     <div :class="['layout-classic__header flex', { 'display-none': config.contentFullScreen }]">
       <div class="layout-classic__logo flex">
-        <icon name="vite" size="36" follow-theme svg />
-        <span>Vue Admin</span>
-        <div class="icon-box" @click="configStore.setConfig('collapsed', !config.collapsed)">
-          <icon :name="!config.collapsed ? 'Fold' : 'Expand'" />
-        </div>
+        <template v-if="!isMobile">
+          <icon name="vite" size="36" follow-theme svg />
+          <span>Vue Admin</span>
+        </template>
       </div>
 
       <layout-header />
@@ -23,7 +22,7 @@
         :class="[
           'layout-classic__aside',
           'layout-aside',
-          { 'is-padding': !isMobile && !config.contentFullScreen && config.collapsed },
+          { 'no-padding': isMobile || config.contentFullScreen },
         ]"
       >
         <layout-aside :menus="menuList" />
@@ -81,8 +80,8 @@ const config = computed(() => configStore.config)
     background-color: var(--el-bg-color);
     padding: calc($app-menu-space * 2);
     height: calc(100vh - $app-header-height - calc(var(--app-aside-padding) * 2) - 1px);
-    &.is-padding {
-      padding-right: 0;
+    &.no-padding {
+      padding: 0;
     }
   }
   &-container {

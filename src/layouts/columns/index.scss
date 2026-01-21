@@ -7,7 +7,7 @@
     width: 58px;
     height: 100%;
     flex-shrink: 0;
-    padding: 0 var(--app-aside-padding);
+    padding: var(--app-aside-padding) calc(var(--app-aside-padding) * 2);
     background-color: var(--el-menu-bg-color);
     border-right: 1px solid var(--el-border-color);
   }

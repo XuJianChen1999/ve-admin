@@ -47,12 +47,16 @@ const tabsViewVisible = computed(
   &__base {
     height: $app-header-height !important;
     justify-content: space-between;
-    padding: 0 20px;
+    padding: 0 calc(20px - $app-menu-space * 2);
   }
   &__left {
     :deep(.el-icon) {
       margin-right: 20px;
     }
+  }
+  &__right {
+    flex: 1;
+    justify-content: flex-end;
   }
 }
 </style>
