@@ -2,18 +2,11 @@ import type { Router, RouteRecordRaw } from 'vue-router'
 import { initDynamicRouter, flatRoutes } from '@/router/helper/utils'
 import { basicRoutes } from '@/router/routes/basic'
 import { LOGIN_NAME, REDIRECT_HOME_NAME, ROUTE_WHITE_LIST } from '@/constant/router'
+import useBProgress from '@/hooks/useBProgress'
 import useAuthStore from '@/stores/modules/auth'
 import useUserStore from '@/stores/modules/user'
-import NProgress from 'nprogress'
-import 'nprogress/nprogress.css'
 
-NProgress.configure({
-  easing: 'ease',
-  speed: 500,
-  showSpinner: true,
-  trickleSpeed: 200,
-  minimum: 0.3,
-})
+const bp = useBProgress()
 
 export const createRouterGuard = (router: Router) => {
   router.beforeEach(async (to, from, next) => {
@@ -21,7 +14,7 @@ export const createRouterGuard = (router: Router) => {
     const userStore = useUserStore()
 
     document.title = to.meta.title as string
-    NProgress.start()
+    bp.start()
 
     // 处理登录相关路由
     if (to.path === `/${LOGIN_NAME}`) {
@@ -66,11 +59,11 @@ export const createRouterGuard = (router: Router) => {
   })
 
   router.afterEach(() => {
-    NProgress.done()
+    bp.done()
   })
 
   router.onError((error) => {
-    NProgress.done()
+    bp.done()
     console.error('路由错误：', error)
   })
 }

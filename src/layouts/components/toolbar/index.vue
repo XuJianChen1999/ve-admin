@@ -55,13 +55,24 @@
     />
     <template #dropdown>
       <el-dropdown-menu>
-        <el-dropdown-item icon="User" @click="$router.push('/forgetPassword')">
+        <el-dropdown-item @click="$router.push('/forgetPassword')">
+          <template #icon>
+            <icon name="User" size="16" />
+          </template>
           {{ $t('layouts.username') }}
         </el-dropdown-item>
-        <el-dropdown-item icon="EditPen" @click="$router.push('/forgetPassword')">
+        <el-dropdown-item @click="$router.push('/forgetPassword')">
+          <template #icon>
+            <icon name="EditPen" size="16" />
+          </template>
           {{ $t('layouts.editPassword') }}
         </el-dropdown-item>
-        <el-dropdown-item icon="SwitchButton">{{ $t('common.logout') }}</el-dropdown-item>
+        <el-dropdown-item divided>
+          <template #icon>
+            <icon name="SwitchButton" size="16" :style="{ color: 'var(--el-color-danger)' }" />
+          </template>
+          <el-text type="danger">{{ $t('common.logout') }}</el-text>
+        </el-dropdown-item>
       </el-dropdown-menu>
     </template>
   </el-dropdown>

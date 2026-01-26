@@ -75,6 +75,7 @@ import { REDIRECT_HOME_NAME } from '@/constant/router'
 import { ExternalRouteType } from '@/router/types'
 import type { TabViewItem } from '@/stores/interface/tabs-view'
 import { useFullscreen } from '@vueuse/core'
+import useBProgress from '@/hooks/useBProgress'
 import useTabsViewStore from '@/stores/modules/tabs-view'
 import useKeepAliveStore from '@/stores/modules/keep-alive'
 import useConfigStore from '@/stores/modules/config'
@@ -94,6 +95,7 @@ const router = useRouter()
 const tabsViewStore = useTabsViewStore()
 const keepAliveStore = useKeepAliveStore()
 const configStore = useConfigStore()
+const bp = useBProgress()
 const { isFullscreen, toggle } = useFullscreen()
 
 const tabsList = computed(() => tabsViewStore.tabsViewList)
@@ -139,7 +141,9 @@ const refresh = async () => {
   if (hasKeepAlive) {
     await keepAliveStore.addKeepAlive(name as string)
   }
+  bp.start()
   await keepAliveStore.setRouteShow(true)
+  bp.done()
 }
 
 const closeCurrentTab = (fullPath: string) => {
