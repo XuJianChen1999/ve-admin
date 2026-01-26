@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-15 14:09:19
- * @LastEditTime: 2026-01-19 17:42:31
+ * @LastEditTime: 2026-01-26 09:54:43
  * @LastEditors: Xujianchen
  * @Description: 分栏布局
 -->
@@ -61,7 +61,7 @@
         <div v-show="!config.collapsed" class="layout-columns__children-aside-title">
           {{ parentActiveMenu?.meta?.title }}
         </div>
-        <div class="layout-columns__scroll">
+        <div class="layout-columns__scroll is-padding">
           <el-scrollbar>
             <el-menu
               :router="false"
@@ -117,8 +117,10 @@ const childrenActivePath = ref<string>('')
 watch(
   [() => route.path, () => route.meta.breadcrumb],
   ([path, breadcrumb]) => {
-    parentActiveMenu.value = (breadcrumb as any[])?.[0] || {}
+    const breadcrumbItems = breadcrumb as RouteItem[]
+    parentActiveMenu.value = breadcrumbItems?.[0] || {}
     childrenActivePath.value = path
+    childrenMenus.value = breadcrumbItems?.[0]?.children || []
   },
   { immediate: true }
 )

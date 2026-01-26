@@ -8,30 +8,29 @@ $color-bg-dark: #141414;
 @mixin dark-css-vars {
   --dark-font-color: #{$color-text-light};
   --dark-hover-bg-color: #{$color-bg-hover};
+  --el-menu-hover-bg-color: var(--dark-hover-bg-color) !important;
+  --el-menu-text-color: var(--dark-font-color) !important;
 }
 
 // 交互样式(hover & active)
-@mixin interactive-colors {
+@mixin interactive-colors($text-white: true) {
   &:hover {
     background-color: var(--dark-hover-bg-color) !important;
-    // .el-icon,
-    // .el-text,
-    // span,
-    // svg {
-    //   color: var(--el-color-white) !important;
-    // }
   }
 
   &.is-active {
     background-color: var(--el-color-primary) !important;
-    .el-icon,
-    .el-text,
-    span {
-      color: var(--el-color-white) !important;
-    }
-    // FIXME: 防止 active 状态下 hover 文字变色
-    &:hover span {
-      color: var(--el-color-white) !important;
+    @if $text-white {
+      span,
+      .el-text,
+      .el-icon,
+      svg {
+        color: var(--el-color-white) !important;
+      }
+      // 防止active后hover文字颜色变化
+      &:hover span {
+        color: var(--el-color-white) !important;
+      }
     }
   }
 }
@@ -40,14 +39,42 @@ $color-bg-dark: #141414;
 @mixin menu-item-style($text-color: null) {
   .el-menu-item,
   .el-sub-menu__title {
-    @if $text-color {
-      span,
-      .el-icon,
-      .el-text {
-        color: $text-color !important;
-      }
+    span,
+    .el-icon,
+    .el-text {
+      color: var(--dark-font-color) !important;
     }
     @include interactive-colors;
+  }
+}
+
+// 水平菜单通用样式
+@mixin horizontal-menu-styles($bg-color: transparent) {
+  .el-menu--horizontal {
+    .el-menu-item,
+    .el-sub-menu {
+      background-color: $bg-color !important;
+      @include interactive-colors;
+
+      // 特殊处理 aside 模式下的高度覆盖
+      @if $bg-color != var(--el-bg-color-overlay) {
+        height: 100% !important;
+      }
+    }
+
+    // 选中状态的Sub Menu父级
+    .el-sub-menu.is-active {
+      background-color: var(--el-color-primary) !important;
+      .el-sub-menu__title {
+        color: var(--el-color-white) !important;
+      }
+      span,
+      .el-text,
+      .el-icon,
+      svg {
+        color: var(--el-color-white) !important;
+      }
+    }
   }
 }
 
@@ -96,21 +123,7 @@ html.dark {
 
   @include menu-item-style(var(--dark-font-color));
   @include icon-box-style;
-
-  .el-menu--horizontal {
-    .el-menu-item {
-      background-color: var(--el-bg-color-overlay) !important;
-      &.is-active {
-        background-color: var(--el-color-primary) !important;
-      }
-      &:hover {
-        background-color: var(--dark-hover-bg-color) !important;
-      }
-    }
-    // .el-sub-menu__title {
-    //   background-color: var(--el-bg-color-overlay) !important;
-    // }
-  }
+  @include horizontal-menu-styles(var(--el-bg-color-overlay));
 }
 
 html.dark-aside {
@@ -129,6 +142,7 @@ html.dark-aside {
   @include icon-box-context('.layout-horizontal__header') {
     @include icon-box-style;
   }
+  @include horizontal-menu-styles(var(--bg-color));
 
   .layout-columns__li {
     color: var(--dark-font-color) !important;
@@ -141,19 +155,5 @@ html.dark-aside {
 
   .layout-columns__children-aside-title {
     color: var(--el-color-white);
-  }
-
-  .el-menu--horizontal {
-    .el-sub-menu,
-    .el-menu-item {
-      height: 100% !important;
-      background-color: var(--bg-color) !important;
-      &.is-active {
-        background-color: var(--el-color-primary) !important;
-      }
-      &:hover {
-        background-color: var(--dark-hover-bg-color) !important;
-      }
-    }
   }
 }

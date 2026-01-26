@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-15 15:36:52
- * @LastEditTime: 2026-01-21 18:26:16
+ * @LastEditTime: 2026-01-26 10:17:11
  * @LastEditors: Xujianchen
  * @Description: 横向布局
 -->
@@ -9,12 +9,7 @@
   <el-container class="layout-horizontal">
     <el-header class="layout-horizontal__header flex">
       <icon class="layout-horizontal__logo" name="vite" size="36" svg />
-      <div
-        class="layout-horizontal__menu"
-        height="40"
-        wrap-class="layout-horizontal__scrollbar-wrap"
-        view-class="layout-horizontal__scrollbar-view"
-      >
+      <div class="layout-horizontal__menu">
         <el-menu
           v-if="!isMobile"
           mode="horizontal"
@@ -89,12 +84,6 @@ const handleClickMenu = (item: RouteItem) => {
 }
 </script>
 
-<style lang="scss">
-.layout-horizontal__scrollbar-view,
-.layout-horizontal__scrollbar-wrap {
-  height: $app-menu-height !important;
-}
-</style>
 <style scoped lang="scss">
 .layout-horizontal {
   width: 100%;
@@ -111,17 +100,11 @@ const handleClickMenu = (item: RouteItem) => {
   }
   &__menu {
     flex: 1;
+    width: 0;
     height: 100%;
-    overflow-y: hidden;
-    overflow-x: scroll;
-    &::-webkit-scrollbar {
-      display: none;
-    }
   }
   .el-menu {
-    // overflow: hidden;
     height: 100%;
-
     border-bottom: none;
   }
 }

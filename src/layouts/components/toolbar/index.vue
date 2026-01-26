@@ -1,9 +1,10 @@
 <template>
   <el-space :size="6" class="flex">
-    <el-tooltip :content="$t('layouts.searchPage')" :effect="popperEffect">
-      <search-page />
-    </el-tooltip>
-    <el-dropdown @command="(lang: SupportLanguagesType) => configStore.setLanguage(lang)">
+    <search-page />
+    <el-dropdown
+      :trigger="isMobile ? 'click' : 'hover'"
+      @command="(lang: SupportLanguagesType) => configStore.setLanguage(lang)"
+    >
       <div class="icon-box">
         <icon name="language" svg />
       </div>
@@ -89,6 +90,7 @@ const { isFullscreen, toggle } = useFullscreen()
 
 const config = computed(() => configStore.config)
 const isDark = computed(() => configStore.isDark)
+const isMobile = computed(() => configStore.isMobile)
 const popperEffect = computed(() => configStore.popperEffect)
 
 const configVisible = ref<boolean>(false)

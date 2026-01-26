@@ -30,7 +30,6 @@ const authStore = useAuthStore()
 const configStore = useConfigStore()
 
 const menuList = computed(() => authStore.menuList)
-const config = computed(() => configStore.config)
 const isMobile = computed(() => configStore.isMobile)
 </script>
 
