@@ -1,7 +1,7 @@
 import { baseName } from '@/constant'
 import type { AuthState } from '@/stores/interface/auth'
 import type { RouteItem } from '@/router/interface'
-import { IconType } from '@/constant'
+import { IconTypeMap } from '@/constant'
 import DefaultMenus from '@/constant/menus'
 
 const authStore = defineStore(`${baseName}__auth`, (): AuthState => {
@@ -25,7 +25,7 @@ const authStore = defineStore(`${baseName}__auth`, (): AuthState => {
       ...item,
       meta: {
         ...item.meta,
-        iconType: item?.meta?.iconType || IconType.ElIcon,
+        iconType: item?.meta?.iconType || IconTypeMap.ElIcon,
       },
       children: item.children?.length ? _processMenus(item.children) : [],
     }))

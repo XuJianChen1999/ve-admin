@@ -1,7 +1,7 @@
 /*
  * @Author: Xujianchen
  * @Date: 2026-01-12 15:10:02
- * @LastEditTime: 2026-01-19 17:59:52
+ * @LastEditTime: 2026-01-27 11:53:52
  * @LastEditors: Xujianchen
  * @Description: 全局配置
  */
@@ -25,7 +25,7 @@ export const Layouts = {
 } as const
 
 // icon类型
-export const IconType = {
+export const IconTypeMap = {
   ElIcon: 'el-icon',
   Svg: 'svg',
 } as const

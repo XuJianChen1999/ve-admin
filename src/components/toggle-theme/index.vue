@@ -3,8 +3,8 @@
 </template>
 
 <script setup lang="ts">
-import { IconType, ThemeKeys } from '@/constant'
-import type { RouteIconType } from '@/router/types'
+import { IconTypeMap, ThemeKeys } from '@/constant'
+import type { IconType } from '@/stores/interface/config'
 import { ToggleBtnTypeMap, type ToggleThemeProps, type ToggleThemeEmits } from './interface'
 import useConfigStore from '@/stores/modules/config'
 
@@ -12,8 +12,8 @@ const props = withDefaults(defineProps<ToggleThemeProps>(), {
   type: ToggleBtnTypeMap.Icon,
   lightIcon: 'sun',
   darkIcon: 'moon',
-  lightIconType: IconType.Svg,
-  darkIconType: IconType.Svg,
+  lightIconType: IconTypeMap.Svg,
+  darkIconType: IconTypeMap.Svg,
 })
 const emits = defineEmits<ToggleThemeEmits>()
 
@@ -33,7 +33,7 @@ const toggleTheme = (e: MouseEvent) => {
 }
 
 // 渲染通用icon
-const RenderBaseIcon = (name: string, type: RouteIconType) => {
+const RenderBaseIcon = (name: string, type: IconType) => {
   const IconComp = resolveComponent('icon')
   return h(IconComp, { name, type })
 }
@@ -76,7 +76,7 @@ const RenderSwitch = () => {
       {
         modelValue: isDark.value,
         inlinePrompt: true,
-        style: { '--el-switch-on-color': 'var(--el-fill-color-darker)' }, // 防止开关颜色闪烁
+        style: { '--el-switch-on-color': 'var(--el-fill-color-darker)' }, // 可选：防止开关颜色闪烁
         'onUpdate:modelValue': () => {},
       },
       {

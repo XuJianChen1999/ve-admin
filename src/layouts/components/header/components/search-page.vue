@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-14 16:17:11
- * @LastEditTime: 2026-01-26 12:06:46
+ * @LastEditTime: 2026-01-27 11:56:06
  * @LastEditors: Xujianchen
  * @Description: 搜索页
 -->
@@ -48,8 +48,8 @@
 <script setup lang="ts">
 import { ElInput } from 'element-plus'
 import type { RouteItem } from '@/router/interface'
-import type { RouteIconType } from '@/router/types'
-import { IconType } from '@/constant'
+import type { IconType } from '@/stores/interface/config'
+import { IconTypeMap } from '@/constant'
 import { useDebounceFn } from '@vueuse/core'
 import useModal from '@/hooks/useModal'
 import useAuthStore from '@/stores/modules/auth'
@@ -57,11 +57,11 @@ import useAuthStore from '@/stores/modules/auth'
 withDefaults(
   defineProps<{
     iconName?: string
-    iconType?: RouteIconType
+    iconType?: IconType
   }>(),
   {
     iconName: 'Search',
-    iconType: IconType.ElIcon,
+    iconType: IconTypeMap.ElIcon,
   }
 )
 

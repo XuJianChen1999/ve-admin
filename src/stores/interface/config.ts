@@ -1,8 +1,10 @@
-import { SupportLanguages, Layouts } from '@/constant'
+import { SupportLanguages, Layouts, IconTypeMap } from '@/constant'
 
 export type ThemeType = 'light' | 'dark'
 
 export type LayoutsType = (typeof Layouts)[keyof typeof Layouts]
+
+export type IconType = (typeof IconTypeMap)[keyof typeof IconTypeMap]
 
 export type ComponentSize = 'default' | 'small' | 'large'
 

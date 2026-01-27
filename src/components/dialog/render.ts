@@ -1,5 +1,5 @@
-import { IconType } from '@/constant'
-import type { RouteIconType } from '@/router/types'
+import { IconTypeMap } from '@/constant'
+import type { IconType } from '@/stores/interface/config'
 import type { DialogProps } from './interface'
 
 interface RenderContext {
@@ -24,7 +24,7 @@ const RenderIconButton = (
   iconName: string,
   onClick: () => void,
   components: RenderContext['components'],
-  iconType: RouteIconType = IconType.ElIcon
+  iconType: IconType = IconTypeMap.ElIcon
 ) => {
   return h(
     'div',
@@ -49,7 +49,7 @@ export const RenderHeader = (ctx: RenderContext) => {
         state.isFullscreen.value ? 'fullscreen-exit' : 'fullscreen',
         () => (state.isFullscreen.value = !state.isFullscreen.value),
         components,
-        IconType.Svg
+        IconTypeMap.Svg
       ),
     props.closeable && RenderIconButton('Close', methods.close, components),
   ])

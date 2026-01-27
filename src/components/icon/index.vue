@@ -5,8 +5,8 @@
 <script setup lang="ts" name="Icon">
 import { ElIcon } from 'element-plus'
 import type { CSSProperties } from 'vue'
-import { type RouteIconType } from '@/router/types'
-import { IconType } from '@/constant'
+import type { IconType } from '@/stores/interface/config'
+import { IconTypeMap } from '@/constant'
 import { addUnit } from '@/utils/style'
 import { isString } from '@/utils/type'
 import useConfigStore from '@/stores/modules/config'
@@ -17,7 +17,7 @@ const props = withDefaults(
   defineProps<{
     name?: string | Function | object
     style?: CSSProperties
-    type?: RouteIconType
+    type?: IconType
     color?: string
     size?: number | string
     svg?: boolean
@@ -26,7 +26,7 @@ const props = withDefaults(
   {
     style: () => ({}),
     color: 'inherit',
-    type: IconType.ElIcon,
+    type: IconTypeMap.ElIcon,
     size: 18,
     followTheme: false,
     svg: false,
@@ -55,8 +55,7 @@ const RenderIcon = () => {
   if (!name) return null
 
   let iconNode
-  // const isElIcon = type === IconTypeEnum.ElIcon
-  if (svg || type === IconType.Svg) {
+  if (svg || type === IconTypeMap.Svg) {
     iconNode = h(SvgIcon, {
       name: name as string,
       size: size,
@@ -65,16 +64,6 @@ const RenderIcon = () => {
   } else {
     iconNode = isString(name) ? h(resolveComponent(name)) : h(name as Component)
   }
-
-  // if (isElIcon) {
-  //   iconNode = isString(name) ? h(resolveComponent(name)) : h(name as Component)
-  // } else {
-  //   iconNode = h(SvgIcon, {
-  //     name: name as string,
-  //     size: size,
-  //     style: customStyle.value,
-  //   })
-  // }
 
   return h(
     ElIcon,

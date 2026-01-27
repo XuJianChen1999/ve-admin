@@ -1,4 +1,5 @@
-import type { RouteIconType, ExternalRouteType, ComponentType } from '@/router/types'
+import type { ExternalRouteType, ComponentType } from '@/router/types'
+import type { IconType } from '@/stores/interface/config'
 
 export interface RouteMeta extends Record<PropertyKey, unknown> {
   // 页面标题
@@ -6,7 +7,7 @@ export interface RouteMeta extends Record<PropertyKey, unknown> {
   // 菜单图标
   icon?: string
   // 图标类型
-  iconType?: RouteIconType
+  iconType?: IconType
   // 图标大小
   iconSize?: number
   // 路由类型
@@ -44,5 +45,5 @@ export interface RouteBreadcrumbItem {
   path: string
   name?: string
   meta?: RouteMeta
-  type?: RouteIconType
+  type?: IconType
 }

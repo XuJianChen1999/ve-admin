@@ -1,5 +1,4 @@
-import type { ThemeType } from '@/stores/interface/config'
-import type { RouteIconType } from '@/router/types'
+import type { ThemeType, IconType } from '@/stores/interface/config'
 
 export const ToggleBtnTypeMap = {
   Switch: 'switch',
@@ -13,8 +12,8 @@ export interface ToggleThemeProps {
   type?: ToggleThemeBtnType // 展示类型：el-switch、el-button、el-icon
   lightIcon?: string // 亮色图标
   darkIcon?: string // 暗色图标
-  lightIconType?: RouteIconType
-  darkIconType?: RouteIconType
+  lightIconType?: IconType
+  darkIconType?: IconType
 }
 
 export interface ToggleThemeEmits {
