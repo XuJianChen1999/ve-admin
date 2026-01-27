@@ -4,7 +4,7 @@
     <div class="login-header flex">
       <div class="login-header__left flex">
         <icon name="vite" size="30" svg />
-        <span>Vue Admin</span>
+        <span>{{ baseName }}</span>
       </div>
       <div class="login-header__right">
         <toggle-theme />
@@ -15,44 +15,13 @@
     </div>
     <div class="login-content">
       <div class="login-content__cover">
-        <h3>Vue Admin</h3>
+        <h3>{{ baseName }}</h3>
         <h4>界面美观的后台管理系统</h4>
       </div>
       <div class="login-content__form">
         <h3>登录</h3>
-        <el-segmented v-model="loginType" :options="options" />
-        <el-form ref="formRef" size="large" :model="formData" :rules="rules">
-          <el-form-item prop="username">
-            <el-input v-model="formData.username" placeholder="请输入用户名">
-              <template #prefix>
-                <icon name="user" svg />
-              </template>
-            </el-input>
-          </el-form-item>
-          <el-form-item prop="password">
-            <el-input
-              v-model="formData.password"
-              placeholder="请输入密码"
-              type="password"
-              show-password
-            >
-              <template #prefix>
-                <icon name="lock" svg />
-              </template>
-            </el-input>
-          </el-form-item>
-          <el-form-item prop="verifyCode">
-            <el-input v-model="formData.verifyCode" placeholder="请输入验证码">
-              <template #prefix>
-                <icon name="safety-certificate" svg />
-              </template>
-            </el-input>
-          </el-form-item>
-          <el-checkbox v-model="formData.rememberMe"> 记住密码 </el-checkbox>
-          <el-form-item>
-            <el-button type="primary" @click="handleLogin">登录</el-button>
-          </el-form-item>
-        </el-form>
+        <el-segmented v-model="loginType" :options="options" block />
+        <component :is="componentsMap[loginType]" @submit="handleLogin" />
       </div>
     </div>
     <div class="login-bottom flex">
@@ -61,57 +30,51 @@
         <el-link size="large" href="https://element-plus.org/" target="_blank">组件库</el-link>
         <el-link size="large" href="https://cn.vite.dev/" target="_blank">构建工具</el-link>
       </el-space>
-      <div class="login-bottom__copyright">Copyright © 2025 Vue Admin</div>
+      <div class="login-bottom__copyright">Copyright © 2025 {{ baseName }}</div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { FormInstance, FormRules } from 'element-plus'
+import { baseName } from '@/constant'
 import { REDIRECT_HOME_NAME } from '@/constant/router'
-import { LoginTypeEnum } from '@/stores/interface/user'
+import { LoginTypeEnum, type LoginType, type UserInfo } from '@/stores/interface/user'
 import useUserStore from '@/stores/modules/user'
 import ToggleTheme from '@/components/toggle-theme/index.vue'
-
-interface LoginForm {
-  username: string
-  password: string
-  verifyCode: string
-  rememberMe: boolean
-}
 
 const router = useRouter()
 const userStore = useUserStore()
 
-const formRef = ref<FormInstance | null>(null)
-const formData = ref<LoginForm>({
-  username: '',
-  password: '',
-  verifyCode: '',
-  rememberMe: true,
-})
-const loginType = ref(LoginTypeEnum.ACCOUNT)
+const loginType = ref<LoginType>(LoginTypeEnum.ACCOUNT)
+const componentsMap = {
+  [LoginTypeEnum.ACCOUNT]: defineAsyncComponent(
+    () => import('./components/login-types/account.vue')
+  ),
+  [LoginTypeEnum.MOBILE]: defineAsyncComponent(() => import('./components/login-types/mobile.vue')),
+  [LoginTypeEnum.WECHAT]: defineAsyncComponent(() => import('./components/login-types/wechat.vue')),
+}
 const options = [
   { label: '账号登录', value: LoginTypeEnum.ACCOUNT },
   { label: '手机号登录', value: LoginTypeEnum.MOBILE },
+  { label: '微信登录', value: LoginTypeEnum.WECHAT },
 ]
-const rules: FormRules<LoginForm> = {
-  username: [{ required: true, message: '请输入用户名', trigger: 'blur' }],
-  password: [{ required: true, message: '请输入密码', trigger: 'blur' }],
-  verifyCode: [{ required: true, message: '请输入验证码', trigger: 'blur' }],
-}
 
-const handleLogin = async () => {
-  await formRef.value?.validate()
+const handleLogin = async (model: UserInfo) => {
   await userStore.login({
-    userInfo: formData.value,
+    userInfo: model,
     token: `${Math.random().toString(36).substring(2)}-${Date.now()}`,
+    loginType: loginType.value,
   })
   await userStore.setLoginType(loginType.value)
   router.push(`/${REDIRECT_HOME_NAME}`)
 }
 </script>
 
+<style>
+.login-btn {
+  width: 100%;
+}
+</style>
 <style scoped lang="scss">
 html.dark {
   .login-bg {
@@ -205,12 +168,8 @@ html.dark {
         font-weight: bold;
         color: var(--el-text-color);
       }
-
       .el-segmented {
         margin: 20px 0;
-      }
-      .el-button {
-        width: 100%;
       }
     }
   }
@@ -235,6 +194,7 @@ html.dark {
     display: block;
     height: auto;
     margin-top: 0;
+    box-shadow: none;
     &__cover {
       padding: 20px 12px 128px;
       background-size: auto 138px;
@@ -243,6 +203,9 @@ html.dark {
     &__form {
       width: calc(100% - 86px);
       border-radius: 0;
+    }
+    &__wechat {
+      padding-bottom: 20px;
     }
   }
 }

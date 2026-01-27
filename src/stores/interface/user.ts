@@ -11,8 +11,10 @@ export type LoginType = (typeof LoginTypeEnum)[keyof typeof LoginTypeEnum]
 export interface UserInfo {
   username?: string
   password?: string
+  phone?: string
   verifyCode?: string
   rememberMe?: boolean
+  loginType?: LoginType
 }
 
 export interface UserState {

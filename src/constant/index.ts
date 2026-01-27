@@ -1,11 +1,11 @@
 /*
  * @Author: Xujianchen
  * @Date: 2026-01-12 15:10:02
- * @LastEditTime: 2026-01-27 11:53:52
+ * @LastEditTime: 2026-01-27 14:40:44
  * @LastEditors: Xujianchen
  * @Description: 全局配置
  */
-export const baseName: string = 'vue-admin-ts'
+export const baseName: string = 'Vue Admin'
 // export const PRIMARY_COLOR: string = '#0d53ff'
 
 // 主题相关

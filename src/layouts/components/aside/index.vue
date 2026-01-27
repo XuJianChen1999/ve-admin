@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-13 17:42:29
- * @LastEditTime: 2026-01-21 21:46:20
+ * @LastEditTime: 2026-01-27 14:41:48
  * @LastEditors: Xujianchen
  * @Description: 侧边栏
 -->
@@ -13,7 +13,7 @@
   >
     <div v-if="config.layout !== Layouts.Classic" class="layout-aside__logo">
       <icon svg size="36" name="vite" follow-theme />
-      <p v-show="!config.collapsed" class="layout-aside__title">Vue Admin</p>
+      <p v-show="!config.collapsed" class="layout-aside__title">{{ baseName }}</p>
     </div>
     <el-scrollbar>
       <el-menu
@@ -35,7 +35,7 @@
 </template>
 
 <script setup lang="ts">
-import { Layouts } from '@/constant'
+import { Layouts, baseName } from '@/constant'
 import type { RouteItem } from '@/router/interface'
 import useConfigStore from '@/stores/modules/config'
 import AsideMenu from '@/layouts/components/menu/aside-menu.vue'

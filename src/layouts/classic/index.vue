@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-15 15:10:34
- * @LastEditTime: 2026-01-21 22:00:56
+ * @LastEditTime: 2026-01-27 14:41:28
  * @LastEditors: Xujianchen
  * @Description: 经典布局
 -->
@@ -11,7 +11,7 @@
       <div class="layout-classic__logo flex">
         <template v-if="!isMobile">
           <icon name="vite" size="36" follow-theme svg />
-          <span>Vue Admin</span>
+          <span>{{ baseName }}</span>
         </template>
       </div>
 
@@ -37,6 +37,7 @@
 </template>
 
 <script setup lang="ts">
+import { baseName } from '@/constant'
 import useAuthStore from '@/stores/modules/auth'
 import useConfigStore from '@/stores/modules/config'
 import LayoutAside from '@/layouts/components/aside/index.vue'
