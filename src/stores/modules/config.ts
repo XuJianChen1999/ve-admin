@@ -26,7 +26,7 @@ const DefaultConfig: BaseConfigState = {
   layout: Layouts.Default,
   asideWidth: 210,
   maxMessageCount: 3,
-  componentRadius: 6,
+  componentRadius: 8,
   accordionMode: true,
   contentFullScreen: false,
   collapsed: false,
@@ -45,7 +45,6 @@ const configStore = defineStore(`${baseName}/config`, (): ConfigState => {
   const config = ref<BaseConfigState>(getStorage(STORAGE_CONFIG) || DefaultConfig)
   const isMobile = ref<boolean>(breakpoints.smaller('md').value)
 
-  // const isMobile = computed((): boolean => breakpoints.smaller('md').value)
   const isDark = computed((): boolean => config.value.theme === ThemeKeys.DarkKey)
   const isEn = computed((): boolean => config.value.lang === SupportLanguages.En)
   const popperEffect = computed(
@@ -74,7 +73,6 @@ const configStore = defineStore(`${baseName}/config`, (): ConfigState => {
     setStorage(STORAGE_CONFIG, config.value)
 
     const handler = effectHandlers[key as keyof ConfigState]
-
     if (handler) {
       handler(value, event)
     }

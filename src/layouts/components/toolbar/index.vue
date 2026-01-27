@@ -28,19 +28,7 @@
         <icon name="Lock" />
       </div>
     </el-tooltip>
-    <div
-      class="icon-box"
-      @click="
-        (e) =>
-          configStore.setConfig(
-            ThemeKeys.ThemeKey,
-            config.theme === ThemeKeys.DarkKey ? ThemeKeys.LightKey : ThemeKeys.DarkKey,
-            e
-          )
-      "
-    >
-      <icon :name="isDark ? 'Sunny' : 'Moon'" />
-    </div>
+    <toggle-theme />
     <div class="icon-box" @click="toggle">
       <icon :name="isFullscreen ? 'fullscreen-exit' : 'fullscreen'" svg />
     </div>
@@ -67,9 +55,9 @@
           </template>
           {{ $t('layouts.editPassword') }}
         </el-dropdown-item>
-        <el-dropdown-item divided>
+        <el-dropdown-item divided @click="userStore.logout">
           <template #icon>
-            <icon name="SwitchButton" size="16" :style="{ color: 'var(--el-color-danger)' }" />
+            <icon name="SwitchButton" size="16" :style="{ color: 'red' }" />
           </template>
           <el-text type="danger">{{ $t('common.logout') }}</el-text>
         </el-dropdown-item>
@@ -81,26 +69,27 @@
   </div>
 
   <config-drawer v-model="configVisible" />
-  <lock-screen />
+  <lock-screen type="button" />
 </template>
 
 <script setup lang="ts">
 import { useFullscreen } from '@vueuse/core'
-import { ThemeKeys } from '@/constant'
 import type { SupportLanguagesType } from '@/stores/interface/config'
+import useUserStore from '@/stores/modules/user'
+
 import useConfigStore from '@/stores/modules/config'
 import useLockStore from '@/stores/modules/lock-screen'
 import ConfigDrawer from '@/components/config-drawer/index.vue'
 import LockScreen from '@/components/lock-screen/index.vue'
+import ToggleTheme from '@/components/toggle-theme/index.vue'
 import SearchPage from '@/layouts/components/header/components/search-page.vue'
 import Notice from '@/layouts/components/header/components/notice.vue'
 
+const userStore = useUserStore()
 const configStore = useConfigStore()
 const lockStore = useLockStore()
 const { isFullscreen, toggle } = useFullscreen()
 
-const config = computed(() => configStore.config)
-const isDark = computed(() => configStore.isDark)
 const isMobile = computed(() => configStore.isMobile)
 const popperEffect = computed(() => configStore.popperEffect)
 

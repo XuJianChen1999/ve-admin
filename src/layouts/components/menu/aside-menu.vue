@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-13 16:57:37
- * @LastEditTime: 2026-01-21 15:06:41
+ * @LastEditTime: 2026-01-27 11:01:53
  * @LastEditors: Xujianchen
  * @Description: pc端菜单&基本菜单
 -->
@@ -72,7 +72,6 @@ const hasChildren = (item: RouteItem) => {
 .sub-menu__icon-arrow {
   position: absolute;
   right: 0;
-
-  color: rgb(0, 0, 0, 0.92) !important;
+  color: var(--el-text-color) !important;
 }
 </style>

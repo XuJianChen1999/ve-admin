@@ -1,16 +1,27 @@
+export const LoginTypeEnum = {
+  ACCOUNT: 'account',
+  MOBILE: 'mobile',
+  WECHAT: 'wechat',
+} as const
+
 export type UserSexType = 0 | 1 | 2
 
+export type LoginType = (typeof LoginTypeEnum)[keyof typeof LoginTypeEnum]
+
 export interface UserInfo {
-  name?: string
-  avatar?: string
-  sex?: UserSexType
+  username?: string
+  password?: string
+  verifyCode?: string
+  rememberMe?: boolean
 }
 
 export interface UserState {
   token: Ref<string | null>
   userInfo: Ref<UserInfo | null>
+  loginType: Ref<LoginType | null>
   setToken: (token: string | null) => void
   setUserInfo: (userInfo: UserInfo | Record<string, any> | null) => void
+  setLoginType: (loginType: LoginType | null) => void
   login(data: any): Promise<void>
   logout: () => void
 }

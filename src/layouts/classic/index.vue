@@ -78,7 +78,7 @@ const config = computed(() => configStore.config)
     border-top: 1px solid var(--el-border-color);
     border-right: 1px solid var(--el-border-color);
     background-color: var(--el-bg-color);
-    padding: calc($app-menu-space * 2);
+    padding: calc($app-spacing * 2);
     height: calc(100vh - $app-header-height - calc(var(--app-aside-padding) * 2) - 1px);
     &.no-padding {
       padding: 0;

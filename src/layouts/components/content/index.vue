@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-13 17:30:09
- * @LastEditTime: 2026-01-16 09:48:59
+ * @LastEditTime: 2026-01-27 11:00:39
  * @LastEditors: Xujianchen
  * @Description: 内容区域
 -->
@@ -50,5 +50,3 @@ const createComponentWrapper = (component: VNode, route: RouteLocationNormalized
   return h(wrapper)
 }
 </script>
-
-<style scoped lang="scss"></style>

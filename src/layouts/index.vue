@@ -16,7 +16,6 @@ const configStore = useConfigStore()
 const breakpoints = useBreakpoints(breakpointsTailwind)
 
 const config = computed(() => configStore.config)
-// const isMobile = computed(() => configStore.isMobile)
 
 const LayoutComponents: Partial<Record<LayoutsType, Component>> = {
   [Layouts.Default]: LayoutDefault,
@@ -31,9 +30,6 @@ onUnmounted(() => window.removeEventListener('resize', handleResize))
 const handleResize = () => {
   const isMobileDevice = computed((): boolean => breakpoints.smaller('md').value)
   configStore.setIsMobile(isMobileDevice.value)
-  configStore.setConfig(
-    'collapsed',
-    document.body.clientWidth <= 900 || isMobileDevice.value,
-  )
+  configStore.setConfig('collapsed', document.body.clientWidth <= 900 || isMobileDevice.value)
 }
 </script>

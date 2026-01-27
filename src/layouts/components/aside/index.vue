@@ -67,7 +67,7 @@ const popperEffect = computed(() => configStore.popperEffect)
     font-size: 20px;
     color: var(--el-color-primary);
     font-weight: bold;
-    margin-left: $app-menu-space;
+    margin-left: $app-spacing;
   }
 }
 </style>

@@ -101,3 +101,11 @@
     margin-top: 0;
   }
 }
+
+/* el-segmented */
+.el-segmented {
+  --el-segmented-padding: 3px !important;
+  --el-segmented-item-selected-bg-color: var(--el-color-white) !important;
+  --el-segmented-item-selected-color: var(--el-menu-text-color) !important;
+  min-height: 40px !important;
+}

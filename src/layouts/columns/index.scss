@@ -19,6 +19,10 @@
     overflow-x: hidden;
     height: 100%;
     flex: 1;
+    &.is-padding {
+      padding: calc(var(--app-aside-padding) * 2);
+    }
+    // padding: calc(var(--app-aside-padding) * 2);
   }
   &__children-aside {
     display: flex;
@@ -32,7 +36,6 @@
       width: 60px;
     }
     &-title {
-      width: calc(100% - 32px);
       height: var.$app-header-height;
       line-height: var.$app-header-height;
       text-overflow: ellipsis;
@@ -57,10 +60,10 @@
     span {
       margin-top: 10px;
       font-size: 13px;
-      color: var(--el-menu-text-color) !important;
+      color: var(--el-text-color) !important;
     }
     .el-icon {
-      color: var(--el-menu-text-color) !important;
+      color: var(--el-text-color) !important;
     }
     &.is-active {
       background-color: var(--el-color-primary);

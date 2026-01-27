@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2026-01-21 16:03:10
  * @LastEditors: Xujianchen
- * @LastEditTime: 2026-01-21 21:53:29
+ * @LastEditTime: 2026-01-26 10:03:45
  * @Description: 默认布局
 -->
 <template>
@@ -39,8 +39,8 @@ const isMobile = computed(() => configStore.isMobile)
     position: relative;
     background-color: var(--el-bg-color);
     box-shadow: 0 0 12px 0 var(--el-color-primary-light-9);
-    padding: $app-menu-space calc($app-menu-space * 2);
-    transition: all .3s;
+    padding: $app-spacing calc($app-spacing * 2);
+    transition: all 0.3s;
     &.no-padding {
       padding: 0;
     }

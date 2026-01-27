@@ -93,7 +93,7 @@ const handleClickMenu = (item: RouteItem) => {
     height: $app-header-height !important;
     background-color: var(--el-bg-color);
     border-bottom: 1px solid var(--el-border-color);
-    padding: calc($app-menu-space * 2) 20px !important;
+    padding: calc($app-spacing * 2) 20px !important;
   }
   &__logo {
     margin-right: 10px;
