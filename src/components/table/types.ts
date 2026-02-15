@@ -1,9 +1,11 @@
 import type { TableColumnCtx } from 'element-plus'
 
+export type TableColumnAlign = 'left' | 'center' | 'right'
+
 export interface ColumnProps extends Partial<Omit<TableColumnCtx<any>, 'children'>> {
   label?: string
   prop?: string
-  align?: 'left' | 'center' | 'right'
+  align?: TableColumnAlign
   show?: boolean
   emptyValue?: string
   children?: ColumnProps[]
