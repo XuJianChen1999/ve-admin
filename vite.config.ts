@@ -4,6 +4,7 @@ import { fileURLToPath, URL } from 'node:url'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 import vue from '@vitejs/plugin-vue'
+import vueJsx from '@vitejs/plugin-vue-jsx'
 import oxlint from 'vite-plugin-oxlint'
 import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
@@ -11,7 +12,14 @@ import Components from 'unplugin-vue-components/vite'
 // https://cn.vite.dev
 export default defineConfig({
   plugins: [
-    vue(),
+    vue({
+      template: {
+        compilerOptions: {
+          isCustomElement: (tag) => tag.startsWith('cropper-'),
+        },
+      },
+    }),
+    vueJsx(),
     oxlint({
       configFile: './.oxlintrc.json',
     }),
@@ -35,15 +43,15 @@ export default defineConfig({
     },
     extensions: ['.ts', '.vue'],
   },
-  css: {
-    preprocessorOptions: {
-      scss: {
-        additionalData: `
-          @use "@/assets/styles/var.scss" as *;
-        `,
-      },
-    },
-  },
+  // css: {
+  //   preprocessorOptions: {
+  //     scss: {
+  //       additionalData: `
+  //         @use "@/assets/styles/var.scss" as *;
+  //       `,
+  //     },
+  //   },
+  // },
   build: {
     target: 'esnext',
   },

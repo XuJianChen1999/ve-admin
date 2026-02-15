@@ -1,36 +1,35 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-13 17:22:55
- * @LastEditTime: 2026-01-21 21:54:31
+ * @LastEditTime: 2026-02-04 17:09:24
  * @LastEditors: Xujianchen
  * @Description: 移动端菜单
 -->
 <template>
-  <div class="mobile">
-    <div v-if="isMobile" class="mobile-nav flex" @click="modelValue = true">
-      <icon name="Menu" :color="getCssPropertyValue('--el-color-white')" size="26" />
-    </div>
-
-    <drawer
-      :model-value="modelValue"
-      direction="ltr"
-      size="60%"
-      blur
-      :show-close="false"
-      :with-header="false"
-    >
-      <el-scrollbar>
-        <el-menu router :default-active="$route.path" unique-opened @select="modelValue = false">
-          <aside-menu :menus="menus" />
-        </el-menu>
-      </el-scrollbar>
-    </drawer>
+  <div v-if="isMobile" class="mobile-nav flex" @click="modelValue = true">
+    <icon name="Menu" :color="getProperty('--el-color-white')" size="26" />
   </div>
+
+  <drawer
+    v-model="modelValue"
+    direction="ltr"
+    size="60%"
+    body-class="mobile-menu-drawer"
+    :blur="false"
+    :show-close="false"
+    :with-header="false"
+  >
+    <el-scrollbar>
+      <el-menu router :default-active="$route.path" unique-opened @select="modelValue = false">
+        <aside-menu :menus="menus" />
+      </el-menu>
+    </el-scrollbar>
+  </drawer>
 </template>
 
 <script setup lang="ts">
-import { getCssPropertyValue } from '@/utils/style'
-import type { RouteItem } from '@/router/interface'
+import { getProperty } from '@/utils/style'
+import type { RouteItem } from '@/router/types'
 import useConfigStore from '@/stores/modules/config'
 import Drawer from '@/components/drawer/index.vue'
 import AsideMenu from '@/layouts/components/menu/aside-menu.vue'
@@ -43,6 +42,11 @@ defineProps<{
 const isMobile = computed(() => useConfigStore().isMobile)
 </script>
 
+<style>
+.mobile-menu-drawer {
+  padding: 0;
+}
+</style>
 <style scoped lang="scss">
 :deep(.el-drawer__body) {
   padding: 12px 0 !important;

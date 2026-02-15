@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-15 14:09:19
- * @LastEditTime: 2026-01-19 17:42:31
+ * @LastEditTime: 2026-01-29 14:14:37
  * @LastEditors: Xujianchen
  * @Description: 分栏布局
 -->
@@ -52,11 +52,7 @@
         :style="{
           width: config.collapsed ? '70px' : addUnit(config.asideWidth),
         }"
-        :class="[
-          'layout-columns__children-aside',
-          'layout-columns__children-scrollbar-view',
-          { 'is-collapse': config.collapsed },
-        ]"
+        class="layout-columns__children-aside layout-columns__children-scrollbar-view"
       >
         <div v-show="!config.collapsed" class="layout-columns__children-aside-title">
           {{ parentActiveMenu?.meta?.title }}
@@ -91,7 +87,7 @@
 <script setup lang="ts">
 import { addUnit } from '@/utils/style'
 import { REDIRECT_HOME_NAME } from '@/constant/router'
-import type { RouteItem } from '@/router/interface'
+import type { RouteItem } from '@/router/types'
 import useAuthStore from '@/stores/modules/auth'
 import useConfigStore from '@/stores/modules/config'
 import Tippy from '@/components/tippy/index.vue'
@@ -117,8 +113,10 @@ const childrenActivePath = ref<string>('')
 watch(
   [() => route.path, () => route.meta.breadcrumb],
   ([path, breadcrumb]) => {
-    parentActiveMenu.value = (breadcrumb as any[])?.[0] || {}
+    const breadcrumbItems = breadcrumb as RouteItem[]
+    parentActiveMenu.value = breadcrumbItems?.[0] || {}
     childrenActivePath.value = path
+    childrenMenus.value = breadcrumbItems?.[0]?.children || []
   },
   { immediate: true }
 )

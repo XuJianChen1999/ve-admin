@@ -1,61 +1,103 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-13 18:20:21
- * @LastEditTime: 2026-01-20 17:16:44
+ * @LastEditTime: 2026-02-10 16:33:21
  * @LastEditors: Xujianchen
  * @Description: 抽屉组件
 -->
 <template>
+  <transition name="blur-fade">
+    <div v-if="modelValue && hasBlur" class="blur-overlay" @click.stop="clickOverlay" />
+  </transition>
   <el-drawer
-    ref="drawerRef"
+    :ref="(exposed) => useAutoExposed(instance, { ...exposed, handleClose })"
+    v-bind="bindAttrs"
     v-model="modelValue"
-    :modal-class="drawerModalClass"
-    v-bind="$attrs"
     @open="emits('open')"
     @close="close"
   >
-    <template v-for="(_, name) in $slots" #[name]="slotData" :key="name">
-      <slot :name="name" v-bind="slotData" />
+    <template #header>
+      <slot name="header">
+        <div class="drawer-header flex">
+          <h3>{{ title }}</h3>
+          <div v-if="closeable" class="icon-box" @click="close">
+            <icon name="Close" />
+          </div>
+        </div>
+      </slot>
+    </template>
+    <slot></slot>
+    <template #footer>
+      <div :class="['drawer-footer', { 'is-border': hasFooterSlot }]">
+        <slot name="footer"></slot>
+      </div>
     </template>
   </el-drawer>
 </template>
 
 <script setup lang="ts">
-import { ElDrawer } from 'element-plus'
+import { ElDrawer, drawerProps } from 'element-plus'
 import useConfigStore from '@/stores/modules/config'
-import useAutoExpose from '@/hooks/useAutoExpose'
-
-interface DrawerProps {
-  followConfigBlur?: boolean
-  blur?: boolean
-  modalClass?: string | undefined
-}
+import useAutoExposed from '@/hooks/useAutoExposed'
 
 const modelValue = defineModel<boolean>({ default: false })
-const props = withDefaults(defineProps<DrawerProps>(), {
-  followConfigBlur: false,
-  blur: true,
-  modalClass: 'blur-overlay',
+const props = defineProps({
+  ...drawerProps,
+  followConfigBlur: {
+    type: Boolean,
+    default: false,
+  },
+  blur: {
+    type: Boolean,
+    default: false,
+  },
+  closeable: {
+    type: Boolean,
+    default: true,
+  },
+  modalClass: String,
 })
 const emits = defineEmits<{
   (e: 'open'): void
   (e: 'close'): void
 }>()
 
+const slots = useSlots()
 const configStore = useConfigStore()
 
 const drawerRef = ref<InstanceType<typeof ElDrawer> | null>(null)
+const bindAttrs = ref<any>(null)
+const instance = getCurrentInstance()
 
-const globalBlur = computed(() => configStore.config.isBlur)
-const drawerModalClass = computed((): string => {
-  const { modalClass, blur, followConfigBlur } = props
-  const enableBlur = followConfigBlur ? globalBlur.value : blur
-
-  return enableBlur ? modalClass : ''
+const hasFooterSlot = computed(() => !!slots.footer)
+const globalBlur = computed<boolean>(() => configStore.config.isBlur)
+const hasBlur = computed(() => {
+  const { blur, followConfigBlur } = props
+  return followConfigBlur ? globalBlur.value : blur
 })
 
+watch(
+  () => modelValue.value,
+  async (newVal) => {
+    if (!newVal) return
+
+    await nextTick()
+    const { modalClass, blur, followConfigBlur, size: drawerSize } = props
+    const enableBlur = followConfigBlur ? globalBlur.value : blur
+    const size = drawerSize ?? (configStore.isMobile ? '85%' : '40%')
+
+    bindAttrs.value = {
+      ...props,
+      size,
+      showClose: false,
+      modalClass: enableBlur ? 'blur-overlay' : modalClass,
+      modal: !hasBlur.value,
+      modalPenetrable: hasBlur.value,
+    }
+  }
+)
+
 const close = () => {
-  if (!modelValue.value) return
   modelValue.value = false
   emits('close')
 }
@@ -65,18 +107,32 @@ const handleClose = () => {
   close()
 }
 
-const exposed = {
-  handleClose,
+const clickOverlay = () => {
+  modelValue.value = false
+  emits('close')
 }
-
-defineExpose(exposed)
-
-useAutoExpose(exposed, drawerRef)
 </script>
 
 <style>
-:deep(.el-drawer__header) {
-  padding-bottom: var(--el-drawer-padding-primary) !important;
-  border-bottom: 1px solid var(--el-color-primary) !important;
+/* 遮罩淡入淡出动画 */
+.blur-fade-enter-active,
+.blur-fade-leave-active {
+  transition: opacity 0.25s ease;
+}
+
+.blur-fade-enter-from,
+.blur-fade-leave-to {
+  opacity: 0;
+}
+</style>
+<style scoped lang="scss">
+.drawer-header {
+  justify-content: space-between;
+}
+.drawer-footer {
+  padding: 10px 20px;
+  &.is-border {
+    border-top: 1px solid var(--el-border-color);
+  }
 }
 </style>

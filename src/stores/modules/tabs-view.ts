@@ -1,15 +1,38 @@
-import { baseName } from '@/constant'
+import { baseName, IconTypeMap } from '@/constant'
+import { REDIRECT_HOME_NAME } from '@/constant/router'
 import { STORAGE_TABS_VIEW } from '@/constant/storage'
-import { setStorage } from '@/utils/storage'
+import { setStorage, getStorage } from '@/utils/storage'
 import { getUrlWithParams } from '@/utils/utils'
-import type { TabsViewState, TabViewItem, CloseTabsViewType } from '@/stores/interface/tabs-view'
+import type { RouteItem } from '@/router/types'
+import type { TabsViewState, TabViewItem, CloseTabsViewType } from '@/stores/types/tabs-view'
 import useKeepAliveStore from '@/stores/modules/keep-alive'
+import useAuthStore from '@/stores/modules/auth'
 import router from '@/router'
+
+const getRedirect = (menus: RouteItem[]) => {
+  const redirect = menus.find((item: RouteItem) => item.name === REDIRECT_HOME_NAME)
+  const basePath = redirect?.path || '/'
+  return {
+    fullPath: basePath,
+    path: basePath,
+    name: redirect?.name || REDIRECT_HOME_NAME,
+    title: (redirect?.meta?.title as string) || REDIRECT_HOME_NAME,
+    isAffix: true,
+    isKeepAlive: true,
+    closeable: false,
+    icon: redirect?.meta?.icon || '',
+    iconType: redirect?.meta?.iconType || IconTypeMap.ElIcon,
+    meta: redirect?.meta || {},
+  }
+}
 
 const tabsViewStore = defineStore(`${baseName}__tabs-view`, (): TabsViewState => {
   const keepAliveStore = useKeepAliveStore()
+  const authStore = useAuthStore()
 
-  const tabsViewList = ref<TabViewItem[]>([])
+  const tabsViewList = ref<TabViewItem[]>(
+    getStorage(STORAGE_TABS_VIEW) || [{ ...getRedirect(authStore.menuList) }]
+  )
 
   // 添加tabs
   const addTabs = (route: TabViewItem) => {
@@ -95,7 +118,7 @@ const tabsViewStore = defineStore(`${baseName}__tabs-view`, (): TabsViewState =>
   const updateTabTitle = (title = '') => {
     tabsViewList.value.forEach((item) => {
       if (item.fullPath === getUrlWithParams()) {
-        item.meta.title = title
+        item.meta!.title = title
       }
     })
 

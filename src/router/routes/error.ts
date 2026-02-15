@@ -1,7 +1,7 @@
 /*
  * @Author: Xujianchen
  * @Date: 2026-01-12 15:08:30
- * @LastEditTime: 2026-01-13 09:28:32
+ * @LastEditTime: 2026-02-10 18:07:33
  * @LastEditors: Xujianchen
  * @Description: 错误路由
  */
@@ -30,6 +30,11 @@ export const errorRoutes = [
   },
   {
     path: '/:pathMatch(.*)*',
+    meta: {
+      title: '404',
+      titleEn: 'Not Found',
+      hidden: true,
+    },
     component: () => import('@/views/exception/notfound.vue'),
   },
 ]

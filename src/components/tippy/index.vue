@@ -66,7 +66,6 @@ const isTextEllipsis = (el: HTMLElement): boolean => {
 const handleHover = (event: MouseEvent) => {
   const tippyFn = tippyFunc.value
   if (isTextEllipsis(event?.target as HTMLElement)) {
-    console.log(getTippyProps())
     tippyFn?.setProps(getTippyProps())
     tippyFn?.enable()
   } else {
@@ -209,5 +208,6 @@ const handleHover = (event: MouseEvent) => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  color: var(--el-text-color-primary);
 }
 </style>

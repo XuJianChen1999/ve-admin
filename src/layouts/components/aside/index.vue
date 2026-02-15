@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-13 17:42:29
- * @LastEditTime: 2026-01-21 21:46:20
+ * @LastEditTime: 2026-02-02 14:22:55
  * @LastEditors: Xujianchen
  * @Description: 侧边栏
 -->
@@ -13,7 +13,7 @@
   >
     <div v-if="config.layout !== Layouts.Classic" class="layout-aside__logo">
       <icon svg size="36" name="vite" follow-theme />
-      <p v-show="!config.collapsed" class="layout-aside__title">Vue Admin</p>
+      <p v-show="!config.collapsed" class="layout-aside__title">{{ baseName }}</p>
     </div>
     <el-scrollbar>
       <el-menu
@@ -35,8 +35,8 @@
 </template>
 
 <script setup lang="ts">
-import { Layouts } from '@/constant'
-import type { RouteItem } from '@/router/interface'
+import { Layouts, baseName } from '@/constant'
+import type { RouteItem } from '@/router/types'
 import useConfigStore from '@/stores/modules/config'
 import AsideMenu from '@/layouts/components/menu/aside-menu.vue'
 import MobileMenu from '@/layouts/components/menu/mobile-menu.vue'
@@ -53,12 +53,17 @@ const popperEffect = computed(() => configStore.popperEffect)
 </script>
 
 <style scoped lang="scss">
+.wrapClass {
+  &::-webkit-scrollbar {
+    display: none !important;
+  }
+}
 .layout-aside {
   &__logo {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: $app-header-height;
+    height: var(--app-header-height);
     overflow: hidden;
     text-align: center;
     cursor: pointer;
@@ -67,7 +72,7 @@ const popperEffect = computed(() => configStore.popperEffect)
     font-size: 20px;
     color: var(--el-color-primary);
     font-weight: bold;
-    margin-left: $app-menu-space;
+    margin-left: var(--app-spacing-small);
   }
 }
 </style>

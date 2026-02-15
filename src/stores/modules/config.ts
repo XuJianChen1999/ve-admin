@@ -1,8 +1,9 @@
 import { breakpointsTailwind, useBreakpoints } from '@vueuse/core'
-import { baseName, ThemeKeys, Layouts, SupportLanguages } from '@/constant'
+import { baseName, ThemeKeys, SupportLanguages } from '@/constant'
+import { DefaultConfig } from '@/constant/config'
 import { STORAGE_CONFIG } from '@/constant/storage'
 import { setStorage, getStorage } from '@/utils/storage'
-import { loadLocaleMessages, setI18nLanguage } from '@/locales/i18n'
+import { toggleLanguage } from '@/locales/i18n'
 import {
   toggleWeakOrGreyMode,
   togglePrimaryColor,
@@ -14,47 +15,12 @@ import type {
   ConfigState,
   SupportLanguagesType,
   ThemeType,
-} from '@/stores/interface/config'
-import { getBrowserLang } from '@/utils/utils'
-
-const DefaultConfig: BaseConfigState = {
-  [ThemeKeys.PrimaryColorKey]: '#0d53ff',
-  theme: ThemeKeys.LightKey,
-  size: 'default',
-  lang: getStorage(STORAGE_CONFIG)?.lang || getBrowserLang() || SupportLanguages.Zh,
-  transitionName: 'slide-right',
-  layout: Layouts.Default,
-  asideWidth: 210,
-  maxMessageCount: 3,
-  componentRadius: 6,
-  accordionMode: true,
-  contentFullScreen: false,
-  collapsed: false,
-  isWeakMode: false,
-  isGreyMode: false,
-  footerVisible: false,
-  tabsViewVisible: true,
-  breadcrumbVisible: true,
-  isBlur: false,
-  isDarkAside: false,
-}
+  EffectMapType,
+} from '@/stores/types/config'
 
 const configStore = defineStore(`${baseName}/config`, (): ConfigState => {
   const breakpoints = useBreakpoints(breakpointsTailwind)
-
-  const config = ref<BaseConfigState>(getStorage(STORAGE_CONFIG) || DefaultConfig)
-  const isMobile = ref<boolean>(breakpoints.smaller('md').value)
-
-  // const isMobile = computed((): boolean => breakpoints.smaller('md').value)
-  const isDark = computed((): boolean => config.value.theme === ThemeKeys.DarkKey)
-  const isEn = computed((): boolean => config.value.lang === SupportLanguages.En)
-  const popperEffect = computed(
-    (): ThemeType => (!isDark.value ? ThemeKeys.DarkKey : ThemeKeys.LightKey)
-  )
-
-  const effectHandlers: Partial<Record<keyof ConfigState, (val: any, event?: MouseEvent) => void>> =
-    {}
-  Object.assign(effectHandlers, {
+  const effectHandlers: EffectMapType = {
     isBlur: (val: boolean) => addBlurClass(val),
     isWeakMode: (val: boolean) => toggleWeakOrGreyMode('weak', val),
     isGreyMode: (val: boolean) => toggleWeakOrGreyMode('grey', val),
@@ -62,7 +28,16 @@ const configStore = defineStore(`${baseName}/config`, (): ConfigState => {
     lang: (val: SupportLanguagesType) => setLanguage(val),
     [ThemeKeys.PrimaryColorKey]: (val: string) => togglePrimaryColor(val),
     [ThemeKeys.ThemeKey]: (val: ThemeType, event?: MouseEvent) => toggleTheme(event, val),
-  })
+  } satisfies Partial<EffectMapType>
+
+  const config = ref<BaseConfigState>(getStorage(STORAGE_CONFIG) || DefaultConfig)
+  const isMobile = ref<boolean>(breakpoints.smaller('md').value)
+
+  const isDark = computed<boolean>(() => config.value.theme === ThemeKeys.DarkKey)
+  const isEn = computed<boolean>(() => config.value.lang === SupportLanguages.En)
+  const popperEffect = computed(
+    (): ThemeType => (!isDark.value ? ThemeKeys.DarkKey : ThemeKeys.LightKey)
+  )
 
   // 设置配置项
   const setConfig = <K extends keyof BaseConfigState>(
@@ -70,14 +45,18 @@ const configStore = defineStore(`${baseName}/config`, (): ConfigState => {
     value: BaseConfigState[K],
     event?: MouseEvent
   ) => {
-    ;(config.value as any)[key] = value
+    // if (Object.is(config.value[key], value)) return
+    // FIXME: 副作用导致递归调用: 改config -> 存storage -> 触发effect -> effect中又调用setConfig
+    if (key === 'lang') {
+      setLanguage(value as SupportLanguagesType)
+      return
+    }
+
+    config.value[key] = value
     setStorage(STORAGE_CONFIG, config.value)
 
-    const handler = effectHandlers[key as keyof ConfigState]
-
-    if (handler) {
-      handler(value, event)
-    }
+    const handler = effectHandlers[key]
+    handler?.(value, event)
   }
 
   const setIsMobile = (val: boolean) => {
@@ -99,9 +78,9 @@ const configStore = defineStore(`${baseName}/config`, (): ConfigState => {
   }
 
   const setLanguage = async (lang: SupportLanguagesType) => {
-    await setConfig('lang', lang)
-    await loadLocaleMessages(lang)
-    await setI18nLanguage(lang)
+    config.value.lang = lang
+    setStorage(STORAGE_CONFIG, config.value)
+    await toggleLanguage(lang)
   }
 
   return {

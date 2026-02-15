@@ -1,24 +1,31 @@
 import { ElDrawer, type DialogInstance } from 'element-plus'
 import type { Component } from 'vue'
+import useConfigStore from '@/stores/modules/config'
 
-export type ModalType = 'dialog' | 'drawer'
+export type RenderAsType = 'dialog' | 'drawer'
+
 export interface UseModalState {
   modalRef: Ref<any>
   modalVisible: Ref<boolean>
   Modal: Component
+  modalWidth: Ref<string>
   open: () => void
   close: () => void
 }
 
-const componentMap: Record<ModalType, () => Promise<Component>> = {
+const componentMap: Record<RenderAsType, () => Promise<Component>> = {
   dialog: () => import('@/components/dialog/index.vue'),
   drawer: () => import('@/components/drawer/index.vue'),
 }
 
-const useModal = (componentType: ModalType, props: any = {}): UseModalState => {
+const useModal = (renderAsType: RenderAsType = 'dialog', props: any = {}): UseModalState => {
+  const configStore = useConfigStore()
+
   const modalRef = ref<any>(null)
   const modalVisible = ref<boolean>(false)
-  const ModalComponent = defineAsyncComponent(componentMap[componentType])
+  const ModalComponent = defineAsyncComponent(componentMap[renderAsType])
+
+  const modalWidth = computed(() => (configStore.isMobile ? '90%' : ''))
 
   const open = () => {
     if (modalVisible.value) return
@@ -57,6 +64,7 @@ const useModal = (componentType: ModalType, props: any = {}): UseModalState => {
   return {
     modalVisible,
     modalRef,
+    modalWidth,
     open,
     close,
     Modal,

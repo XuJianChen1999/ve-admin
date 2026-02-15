@@ -165,10 +165,10 @@ const unlock = () => {
     }
 
     .username {
-      font-size: $font-size-large-x;
+      font-size: 22px;
       font-weight: 700;
       margin: 18px 0;
-      margin-bottom: $font-size-large-x;
+      margin-bottom: 22px;
     }
   }
 

@@ -1,3 +1,10 @@
+/*
+ * @Author: Xujianchen
+ * @Date: 2026-01-21 22:02:56
+ * @LastEditTime: 2026-02-13 11:33:10
+ * @LastEditors: Xujianchen
+ * @Description:
+ */
 export default {
   chinese: '中文',
   layout: '布局',
@@ -40,6 +47,8 @@ export default {
   footerVisible: '展示页脚',
 
   // tabs-view
+  pinCurrent: '固定当前',
+  unPinCurrent: '取消固定',
   closeCurrent: '关闭当前',
   closeOther: '关闭其他',
   closeAll: '关闭全部',

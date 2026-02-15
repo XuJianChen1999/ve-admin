@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-13 16:57:37
- * @LastEditTime: 2026-01-21 15:06:41
+ * @LastEditTime: 2026-02-02 15:13:14
  * @LastEditors: Xujianchen
  * @Description: pc端菜单&基本菜单
 -->
@@ -31,7 +31,7 @@
 </template>
 
 <script setup lang="ts">
-import type { RouteItem } from '@/router/interface'
+import type { RouteItem } from '@/router/types'
 import { ExternalRouteType } from '@/router/types'
 import { SupportLanguages } from '@/constant'
 import useConfigStore from '@/stores/modules/config'
@@ -72,7 +72,6 @@ const hasChildren = (item: RouteItem) => {
 .sub-menu__icon-arrow {
   position: absolute;
   right: 0;
-
-  color: rgb(0, 0, 0, 0.92) !important;
+  color: var(--el-text-color-primary) !important;
 }
 </style>

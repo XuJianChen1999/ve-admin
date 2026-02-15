@@ -1,20 +1,23 @@
-import useConfigStore from '@/stores/modules/config'
-import type { SupportLanguagesType } from '@/stores/interface/config'
+import { useI18n as useVueI18n } from 'vue-i18n'
 import { SupportLanguages } from '@/constant'
+import type { SupportLanguagesType } from '@/stores/types/config'
+import useConfigStore from '@/stores/modules/config'
 
 interface UseI18nState {
   locale: Ref<SupportLanguagesType>
   currentLocale: ComputedRef<SupportLanguagesType>
   toggleLocale: (lang: SupportLanguagesType) => Promise<void>
   $tt: (key: string, translations?: Record<string, string>) => string
+  t: (key: string, ...args: any[]) => string
 }
 
 const useI18n = (): UseI18nState => {
+  const { t } = useVueI18n()
   const configStore = useConfigStore()
 
   const locale = ref<SupportLanguagesType>(configStore.config.lang)
 
-  const currentLocale = computed((): SupportLanguagesType => locale.value)
+  const currentLocale = computed<SupportLanguagesType>(() => locale.value)
   const toggleLocale = async (lang: SupportLanguagesType) => {
     locale.value = lang
     await configStore.setLanguage(lang)
@@ -39,6 +42,7 @@ const useI18n = (): UseI18nState => {
     currentLocale,
     toggleLocale,
     $tt,
+    t,
   }
 }
 

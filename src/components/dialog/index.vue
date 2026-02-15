@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-19 18:03:07
- * @LastEditTime: 2026-01-21 08:48:11
+ * @LastEditTime: 2026-02-10 17:17:31
  * @LastEditors: Xujianchen
  * @Description: Dialog组件
 -->
@@ -10,16 +10,10 @@
 </template>
 
 <script setup lang="ts" name="AppDialog">
-import {
-  ElDialog,
-  ElScrollbar,
-  ElButton,
-  type DialogInstance as ElDialogInstance,
-} from 'element-plus'
-import { useElementSize } from '@vueuse/core'
-import type { DialogProps, DialogEmits, DialogInstance, DialogExpose } from './interface'
+import { ElDialog, ElScrollbar, ElButton } from 'element-plus'
+import type { DialogProps, DialogEmits, DialogExpose, DialogInstance } from './types'
 import { RenderHeader, RenderBody, RenderFooter } from './render'
-import useAutoExpose from '@/hooks/useAutoExpose'
+import useAutoExposed from '@/hooks/useAutoExposed'
 import Icon from '@/components/icon/index.vue'
 import useConfigStore from '@/stores/modules/config'
 
@@ -31,7 +25,7 @@ const props = withDefaults(defineProps<DialogProps>(), {
   scrollable: true,
   closeable: true,
   showFooter: true,
-  blur: true,
+  blur: false,
   followConfigBlur: false,
   modalClass: 'blur-overlay',
   cancelText: '关闭',
@@ -39,18 +33,17 @@ const props = withDefaults(defineProps<DialogProps>(), {
 })
 const emits = defineEmits<DialogEmits>()
 
-const dialogRef = ref<ElDialogInstance>()
 const contentRef = ref<HTMLDivElement | null>(null)
 const isFullscreen = ref<boolean>(props.fullscreen)
+const instance = getCurrentInstance()
 
 const attrs = useAttrs()
 const slots = useSlots()
 const configStore = useConfigStore()
-const { height: actualHeight } = useElementSize(contentRef)
 
-const dialogWidth = computed((): string => `${configStore.isMobile ? 90 : 50}%`)
-const globalBlur = computed((): boolean => configStore.config.isBlur)
-const modalClass = computed((): string | null => {
+const width = computed<string>(() => `${attrs?.width ?? (configStore.isMobile ? 85 : 40)}%`)
+const globalBlur = computed<boolean>(() => configStore.config.isBlur)
+const modalClass = computed<string | null>(() => {
   const { followConfigBlur, blur, modalClass: modalClassName } = props
   const shouldShowModalClass = (globalBlur.value && followConfigBlur) || (!followConfigBlur && blur)
 
@@ -69,7 +62,7 @@ const renderContext = computed(() => ({
   props,
   attrs,
   slots,
-  state: { isFullscreen, actualHeight },
+  state: { isFullscreen },
   methods: { close },
   components: {
     ElScrollbar,
@@ -83,7 +76,12 @@ const RenderDialog = () => {
   return h(
     ElDialog,
     {
-      ref: dialogRef,
+      ref: (exposed) =>
+        useAutoExposed<DialogInstance, DialogExpose>(instance, {
+          ...exposed,
+          isFullscreen,
+          close,
+        } as DialogInstance),
       modelValue: modelValue.value,
       'onUpdate:modelValue': (val: boolean) => {
         if (!val) {
@@ -92,7 +90,7 @@ const RenderDialog = () => {
       },
       showClose: false,
       fullscreen: isFullscreen.value,
-      width: dialogWidth.value,
+      width: width.value,
       modalClass: modalClass.value!,
       ...attrs,
       onOpen: () => emits('open'),
@@ -103,19 +101,6 @@ const RenderDialog = () => {
       footer: () => RenderFooter(ctx),
     }
   )
-}
-
-const exposed: DialogExpose = {
-  close,
-  isFullscreen,
-}
-
-defineExpose(exposed as DialogInstance)
-
-useAutoExpose(exposed, dialogRef)
-
-if (typeof attrs.onRegister === 'function') {
-  attrs.onRegister(exposed)
 }
 </script>
 
@@ -138,7 +123,7 @@ if (typeof attrs.onRegister === 'function') {
     justify-content: space-between;
     align-items: center;
     &__title {
-      font-size: $font-size-large;
+      font-size: 18px;
     }
     &__btns {
       flex: 1;

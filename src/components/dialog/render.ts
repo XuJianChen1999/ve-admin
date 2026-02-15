@@ -1,6 +1,6 @@
-import { IconType } from '@/constant'
-import type { RouteIconType } from '@/router/types'
-import type { DialogProps } from './interface'
+import { IconTypeMap } from '@/constant'
+import type { IconType } from '@/stores/types/config'
+import type { DialogProps } from './types'
 
 interface RenderContext {
   props: DialogProps
@@ -8,7 +8,6 @@ interface RenderContext {
   slots: Record<string, Slot | undefined>
   state: {
     isFullscreen: Ref<boolean>
-    actualHeight: Ref<number>
   }
   methods: {
     close: () => void
@@ -24,7 +23,7 @@ const RenderIconButton = (
   iconName: string,
   onClick: () => void,
   components: RenderContext['components'],
-  iconType: RouteIconType = IconType.ElIcon
+  iconType: IconType = IconTypeMap.ElIcon
 ) => {
   return h(
     'div',
@@ -49,7 +48,7 @@ export const RenderHeader = (ctx: RenderContext) => {
         state.isFullscreen.value ? 'fullscreen-exit' : 'fullscreen',
         () => (state.isFullscreen.value = !state.isFullscreen.value),
         components,
-        IconType.Svg
+        IconTypeMap.Svg
       ),
     props.closeable && RenderIconButton('Close', methods.close, components),
   ])
@@ -58,7 +57,7 @@ export const RenderHeader = (ctx: RenderContext) => {
 }
 
 // 渲染内容
-export const RenderBody = (ctx: RenderContext, contentRef: Ref<HTMLElement | null>) => {
+export const RenderBody = (ctx: any, contentRef: Ref<HTMLElement | null>) => {
   const { slots, props, state, components } = ctx
   const isFull = state.isFullscreen.value
   const slotContent = h(
@@ -70,40 +69,27 @@ export const RenderBody = (ctx: RenderContext, contentRef: Ref<HTMLElement | nul
     },
     slots.default?.()
   )
+  if (!props.scrollable) return slotContent
 
-  // 全屏内容区自动填充整个弹窗剩余高度
+  // 全屏模式：强制高度 100%
   if (isFull) {
     return h(
       components.ElScrollbar,
       {
-        height: isFull
-          ? '100%'
-          : state.actualHeight.value > parseFloat(props.height as string)
-            ? props.height
-            : 'auto',
-        maxHeight: isFull ? 'none' : props.height,
-        class: ['dialog-scrollbar', isFull ? 'dialog-fullscreen' : ''],
+        height: '100%',
+        class: ['dialog-scrollbar', 'dialog-fullscreen'],
       },
-      {
-        default: () => slotContent,
-      }
+      { default: () => slotContent }
     )
   }
 
-  const limitHeight = parseFloat(props.height as string)
-  if (!limitHeight || props.height === 'auto') return slotContent
-
-  const shouldScroll = state.actualHeight.value > limitHeight
   return h(
     components.ElScrollbar,
     {
-      height: shouldScroll ? props.height : 'auto',
       maxHeight: props.height,
       noresize: true,
     },
-    {
-      default: () => slotContent,
-    }
+    { default: () => slotContent }
   )
 }
 

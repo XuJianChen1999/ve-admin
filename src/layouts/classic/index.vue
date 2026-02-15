@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-15 15:10:34
- * @LastEditTime: 2026-01-21 22:00:56
+ * @LastEditTime: 2026-02-02 14:24:20
  * @LastEditors: Xujianchen
  * @Description: 经典布局
 -->
@@ -11,7 +11,7 @@
       <div class="layout-classic__logo flex">
         <template v-if="!isMobile">
           <icon name="vite" size="36" follow-theme svg />
-          <span>Vue Admin</span>
+          <span>{{ baseName }}</span>
         </template>
       </div>
 
@@ -37,6 +37,7 @@
 </template>
 
 <script setup lang="ts">
+import { baseName } from '@/constant'
 import useAuthStore from '@/stores/modules/auth'
 import useConfigStore from '@/stores/modules/config'
 import LayoutAside from '@/layouts/components/aside/index.vue'
@@ -58,7 +59,7 @@ const config = computed(() => configStore.config)
   &__header {
     width: calc(100% - 20px);
     padding-left: 20px;
-    height: $app-header-height !important;
+    height: var(--app-header-height) !important;
     background-color: var(--el-bg-color);
     justify-content: space-between;
     :deep(.layout-header) {
@@ -78,14 +79,14 @@ const config = computed(() => configStore.config)
     border-top: 1px solid var(--el-border-color);
     border-right: 1px solid var(--el-border-color);
     background-color: var(--el-bg-color);
-    padding: calc($app-menu-space * 2);
-    height: calc(100vh - $app-header-height - calc(var(--app-aside-padding) * 2) - 1px);
+    padding-top: var(--app-spacing-small);
+    height: calc(100vh - var(--app-header-height) - var(--app-spacing-small) - 1px);
     &.no-padding {
       padding: 0;
     }
   }
   &-container {
-    height: calc(100vh - $app-header-height);
+    height: calc(100vh - var(--app-header-height));
   }
 }
 

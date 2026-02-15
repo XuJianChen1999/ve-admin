@@ -31,7 +31,7 @@ const year = new Date().getFullYear()
   padding-left: 20px;
   border-top: 1px solid var(--el-border-color);
   color: var(--el-text-color-secondary);
-  font-size: $font-size-medium;
+  font-size: 14px;
   text-align: center;
   cursor: pointer;
 }

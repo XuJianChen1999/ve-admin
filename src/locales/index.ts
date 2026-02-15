@@ -1,12 +1,24 @@
 /*
  * @Author: Xujianchen
  * @Date: 2026-01-19 10:59:16
- * @LastEditTime: 2026-01-19 11:59:11
+ * @LastEditTime: 2026-01-29 09:54:15
  * @LastEditors: Xujianchen
  * @Description: i18n配置
  */
-import { i18n, setupI18n } from './i18n'
-import type { SupportLanguages, LocaleOptions } from './types'
+import type { App } from 'vue'
+import { createI18n } from 'vue-i18n'
+import { loadLocalMessage, toggleLanguage } from './i18n'
 
-export { i18n, setupI18n }
-export type { SupportLanguages, LocaleOptions }
+export const i18n = createI18n({
+  legacy: false,
+  locale: 'zh',
+  fallbackLocale: 'zh',
+  messages: {},
+})
+
+export const setupI18n = async (app: App) => {
+  await loadLocalMessage(i18n.global.locale.value)
+  app.use(i18n)
+}
+
+export { loadLocalMessage, toggleLanguage }

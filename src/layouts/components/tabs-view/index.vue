@@ -24,7 +24,7 @@
       </div>
       <template #dropdown>
         <el-dropdown-menu>
-          <el-dropdown-item icon="Refresh" command="refresh">{{
+          <el-dropdown-item :icon="renderIcon({ name: 'refresh' })" command="refresh">{{
             $t('common.refresh')
           }}</el-dropdown-item>
           <el-dropdown-item command="toggle" divided>
@@ -33,7 +33,10 @@
             </template>
             {{ $t('common.fullscreen') }}
           </el-dropdown-item>
-          <el-dropdown-item icon="FullScreen" command="toggleContentFullScreen">
+          <el-dropdown-item
+            :icon="renderIcon({ name: 'FullScreen' })"
+            command="toggleContentFullScreen"
+          >
             <template #icon>
               <icon
                 :name="globalConfig.contentFullScreen ? 'fullscreen-exit' : 'fullscreen'"
@@ -47,21 +50,39 @@
                 : $t('layouts.contentFullscreen')
             }}</el-dropdown-item
           >
-          <el-dropdown-item icon="Remove" command="closeTab" divided>{{
+          <el-dropdown-item
+            :icon="
+              renderIcon({
+                name: 'pushpin',
+                type: IconTypeMap.Svg,
+              })
+            "
+            command="pinCurrent"
+            :disabled="current?.name === REDIRECT_HOME_NAME"
+            divided
+          >
+            {{ current?.isAffix ? $t('layouts.unPinCurrent') : $t('layouts.pinCurrent') }}
+          </el-dropdown-item>
+          <el-dropdown-item :icon="renderIcon({ name: 'remove' })" command="closeTab">{{
             $t('layouts.closeCurrent')
           }}</el-dropdown-item>
-          <el-dropdown-item icon="DArrowLeft" command="closeLeftTabs">{{
+          <el-dropdown-item :icon="renderIcon({ name: 'd-arrow-left' })" command="closeLeftTabs">{{
             $t('layouts.closeLeft')
           }}</el-dropdown-item>
-          <el-dropdown-item icon="DArrowRight" command="closeRightTabs">{{
-            $t('layouts.closeRight')
-          }}</el-dropdown-item>
-          <el-dropdown-item icon="CircleClose" command="closeOtherTabs">{{
+          <el-dropdown-item
+            :icon="renderIcon({ name: 'd-arrow-right' })"
+            command="closeRightTabs"
+            >{{ $t('layouts.closeRight') }}</el-dropdown-item
+          >
+          <el-dropdown-item :icon="renderIcon({ name: 'CircleClose' })" command="closeOtherTabs">{{
             $t('layouts.closeOther')
           }}</el-dropdown-item>
-          <el-dropdown-item icon="Delete" command="closeAllTabs">{{
-            $t('layouts.closeAll')
-          }}</el-dropdown-item>
+          <el-dropdown-item
+            class="dropdown-item__danger"
+            :icon="renderIcon({ name: 'Delete' })"
+            command="closeAllTabs"
+            >{{ $t('layouts.closeAll') }}</el-dropdown-item
+          >
         </el-dropdown-menu>
       </template>
     </el-dropdown>
@@ -70,11 +91,13 @@
 
 <script setup lang="ts">
 import type { TabsPaneContext } from 'element-plus'
-import { SupportLanguages } from '@/constant'
+import type { TabViewItem } from '@/stores/types/tabs-view'
+import { IconTypeMap, SupportLanguages } from '@/constant'
 import { REDIRECT_HOME_NAME } from '@/constant/router'
 import { ExternalRouteType } from '@/router/types'
-import type { TabViewItem } from '@/stores/interface/tabs-view'
 import { useFullscreen } from '@vueuse/core'
+import { renderIcon } from '@/app/render'
+import useBProgress from '@/hooks/useBProgress'
 import useTabsViewStore from '@/stores/modules/tabs-view'
 import useKeepAliveStore from '@/stores/modules/keep-alive'
 import useConfigStore from '@/stores/modules/config'
@@ -88,22 +111,25 @@ type CommandKey =
   | 'closeOtherTabs'
   | 'closeAllTabs'
   | 'toggleContentFullScreen'
+  | 'pinCurrent'
 
 const route = useRoute()
 const router = useRouter()
 const tabsViewStore = useTabsViewStore()
 const keepAliveStore = useKeepAliveStore()
 const configStore = useConfigStore()
+const bp = useBProgress()
 const { isFullscreen, toggle } = useFullscreen()
 
 const tabsList = computed(() => tabsViewStore.tabsViewList)
+const current = computed(() => tabsList.value.find((item) => item.fullPath === route.fullPath))
 const globalConfig = computed(() => configStore.config)
 
 onMounted(() => initTabsView())
 
 const initTabsView = () => {
   tabsList.value.forEach((item) => {
-    if (item.isAffix && !item?.hidden && !item?.fullPage) {
+    if (!item?.hidden && !item?.fullPage) {
       addTabView(item)
     }
   })
@@ -114,6 +140,7 @@ const handleCommand = (key: string) => {
   const commands: Record<CommandKey, () => void> = {
     toggle,
     refresh,
+    pinCurrent,
     closeCurrentTab: () => closeCurrentTab(fullPath),
     closeLeftTabs: () => tabsViewStore.closeLeftRightTabs(fullPath, 'left'),
     closeRightTabs: () => tabsViewStore.closeLeftRightTabs(fullPath, 'right'),
@@ -139,7 +166,18 @@ const refresh = async () => {
   if (hasKeepAlive) {
     await keepAliveStore.addKeepAlive(name as string)
   }
+  bp.start()
   await keepAliveStore.setRouteShow(true)
+  bp.done()
+}
+
+const pinCurrent = () => {
+  const current = tabsList.value.find((item) => item.fullPath === route.fullPath)
+  if (current) {
+    current.isAffix = !current.isAffix
+    tabsViewStore.updateTabs(current)
+  }
+  console.log(tabsList.value)
 }
 
 const closeCurrentTab = (fullPath: string) => {
@@ -158,17 +196,16 @@ const addTabView = (tmpRoute: TabViewItem) => {
   const item = {
     icon: tmpRoute?.meta?.icon || null,
     iconType: tmpRoute?.meta?.iconType,
-    title:
-      globalConfig.value.lang === SupportLanguages.Zh
-        ? tmpRoute.meta?.title
-        : tmpRoute.meta?.titleEn,
+    title: (globalConfig.value.lang === SupportLanguages.Zh
+      ? tmpRoute.meta?.title
+      : tmpRoute.meta?.titleEn) as string,
     fullPath: tmpRoute.fullPath,
     path: tmpRoute.path,
     name: tmpRoute.name,
     closeable: !tmpRoute?.meta?.isAffix,
     hidden: tmpRoute?.meta?.hidden,
     fullPage: tmpRoute?.meta?.fullPage,
-    isAffix: tmpRoute?.meta?.isAffix || false,
+    isAffix: tmpRoute?.meta?.isAffix || tmpRoute.path === `/${REDIRECT_HOME_NAME}`,
     isKeepAlive: tmpRoute?.meta?.isKeepAlive || false,
   }
   tabsViewStore.addTabs(item)

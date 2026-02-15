@@ -40,6 +40,8 @@ export default {
   footerVisible: 'Show Footer',
 
   // tabs-view
+  pinCurrent: 'Pin Current',
+  unPinCurrent: 'Unpin Current',
   closeCurrent: 'Close Current',
   closeOther: 'Close Other',
   closeAll: 'Close All',

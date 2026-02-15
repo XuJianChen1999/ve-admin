@@ -1,5 +1,5 @@
 import type { RouteRecordRaw, RouteComponent } from 'vue-router'
-import type { RouteItem } from '@/router/interface'
+import type { RouteItem } from '@/router/types'
 import type { ComponentType } from '@/router/types'
 import { isString } from '@/utils/type'
 import { LAYOUT_NAME, ERROR_NAME } from '@/constant/router'
@@ -32,12 +32,13 @@ export const lazyLoadComponent = (component: ComponentType): (() => Promise<Rout
 
 // 初始化动态路由
 export const initDynamicRouter = async () => {
+  const authStore = useAuthStore()
   try {
-    const authStore = useAuthStore()
     const menus = await authStore.getMenuList()
     let dynamicRouter = generateRouter(menus)
     dynamicRouter = flatRoutes(dynamicRouter)
     dynamicRouter.forEach((item) => router.addRoute(LAYOUT_NAME, item))
+    authStore.setRoutesReady(true)
   } catch (error) {
     console.error('router error:', error)
     router.replace(ERROR_NAME)

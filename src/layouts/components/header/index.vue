@@ -22,7 +22,7 @@
 
 <script setup lang="ts">
 import { Layouts } from '@/constant'
-import type { LayoutsType } from '@/stores/interface/config'
+import type { LayoutsType } from '@/stores/types/config'
 import useConfigStore from '@/stores/modules/config'
 import Breadcrumb from '@/layouts/components/header/components/breadcrumb.vue'
 import Toolbar from '@/layouts/components/toolbar/index.vue'
@@ -45,9 +45,9 @@ const tabsViewVisible = computed(
   background-color: var(--el-bg-color);
   padding: 0;
   &__base {
-    height: $app-header-height !important;
+    height: var(--app-header-height) !important;
     justify-content: space-between;
-    padding: 0 calc(20px - $app-menu-space * 2);
+    padding: 0 calc(20px - var(--app-spacing-small) * 2);
   }
   &__left {
     :deep(.el-icon) {

@@ -1,37 +1,34 @@
 @use 'element-plus/theme-chalk/dark/css-vars.css';
 
-$color-text-light: rgba(255, 255, 255, 0.85);
-$color-bg-hover: rgba(255, 255, 255, 0.12);
-$color-bg-dark: #141414;
-
 // 深色模式基础样式
 @mixin dark-css-vars {
-  --dark-font-color: #{$color-text-light};
-  --dark-hover-bg-color: #{$color-bg-hover};
+  --app-hover-bg-color: rgba(255, 255, 255, 0.12) !important;
+  --app-bg-white: #141414 !important;
+
+  --el-text-color-primary: rgba(255, 255, 255, 0.85) !important;
+  --el-menu-hover-bg-color: var(--app-hover-bg-color) !important;
+  --el-menu-text-color: var(--el-text-color-primary) !important;
 }
 
 // 交互样式(hover & active)
-@mixin interactive-colors {
+@mixin interactive-colors($text-white: true) {
   &:hover {
-    background-color: var(--dark-hover-bg-color) !important;
-    // .el-icon,
-    // .el-text,
-    // span,
-    // svg {
-    //   color: var(--el-color-white) !important;
-    // }
+    background-color: var(--app-hover-bg-color) !important;
   }
 
   &.is-active {
     background-color: var(--el-color-primary) !important;
-    .el-icon,
-    .el-text,
-    span {
-      color: var(--el-color-white) !important;
-    }
-    // FIXME: 防止 active 状态下 hover 文字变色
-    &:hover span {
-      color: var(--el-color-white) !important;
+    @if $text-white {
+      span,
+      .el-text,
+      .el-icon,
+      svg {
+        color: var(--el-color-white) !important;
+      }
+      // 防止active后hover文字颜色变化
+      &:hover span {
+        color: var(--el-color-white) !important;
+      }
     }
   }
 }
@@ -40,14 +37,42 @@ $color-bg-dark: #141414;
 @mixin menu-item-style($text-color: null) {
   .el-menu-item,
   .el-sub-menu__title {
-    @if $text-color {
-      span,
-      .el-icon,
-      .el-text {
-        color: $text-color !important;
-      }
+    span,
+    .el-icon,
+    .el-text {
+      color: var(--el-menu-text-color) !important;
     }
     @include interactive-colors;
+  }
+}
+
+// 水平菜单通用样式
+@mixin horizontal-menu-styles($bg-color: transparent) {
+  .el-menu--horizontal {
+    .el-menu-item,
+    .el-sub-menu {
+      background-color: $bg-color !important;
+      @include interactive-colors;
+
+      // 特殊处理 aside 模式下的高度覆盖
+      @if $bg-color != var(--el-bg-color-overlay) {
+        // height: 100% !important;
+      }
+    }
+
+    // 选中状态的Sub Menu父级
+    .el-sub-menu.is-active {
+      background-color: var(--el-color-primary) !important;
+      .el-sub-menu__title {
+        color: var(--el-color-white) !important;
+      }
+      span,
+      .el-text,
+      .el-icon,
+      svg {
+        color: var(--el-color-white) !important;
+      }
+    }
   }
 }
 
@@ -64,7 +89,7 @@ $color-bg-dark: #141414;
 
 @mixin icon-box-style($wrapper-selector: null) {
   .icon-box {
-    color: var(--dark-font-color) !important;
+    color: var(--el-text-color-primary) !important;
     &:hover:not(.disabled)::before {
       background-color: #39393a;
     }
@@ -72,49 +97,50 @@ $color-bg-dark: #141414;
 }
 
 html.dark {
-  --el-text-color-primary: #d0d0d0;
+  --app-bg-color: #080808;
+
   --el-color-primary-dark-2: var(--el-color-primary-light-2) !important;
   --el-color-primary-light-9: var(--el-color-primary-darken-8) !important;
   --el-color-primary-light-8: var(--el-color-primary-darken-7) !important;
   --el-color-primary-light-7: var(--el-color-primary-darken-6) !important;
   --el-color-primary-light-5: var(--el-color-primary-darken-4) !important;
   --el-color-primary-light-3: var(--el-color-primary-darken-3) !important;
-  --el-menu-hover-bg-color: var(--dark-hover-bg-color) !important;
-  --el-menu-text-color: var(--dark-font-color) !important;
+  --el-table-header-bg-color: #1d1d1d !important;
 
   @include dark-css-vars;
 
   // 基础背景色
   body,
-  #app,
+  #app {
+    background-color: var(--app-bg-color);
+  }
+
   .el-aside,
   .el-header,
   .el-footer,
   .el-menu {
-    background-color: var(--el-bg-color-overlay);
+    background-color: var(--app-bg-white);
   }
 
-  @include menu-item-style(var(--dark-font-color));
+  @include menu-item-style(var(--el-text-color-primary));
   @include icon-box-style;
+  @include horizontal-menu-styles;
 
-  .el-menu--horizontal {
-    .el-menu-item {
-      background-color: var(--el-bg-color-overlay) !important;
-      &.is-active {
-        background-color: var(--el-color-primary) !important;
-      }
-      &:hover {
-        background-color: var(--dark-hover-bg-color) !important;
-      }
-    }
-    // .el-sub-menu__title {
-    //   background-color: var(--el-bg-color-overlay) !important;
-    // }
+  .el-segmented {
+    --el-segmented-item-selected-bg-color: var(--app-bg-white) !important;
+  }
+
+  .el-table {
+    --el-table-header-bg-color: #1d1d1d !important;
+  }
+
+  .blur-overlay {
+    background-color: rgba(255, 255, 255, 0.1) !important;
   }
 }
 
 html.dark-aside {
-  @include dark-css-vars;
+  // @include dark-css-vars;
 
   .el-aside,
   .el-menu,
@@ -122,38 +148,26 @@ html.dark-aside {
   .layout-columns__children-aside,
   .layout-columns__aside,
   .layout-horizontal__header {
-    background-color: $color-bg-dark !important;
+    @include dark-css-vars;
+    background-color: var(--app-bg-white) !important;
   }
 
-  @include menu-item-style(var(--dark-font-color));
+  @include menu-item-style;
   @include icon-box-context('.layout-horizontal__header') {
     @include icon-box-style;
   }
+  @include horizontal-menu-styles(var(--bg-color));
 
   .layout-columns__li {
-    color: var(--dark-font-color) !important;
+    color: var(--el-menu-text-color) !important;
     .el-icon,
     span {
-      color: var(--dark-font-color) !important;
+      color: var(--el-menu-text-color) !important;
     }
     @include interactive-colors;
   }
 
   .layout-columns__children-aside-title {
     color: var(--el-color-white);
-  }
-
-  .el-menu--horizontal {
-    .el-sub-menu,
-    .el-menu-item {
-      height: 100% !important;
-      background-color: var(--bg-color) !important;
-      &.is-active {
-        background-color: var(--el-color-primary) !important;
-      }
-      &:hover {
-        background-color: var(--dark-hover-bg-color) !important;
-      }
-    }
   }
 }

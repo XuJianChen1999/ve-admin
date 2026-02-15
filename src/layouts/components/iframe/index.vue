@@ -6,7 +6,7 @@
 
 <script setup lang="ts">
 import { ExternalRouteType } from '@/router/types'
-import type { RouteMeta } from '@/router/interface'
+import type { RouteMeta } from '@/router/types'
 
 const route = useRoute()
 
@@ -15,14 +15,14 @@ const isIframe = computed(() => route?.meta?.type === ExternalRouteType.Iframe)
 
 <style scoped lang="scss">
 .iframe-box {
-  overflow-x: hidden;
-  padding: 20px;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
 }
 
-.iframe-box,
 iframe {
-  width: calc(100% - 20px);
-  height: calc(100% - 20px);
+  width: 100%;
+  height: 100%;
   overflow-x: hidden;
 }
 </style>

@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-13 17:30:09
- * @LastEditTime: 2026-01-16 09:48:59
+ * @LastEditTime: 2026-02-02 14:21:13
  * @LastEditors: Xujianchen
  * @Description: 内容区域
 -->
@@ -51,4 +51,8 @@ const createComponentWrapper = (component: VNode, route: RouteLocationNormalized
 }
 </script>
 
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+:deep(.el-main) {
+  background-color: #f0f2f5 !important;
+}
+</style>

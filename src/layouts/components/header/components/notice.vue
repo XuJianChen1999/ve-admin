@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-14 16:23:31
- * @LastEditTime: 2026-01-15 17:48:44
+ * @LastEditTime: 2026-02-02 14:18:43
  * @LastEditors: Xujianchen
  * @Description: 通知组件
 -->
@@ -10,7 +10,7 @@
     <template #reference>
       <div class="icon-box">
         <el-badge :value="12" class="item">
-          <icon name="notification" size="20" svg />
+          <icon name="notification" size="22" svg />
         </el-badge>
       </div>
     </template>
@@ -89,13 +89,13 @@ const getLabel = () => {
 
     h1 {
       color: var(--el-text-color-regular);
-      font-size: $font-size-medium;
+      font-size: 14px;
       margin-bottom: 10px;
     }
 
     span {
       color: var(--el-text-color-secondary);
-      font-size: $font-size-small;
+      font-size: 12px;
     }
   }
 }

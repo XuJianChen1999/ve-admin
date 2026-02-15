@@ -1,5 +1,5 @@
 import { baseName } from '@/constant'
-import type { KeepAliveState } from '@/stores/interface/keep-alive'
+import type { KeepAliveState } from '@/stores/types/keep-alive'
 
 const keepAliveStore = defineStore(`${baseName}__keep-alive`, (): KeepAliveState => {
   const keepAliveList = ref<string[]>([])

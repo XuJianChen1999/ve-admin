@@ -32,6 +32,8 @@ export default [
           title: '弹窗',
           titleEn: 'Modal',
           showTitle: false,
+          icon: 'project',
+          iconType: 'svg',
         },
       },
       {
@@ -41,15 +43,41 @@ export default [
         meta: {
           title: '编辑器',
           titleEn: 'Editor',
+          icon: 'edit',
+          iconType: 'svg',
         },
       },
       {
-        path: '/components/search',
-        name: 'components-search',
-        component: '/components/search',
+        path: '/components/table',
+        name: 'components-table',
+        component: '/components/table',
         meta: {
-          title: '搜索表单',
-          titleEn: 'Search Form',
+          title: '表格',
+          titleEn: 'Table',
+          icon: 'table',
+          iconType: 'svg',
+        },
+      },
+      {
+        path: '/components/json-editor',
+        name: 'components-json-editor',
+        component: '/components/json-editor',
+        meta: {
+          title: 'json编辑器',
+          titleEn: 'JSON Editor',
+          icon: 'json',
+          iconType: 'svg',
+        },
+      },
+      {
+        path: '/components/signature',
+        name: 'components-signature',
+        component: '/components/signature',
+        meta: {
+          title: '签名板',
+          titleEn: 'Signature Pad',
+          icon: 'signature',
+          iconType: 'svg',
         },
       },
       {
@@ -59,6 +87,19 @@ export default [
         meta: {
           title: '二维码',
           titleEn: 'QR Code',
+          icon: 'qrcode',
+          iconType: 'svg',
+        },
+      },
+      {
+        path: '/components/barcode',
+        name: 'components-barcode',
+        component: '/components/barcode',
+        meta: {
+          title: '条形码',
+          titleEn: 'Barcode',
+          icon: 'barcode',
+          iconType: 'svg',
         },
       },
       {
@@ -68,24 +109,8 @@ export default [
         meta: {
           title: '图标选择器',
           titleEn: 'Icon Select',
-        },
-      },
-      {
-        path: '/components/pulse',
-        name: 'components-pulse',
-        component: '/components/pulse',
-        meta: {
-          title: '脉冲圆点',
-          titleEn: 'Pulse',
-        },
-      },
-      {
-        path: '/components/zip',
-        name: 'components-zip',
-        component: '/components/zip',
-        meta: {
-          title: '导出zip',
-          titleEn: 'Export Zip',
+          icon: 'select',
+          iconType: 'svg',
         },
       },
       {
@@ -95,6 +120,8 @@ export default [
         meta: {
           title: '图片裁剪',
           titleEn: 'Image Cropper',
+          icon: 'cropper',
+          iconType: 'svg',
         },
       },
       {
@@ -104,26 +131,30 @@ export default [
         meta: {
           title: '上传',
           titleEn: 'Upload',
+          icon: 'cloud-upload',
+          iconType: 'svg',
         },
       },
       {
-        path: '/components/select-filter',
-        name: 'components-filter',
-        component: '/components/select-filter',
+        path: '/components/slide-verify',
+        name: 'components-slide-verify',
+        component: '/components/slide-verify',
         meta: {
-          title: '分类筛选',
-          titleEn: 'Category Filter',
-          icon: 'Filter',
-          iconType: 'el-icon',
+          title: '滑动验证',
+          titleEn: 'slideVerify',
+          icon: 'safety',
+          iconType: 'svg',
         },
       },
       {
-        path: '/components/captcha-input',
-        name: 'components-captcha-input',
-        component: '/components/captcha-input',
+        path: '/components/context-menu',
+        name: 'components-context-menu',
+        component: '/components/context-menu',
         meta: {
-          title: '验证码',
-          titleEn: 'Captcha',
+          title: '右键菜单',
+          titleEn: 'Context Menu',
+          icon: 'context-menu',
+          iconType: 'svg',
         },
       },
     ],
@@ -133,9 +164,9 @@ export default [
     redirect: '/feature/print',
     name: 'feature',
     meta: {
-      title: '功能',
+      title: '功能演示',
       titleEn: 'Feature',
-      icon: 'feat',
+      icon: 'laptop',
       iconType: 'svg',
     },
     children: [
@@ -146,15 +177,8 @@ export default [
         meta: {
           title: '打印',
           titleEn: 'Print',
-        },
-      },
-      {
-        path: '/feature/signature',
-        name: 'feature-signature',
-        component: '/feature/signature',
-        meta: {
-          title: '签名板',
-          titleEn: 'Signature Pad',
+          icon: 'print',
+          iconType: 'svg',
         },
       },
       {
@@ -165,6 +189,8 @@ export default [
           title: '水印',
           titleEn: 'Watermark',
           showTitle: false,
+          icon: 'audit',
+          iconType: 'svg',
         },
       },
       {
@@ -175,6 +201,8 @@ export default [
           title: 'pdf',
           titleEn: 'PDF',
           showTitle: false,
+          icon: 'file-pdf',
+          iconType: 'svg',
         },
       },
       {
@@ -184,6 +212,30 @@ export default [
         meta: {
           title: '指令',
           titleEn: 'Directives',
+          icon: 'flag',
+          iconType: 'svg',
+        },
+      },
+      {
+        path: '/feature/message',
+        name: 'feature-message',
+        component: '/feature/message',
+        meta: {
+          title: '消息提示',
+          titleEn: 'Message Prompt',
+          icon: 'message',
+          iconType: 'svg',
+        },
+      },
+      {
+        path: '/feature/zip',
+        name: 'feature-zip',
+        component: '/feature/zip',
+        meta: {
+          title: '导出zip',
+          titleEn: 'Export Zip',
+          icon: 'file-zip',
+          iconType: 'svg',
         },
       },
       {
@@ -193,42 +245,8 @@ export default [
         meta: {
           title: '拖拽',
           titleEn: 'Drag',
-        },
-      },
-      {
-        path: '/feature/json-editor',
-        name: 'feature-json-editor',
-        component: '/feature/json-editor',
-        meta: {
-          title: 'json编辑器',
-          titleEn: 'JSON Editor',
-        },
-      },
-      {
-        path: '/feature/slide-verify',
-        name: 'feature-slide-verify',
-        component: '/feature/slide-verify',
-        meta: {
-          title: '滑动验证',
-          titleEn: 'Slide Verify',
-        },
-      },
-      {
-        path: '/feature/context-menu',
-        name: 'feature-context-menu',
-        component: '/feature/context-menu',
-        meta: {
-          title: '右键菜单',
-          titleEn: 'Context Menu',
-        },
-      },
-      {
-        path: '/feature/barcode',
-        name: 'feature-barcode',
-        component: '/feature/barcode',
-        meta: {
-          title: '条形码',
-          titleEn: 'Barcode',
+          icon: 'drag',
+          iconType: 'svg',
         },
       },
       {
@@ -238,15 +256,8 @@ export default [
         meta: {
           title: '时间/日期相关操作',
           titleEn: 'Date/Time Operations',
-        },
-      },
-      {
-        path: '/feature/message',
-        name: 'feature-message',
-        component: '/feature/message',
-        meta: {
-          title: '消息通知',
-          titleEn: 'Message Notification',
+          icon: 'field-time',
+          iconType: 'svg',
         },
       },
       {
@@ -256,24 +267,8 @@ export default [
         meta: {
           title: '分步表单',
           titleEn: 'Step Form',
-        },
-      },
-      {
-        path: '/feature/poster',
-        name: 'feature-poster',
-        component: '/feature/poster',
-        meta: {
-          title: '海报',
-          titleEn: 'Poster',
-        },
-      },
-      {
-        path: '/feature/calendar',
-        name: 'feature-calendar',
-        component: '/feature/calendar',
-        meta: {
-          title: '日历',
-          titleEn: 'Calendar',
+          icon: 'container',
+          iconType: 'svg',
         },
       },
       {
@@ -283,6 +278,8 @@ export default [
         meta: {
           title: '颜色转换',
           titleEn: 'Color Transform',
+          icon: 'bg-colors',
+          iconType: 'svg',
         },
       },
     ],
@@ -396,7 +393,9 @@ export default [
         name: 'bilibili',
         path: '/link/bilibili',
         meta: {
-          title: 'b站内嵌',
+          icon: 'bilibili',
+          iconType: 'svg',
+          title: '哔哩哔哩(内嵌)',
           titleEn: 'Bilibili Embed',
           type: 'iframe',
           isKeepAlive: true,
@@ -407,7 +406,9 @@ export default [
         name: 'vue',
         path: '/link/vue',
         meta: {
-          title: 'vue文档',
+          icon: 'vue',
+          iconType: 'svg',
+          title: 'vue文档(外部)',
           titleEn: 'Vue Docs',
           type: 'link',
           url: 'https://cn.vuejs.org',
@@ -415,55 +416,55 @@ export default [
       },
     ],
   },
-  {
-    path: '/better-scroll',
-    redirect: '/better-scroll/pulldown',
-    name: 'better-scroll',
-    meta: {
-      title: 'better-scroll',
-      titleEn: 'Better Scroll',
-      icon: 'pic-right',
-      iconType: 'svg',
-    },
-    children: [
-      {
-        path: '/better-scroll/pulldown',
-        name: 'better-scroll-pulldown',
-        component: '/better-scroll/pulldown',
-        meta: {
-          title: 'pulldown',
-          titleEn: 'Pull Down',
-        },
-      },
-      {
-        path: '/better-scroll/pullup',
-        name: 'better-scroll-pullup',
-        component: '/better-scroll/pullup',
-        meta: {
-          title: 'pullup',
-          titleEn: 'Pull Up',
-        },
-      },
-      {
-        path: '/better-scroll/indicators',
-        name: 'better-scroll-indicators',
-        component: '/better-scroll/indicators',
-        meta: {
-          title: 'indicators',
-          titleEn: 'Indicators',
-        },
-      },
-      {
-        path: '/better-scroll/result',
-        name: 'better-scroll-result',
-        component: '/better-scroll/result',
-        meta: {
-          title: '效果展示',
-          titleEn: 'Result',
-        },
-      },
-    ],
-  },
+  // {
+  //   path: '/better-scroll',
+  //   redirect: '/better-scroll/pulldown',
+  //   name: 'better-scroll',
+  //   meta: {
+  //     title: 'better-scroll',
+  //     titleEn: 'Better Scroll',
+  //     icon: 'pic-right',
+  //     iconType: 'svg',
+  //   },
+  //   children: [
+  //     {
+  //       path: '/better-scroll/pulldown',
+  //       name: 'better-scroll-pulldown',
+  //       component: '/better-scroll/pulldown',
+  //       meta: {
+  //         title: 'pulldown',
+  //         titleEn: 'Pull Down',
+  //       },
+  //     },
+  //     {
+  //       path: '/better-scroll/pullup',
+  //       name: 'better-scroll-pullup',
+  //       component: '/better-scroll/pullup',
+  //       meta: {
+  //         title: 'pullup',
+  //         titleEn: 'Pull Up',
+  //       },
+  //     },
+  //     {
+  //       path: '/better-scroll/indicators',
+  //       name: 'better-scroll-indicators',
+  //       component: '/better-scroll/indicators',
+  //       meta: {
+  //         title: 'indicators',
+  //         titleEn: 'Indicators',
+  //       },
+  //     },
+  //     {
+  //       path: '/better-scroll/result',
+  //       name: 'better-scroll-result',
+  //       component: '/better-scroll/result',
+  //       meta: {
+  //         title: '效果展示',
+  //         titleEn: 'Result',
+  //       },
+  //     },
+  //   ],
+  // },
   {
     path: '/excel',
     redirect: '/excel/exportExcel',
@@ -483,15 +484,6 @@ export default [
         meta: {
           title: '导出excel',
           titleEn: 'Export Excel',
-        },
-      },
-      {
-        path: '/excel/export-selected',
-        name: 'excel-export-selected',
-        component: '/excel/export-selected',
-        meta: {
-          title: '导出已选择',
-          titleEn: 'Export Selected',
         },
       },
       {
@@ -563,7 +555,7 @@ export default [
     meta: {
       title: '异常页面',
       titleEn: 'Abnormal Pages',
-      icon: 'warning',
+      icon: 'exception',
       iconType: 'svg',
     },
     children: [

@@ -1,4 +1,4 @@
-import type { ThemeType } from '@/stores/interface/config'
+import type { ThemeType } from '@/stores/types/config'
 import { STORAGE_CONFIG } from '@/constant/storage'
 import { ThemeKeys } from '@/constant'
 import { setStorage, getStorage } from './storage'
@@ -63,8 +63,8 @@ export const togglePrimaryColor = (color: string) => {
   const levels = Array.from({ length: 9 }, (_, i) => (i + 1) / 10)
   levels.forEach((level) => {
     const index = level * 10
-    setCssPropertyValue(`${namespace}-light-${index}`, lighten(color, level))
-    setCssPropertyValue(`${namespace}-darken-${index}`, darken(color, level))
+    setProperty(`${namespace}-light-${index}`, lighten(color, level))
+    setProperty(`${namespace}-darken-${index}`, darken(color, level))
   })
 }
 
@@ -94,7 +94,7 @@ export const addDarkClass = (mode: ThemeType) => {
   const config = getStorage(STORAGE_CONFIG) || {}
   setStorage(STORAGE_CONFIG, { ...config, theme: mode })
   root.classList.toggle(ThemeKeys.DarkKey, isDark)
-  setCssPropertyValue('color-scheme', isDark ? ThemeKeys.DarkKey : ThemeKeys.LightKey)
+  setProperty('color-scheme', isDark ? ThemeKeys.DarkKey : ThemeKeys.LightKey)
 }
 
 // 切换暗黑主题, 添加动画
@@ -138,21 +138,27 @@ export const toggleTheme = (event?: MouseEvent, mode?: ThemeType, callback?: () 
 }
 
 // 为数值添加单位
-export const addUnit = (value: number | string, unit = 'px') => {
+export const addUnit = (value: number | string, unit: string = 'px'): string => {
   if (!value) return ''
   if (isNumber(value) || isStringNumber(value)) {
     return `${value}${unit}`
   } else if (isString(value)) {
     return value
   }
+
+  return ''
 }
 
 // 获取单个css变量值
-export const getCssPropertyValue = (namespace: string) => {
-  return getComputedStyle(document.documentElement).getPropertyValue(namespace)
+export const getProperty = (namespace: string, target: HTMLElement = document.documentElement) => {
+  return getComputedStyle(target).getPropertyValue(namespace)
 }
 
 // 设置单个css变量值
-export const setCssPropertyValue = (namespace: string, value: string) => {
-  document.documentElement.style.setProperty(namespace, value)
+export const setProperty = (
+  namespace: string,
+  value: string,
+  target: HTMLElement = document.documentElement
+) => {
+  target.style.setProperty(namespace, value)
 }

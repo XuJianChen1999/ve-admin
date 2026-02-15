@@ -3,7 +3,7 @@ import { baseName } from '@/constant'
 import { STORAGE_IS_LOCK, STORAGE_LOCK_PASSWORD } from '@/constant/storage'
 import { LOGIN_NAME } from '@/constant/router'
 import { setStorage, getStorage } from '@/utils/storage'
-import type { LockScreenState } from '@/stores/interface/lock-screen'
+import type { LockScreenState } from '@/stores/types/lock-screen'
 
 const DEFAULT_LOCK_TIME = 60 * 60 * 1000
 

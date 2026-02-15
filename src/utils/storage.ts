@@ -1,6 +1,6 @@
 import { STORAGE_TOKEN, STORAGE_USER_INFO } from '@/constant/storage'
 import { isObject, isArray } from '@/utils/type'
-import type { UserInfo } from '@/stores/interface/user'
+import type { UserInfo } from '@/stores/types/user'
 
 type StorageType = 'localStorage' | 'sessionStorage'
 
@@ -32,7 +32,7 @@ export const getStorage = (key: string, type: StorageType = 'localStorage', init
   try {
     return JSON.parse(data)
   } catch (error) {
-    console.error(error)
+    console.log(error)
     return data || initValue
   }
 }

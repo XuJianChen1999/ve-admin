@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2024-06-28 09:34:15
  * @LastEditors: Xujianchen
- * @LastEditTime: 2026-01-19 16:57:01
+ * @LastEditTime: 2026-02-13 09:37:32
  * @Description: 充电动画
 -->
 <template>
@@ -65,7 +65,7 @@ const { charging, chargingTime, dischargingTime, level, isSupported } = useBatte
 const { t } = useI18n()
 
 // 电池状态
-const batteryStatus = computed((): string => {
+const batteryStatus = computed<string>(() => {
   const chargingVal = charging.value
   let key: string
   if (chargingVal && level.value * 100 >= 100) {
@@ -80,7 +80,7 @@ const batteryStatus = computed((): string => {
 })
 
 // 计算电池剩余可用时间
-const batteryChargingTime = computed((): { hour: number; minute: number } => {
+const batteryChargingTime = computed<{ hour: number; minute: number }>(() => {
   const disTime = dischargingTime.value
   const hour = disTime / 3600
   const minute = (disTime / 60) % 60
@@ -90,6 +90,8 @@ const batteryChargingTime = computed((): { hour: number; minute: number } => {
 </script>
 
 <style scoped lang="scss">
+@use 'sass:math';
+
 .charge {
   // 充电动画部分
   &-container {
@@ -189,13 +191,17 @@ const batteryChargingTime = computed((): { hour: number; minute: number } => {
 
 @for $i from 0 through 15 {
   li:nth-child(#{$i}) {
-    $width: 15 + random(15) + px;
-    left: 15 + random(70) + px;
+    $width: 15 + math.random(15) + px;
+    left: 15 + math.random(70) + px;
     top: 50%;
     transform: translate(-50%, -50%);
     width: $width;
     height: $width;
-    animation: moveToTop #{random(6) + 3}s ease-in-out -#{calc(random(5000) / 1000)}s infinite;
+    animation: moveToTop
+      #{math.random(6) +
+      3}s
+      ease-in-out -#{calc(math.random(5000) / 1000)}s
+      infinite;
   }
 }
 
