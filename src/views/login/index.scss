@@ -1,0 +1,195 @@
+@use '@/assets/styles/var.scss' as *;
+
+.login {
+  --login-radius: calc(var(--el-border-radius-base) + 2px);
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  align-items: center;
+  flex-direction: column;
+  user-select: none;
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    backdrop-filter: blur(150px);
+    -webkit-backdrop-filter: blur(150px);
+  }
+  &-bg {
+    position: absolute;
+    opacity: 0.5;
+  }
+  &-header {
+    position: relative;
+    z-index: 2;
+    padding: 10px 20px;
+    width: calc(100% - 40px);
+    justify-content: space-between;
+    &__left {
+      color: var(--el-text-color-primary);
+      font-size: 18px;
+      font-weight: 600;
+      span {
+        margin-left: 12px;
+      }
+    }
+    &__right {
+      position: relative;
+      display: flex;
+      padding: 2px 12px;
+      border-radius: 24px;
+      background-color: var(--app-bg-white);
+      cursor: pointer;
+    }
+  }
+  &-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    width: 920px;
+    max-width: 100%;
+    height: 486px;
+    margin-top: 70px;
+    margin-bottom: 30px;
+    background-color: var(--app-bg-white);
+    border-radius: var(--login-radius);
+    box-shadow:
+      0 1px 2px -2px var(--el-color-primary-light-7),
+      0 3px 6px 0 var(--el-color-primary-light-8),
+      0 5px 12px 4px var(--el-color-primary-light-9);
+    &__cover {
+      flex: 1;
+      padding: 30px 10px;
+      border-radius: var(--login-radius) 0 0 var(--login-radius);
+      background-color: var(--el-color-primary);
+      background-image: url('@/assets/images/login-cover.png');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      h3 {
+        color: var(--el-color-white);
+        text-align: center;
+        font-size: 24px;
+      }
+      h4 {
+        color: rgba(255, 255, 255, 0.66);
+        font-size: 14px;
+        text-align: center;
+        margin-top: 12px;
+      }
+    }
+    &__form {
+      position: relative;
+      z-index: 2;
+      width: 350px;
+      padding: 30px 40px 0;
+      flex-shrink: 0;
+      background-color: var(--app-bg-white);
+      border-radius: 0 var(--el-border-radius-base) var(--el-border-radius-base) 0;
+      h3 {
+        font-size: 24px;
+        font-weight: bold;
+        color: var(--el-text-color-primary);
+      }
+      .el-segmented {
+        margin: 20px 0;
+      }
+    }
+  }
+
+  &-bottom {
+    position: absolute;
+    z-index: 2;
+    bottom: 30px;
+    left: 50%;
+    width: 100%;
+    flex-direction: column;
+    justify-content: center;
+    transform: translateX(-50%);
+    &__copyright {
+      color: var(--el-text-color-regular);
+      font-size: 14px;
+      margin-top: 12px;
+    }
+  }
+}
+
+.bg-1 {
+  width: 714px;
+  height: 390px;
+  bottom: 100px;
+  left: 50%;
+  transform: translate(-50%, 0);
+  background-color: linear-gradient(#ffee55, #fdee99);
+  clip-path: polygon(0 10%, 30% 0, 100% 40%, 70% 100%, 20% 90%);
+}
+
+.bg-2 {
+  width: 1000px;
+  height: 450px;
+  bottom: 0;
+  left: 30%;
+  transform: translate(-50%, 0);
+  background-color: linear-gradient(-36deg, rgba(233, 80, 209, 0.5), rgba(233, 80, 209, 0.2));
+  clip-path: polygon(10% 0, 100% 70%, 100% 100%, 20% 90%);
+}
+
+// .bg-3 {
+//   width: 1000px;
+//   height: 450px;
+//   bottom: 0;
+//   left: 70%;
+//   transform: translate(-50%, 0);
+//   background-color: rgb(71, 71, 77);
+//   clip-path: polygon(80% 0, 100% 70%, 100% 100%, 20% 90%);
+// }
+
+.bg-4 {
+  width: 1000px;
+  height: 450px;
+  top: 0;
+  left: 70%;
+  transform: translate(-50%, 0);
+  background-color: rgba(0, 219, 222, 0.8);
+  clip-path: polygon(80% 0, 100% 70%, 100% 100%, 20% 90%);
+}
+
+.bg-5 {
+  width: 1000px;
+  height: 450px;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, 0);
+  background-color: rgba(233, 80, 209, 0.7);
+  clip-path: polygon(80% 0, 100% 70%, 100% 100%, 20% 90%);
+}
+
+@media screen and (max-width: 680px) {
+  .login-content {
+    display: block;
+    height: auto;
+    margin-top: 0;
+    box-shadow: none;
+    &__cover {
+      padding: 20px 12px 128px;
+      background-size: auto 138px;
+      border-radius: 0;
+    }
+    &__form {
+      width: calc(100% - 86px);
+      border-radius: 0;
+    }
+  }
+  .login-other {
+    width: calc(100% - 40px);
+  }
+  .login-bottom {
+    display: none;
+  }
+}

@@ -1,0 +1,31 @@
+.tox {
+  .tox-mbtn:focus:not(:disabled)::after,
+  .tox-tbtn:focus::after {
+    box-shadow: none !important;
+  }
+  .tox-edit-area {
+    &::before {
+      border: 1px solid var(--el-color-primary) !important;
+      border-bottom-left-radius: var(--el-border-radius-base) !important;
+      border-bottom-right-radius: var(--el-border-radius-base) !important;
+    }
+  }
+  .tox-dialog--width-md .tox-dialog__body-content {
+    scrollbar-width: none !important; /* Firefox */
+    -ms-overflow-style: none !important; /* IE 10+ */
+    &::-webkit-scrollbar {
+      display: none !important; /* Chrome Safari */
+    }
+  }
+  // .tox-statusbar,
+  // .tox-promotion {
+  //   display: none !important;
+  // }
+}
+
+.tox-tinymce--disabled {
+  .tox-edit-area {
+    opacity: 0.6;
+    cursor: not-allowed !important;
+  }
+}

@@ -1,0 +1,112 @@
+@keyframes slide-verify {
+  0% {
+    background-position: var(--progress-width) 0;
+  }
+  100% {
+    background-position: var(--width) 0;
+  }
+}
+
+@keyframes slide-verify-pass {
+  0% {
+    background-position: var(--progress-width) 0;
+  }
+  100% {
+    background-position: var(--progress-width) 0;
+  }
+}
+
+.slide-verify {
+  &__handler {
+    position: absolute;
+    top: 0;
+    left: 0;
+    cursor: move;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    &.is-ok {
+      left: 0 !important;
+      transition: left 0.5s;
+    }
+  }
+
+  &__tips {
+    position: absolute;
+    bottom: var(--app-spacing-small);
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    width: 100%;
+    font-size: 12px;
+    z-index: 200;
+
+    &--success {
+      background: var(--el-color-success);
+      color: var(--el-color-white);
+    }
+
+    &--danger {
+      background: var(--el-color-danger);
+      color: var(--el-color-white);
+    }
+  }
+
+  &__progress {
+    position: absolute;
+    z-index: 1;
+    height: 34px;
+    width: 0;
+    font-size: 14px;
+    &.is-ok {
+      width: 0px !important;
+      transition: width 0.5s;
+    }
+  }
+
+  &__slider {
+    position: relative;
+    background-color: #e8e8e8;
+    text-align: center;
+    overflow: hidden;
+    border: 1px solid var(--el-border-color);
+  }
+
+  &__refresh {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    cursor: pointer;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    z-index: 200;
+    color: var(--el-color-white);
+  }
+
+  &__text {
+    position: absolute;
+    top: 0;
+    z-index: 2;
+    color: transparent;
+    user-select: none;
+    pointer-events: none;
+    background: -webkit-gradient(
+      linear,
+      left top,
+      right top,
+      color-stop(0, var(--textColor)),
+      color-stop(0.4, var(--textColor)),
+      color-stop(0.5, var(--app-bg-white)),
+      color-stop(0.6, var(--textColor)),
+      color-stop(1, var(--textColor))
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-size-adjust: none;
+    animation: slide-verify 3s infinite;
+
+    * {
+      -webkit-text-fill-color: var(--textColor);
+    }
+  }
+}

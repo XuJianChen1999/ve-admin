@@ -1,0 +1,64 @@
+<!--
+ * @Author: Xujianchen
+ * @Date: 2026-01-27 16:37:30
+ * @LastEditTime: 2026-01-27 16:52:13
+ * @LastEditors: Xujianchen
+ * @Description: 账号密码登录
+-->
+<template>
+  <el-form ref="formRef" size="large" :model="formData" :rules="rules">
+    <el-form-item prop="username">
+      <el-input v-model="formData.username" placeholder="随便填">
+        <template #prefix>
+          <icon name="user" svg />
+        </template>
+      </el-input>
+    </el-form-item>
+    <el-form-item prop="password">
+      <el-input v-model="formData.password" placeholder="随便填" type="password" show-password>
+        <template #prefix>
+          <icon name="lock" svg />
+        </template>
+      </el-input>
+    </el-form-item>
+    <el-form-item prop="verifyCode">
+      <el-input v-model="formData.verifyCode" placeholder="随便填">
+        <template #prefix>
+          <icon name="safety-certificate" svg />
+        </template>
+      </el-input>
+    </el-form-item>
+    <el-checkbox v-model="formData.rememberMe"> 记住密码 </el-checkbox>
+    <el-form-item>
+      <el-button class="login-btn" type="primary" @click="handleLogin">登录</el-button>
+    </el-form-item>
+  </el-form>
+</template>
+
+<script setup lang="ts">
+import type { FormInstance, FormRules } from 'element-plus'
+import type { UserInfo } from '@/stores/types/user'
+
+const emits = defineEmits<{
+  (e: 'submit', model: UserInfo): void
+}>()
+
+const formRef = ref<FormInstance | null>(null)
+const formData = ref<UserInfo>({
+  username: '',
+  password: '',
+  verifyCode: '',
+  rememberMe: true,
+})
+
+const rules: FormRules<UserInfo> = {
+  username: [{ required: true, message: '请输入用户名', trigger: 'blur' }],
+  password: [{ required: true, message: '请输入密码', trigger: 'blur' }],
+  verifyCode: [{ required: true, message: '请输入验证码', trigger: 'blur' }],
+}
+
+const handleLogin = async () => {
+  await formRef.value?.validate()
+  emits('submit', formData.value)
+}
+</script>

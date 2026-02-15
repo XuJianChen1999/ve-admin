@@ -1,0 +1,38 @@
+@mixin message-status-style($is-light: false) {
+  $types: (
+    'info': var(--el-color-info),
+    'success': var(--el-color-success),
+    'primary': var(--el-color-primary),
+    'error': var(--el-color-error),
+    'danger': var(--el-color-danger),
+    'warning': var(--el-color-warning),
+  );
+  $border-types: ('success', 'primary', 'error', 'warning');
+
+  @each $type, $color in $types {
+    &.el-message--#{$type} {
+      --status-color: #{$color};
+
+      .el-message__icon,
+      .close-message__text {
+        color: var(--status-color) !important;
+      }
+
+      @if $is-light {
+        --deep-color: #{'hsl(from var(--status-color) h calc(s * 1.4) l)'};
+        --el-message-border-color: var(--deep-color) !important;
+        color: var(--deep-color) !important;
+        box-shadow: 0px 0px 12px var(--el-color-#{$type}-light-8);
+
+        .close-message__text,
+        .close-message__icon {
+          color: var(--status-color);
+        }
+      } @else {
+        @if index($border-types, $type) {
+          // --el-message-border-color: var(--status-color);
+        }
+      }
+    }
+  }
+}
