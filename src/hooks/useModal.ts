@@ -18,13 +18,9 @@ const componentMap: Record<RenderAsType, () => Promise<Component>> = {
   drawer: () => import('@/components/drawer/index.vue'),
 }
 
-<<<<<<< HEAD
 const useModal = (renderAsType: RenderAsType = 'dialog', props: any = {}): UseModalState => {
   const configStore = useConfigStore()
 
-=======
-const useModal = (componentType: ModalType = 'dialog', props: any = {}): UseModalState => {
->>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   const modalRef = ref<any>(null)
   const modalVisible = ref<boolean>(false)
   const ModalComponent = defineAsyncComponent(componentMap[renderAsType])

@@ -57,13 +57,7 @@ export const createRouterGuard = (router: Router) => {
     next()
   })
 
-<<<<<<< HEAD
   router.afterEach(() => bp.done())
-=======
-  router.afterEach(() => {
-    bp.done()
-  })
->>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
 
   router.onError((error) => {
     bp.done()

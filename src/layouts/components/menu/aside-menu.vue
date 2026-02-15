@@ -1,11 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-13 16:57:37
-<<<<<<< HEAD
  * @LastEditTime: 2026-02-02 15:13:14
-=======
- * @LastEditTime: 2026-01-27 11:01:53
->>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
  * @LastEditors: Xujianchen
  * @Description: pc端菜单&基本菜单
 -->
@@ -76,10 +72,6 @@ const hasChildren = (item: RouteItem) => {
 .sub-menu__icon-arrow {
   position: absolute;
   right: 0;
-<<<<<<< HEAD
   color: var(--el-text-color-primary) !important;
-=======
-  color: var(--el-text-color) !important;
->>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
 }
 </style>

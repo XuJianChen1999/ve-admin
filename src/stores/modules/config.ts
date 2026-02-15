@@ -15,55 +15,12 @@ import type {
   ConfigState,
   SupportLanguagesType,
   ThemeType,
-<<<<<<< HEAD
   EffectMapType,
 } from '@/stores/types/config'
 
 const configStore = defineStore(`${baseName}/config`, (): ConfigState => {
   const breakpoints = useBreakpoints(breakpointsTailwind)
   const effectHandlers: EffectMapType = {
-=======
-} from '@/stores/interface/config'
-import { getBrowserLang } from '@/utils/utils'
-
-const DefaultConfig: BaseConfigState = {
-  [ThemeKeys.PrimaryColorKey]: '#0d53ff',
-  theme: ThemeKeys.LightKey,
-  size: 'default',
-  lang: getStorage(STORAGE_CONFIG)?.lang || getBrowserLang() || SupportLanguages.Zh,
-  transitionName: 'slide-right',
-  layout: Layouts.Default,
-  asideWidth: 210,
-  maxMessageCount: 3,
-  componentRadius: 8,
-  accordionMode: true,
-  contentFullScreen: false,
-  collapsed: false,
-  isWeakMode: false,
-  isGreyMode: false,
-  footerVisible: false,
-  tabsViewVisible: true,
-  breadcrumbVisible: true,
-  isBlur: false,
-  isDarkAside: false,
-}
-
-const configStore = defineStore(`${baseName}/config`, (): ConfigState => {
-  const breakpoints = useBreakpoints(breakpointsTailwind)
-
-  const config = ref<BaseConfigState>(getStorage(STORAGE_CONFIG) || DefaultConfig)
-  const isMobile = ref<boolean>(breakpoints.smaller('md').value)
-
-  const isDark = computed((): boolean => config.value.theme === ThemeKeys.DarkKey)
-  const isEn = computed((): boolean => config.value.lang === SupportLanguages.En)
-  const popperEffect = computed(
-    (): ThemeType => (!isDark.value ? ThemeKeys.DarkKey : ThemeKeys.LightKey)
-  )
-
-  const effectHandlers: Partial<Record<keyof ConfigState, (val: any, event?: MouseEvent) => void>> =
-    {}
-  Object.assign(effectHandlers, {
->>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
     isBlur: (val: boolean) => addBlurClass(val),
     isWeakMode: (val: boolean) => toggleWeakOrGreyMode('weak', val),
     isGreyMode: (val: boolean) => toggleWeakOrGreyMode('grey', val),
@@ -98,15 +55,8 @@ const configStore = defineStore(`${baseName}/config`, (): ConfigState => {
     config.value[key] = value
     setStorage(STORAGE_CONFIG, config.value)
 
-<<<<<<< HEAD
     const handler = effectHandlers[key]
     handler?.(value, event)
-=======
-    const handler = effectHandlers[key as keyof ConfigState]
-    if (handler) {
-      handler(value, event)
-    }
->>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   }
 
   const setIsMobile = (val: boolean) => {

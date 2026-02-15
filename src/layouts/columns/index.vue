@@ -1,11 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-15 14:09:19
-<<<<<<< HEAD
  * @LastEditTime: 2026-01-29 14:14:37
-=======
- * @LastEditTime: 2026-01-26 09:54:43
->>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
  * @LastEditors: Xujianchen
  * @Description: 分栏布局
 -->
@@ -61,7 +57,7 @@
         <div v-show="!config.collapsed" class="layout-columns__children-aside-title">
           {{ parentActiveMenu?.meta?.title }}
         </div>
-        <div class="layout-columns__scroll is-padding">
+        <div class="layout-columns__scroll">
           <el-scrollbar>
             <el-menu
               :router="false"

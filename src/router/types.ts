@@ -1,8 +1,5 @@
-<<<<<<< HEAD
 import type { IconType } from '@/stores/types/config'
 
-=======
->>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
 // 特殊路由类型
 export const ExternalRouteType = {
   Iframe: 'iframe',
@@ -14,7 +11,6 @@ export type ComponentType = Component | Promise<Component> | string | Function
 
 // 外部路由类型
 export type ExternalRouteType = (typeof ExternalRouteType)[keyof typeof ExternalRouteType]
-<<<<<<< HEAD
 
 export type RouterMode = 'hash' | 'history'
 
@@ -66,5 +62,3 @@ export interface RouteBreadcrumbItem {
   meta?: RouteMeta
   type?: IconType
 }
-=======
->>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425

@@ -96,10 +96,7 @@ import { IconTypeMap, SupportLanguages } from '@/constant'
 import { REDIRECT_HOME_NAME } from '@/constant/router'
 import { ExternalRouteType } from '@/router/types'
 import { useFullscreen } from '@vueuse/core'
-<<<<<<< HEAD
 import { renderIcon } from '@/app/render'
-=======
->>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
 import useBProgress from '@/hooks/useBProgress'
 import useTabsViewStore from '@/stores/modules/tabs-view'
 import useKeepAliveStore from '@/stores/modules/keep-alive'
@@ -172,7 +169,6 @@ const refresh = async () => {
   bp.start()
   await keepAliveStore.setRouteShow(true)
   bp.done()
-<<<<<<< HEAD
 }
 
 const pinCurrent = () => {
@@ -182,8 +178,6 @@ const pinCurrent = () => {
     tabsViewStore.updateTabs(current)
   }
   console.log(tabsList.value)
-=======
->>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
 }
 
 const closeCurrentTab = (fullPath: string) => {

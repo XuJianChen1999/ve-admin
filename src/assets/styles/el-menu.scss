@@ -1,12 +1,7 @@
 @mixin menu-item-base {
   position: relative;
-<<<<<<< HEAD
   border-radius: var(--el-border-radius-base) !important; // 统一加权，防止被覆盖
   margin-bottom: var(--app--spacing-small);
-=======
-  border-radius: var(--el-border-radius-base) !important;
-  margin-bottom: var(--app-aside-padding);
->>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
 }
 
 // 激活/高亮状态
@@ -36,7 +31,6 @@
 .el-menu-item,
 .el-sub-menu__title {
   @include menu-item-base;
-<<<<<<< HEAD
 
   span {
     color: var(--el-menu-text-color);
@@ -161,116 +155,6 @@
       background-color: var(--el-menu-hover-bg-color) !important;
     }
 
-=======
-
-  span {
-    color: var(--el-menu-text-color);
-  }
-
-  // hover状态 (非激活时)
-  &:hover {
-    background-color: var(--el-menu-hover-bg-color) !important;
-  }
-
-  // 激活状态
-  &.is-active {
-    @include active-state;
-    &:hover {
-      @include active-state;
-    }
-  }
-}
-
-// 子菜单 (el-sub-menu)
-.el-sub-menu {
-  // 隐藏默认箭头，处理自定义箭头旋转
-  .el-sub-menu__icon-arrow {
-    display: none !important;
-  }
-
-  &.is-opened > .el-sub-menu__title .sub-menu__icon-arrow {
-    transform: rotateX(180deg) !important;
-  }
-
-  // 子菜单激活时，标题文字高亮
-  &.is-active > .el-sub-menu__title {
-    .el-icon,
-    span,
-    svg {
-      color: var(--el-color-primary) !important;
-    }
-  }
-}
-
-// .el-menu
-.el-menu {
-  border-right: none !important;
-
-  // 垂直菜单
-  &--vertical {
-    .el-menu-item {
-      height: var(--el-menu-item-height) !important;
-      line-height: var(--el-menu-item-height) !important;
-    }
-  }
-
-  // 弹出菜单
-  &--popup {
-    min-width: 150px !important;
-    padding: 8px !important;
-    border-radius: 8px !important;
-    @include menu-popup-shadow;
-
-    &-container {
-      border-radius: 8px !important;
-    }
-
-    .el-menu-item {
-      &:last-child {
-        margin-bottom: 0 !important;
-      }
-      &.is-active {
-        @include active-state;
-      }
-    }
-  }
-
-  // 水平菜单
-  &--horizontal {
-    gap: var(--app-menu-space);
-    --el-menu-base-level-padding: 12px !important;
-
-    .el-menu-item,
-    .el-sub-menu,
-    .el-sub-menu__title {
-      border-bottom: none !important;
-      color: inherit !important;
-
-      // 水平菜单激活状态：hover 时保持激活色，防止闪烁
-      &.is-active {
-        @include active-state;
-        &:hover {
-          @include active-state;
-        }
-      }
-    }
-
-    // 子菜单
-    > .el-sub-menu {
-      border-radius: var(--el-border-radius-base);
-      .el-sub-menu__title {
-        padding-right: var(--el-menu-base-level-padding) !important;
-      }
-    }
-
-    // 水平菜单hover背景色
-    .el-menu-item:hover,
-    .el-sub-menu__title:hover {
-      color: inherit !important;
-      background-color: var(--el-menu-hover-bg-color) !important;
-    }
-
->>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
     // .el-sub-menu激活时的.el-sub-menu__title:hover 状态
     .el-sub-menu.is-active .el-sub-menu__title:hover {
       background-color: var(--el-color-primary-light-9) !important;
@@ -289,11 +173,8 @@
         @include active-state(var(--el-color-primary), var(--el-color-white));
       }
     }
-<<<<<<< HEAD
     .el-menu-tooltip__trigger {
       justify-content: center;
     }
-=======
->>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   }
 }
