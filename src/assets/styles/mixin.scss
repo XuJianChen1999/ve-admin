@@ -1,3 +1,6 @@
+@use 'sass:list';
+
+/* el-message 消息提示样式 */
 @mixin message-status-style($is-light: false) {
   $types: (
     'info': var(--el-color-info),
@@ -29,10 +32,40 @@
           color: var(--status-color);
         }
       } @else {
-        @if index($border-types, $type) {
+        @if list.index($border-types, $type) {
           // --el-message-border-color: var(--status-color);
         }
       }
     }
   }
+}
+
+/* el-menu 相关样式 */
+@mixin menu-item-base {
+  position: relative;
+  border-radius: var(--el-border-radius-base) !important; // 统一加权，防止被覆盖
+  margin-bottom: var(--app--spacing-small);
+}
+
+// 激活/高亮状态
+@mixin active-state(
+  $bg-color: var(--el-color-primary-light-9),
+  $text-color: var(--el-color-primary)
+) {
+  background-color: $bg-color !important;
+  color: $text-color !important;
+
+  span,
+  .el-icon,
+  svg {
+    color: $text-color !important;
+  }
+}
+
+// 弹窗阴影
+@mixin menu-popup-shadow {
+  box-shadow:
+    0 6px 16px 0 rgba(0, 0, 0, 0.08),
+    0 3px 6px -4px rgba(0, 0, 0, 0.12),
+    0 9px 28px 8px rgba(0, 0, 0, 0.05);
 }

@@ -1,3 +1,4 @@
+@use './mixin.scss' as mixin;
 @import 'element-plus/theme-chalk/el-loading.css';
 @import 'element-plus/theme-chalk/el-message.css';
 @import 'element-plus/theme-chalk/el-message-box.css';
@@ -6,7 +7,7 @@
 @import 'element-plus/theme-chalk/el-dialog.css';
 @import 'element-plus/theme-chalk/el-drawer.css';
 @import 'element-plus/theme-chalk/el-date-picker-panel.css';
-@import './mixin.scss';
+
 
 /* el-drawer */
 .el-drawer__header {
@@ -167,7 +168,7 @@
 
 /* el-message */
 .el-message {
-  @include message-status-style;
+  @include mixin.message-status-style;
   user-select: none;
 }
 @for $i from 0 through 100 {
@@ -178,13 +179,13 @@
 .light-message.el-message {
   --el-message-padding: 10px 15px !important;
   border-radius: 24px;
-  @include message-status-style(true);
+  @include mixin.message-status-style(true);
   .close-message__icon {
     margin-right: 0 !important;
   }
 }
 .close-message {
-  @include message-status-style;
+  @include mixin.message-status-style;
 
   --el-message-padding: 10px 6px 10px 15px !important;
   &__content {
