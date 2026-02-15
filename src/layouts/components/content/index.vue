@@ -1,7 +1,11 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-13 17:30:09
+<<<<<<< HEAD
  * @LastEditTime: 2026-02-02 14:21:13
+=======
+ * @LastEditTime: 2026-01-27 11:00:39
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
  * @LastEditors: Xujianchen
  * @Description: 内容区域
 -->
@@ -50,9 +54,12 @@ const createComponentWrapper = (component: VNode, route: RouteLocationNormalized
   return h(wrapper)
 }
 </script>
+<<<<<<< HEAD
 
 <style scoped lang="scss">
 :deep(.el-main) {
   background-color: #f0f2f5 !important;
 }
 </style>
+=======
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425

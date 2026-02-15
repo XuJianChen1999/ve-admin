@@ -1,7 +1,11 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-14 16:17:11
+<<<<<<< HEAD
  * @LastEditTime: 2026-02-02 14:17:42
+=======
+ * @LastEditTime: 2026-01-27 11:56:06
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
  * @LastEditors: Xujianchen
  * @Description: 搜索页
 -->
@@ -47,8 +51,13 @@
 
 <script setup lang="ts">
 import { ElInput } from 'element-plus'
+<<<<<<< HEAD
 import type { RouteItem } from '@/router/types'
 import type { IconType } from '@/stores/types/config'
+=======
+import type { RouteItem } from '@/router/interface'
+import type { IconType } from '@/stores/interface/config'
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
 import { IconTypeMap } from '@/constant'
 import { useDebounceFn } from '@vueuse/core'
 import useModal from '@/hooks/useModal'
@@ -107,7 +116,11 @@ watch(keyword, useDebounceFn(search, 300))
     padding: 0 20px;
     border: 1px solid var(--el-border-color);
     border-radius: calc(var(--el-border-radius-base) + 2px);
+<<<<<<< HEAD
     height: var(--el-menu-height);
+=======
+    height: $app-menu-height;
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
     cursor: pointer;
     transition:
       background-color 0.3s,
@@ -121,7 +134,11 @@ watch(keyword, useDebounceFn(search, 300))
   }
 
   &-title {
+<<<<<<< HEAD
     font-size: 14px;
+=======
+    font-size: $font-size-medium;
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   }
 }
 </style>

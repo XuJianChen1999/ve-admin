@@ -1,7 +1,11 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-15 15:36:52
+<<<<<<< HEAD
  * @LastEditTime: 2026-02-02 14:22:30
+=======
+ * @LastEditTime: 2026-01-26 10:17:11
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
  * @LastEditors: Xujianchen
  * @Description: 横向布局
 -->
@@ -93,7 +97,11 @@ const handleClickMenu = (item: RouteItem) => {
     height: var(--app-header-height) !important;
     background-color: var(--el-bg-color);
     border-bottom: 1px solid var(--el-border-color);
+<<<<<<< HEAD
     padding: calc(var(--app-spacing-small) * 2) 20px !important;
+=======
+    padding: calc($app-spacing * 2) 20px !important;
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   }
   &__logo {
     margin-right: 10px;

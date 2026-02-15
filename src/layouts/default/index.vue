@@ -2,7 +2,11 @@
  * @Author: Xujianchen
  * @Date: 2026-01-21 16:03:10
  * @LastEditors: Xujianchen
+<<<<<<< HEAD
  * @LastEditTime: 2026-02-02 14:23:45
+=======
+ * @LastEditTime: 2026-01-26 10:03:45
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
  * @Description: 默认布局
 -->
 <template>
@@ -38,7 +42,12 @@ const isMobile = computed(() => configStore.isMobile)
   &__aside {
     position: relative;
     background-color: var(--el-bg-color);
+<<<<<<< HEAD
     box-shadow: 1px 0 3px rgba(0, 21, 41, 0.08);
+=======
+    box-shadow: 0 0 12px 0 var(--el-color-primary-light-9);
+    padding: $app-spacing calc($app-spacing * 2);
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
     transition: all 0.3s;
     &.no-padding {
       padding: 0;

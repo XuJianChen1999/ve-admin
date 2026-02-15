@@ -21,4 +21,16 @@ const LayoutComponents: Partial<Record<LayoutsType, Component>> = {
   [Layouts.Classic]: LayoutClassic,
   [Layouts.Horizontal]: LayoutHorizontal,
 }
+<<<<<<< HEAD
+=======
+
+onMounted(() => window.addEventListener('resize', handleResize))
+onUnmounted(() => window.removeEventListener('resize', handleResize))
+
+const handleResize = () => {
+  const isMobileDevice = computed((): boolean => breakpoints.smaller('md').value)
+  configStore.setIsMobile(isMobileDevice.value)
+  configStore.setConfig('collapsed', document.body.clientWidth <= 900 || isMobileDevice.value)
+}
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
 </script>

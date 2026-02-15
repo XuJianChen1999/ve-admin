@@ -129,6 +129,7 @@ declare module 'vue' {
     ToggleTheme: typeof import('./src/components/config/toggle-theme/index.vue')['default']
   }
   export interface GlobalDirectives {
+    ToggleTheme: typeof import('./src/components/toggle-theme/index.vue')['default']
     vLoading: typeof import('element-plus/es')['ElLoadingDirective']
   }
 }

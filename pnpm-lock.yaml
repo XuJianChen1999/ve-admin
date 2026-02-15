@@ -11,9 +11,15 @@ importers:
       '@bprogress/core':
         specifier: ^1.3.4
         version: 1.3.4
+<<<<<<< HEAD
       '@tinymce/tinymce-vue':
         specifier: ^6.3.0
         version: 6.3.0(vue@3.5.26(typescript@5.9.3))
+=======
+      '@element-plus/icons-vue':
+        specifier: ^2.3.2
+        version: 2.3.2(vue@3.5.26(typescript@5.9.3))
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
       '@vueuse/core':
         specifier: ^14.1.0
         version: 14.1.0(vue@3.5.26(typescript@5.9.3))
@@ -26,6 +32,7 @@ importers:
       element-plus:
         specifier: ^2.13.1
         version: 2.13.1(vue@3.5.26(typescript@5.9.3))
+<<<<<<< HEAD
       file-saver:
         specifier: ^2.0.5
         version: 2.0.5
@@ -35,15 +42,20 @@ importers:
       jszip:
         specifier: ^3.10.1
         version: 3.10.1
+=======
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
       pinia:
         specifier: ^3.0.4
         version: 3.0.4(typescript@5.9.3)(vue@3.5.26(typescript@5.9.3))
       qrcode:
         specifier: ^1.5.4
         version: 1.5.4
+<<<<<<< HEAD
       tinycolor2:
         specifier: ^1.6.0
         version: 1.6.0
+=======
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
       vue:
         specifier: ^3.5.24
         version: 3.5.26(typescript@5.9.3)
@@ -254,6 +266,7 @@ packages:
     resolution: {integrity: sha512-qQ5m48eI/MFLQ5PxQj4PFaprjyCTLI37ElWMmNs0K8Lk3dVeOdNpB3ks8jc7yM5CDmVC73eMVk/trk3fgmrUpA==}
     engines: {node: '>=6.9.0'}
 
+<<<<<<< HEAD
   '@babel/types@7.29.0':
     resolution: {integrity: sha512-LwdZHpScM4Qz8Xw2iKSzS+cfglZzJGvofQICy7W7v4caru4EaAmyUuO6BGrbyQ2mYV11W0U8j5mBhd14dd3B0A==}
     engines: {node: '>=6.9.0'}
@@ -294,6 +307,11 @@ packages:
   '@cropper/utils@2.1.0':
     resolution: {integrity: sha512-wLtpZ4/UWgo+fGmG8NBWge8x5ehjfDe9ovleDfLy8kpwFaw43XXOEXQtRL1UNr0u4JZxaeO8FcXcolRWUUrlRQ==}
 
+=======
+  '@bprogress/core@1.3.4':
+    resolution: {integrity: sha512-q/AqpurI/1uJzOrQROuZWixn/+ARekh+uvJGwLCP6HQ/EqAX4SkvNf618tSBxL4NysC0MwqAppb/mRw6Tzi61w==}
+
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   '@ctrl/tinycolor@3.6.1':
     resolution: {integrity: sha512-SITSV6aIXsuVNV3f3O0f2n/cgyEDWoSqtZMYiAmcsYHydcKrOz3gUxB/iXd/Qf08+IZX4KpgNbvUdMBmWz+kcA==}
     engines: {node: '>=10'}
@@ -1081,9 +1099,12 @@ packages:
   '@types/qrcode@1.5.6':
     resolution: {integrity: sha512-te7NQcV2BOvdj2b1hCAHzAoMNuj65kNBMz0KBaxM6c3VGBOhU0dURQKOtH8CFNI/dsKkwlv32p26qYQTWoB5bw==}
 
+<<<<<<< HEAD
   '@types/sortablejs@1.15.9':
     resolution: {integrity: sha512-7HP+rZGE2p886PKV9c9OJzLBI6BBJu1O7lJGYnPyG3fS4/duUCcngkNCjsLwIMV+WMqANe3tt4irrXHSIe68OQ==}
 
+=======
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   '@types/svgo@2.6.4':
     resolution: {integrity: sha512-l4cmyPEckf8moNYHdJ+4wkHvFxjyW6ulm9l4YGaOxeyBWPhBOT0gvni1InpFPdzx1dKf/2s62qGITwxNWnPQng==}
 
@@ -1334,6 +1355,7 @@ packages:
     resolution: {integrity: sha512-L28STB170nwWS63UjtlEOE3dldQApaJXZkOI1uMFfzf3rRuPegHaHesyee+YxQ+W6SvRDQV6UrdOdRiR153wJg==}
     engines: {node: '>=6'}
 
+<<<<<<< HEAD
   caniuse-lite@1.0.30001768:
     resolution: {integrity: sha512-qY3aDRZC5nWPgHUgIB84WL+nySuo19wk0VJpp/XI9T34lrvkyhRvNVOFJOp2kxClQhiFBu+TaUSudf6oa3vkSA==}
 
@@ -1341,6 +1363,8 @@ packages:
     resolution: {integrity: sha512-KfdUZsSOw19/ObEWasvBP/Ac4reZvAGauZhs6S/gqNhXhI7cKwvlH7ulj+dOEYnca4bm4SGo8C1bTAQvnTjgQA==}
     engines: {node: '>=0.8'}
 
+=======
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   chalk@1.1.3:
     resolution: {integrity: sha512-U3lRVLMSlsCfjqYPbLyVv11M9CPW4I728d6TCKMAOJueEeB9/8o+eSsMnxPJD+Q+K909sdESg7C+tIkoH6on1A==}
     engines: {node: '>=0.10.0'}
@@ -1692,10 +1716,13 @@ packages:
     resolution: {integrity: sha512-SFdFmIJi+ybC0vjlHN0ZGVGHc3lgE0DxPAT0djjVg+kjOnSqclqmj0KQ7ykTOLP6YxoqOvuAODGdcHJn+43q3g==}
     engines: {node: '>= 0.4'}
 
+<<<<<<< HEAD
   gensync@1.0.0-beta.2:
     resolution: {integrity: sha512-3hN7NaskYvMDLQY55gnW3NQ+mesEAepTqlg+VEbj7zzqEMBVNhzcGYYeqFo/TlYz6eQiFcp1HcsCZO+nGgS8zg==}
     engines: {node: '>=6.9.0'}
 
+=======
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   get-caller-file@2.0.5:
     resolution: {integrity: sha512-DyFP3BM/3YHTQOCUL/w0OZHR0lpKeGrxotcHWcqNEdnltqFwXVfhEBQ94eIo34AfQpo0rGki4cyIiftY06h2Fg==}
     engines: {node: 6.* || 8.* || >= 10.*}
@@ -2371,9 +2398,12 @@ packages:
     resolution: {integrity: sha512-spBB5sgC4cv2YcW03f/IAUN1pgDJWNWD8FzkyY4mArLUMJW+KlQhlmUdKAHQuPfb00Jl5xIfImeOsf6YL8QK7Q==}
     engines: {node: '>=0.10.0'}
 
+<<<<<<< HEAD
   process-nextick-args@2.0.1:
     resolution: {integrity: sha512-3ouUOpQhtgrbOa17J7+uxOTpITYWaGP7/AhoR3+A+/1e9skrzelGi/dXzEYyvbxubEF6Wn2ypscTKiKJFFn1ag==}
 
+=======
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   qrcode@1.5.4:
     resolution: {integrity: sha512-1ca71Zgiu6ORjHqFBDpnSMTR2ReToX4l1Au1VFLyVeBTFavzQnv5JxMFr3ukHVKpSrSA2MCk0lNJSykjUfz7Zg==}
     engines: {node: '>=10.13.0'}
@@ -2479,10 +2509,13 @@ packages:
   scule@1.3.0:
     resolution: {integrity: sha512-6FtHJEvt+pVMIB9IBY+IcCJ6Z5f1iQnytgyfKMhDKgmzYG+TeH/wx1y3l27rshSbLiSanrR9ffZDrEsmjlQF2g==}
 
+<<<<<<< HEAD
   semver@6.3.1:
     resolution: {integrity: sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==}
     hasBin: true
 
+=======
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   set-blocking@2.0.0:
     resolution: {integrity: sha512-KiKBS8AnWGEyLzofFfmvKwpdPzqiy16LvQfK3yv/fVH7Bj13/wl3JSR1J+rfgRE9q7xUJK4qvgS8raSOeLUehw==}
 
@@ -2935,6 +2968,7 @@ packages:
     engines: {node: '>= 8'}
     hasBin: true
 
+<<<<<<< HEAD
   wmf@1.0.2:
     resolution: {integrity: sha512-/p9K7bEh0Dj6WbXg4JG0xvLQmIadrner1bi45VMJTfnbVHsc7yIajZyoSoK60/dtVBs12Fm6WkUI5/3WAVsNMw==}
     engines: {node: '>=0.8'}
@@ -2943,10 +2977,13 @@ packages:
     resolution: {integrity: sha512-OELeY0Q61OXpdUfTp+oweA/vtLVg5VDOXh+3he3PNzLGG/y0oylSOC1xRVj0+l4vQ3tj/bB1HVHv1ocXkQceFA==}
     engines: {node: '>=0.8'}
 
+=======
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   wrap-ansi@6.2.0:
     resolution: {integrity: sha512-r6lPcBGxZXlIcymEu7InxDMhdW0KDxpLgoFLcguasxCaJ/SOIZwINatK9KY/tf+ZrlywOKU0UDj3ATXUBfxJXA==}
     engines: {node: '>=8'}
 
+<<<<<<< HEAD
   xlsx@0.18.5:
     resolution: {integrity: sha512-dmg3LCjBPHZnQp5/F/+nnTa+miPJxUXB6vtk42YjBBKayDNagxGEeIdWApkYPOf3Z3pm3k62Knjzp7lMeTEtFQ==}
     engines: {node: '>=0.8'}
@@ -2958,6 +2995,11 @@ packages:
   yallist@3.1.1:
     resolution: {integrity: sha512-a4UGQaWPH59mOXUYnAG2ewncQS4i4F43Tv3JoAM+s2VDAmS9NsK8GpDMLrCHPksFT7h3K6TOoUNn2pb7RoXx4g==}
 
+=======
+  y18n@4.0.3:
+    resolution: {integrity: sha512-JKhqTOwSrqNA1NY5lSztJ1GrBiUodLMmIZuLiDaMRJ+itFd+ABVE8XBjOvIWL+rSqNDC74LCSFmlb/U4UZ4hJQ==}
+
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   yargs-parser@18.1.3:
     resolution: {integrity: sha512-o50j0JeToy/4K6OZcaQmW6lyXXKhq7csREXcDwk2omFPJEwUNOVtJKvmDr9EI1fAJZUyZcRF7kxGBWmRXudrCQ==}
     engines: {node: '>=6'}
@@ -3139,6 +3181,7 @@ snapshots:
       '@babel/helper-string-parser': 7.27.1
       '@babel/helper-validator-identifier': 7.28.5
 
+<<<<<<< HEAD
   '@babel/types@7.29.0':
     dependencies:
       '@babel/helper-string-parser': 7.27.1
@@ -3212,6 +3255,10 @@ snapshots:
 
   '@cropper/utils@2.1.0': {}
 
+=======
+  '@bprogress/core@1.3.4': {}
+
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   '@ctrl/tinycolor@3.6.1': {}
 
   '@element-plus/icons-vue@2.3.2(vue@3.5.26(typescript@5.9.3))':
@@ -3735,8 +3782,11 @@ snapshots:
     dependencies:
       '@types/node': 24.10.7
 
+<<<<<<< HEAD
   '@types/sortablejs@1.15.9': {}
 
+=======
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   '@types/svgo@2.6.4':
     dependencies:
       '@types/node': 24.10.7
@@ -4054,6 +4104,7 @@ snapshots:
 
   camelcase@5.3.1: {}
 
+<<<<<<< HEAD
   caniuse-lite@1.0.30001768: {}
 
   cfb@1.2.2:
@@ -4061,6 +4112,8 @@ snapshots:
       adler-32: 1.3.1
       crc-32: 1.2.2
 
+=======
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   chalk@1.1.3:
     dependencies:
       ansi-styles: 2.2.1
@@ -4489,8 +4542,11 @@ snapshots:
 
   generator-function@2.0.1: {}
 
+<<<<<<< HEAD
   gensync@1.0.0-beta.2: {}
 
+=======
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   get-caller-file@2.0.5: {}
 
   get-intrinsic@1.3.0:
@@ -4976,8 +5032,11 @@ snapshots:
 
   node-releases@2.0.27: {}
 
+<<<<<<< HEAD
   normalize-wheel-es@1.2.0: {}
 
+=======
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   nth-check@2.1.1:
     dependencies:
       boolbase: 1.0.0
@@ -5213,8 +5272,11 @@ snapshots:
       posthtml-parser: 0.2.1
       posthtml-render: 1.4.0
 
+<<<<<<< HEAD
   process-nextick-args@2.0.1: {}
 
+=======
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   qrcode@1.5.4:
     dependencies:
       dijkstrajs: 1.0.3
@@ -5349,8 +5411,11 @@ snapshots:
 
   scule@1.3.0: {}
 
+<<<<<<< HEAD
   semver@6.3.1: {}
 
+=======
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   set-blocking@2.0.0: {}
 
   set-function-length@1.2.2:
@@ -5895,16 +5960,20 @@ snapshots:
     dependencies:
       isexe: 2.0.0
 
+<<<<<<< HEAD
   wmf@1.0.2: {}
 
   word@0.3.0: {}
 
+=======
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   wrap-ansi@6.2.0:
     dependencies:
       ansi-styles: 4.3.0
       string-width: 4.2.3
       strip-ansi: 6.0.1
 
+<<<<<<< HEAD
   xlsx@0.18.5:
     dependencies:
       adler-32: 1.3.1
@@ -5919,6 +5988,10 @@ snapshots:
 
   yallist@3.1.1: {}
 
+=======
+  y18n@4.0.3: {}
+
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   yargs-parser@18.1.3:
     dependencies:
       camelcase: 5.3.1

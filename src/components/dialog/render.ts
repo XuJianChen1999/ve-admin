@@ -1,6 +1,11 @@
 import { IconTypeMap } from '@/constant'
+<<<<<<< HEAD
 import type { IconType } from '@/stores/types/config'
 import type { DialogProps } from './types'
+=======
+import type { IconType } from '@/stores/interface/config'
+import type { DialogProps } from './interface'
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
 
 interface RenderContext {
   props: DialogProps

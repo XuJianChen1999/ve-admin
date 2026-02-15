@@ -1,7 +1,11 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-15 15:10:34
+<<<<<<< HEAD
  * @LastEditTime: 2026-02-02 14:24:20
+=======
+ * @LastEditTime: 2026-01-27 14:41:28
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
  * @LastEditors: Xujianchen
  * @Description: 经典布局
 -->
@@ -79,8 +83,13 @@ const config = computed(() => configStore.config)
     border-top: 1px solid var(--el-border-color);
     border-right: 1px solid var(--el-border-color);
     background-color: var(--el-bg-color);
+<<<<<<< HEAD
     padding-top: var(--app-spacing-small);
     height: calc(100vh - var(--app-header-height) - var(--app-spacing-small) - 1px);
+=======
+    padding: calc($app-spacing * 2);
+    height: calc(100vh - $app-header-height - calc(var(--app-aside-padding) * 2) - 1px);
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
     &.no-padding {
       padding: 0;
     }

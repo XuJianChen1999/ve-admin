@@ -47,7 +47,11 @@ const tabsViewVisible = computed(
   &__base {
     height: var(--app-header-height) !important;
     justify-content: space-between;
+<<<<<<< HEAD
     padding: 0 calc(20px - var(--app-spacing-small) * 2);
+=======
+    padding: 0 calc(20px - $app-spacing * 2);
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   }
   &__left {
     :deep(.el-icon) {

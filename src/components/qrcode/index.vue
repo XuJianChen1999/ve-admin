@@ -1,13 +1,22 @@
 <template>
+<<<<<<< HEAD
   <div :class="['qrcode', { 'is-border': isBorder }]" :style="wrapStyle">
+=======
+  <div :class="['qrcode', { 'is-border': isBorder }]">
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
     <canvas ref="canvasRef" @click="downloadQR" style="cursor: pointer"></canvas>
   </div>
 </template>
 
 <script setup lang="ts">
+<<<<<<< HEAD
 import type { CSSProperties } from 'vue'
 import QRCode from 'qrcode'
 import logoImg from '@/assets/svg/vite.svg'
+=======
+import QRCode from 'qrcode'
+import loginImg from '@/assets/images/login-cover.png'
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
 
 const modelValue = defineModel<string>({ default: 'sdsafsadfawdas' })
 const props = withDefaults(
@@ -23,7 +32,10 @@ const props = withDefaults(
     lightColor?: string // 二维码背景颜色
     clickDownload?: boolean // 是否点击下载
     isBorder?: boolean // 是否添加边框
+<<<<<<< HEAD
     wrapStyle?: CSSProperties // 二维码包裹容器样式
+=======
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   }>(),
   {
     size: 128,
@@ -31,13 +43,20 @@ const props = withDefaults(
     logoSize: 30,
     logoPadding: 4,
     logoBorderRadius: 0,
+<<<<<<< HEAD
     logoSrc: logoImg,
+=======
+    logoSrc: loginImg,
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
     darkColor: '#000000',
     lightColor: '#ffffff',
     correctLevel: 2,
     clickDownload: false,
     isBorder: true,
+<<<<<<< HEAD
     wrapStyle: () => ({}),
+=======
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   }
 )
 
@@ -48,7 +67,10 @@ const initQRcode = async () => {
 
   try {
     const { size, darkColor, lightColor, margin } = props
+<<<<<<< HEAD
 
+=======
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
     await nextTick()
     await QRCode.toCanvas(canvasRef.value, modelValue.value, {
       width: size,

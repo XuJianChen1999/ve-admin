@@ -1,7 +1,11 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-13 17:42:29
+<<<<<<< HEAD
  * @LastEditTime: 2026-02-02 14:22:55
+=======
+ * @LastEditTime: 2026-01-27 14:41:48
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
  * @LastEditors: Xujianchen
  * @Description: 侧边栏
 -->
@@ -36,7 +40,11 @@
 
 <script setup lang="ts">
 import { Layouts, baseName } from '@/constant'
+<<<<<<< HEAD
 import type { RouteItem } from '@/router/types'
+=======
+import type { RouteItem } from '@/router/interface'
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
 import useConfigStore from '@/stores/modules/config'
 import AsideMenu from '@/layouts/components/menu/aside-menu.vue'
 import MobileMenu from '@/layouts/components/menu/mobile-menu.vue'
@@ -72,7 +80,11 @@ const popperEffect = computed(() => configStore.popperEffect)
     font-size: 20px;
     color: var(--el-color-primary);
     font-weight: bold;
+<<<<<<< HEAD
     margin-left: var(--app-spacing-small);
+=======
+    margin-left: $app-spacing;
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   }
 }
 </style>

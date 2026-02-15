@@ -6,7 +6,11 @@
 import { ElIcon } from 'element-plus'
 import { Icon } from '@iconify/vue'
 import type { CSSProperties } from 'vue'
+<<<<<<< HEAD
 import type { IconType } from '@/stores/types/config'
+=======
+import type { IconType } from '@/stores/interface/config'
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
 import { IconTypeMap } from '@/constant'
 import { addUnit } from '@/utils/style'
 import { isString } from '@/utils/type'
@@ -55,7 +59,11 @@ const RenderIcon = () => {
   const { name, type, size, color, svg } = props
   if (!name) return null
 
+<<<<<<< HEAD
   let iconNode: VNode | null = null
+=======
+  let iconNode
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   if (svg || type === IconTypeMap.Svg) {
     iconNode = h(SvgIcon, {
       name: name as string,
@@ -67,11 +75,14 @@ const RenderIcon = () => {
       ? name
       : `ep:${name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()}`
 
+<<<<<<< HEAD
     iconNode = h(Icon, { icon: iconName, size })
   } else {
     iconNode = h(name as Component)
   }
 
+=======
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   return h(
     ElIcon,
     {

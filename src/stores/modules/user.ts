@@ -1,8 +1,15 @@
+<<<<<<< HEAD
 import { ElMessage } from 'element-plus'
 import { baseName } from '@/constant'
 import { LOGIN_NAME, REDIRECT_HOME_NAME } from '@/constant/router'
 import { getToken, getUser, setToken as setLoginToken, setUser } from '@/utils/storage'
 import type { UserState, UserInfo, LoginType } from '@/stores/types/user'
+=======
+import type { UserState, UserInfo, LoginType } from '@/stores/interface/user'
+import { baseName } from '@/constant'
+import { LOGIN_NAME } from '@/constant/router'
+import { getToken, getUser, setToken as setLoginToken, setUser } from '@/utils/storage'
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
 import router from '@/router'
 
 const userStore = defineStore(`${baseName}__user`, (): UserState => {

@@ -83,7 +83,11 @@
   }
 }
 
+<<<<<<< HEAD
 /* 清除焦点样式 */
+=======
+/* el-form */
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
 .el-button,
 .el-input,
 .el-select,
@@ -108,14 +112,22 @@
 .el-dropdown-menu__item {
   color: var(--el-menu-text-color) !important;
   border-radius: var(--el-border-radius-base);
+<<<<<<< HEAD
   margin-top: calc(var(--app-spacing-small) / 2);
   padding: 5px calc(var(--app-spacing-small) * 2) !important;
   &:not(.is-disabled):hover {
     background-color: var(--app-hover-bg-color) !important;
+=======
+  margin-top: calc(var(--app-menu-space) / 2);
+  padding: 5px calc(var(--app-menu-space) * 2) !important;
+  &:not(.is-disabled):hover {
+    background-color: var(--el-menu-hover-bg-color) !important;
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   }
   &:first-child {
     margin-top: 0;
   }
+<<<<<<< HEAD
   &.is-disabled {
     color: var(--el-text-color-disabled) !important;
   }
@@ -130,6 +142,8 @@
   svg {
     color: var(--el-color-danger) !important;
   }
+=======
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
 }
 
 /* el-segmented */
@@ -139,6 +153,7 @@
   --el-segmented-item-selected-color: var(--el-menu-text-color) !important;
   min-height: 40px !important;
 }
+<<<<<<< HEAD
 
 /* el-message-box */
 .el-message-box {
@@ -238,3 +253,5 @@
     color: var(--el-text-color-primary);
   }
 }
+=======
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425

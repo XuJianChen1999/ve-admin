@@ -2,18 +2,30 @@
 
 // 深色模式基础样式
 @mixin dark-css-vars {
+<<<<<<< HEAD
   --app-hover-bg-color: rgba(255, 255, 255, 0.12) !important;
   --app-bg-white: #141414 !important;
 
   --el-text-color-primary: rgba(255, 255, 255, 0.85) !important;
   --el-menu-hover-bg-color: var(--app-hover-bg-color) !important;
   --el-menu-text-color: var(--el-text-color-primary) !important;
+=======
+  --dark-font-color: #{$color-text-light};
+  --dark-hover-bg-color: #{$color-bg-hover};
+  --el-menu-hover-bg-color: var(--dark-hover-bg-color) !important;
+  --el-menu-text-color: var(--dark-font-color) !important;
+  --el-text-color: var(--dark-font-color) !important;
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
 }
 
 // 交互样式(hover & active)
 @mixin interactive-colors($text-white: true) {
   &:hover {
+<<<<<<< HEAD
     background-color: var(--app-hover-bg-color) !important;
+=======
+    background-color: var(--dark-hover-bg-color) !important;
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   }
 
   &.is-active {
@@ -40,7 +52,11 @@
     span,
     .el-icon,
     .el-text {
+<<<<<<< HEAD
       color: var(--el-menu-text-color) !important;
+=======
+      color: var(--dark-font-color) !important;
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
     }
     @include interactive-colors;
   }
@@ -56,7 +72,11 @@
 
       // 特殊处理 aside 模式下的高度覆盖
       @if $bg-color != var(--el-bg-color-overlay) {
+<<<<<<< HEAD
         // height: 100% !important;
+=======
+        height: 100% !important;
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
       }
     }
 
@@ -105,7 +125,13 @@ html.dark {
   --el-color-primary-light-7: var(--el-color-primary-darken-6) !important;
   --el-color-primary-light-5: var(--el-color-primary-darken-4) !important;
   --el-color-primary-light-3: var(--el-color-primary-darken-3) !important;
+<<<<<<< HEAD
   --el-table-header-bg-color: #1d1d1d !important;
+=======
+  --el-menu-hover-bg-color: var(--dark-hover-bg-color) !important;
+  --el-menu-text-color: var(--dark-font-color) !important;
+  --app-bg-white: #{$color-bg-dark} !important;
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
 
   @include dark-css-vars;
 
@@ -124,6 +150,7 @@ html.dark {
 
   @include menu-item-style(var(--el-text-color-primary));
   @include icon-box-style;
+<<<<<<< HEAD
   @include horizontal-menu-styles;
 
   .el-segmented {
@@ -136,6 +163,12 @@ html.dark {
 
   .blur-overlay {
     background-color: rgba(255, 255, 255, 0.1) !important;
+=======
+  @include horizontal-menu-styles(var(--el-bg-color-overlay));
+
+  .el-segmented {
+    --el-segmented-item-selected-bg-color: #{$color-bg-dark} !important;
+>>>>>>> 5f2b694c2603db231d71499183dee9c26e5bd425
   }
 }
 
