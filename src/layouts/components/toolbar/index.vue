@@ -24,7 +24,7 @@
       <el-dropdown-menu>
         <el-dropdown-item @click="$router.push('/forgetPassword')">
           <template #icon>
-            <icon name="User" size="16" />
+            <icon name="user" size="16" svg />
           </template>
           {{ $t('layouts.username') }}
         </el-dropdown-item>
@@ -74,8 +74,7 @@ const popperEffect = computed(() => configStore.popperEffect)
 const configVisible = ref<boolean>(false)
 
 const logout = async () => {
-  const res = await messageConfirm('确定要退出登录吗？', '系统提示')
-  console.log('🚀🚀🚀 --- logout --- res---', res)
+  await messageConfirm('确定要退出登录吗？', '系统提示')
   userStore.logout()
 }
 </script>

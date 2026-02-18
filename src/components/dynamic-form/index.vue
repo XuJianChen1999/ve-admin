@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-02-05 14:56:50
- * @LastEditTime: 2026-02-10 16:23:47
+ * @LastEditTime: 2026-02-18 15:07:46
  * @LastEditors: Xujianchen
  * @Description: 动态表单组件
 -->
@@ -31,16 +31,17 @@
         </component>
       </el-form-item>
     </template>
-    <el-form-item>
+    <el-form-item v-if="!!slots.action">
       <slot name="action"></slot>
     </el-form-item>
+    <slot name="append"></slot>
   </el-form>
 </template>
 
 <script setup lang="ts">
 import type { FormItemRule } from 'element-plus'
 import type { DynamicFormProps, DynamicFormInstance, FormConfig } from './types'
-import { RenderSlot, lazyRenderElementPlus } from './render'
+import { RenderSlot } from './render'
 import { isString, isArray } from '@/utils/type'
 import useAutoExposed from '@/hooks/useAutoExposed'
 
@@ -54,6 +55,7 @@ const props = withDefaults(defineProps<DynamicFormProps>(), {
 })
 
 const attrs = useAttrs()
+const slots = useSlots()
 
 const items = computed<FormConfig[]>(() =>
   props?.configs?.filter((item: FormConfig) => item.show !== false)
@@ -85,12 +87,12 @@ const bindValue = computed(() => ({ rules: dynamicRules.value, ...props.formOpti
 
 const instance = getCurrentInstance()
 const componentMap: Record<string, Component | string> = {
-  input: lazyRenderElementPlus('ElInput'),
-  switch: lazyRenderElementPlus('ElSwitch'),
-  rate: lazyRenderElementPlus('ElRate'),
-  'input-number': lazyRenderElementPlus('ElInputNumber'),
-  'time-picker': lazyRenderElementPlus('ElTimePicker'),
-  'date-picker': lazyRenderElementPlus('ElDatePicker'),
+  input: resolveComponent('el-input'),
+  switch: resolveComponent('ElSwitch'),
+  rate: resolveComponent('ElRate'),
+  'input-number': resolveComponent('ElInputNumber'),
+  'time-picker': resolveComponent('ElTimePicker'),
+  'date-picker': resolveComponent('ElDatePicker'),
   select: defineAsyncComponent(() => import('./components/select/index.vue')),
   radio: defineAsyncComponent(() => import('./components/radio/index.vue')),
   checkbox: defineAsyncComponent(() => import('./components/checkbox/index.vue')),

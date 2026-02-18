@@ -25,6 +25,10 @@
         <h3>登录</h3>
         <el-segmented v-model="loginType" :options="options" block />
         <component :is="componentsMap[loginType]" @submit="handleLogin" />
+        <div v-show="loginType !== LoginTypeEnum.WECHAT" class="login-content__bottom flex">
+          <el-link type="primary" @click="$router.push('/forgetPassword')">忘记密码？</el-link>
+          <el-link type="primary" @click="$router.push('/register')">注册</el-link>
+        </div>
       </div>
     </div>
     <login-other />
@@ -50,7 +54,7 @@ import LoginOther from './components/login-other/index.vue'
 
 const userStore = useUserStore()
 
-const loginType = ref<LoginType>(LoginTypeEnum.WECHAT)
+const loginType = ref<LoginType>(LoginTypeEnum.ACCOUNT)
 
 const componentsMap = {
   [LoginTypeEnum.ACCOUNT]: defineAsyncComponent(
