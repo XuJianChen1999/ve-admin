@@ -7,8 +7,15 @@ export type SelectModelValue =
 
 export type PopupScrollType = { scrollTop: number; scrollLeft: number }
 
+export interface SelectOption {
+  label?: string
+  value?: any
+  disabled?: boolean
+  render?: (option: SelectOption) => VNode
+}
+
 export interface SelectProps {
-  options?: Array<{ label: string; value: any; disabled?: boolean }>
+  options?: Array<SelectOption>
 }
 
 export interface SelectEmits {

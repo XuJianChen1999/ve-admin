@@ -11,6 +11,7 @@ export default {
   enableLock: 'Enable Lock Screen',
   username: 'Username',
   editPassword: 'Edit Password',
+  registerNewUser: 'Register New User',
 
   // config drawer
   websiteConfig: 'Website Configuration',

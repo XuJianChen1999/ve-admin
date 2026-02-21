@@ -1,6 +1,8 @@
 import type { FormInstance, FormItemRule, FormProps } from 'element-plus'
 
-export type DynamicFormInstance = FormInstance
+export type DynamicFormInstance = FormInstance & {
+  getConfigItem: (prop: string) => FormConfig | undefined
+}
 
 // 组件类型
 export type ComponentType =

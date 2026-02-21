@@ -1,10 +1,3 @@
-/*
- * @Author: Xujianchen
- * @Date: 2026-01-21 22:02:56
- * @LastEditTime: 2026-02-13 11:33:10
- * @LastEditors: Xujianchen
- * @Description:
- */
 export default {
   chinese: '中文',
   layout: '布局',
@@ -18,6 +11,7 @@ export default {
   enableLock: '开启锁屏',
   username: '用户名',
   editPassword: '修改密码',
+  registerNewUser: '注册新用户',
 
   // config drawer
   websiteConfig: '网站配置',

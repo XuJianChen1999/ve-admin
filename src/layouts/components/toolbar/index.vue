@@ -30,9 +30,15 @@
         </el-dropdown-item>
         <el-dropdown-item @click="$router.push('/forgetPassword')">
           <template #icon>
-            <icon name="EditPen" size="16" />
+            <icon name="edit" size="16" svg />
           </template>
           {{ $t('layouts.editPassword') }}
+        </el-dropdown-item>
+        <el-dropdown-item @click="$router.push('/register')">
+          <template #icon>
+            <icon name="user-add" size="16" svg />
+          </template>
+          {{ $t('layouts.registerNewUser') }}
         </el-dropdown-item>
         <el-dropdown-item class="dropdown-item__danger" divided @click="logout">
           <template #icon>
@@ -53,6 +59,7 @@
 
 <script setup lang="ts">
 import { messageConfirm } from '@/app/message'
+import { renderIcon } from '@/app/render'
 import { useFullscreen } from '@vueuse/core'
 import useConfigStore from '@/stores/modules/config'
 import useLockStore from '@/stores/modules/lock-screen'

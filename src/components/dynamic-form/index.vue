@@ -1,13 +1,13 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-02-05 14:56:50
- * @LastEditTime: 2026-02-18 15:07:46
+ * @LastEditTime: 2026-02-21 11:34:22
  * @LastEditors: Xujianchen
  * @Description: 动态表单组件
 -->
 <template>
   <el-form
-    :ref="(exposed: DynamicFormInstance) => useAutoExposed(instance, exposed)"
+    :ref="(exposed: DynamicFormInstance) => useAutoExposed(instance, { ...exposed, getConfigItem })"
     :model="modelValue"
     v-bind="bindValue"
     :validate-on-rule-change="false"
@@ -109,6 +109,13 @@ const getComponent = (item: FormConfig) => {
   }
 
   return markRaw(component!)
+}
+
+const getConfigItem = (prop: string): { item?: FormConfig, index?: number } => {
+  return {
+    item: items.value.find((item) => item.prop === prop),
+    index: items.value.findIndex((item) => item.prop === prop)
+  }
 }
 </script>
 
