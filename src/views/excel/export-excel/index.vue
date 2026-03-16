@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-02-12 11:47:44
- * @LastEditTime: 2026-02-12 15:39:24
+ * @LastEditTime: 2026-02-26 17:16:45
  * @LastEditors: Xujianchen
  * @Description: 导出excel
 -->
@@ -36,14 +36,15 @@
       :data="list"
       :columns="[
         { label: '姓名', prop: 'name' },
-        { label: '年龄', slot: 'age' },
+        { label: '年龄', prop: 'age' },
         { label: '地址', prop: 'address' },
         { label: '说明', prop: 'desc' },
       ]"
+      :show-search="false"
       :show-action="false"
     >
-      <template #age="{ item }">
-        <el-tag type="primary">{{ item.age }}</el-tag>
+      <template #age="{ row }">
+        <el-tag type="primary">{{ row.age }}</el-tag>
       </template>
     </data-table>
   </div>
@@ -51,11 +52,12 @@
 
 <script setup lang="ts">
 import { parseExcelTime } from '@/utils/utils'
+import type { ExportOptions } from '@/app/export'
 import DataTable from '@/components/table/index.vue'
 import SearchForm from '@/components/search-form/index.vue'
 import SearchFormItem from '@/components/search-form/item.vue'
 
-const formData = ref({
+const formData = ref<ExportOptions>({
   filename: 'export-excel',
   autoWidth: true,
   bookType: 'xlsx',
@@ -88,7 +90,7 @@ const handleExport = () => {
   })
 }
 
-function formatJson(filterVal, jsonData) {
+function formatJson(filterVal: string[], jsonData: any[]) {
   return jsonData.map((v) =>
     filterVal.map((j) => {
       if (j === 'timestamp') {
