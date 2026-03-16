@@ -1,5 +1,6 @@
 /* eslint-disable */
 // ts-ignore
+// @ts-nocheck
 const Print = function (dom, options) {
   if (!(this instanceof Print)) return new Print(dom, options)
 

@@ -1,5 +1,5 @@
 import { saveAs } from 'file-saver'
-import { utils, write, SSF } from 'xlsx'
+// import { utils, write, SSF } from 'xlsx'
 import { ElMessage } from 'element-plus'
 import JSZip from 'jszip'
 
@@ -12,14 +12,19 @@ interface WorkbookConstructor {
   new (): Workbook
 }
 
-interface ExportOptions {
+export interface ExportOptions {
   multiHeader?: string[][]
-  header: string[]
-  data: any[][]
+  header?: string[]
+  data?: any[][]
   filename?: string
   merges?: string[]
   autoWidth?: boolean
   bookType?: 'xlsx' | 'xls' | 'csv' | 'txt'
+}
+
+const loadXLSX = async () => {
+  const XLSX = await import('xlsx')
+  return XLSX
 }
 
 const dataNum = (v: string, date1904?: boolean): number => {
@@ -30,7 +35,9 @@ const dataNum = (v: string, date1904?: boolean): number => {
   return (epoch - base) / (24 * 60 * 60 * 1000)
 }
 
-const sheet_from_array_of_arrays = (data: any[][], _opts?: any) => {
+const sheet_from_array_of_arrays = async (data: any[][], _opts?: any) => {
+  const xlsx = await loadXLSX()
+  const { utils, SSF } = xlsx
   var ws: Record<string, any> = {}
   var range = {
     s: {
@@ -118,7 +125,7 @@ export const exportDataToZip = (
     )
 }
 
-export const export_json_to_excel = ({
+export const export_json_to_excel = async ({
   multiHeader = [],
   header,
   data,
@@ -129,16 +136,19 @@ export const export_json_to_excel = ({
 }: ExportOptions) => {
   /* original data */
   filename = filename || 'excel-list'
-  data = [...data]
-  data.unshift(header)
+  data = [...(data || [])]
+  data.unshift(header || [])
+
+  const xlsx = await loadXLSX()
+  const { utils, write } = xlsx
 
   for (let i = multiHeader.length - 1; i > -1; i--) {
-    data.unshift(multiHeader[i]!)
+    data.unshift(multiHeader[i] || [])
   }
 
   var ws_name = 'SheetJS'
   var wb = new Workbook(),
-    ws = sheet_from_array_of_arrays(data)
+    ws: Record<string, any> = await sheet_from_array_of_arrays(data)
 
   if (merges.length > 0) {
     if (!ws['!merges']) ws['!merges'] = []
