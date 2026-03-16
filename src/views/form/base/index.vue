@@ -1,119 +1,84 @@
 <template>
-  <el-card shadow="never" header="基本表单">
-    <DynamicForm ref="formRef" v-model="formData" :configs="formConfig">
+  <el-card shadow="never">
+    <template #header>
+      <el-space :size="50">
+        <el-text size="large">基本使用</el-text>
+        <div>
+          <el-button
+            type="primary"
+            plain
+            :icon="renderIcon({ name: 'pointer' })"
+            @click="docsRef?.open()"
+            >表单配置项说明</el-button
+          >
+          <el-button
+            type="warning"
+            :icon="renderIcon({ name: 'code', svg: true })"
+            plain
+            @click="exposeRef?.open()"
+            >expose</el-button
+          >
+        </div>
+      </el-space>
+    </template>
+    <dynamic-form
+      ref="formRef"
+      v-model="formData"
+      :configs="formConfig"
+      label-width="110px"
+      @validate="handleValid"
+    >
       <template #action>
         <el-button type="primary" @click="submit">提交</el-button>
       </template>
-    </DynamicForm>
+    </dynamic-form>
+
+    <docs-modal ref="docsRef" />
+    <expose-modal ref="exposeRef" />
   </el-card>
 </template>
 
-<script setup lang="ts">
+<script setup lang="tsx">
+import type { DynamicFormInstance } from '@/components/dynamic-form/types'
 import { ElMessage } from 'element-plus'
 import { renderIcon } from '@/app/render'
-import type { FormConfig, DynamicFormInstance } from '@/components/dynamic-form/types'
+import formConfig from './config'
 import DynamicForm from '@/components/dynamic-form/index.vue'
+import DocsModal from './components/docs-modal/index.vue'
+import ExposeModal from './components/expose-modal/index.vue'
 
+const docsRef = ref<InstanceType<typeof DocsModal>>()
+const exposeRef = ref<InstanceType<typeof ExposeModal>>()
 const formRef = ref<DynamicFormInstance | null>(null)
 const formData = ref({
-  userName: '',
-  userRole: '',
-  createDate: '',
+  input: '',
+  textarea: '',
+  select: '',
+  number: 2,
+  date: '',
+  daterange: [],
+  cascader: [],
   radio: 'option1',
   checkbox: ['option1'],
+  slider: 50,
+  switch: true,
+  inputTags: ['tag1', 'tag2'],
+  rate: 3,
+  treeSelect: [],
 })
-const formConfig = ref<FormConfig[]>([
-  {
-    component: 'input',
-    prop: 'userName',
-    label: '用户名',
-    rules: [{ required: true, message: '必填' }],
-    props: {
-      placeholder: '请输入用户名',
-      clearable: true,
-    },
-    slots: [
-      {
-        name: 'prepend',
-        content: () => renderIcon({ name: 'search' }),
-      },
-      {
-        name: 'append',
-        content: '.com',
-      },
-    ],
-  },
-  {
-    component: 'select',
-    prop: 'userRole',
-    label: '角色',
-    props: {
-      placeholder: '请选择',
-      style: { width: '100%' },
-      options: [
-        { label: '管理员', value: 'admin' },
-        { label: '普通用户', value: 'user' },
-      ],
-    },
-    on: {
-      change: (val) => {
-        ElMessage({
-          message: `你选择了角色: ${val}`,
-          type: 'success',
-        })
-      },
-    },
-    slots: [
-      {
-        name: 'header',
-        content: '这是自定义的el-select header',
-      },
-      {
-        name: 'footer',
-        content: () => h('div', { style: { color: 'red' } }, '我是footer'),
-      },
-    ],
-  },
-  {
-    component: 'date-picker',
-    prop: 'createDate',
-    label: '日期',
-    props: {
-      type: 'date',
-      placeholder: '选择日期',
-    },
-  },
-  {
-    component: 'radio',
-    prop: 'radio',
-    label: '单选',
-    props: {
-      mode: 'radio-button',
-      options: [
-        { label: '选项1', value: 'option1' },
-        { label: '选项2', value: 'option2' },
-      ],
-    },
-  },
-  {
-    component: 'checkbox',
-    prop: 'checkbox',
-    label: '多选',
-    show: false,
-    props: {
-      mode: 'checkbox-button',
-      options: [
-        { label: '选项1', value: 'option1' },
-        { label: '选项2', value: 'option2' },
-        { label: '选项3', value: 'option3' },
-        { label: '选项4', value: 'option4' },
-        { label: '选项5', value: 'option5', disabled: true },
-      ],
-    },
-  },
-])
 
 const submit = () => {
   console.log(formRef.value)
+  formRef.value?.validate()
+}
+
+const handleValid = () => {
+  ElMessage.success('触发el-form emits validate事件')
 }
 </script>
+
+<style scoped>
+.el-text {
+  font-weight: bold;
+}
+</style>
