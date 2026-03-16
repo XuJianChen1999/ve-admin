@@ -1,0 +1,38 @@
+.mind-map__dark {
+  --app-icon-hover-bg: #39393a;
+
+  --mind-map-dark-bg: #141414;
+  --mind-map-dark-color: rgba(255, 255, 255, 0.85);
+
+  background-color: var(--mind-map-dark-bg) !important;
+  :deep(.toolbar-btns),
+  :deep(.sidebar-trigger__list),
+  :deep(.sidebar-content) {
+    background-color: var(--mind-map-dark-bg) !important;
+  }
+  :deep(.toolbar-btn),
+  :deep(.sidebar-trigger__item),
+  :deep(.sidebar-content__header) {
+    color: var(--mind-map-dark-color);
+  }
+
+  :deep(.icon-box:hover:not(.disabled)::before) {
+    background-color: var(--app-icon-hover-bg);
+  }
+
+  :deep(.sidebar-content) {
+    box-shadow: inset 10px 0 10px -10px rgba(255, 255, 255, 0.35);
+    .el-icon {
+      color: var(--mind-map-dark-color) !important;
+    }
+  }
+
+  :deep(.el-segmented) {
+    --el-segmented-bg-color: #262727 !important;
+    --el-segmented-color: #cfd3dc !important;
+    --el-segmented-item-selected-bg-color: var(--mind-map-dark-bg) !important;
+    --el-segmented-item-selected-color: #fff !important;
+    --el-segmented-item-hover-bg-color: var(--app-icon-hover-bg) !important;
+    --el-segmented-item-hover-color: var(--mind-map-dark-color) !important;
+  }
+}

@@ -10,6 +10,10 @@ export default [
       iconType: 'svg',
       isAffix: true,
       showTitle: false,
+      badge: {
+        value: '待完成',
+        type: 'warning',
+      },
     },
     children: [],
   },
@@ -56,6 +60,9 @@ export default [
           titleEn: 'Table',
           icon: 'table',
           iconType: 'svg',
+          badge: {
+            isDot: true,
+          },
         },
       },
       {
@@ -289,10 +296,13 @@ export default [
     redirect: '/form/base',
     name: 'form',
     meta: {
-      title: '表单(beta)',
-      titleEn: 'Form(beta)',
+      title: '动态表单',
+      titleEn: 'Form',
       icon: 'form',
       iconType: 'svg',
+      badge: {
+        value: 'beta',
+      },
     },
     children: [
       {
@@ -300,7 +310,7 @@ export default [
         name: 'form-base',
         component: '/form/base',
         meta: {
-          title: '基本表单',
+          title: '基本使用',
           titleEn: 'Basic Form',
         },
       },
@@ -324,6 +334,9 @@ export default [
       titleEn: 'System Management',
       icon: 'control',
       iconType: 'svg',
+      badge: {
+        isDot: true,
+      },
     },
     children: [
       {
@@ -354,15 +367,6 @@ export default [
           isKeepAlive: true,
           showTitle: false,
           hidden: true,
-        },
-      },
-      {
-        path: '/system/list-card',
-        name: 'system-list-card',
-        component: '/system/list-card',
-        meta: {
-          title: '卡片列表',
-          titleEn: 'List Card',
         },
       },
       {
@@ -416,55 +420,6 @@ export default [
       },
     ],
   },
-  // {
-  //   path: '/better-scroll',
-  //   redirect: '/better-scroll/pulldown',
-  //   name: 'better-scroll',
-  //   meta: {
-  //     title: 'better-scroll',
-  //     titleEn: 'Better Scroll',
-  //     icon: 'pic-right',
-  //     iconType: 'svg',
-  //   },
-  //   children: [
-  //     {
-  //       path: '/better-scroll/pulldown',
-  //       name: 'better-scroll-pulldown',
-  //       component: '/better-scroll/pulldown',
-  //       meta: {
-  //         title: 'pulldown',
-  //         titleEn: 'Pull Down',
-  //       },
-  //     },
-  //     {
-  //       path: '/better-scroll/pullup',
-  //       name: 'better-scroll-pullup',
-  //       component: '/better-scroll/pullup',
-  //       meta: {
-  //         title: 'pullup',
-  //         titleEn: 'Pull Up',
-  //       },
-  //     },
-  //     {
-  //       path: '/better-scroll/indicators',
-  //       name: 'better-scroll-indicators',
-  //       component: '/better-scroll/indicators',
-  //       meta: {
-  //         title: 'indicators',
-  //         titleEn: 'Indicators',
-  //       },
-  //     },
-  //     {
-  //       path: '/better-scroll/result',
-  //       name: 'better-scroll-result',
-  //       component: '/better-scroll/result',
-  //       meta: {
-  //         title: '效果展示',
-  //         titleEn: 'Result',
-  //       },
-  //     },
-  //   ],
-  // },
   {
     path: '/excel',
     redirect: '/excel/exportExcel',
@@ -475,6 +430,10 @@ export default [
       icon: 'excel',
       iconType: 'svg',
       iconSize: 15,
+      badge: {
+        value: '新',
+        color: '#626aef',
+      },
     },
     children: [
       {
@@ -487,12 +446,21 @@ export default [
         },
       },
       {
-        path: '/excel/export-multi-header',
-        name: 'excel-export-multi-header',
-        component: '/excel/export-multi-header',
+        path: '/excel/export-tree-table',
+        name: 'excel-export-tree-table',
+        component: '/excel/export-tree-table',
         meta: {
-          title: '导出多级表头',
-          titleEn: 'Export Multi Header',
+          title: '导出树形表格',
+          titleEn: 'Export Tree Table',
+        },
+      },
+      {
+        path: '/excel/export-complex-table',
+        name: 'excel-export-complex-table',
+        component: '/excel/export-complex-table',
+        meta: {
+          title: '导出复杂表格',
+          titleEn: 'Export Complex Table',
         },
       },
       {
@@ -505,6 +473,38 @@ export default [
         },
       },
     ],
+  },
+  {
+    path: '/logic-flow',
+    component: '/logic-flow',
+    name: 'logic-flow',
+    meta: {
+      title: '流程图',
+      titleEn: 'Logic Flow',
+      icon: 'merge',
+      iconType: 'svg',
+      badge: {
+        value: '新增',
+        type: 'primary',
+      },
+    },
+    children: [],
+  },
+  {
+    path: '/mind-map',
+    component: '/mind-map',
+    name: 'mind-map',
+    meta: {
+      title: '思维导图',
+      titleEn: 'Mind Map',
+      icon: 'partition',
+      iconType: 'svg',
+      badge: {
+        value: '新增',
+        type: 'primary',
+      },
+    },
+    children: [],
   },
   {
     path: '/nesting',
@@ -619,6 +619,8 @@ export default [
     meta: {
       title: '目录超出显示tooltip文字提示哈哈哈哈哈',
       titleEn: 'Overflow Tooltip Title Example Example Example',
+      icon: 'smile',
+      iconType: 'svg',
     },
     children: [
       {
