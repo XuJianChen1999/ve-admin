@@ -4,6 +4,7 @@
 @mixin dark-css-vars {
   --app-hover-bg-color: rgba(255, 255, 255, 0.12) !important;
   --app-bg-white: #141414 !important;
+  --app-icon-hover-bg: #39393a !important;
 
   --el-text-color-primary: rgba(255, 255, 255, 0.85) !important;
   --el-menu-hover-bg-color: var(--app-hover-bg-color) !important;
@@ -91,7 +92,7 @@
   .icon-box {
     color: var(--el-text-color-primary) !important;
     &:hover:not(.disabled)::before {
-      background-color: #39393a;
+      background-color: var(--app-icon-hover-bg);
     }
   }
 }

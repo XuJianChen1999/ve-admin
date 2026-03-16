@@ -1,13 +1,13 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-02-09 08:44:23
- * @LastEditTime: 2026-02-21 11:40:12
+ * @LastEditTime: 2026-02-27 14:29:39
  * @LastEditors: Xujianchen
  * @Description: 下拉选择器
 -->
 <template>
   <el-select
-    :ref="(exposed: SelectInstance) => useAutoExposed(instance, exposed)"
+    :ref="changeRef"
     v-bind="$attrs"
     v-model="modelValue"
     @change="handleChange"
@@ -25,10 +25,7 @@
       :value="item?.value"
       :disabled="item?.disabled"
     >
-      <component 
-        :is="item.render" 
-        v-if="typeof item.render === 'function'" 
-      />
+      <component :is="item.render" v-if="typeof item.render === 'function'" />
       <span v-else>{{ item.label }}</span>
     </el-option>
     <template v-for="(_, name) in $slots" #[name]="slotData">
@@ -38,9 +35,9 @@
 </template>
 
 <script setup lang="ts">
+import type { ComponentInstance } from 'vue'
 import type { SelectInstance } from 'element-plus'
 import type { SelectModelValue, SelectProps, SelectEmits, PopupScrollType } from './types'
-import useAutoExposed from '@/hooks/useAutoExposed'
 
 const modelValue = defineModel<SelectModelValue>({ default: undefined })
 defineProps<SelectProps>()
@@ -52,4 +49,10 @@ const handleChange = (value: SelectModelValue) => {
   modelValue.value = value
   emits('change', value)
 }
+
+const changeRef = (exposed: SelectInstance) => {
+  instance!.exposed = exposed
+}
+
+defineExpose({} as ComponentInstance<SelectInstance>)
 </script>

@@ -69,3 +69,37 @@
     0 3px 6px -4px rgba(0, 0, 0, 0.12),
     0 9px 28px 8px rgba(0, 0, 0, 0.05);
 }
+
+/* el-tag */
+@mixin tag-border-color {
+  $types: (
+    'info': var(--el-color-info),
+    'success': var(--el-color-success),
+    'primary': var(--el-color-primary),
+    'error': var(--el-color-error),
+    'danger': var(--el-color-danger),
+    'warning': var(--el-color-warning),
+  );
+
+  @each $type, $color in $types {
+    &--#{$type} {
+      --el-tag-border-color: #{$color} !important;
+    }
+  }
+}
+
+/* 隐藏元素滚动条 */
+@mixin hide-scrollbar {
+  //  Chrome, Safari, Edge (较新版本) 和 Opera
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0 !important;
+    height: 0 !important;
+  }
+  // Firefox (标准属性)
+  scrollbar-width: none;
+  //  IE 10+ 和 Edge (旧版本)
+  -ms-overflow-style: none;
+  // 确保元素本身可以滚动
+  overflow: -moz-scrollbars-none;
+}

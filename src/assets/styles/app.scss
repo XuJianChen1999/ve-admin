@@ -77,7 +77,7 @@ html {
     height: 28px;
     border: 1px solid var(--el-border-color);
     &:hover:not(.disabled) {
-      border-color: #ebedf0;
+      border-color: var(--app-icon-hover-bg);
     }
   }
 }

@@ -1,17 +1,12 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-02-05 14:56:50
- * @LastEditTime: 2026-02-21 11:34:22
+ * @LastEditTime: 2026-02-28 18:23:37
  * @LastEditors: Xujianchen
  * @Description: 动态表单组件
 -->
 <template>
-  <el-form
-    :ref="(exposed: DynamicFormInstance) => useAutoExposed(instance, { ...exposed, getConfigItem })"
-    :model="modelValue"
-    v-bind="bindValue"
-    :validate-on-rule-change="false"
-  >
+  <el-form :ref="changeRef" :model="formData" v-bind="bindValue" :validate-on-rule-change="false">
     <template v-for="item in items" :key="item.prop">
       <el-form-item
         :prop="item.prop"
@@ -19,14 +14,25 @@
         :rules="item.rules"
         v-bind="item.formItemProps"
       >
+        <template #label v-if="item.renderLabel">
+          <component :is="item.renderLabel(item)" />
+        </template>
+        <component v-if="item.render" :is="RenderCustomComponent(formData, item)" />
         <component
+          v-else
+          :ref="(el: any) => setComponentRef(el, item.component!)"
           :is="getComponent(item)"
-          v-model="modelValue[item.prop]"
+          :model-value="getNestedValue(formData, item.prop)"
           v-bind="item.props"
           v-on="item.on || {}"
+          @update:model-value="(value: any) => setNestedValue(formData, item.prop, value)"
         >
-          <template v-for="slotConfig in item.slots" :key="slotConfig.name" #[slotConfig.name]>
-            <RenderSlot :content="slotConfig.content" />
+          <template
+            v-for="slotConfig in item.slots"
+            :key="slotConfig.name"
+            #[slotConfig.name]="slotData"
+          >
+            <RenderSlot :content="slotConfig.content" v-bind="slotData" />
           </template>
         </component>
       </el-form-item>
@@ -39,13 +45,19 @@
 </template>
 
 <script setup lang="ts">
-import type { FormItemRule } from 'element-plus'
-import type { DynamicFormProps, DynamicFormInstance, FormConfig } from './types'
-import { RenderSlot } from './render'
-import { isString, isArray } from '@/utils/type'
-import useAutoExposed from '@/hooks/useAutoExposed'
+import type { ComponentInstance } from 'vue'
+import type { FormItemRule, FormInstance } from 'element-plus'
+import type { DynamicFormProps, DynamicFormInstance, FormConfig, FormModelType } from './types'
+import { RenderSlot, RenderCustomComponent } from './render'
+import { getComponent, getNestedValue, setNestedValue } from './utils'
+import { isArray } from '@/utils/type'
+import { toCamelCase } from '@/utils/utils'
 
-const modelValue = defineModel<Record<string, any>>({ default: {} })
+defineOptions({
+  name: 'DynamicForm',
+  inheritAttrs: false,
+})
+const modelValue = defineModel<FormModelType>({ default: () => ({}) })
 const props = withDefaults(defineProps<DynamicFormProps>(), {
   configs: () => [],
   formOptions: () => ({
@@ -57,6 +69,14 @@ const props = withDefaults(defineProps<DynamicFormProps>(), {
 const attrs = useAttrs()
 const slots = useSlots()
 
+const instance = getCurrentInstance()
+const componentRefs = shallowRef<Record<string, ComponentInstance<any>>>({})
+
+const formData = computed({
+  get: () => modelValue.value,
+  set: (value) => (modelValue.value = value),
+})
+const bindValue = computed(() => ({ rules: dynamicRules.value, ...props.formOptions, ...attrs }))
 const items = computed<FormConfig[]>(() =>
   props?.configs?.filter((item: FormConfig) => item.show !== false)
 )
@@ -65,7 +85,7 @@ const dynamicRules = computed(() => {
   items?.value?.forEach((item: FormConfig) => {
     const itemRules: FormItemRule[] = []
     if (item?.formItemProps?.required) {
-      const isInput = ['input', 'textarea'].includes(item.component.toLowerCase())
+      const isInput = ['input', 'textarea'].includes(item!.component!.toLowerCase())
 
       itemRules.push({
         required: true,
@@ -83,40 +103,32 @@ const dynamicRules = computed(() => {
 
   return rulesMap
 })
-const bindValue = computed(() => ({ rules: dynamicRules.value, ...props.formOptions, ...attrs }))
 
-const instance = getCurrentInstance()
-const componentMap: Record<string, Component | string> = {
-  input: resolveComponent('el-input'),
-  switch: resolveComponent('ElSwitch'),
-  rate: resolveComponent('ElRate'),
-  'input-number': resolveComponent('ElInputNumber'),
-  'time-picker': resolveComponent('ElTimePicker'),
-  'date-picker': resolveComponent('ElDatePicker'),
-  select: defineAsyncComponent(() => import('./components/select/index.vue')),
-  radio: defineAsyncComponent(() => import('./components/radio/index.vue')),
-  checkbox: defineAsyncComponent(() => import('./components/checkbox/index.vue')),
+const setComponentRef = (elCompRef: ComponentInstance<any>, componentName: string) => {
+  const key = toCamelCase(componentName)
+  if (elCompRef) {
+    componentRefs.value[key] = elCompRef
+  } else {
+    delete componentRefs.value[key]
+  }
 }
 
-const getComponent = (item: FormConfig) => {
-  const component = componentMap[item.component]
-  if (isString(component)) {
-    return component
-  }
-
-  if (item.component === 'input' && item.props?.type === 'textarea') {
-    item.props.rows = item.props?.rows || 4
-  }
-
-  return markRaw(component!)
-}
-
-const getConfigItem = (prop: string): { item?: FormConfig, index?: number } => {
+const getConfigItem = (prop: string): { item?: FormConfig; index?: number } => {
   return {
     item: items.value.find((item) => item.prop === prop),
-    index: items.value.findIndex((item) => item.prop === prop)
+    index: items.value.findIndex((item) => item.prop === prop),
   }
 }
+
+const changeRef = (exposed: FormInstance) => {
+  instance!.exposed = {
+    ...exposed,
+    componentRefs,
+    getConfigItem,
+  }
+}
+
+defineExpose({} as ComponentInstance<DynamicFormInstance>)
 </script>
 
 <style scoped>

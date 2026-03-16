@@ -18,15 +18,16 @@ export interface IconOptions {
   size?: number
   class?: string
   style?: CSSProperties
+  svg?: boolean
 }
 
 const IconComp = markRaw(defineAsyncComponent(() => import('@/components/icon/index.vue')))
 
 /* 渲染图标 */
 export const renderIcon = (options: IconOptions) => {
-  const { name, type = IconTypeMap.ElIcon, size = 18, class: iconClass = '', style = {} } = options
+  const { type = IconTypeMap.ElIcon, size = 18, ...restProps } = options
 
-  return h(IconComp, { name, type, size, class: iconClass, style })
+  return h(IconComp, { ...restProps, type, size })
 }
 
 export const renderIconBox = (options: IconOptions) => {
@@ -58,7 +59,7 @@ export const renderSpinIcon = () => {
   return h(
     renderIcon({
       name: 'loading',
-      type: IconTypeMap.Svg,
+      svg: true,
       size: 14,
     }),
     {
