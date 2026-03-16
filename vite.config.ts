@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
+import { visualizer } from 'rollup-plugin-visualizer'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import oxlint from 'vite-plugin-oxlint'
@@ -10,49 +11,95 @@ import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
 
 // https://cn.vite.dev
-export default defineConfig({
-  plugins: [
-    vue({
-      template: {
-        compilerOptions: {
-          isCustomElement: (tag) => tag.startsWith('cropper-'),
+export default defineConfig((command) => {
+  const isBuild = command.mode === 'production'
+
+  return {
+    plugins: [
+      vue({
+        template: {
+          compilerOptions: {
+            isCustomElement: (tag) => tag.startsWith('cropper-'),
+          },
+        },
+      }),
+      vueJsx(),
+      !isBuild &&
+        oxlint({
+          configFile: './.oxlintrc.json',
+        }),
+      AutoImport({
+        imports: ['vue', 'vue-router', 'pinia'],
+        include: [/\.[tj]sx?$/, /\.vue$/, /\.vue\?vue/],
+        dts: isBuild ? false : './auto-import.d.ts',
+        resolvers: [ElementPlusResolver()],
+      }),
+      Components({
+        dts: isBuild ? false : './components.d.ts',
+        dirs: ['src/components'],
+        extensions: ['vue', 'tsx', 'ts'],
+        include: [/\.vue$/, /\.vue\?vue/, /\.ts$/],
+        resolvers: [ElementPlusResolver()],
+      }),
+      !isBuild &&
+        createSvgIconsPlugin({
+          // eslint-disable-next-line no-undef
+          iconDirs: [resolve(process.cwd(), 'src/assets/svg')],
+          symbolId: 'svg-icon-[dir]-[name]',
+        }),
+      visualizer({
+        open: true,
+        brotliSize: true,
+      }),
+    ],
+    resolve: {
+      alias: {
+        '@': fileURLToPath(new URL('./src', import.meta.url)),
+      },
+      extensions: ['.ts', '.tsx', '.vue'],
+    },
+    build: {
+      target: 'esnext',
+      cssCodeSplit: true,
+      emptyOutDir: true,
+      sourcemap: false,
+      chunkSizeWarningLimit: 1500,
+      rollupOptions: {
+        output: {
+          chunkFileNames: 'js/[name]-[hash].js',
+          entryFileNames: 'js/[name]-[hash].js',
+          assetFileNames: '[ext]/[name]-[hash].[ext]',
+          manualChunks(id) {
+            const chunkGroups = {
+              'vue-vendor': ['node_modules/vue'],
+              'vue-router-vendor': ['node_modules/vue-router'],
+              'pinia-vendor': ['node_modules/pinia'],
+              vueuse: ['node_modules/@vueuse'],
+              'element-plus': ['node_modules/element-plus'],
+              'media-editor': ['node_modules/@tinymce', 'node_modules/tinymce'],
+              'pdf-viewer': ['node_modules/vue-pdf-embed'],
+              'file-utils': ['node_modules/xlsx', 'node_modules/jszip', 'node_modules/file-saver'],
+              'code-tool-utils': [
+                'node_modules/jsbarcode',
+                'node_modules/qrcode',
+                'node_modules/cropperjs',
+              ],
+            }
+            for (const [chunkName, patterns] of Object.entries(chunkGroups)) {
+              if (patterns.some((pattern) => id.includes(pattern))) {
+                return chunkName
+              }
+            }
+
+            if (id.includes('node_modules')) {
+              return id.toString().split('node_modules/')[1]?.split('/')[0]?.toString()
+            }
+          },
         },
       },
-    }),
-    vueJsx(),
-    oxlint({
-      configFile: './.oxlintrc.json',
-    }),
-    AutoImport({
-      imports: ['vue', 'vue-router', 'pinia'],
-      dts: './auto-import.d.ts',
-      resolvers: [ElementPlusResolver()],
-    }),
-    Components({
-      resolvers: [ElementPlusResolver()],
-    }),
-    createSvgIconsPlugin({
-      // eslint-disable-next-line no-undef
-      iconDirs: [resolve(process.cwd(), 'src/assets/svg')],
-      symbolId: 'svg-icon-[dir]-[name]',
-    }),
-  ],
-  resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
-    extensions: ['.ts', '.vue'],
-  },
-  // css: {
-  //   preprocessorOptions: {
-  //     scss: {
-  //       additionalData: `
-  //         @use "@/assets/styles/var.scss" as *;
-  //       `,
-  //     },
-  //   },
-  // },
-  build: {
-    target: 'esnext',
-  },
+    optimizeDeps: {
+      include: ['vue', 'vue-router', 'pinia', 'element-plus', 'dayjs'],
+    },
+  }
 })
