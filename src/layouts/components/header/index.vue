@@ -3,7 +3,10 @@
     <div :class="['layout-header__base', 'flex', { 'display-none': config.contentFullScreen }]">
       <el-space :size="10">
         <div
-          v-if="!isMobile && !([Layouts.Columns] as LayoutsType[]).includes(config.layout)"
+          v-if="
+            !isMobile &&
+            !([Layouts.Columns, Layouts.Classic] as LayoutsType[]).includes(config.layout)
+          "
           class="icon-box"
           @click="configStore.setConfig('collapsed', !config.collapsed)"
         >

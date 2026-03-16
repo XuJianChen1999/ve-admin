@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-13 16:57:37
- * @LastEditTime: 2026-02-02 15:13:14
+ * @LastEditTime: 2026-02-27 17:23:21
  * @LastEditors: Xujianchen
  * @Description: pc端菜单&基本菜单
 -->
@@ -10,17 +10,27 @@
     <el-menu-item v-if="!hasChildren(item)" :index="item.path" @click="handleClickMenu(item)">
       <icon :name="item.meta?.icon" :type="item.meta?.iconType" :size="item.meta?.iconSize" />
       <template #title>
-        <tippy :tippy-props="tippyProps">
-          {{ isEn ? item?.meta?.titleEn : item?.meta?.title }}
-        </tippy>
+        <div class="menu-box">
+          <tippy :tippy-props="tippyProps">
+            {{ isEn ? item?.meta?.titleEn : item?.meta?.title }}
+          </tippy>
+          <span v-if="item.meta?.badge">
+            <el-badge v-bind="item.meta?.badge" />
+          </span>
+        </div>
       </template>
     </el-menu-item>
     <el-sub-menu v-else :index="index + 1 + item.name!">
       <template #title>
         <icon :name="item.meta?.icon" :type="item.meta?.iconType" :size="item.meta?.iconSize" />
-        <tippy :tippy-props="tippyProps">
-          {{ isEn ? item?.meta?.titleEn : item?.meta?.title }}
-        </tippy>
+        <div class="menu-box">
+          <tippy :tippy-props="tippyProps">
+            {{ isEn ? item?.meta?.titleEn : item?.meta?.title }}
+          </tippy>
+          <span v-if="item.meta?.badge">
+            <el-badge v-bind="item.meta?.badge" />
+          </span>
+        </div>
         <div v-show="!config.collapsed" class="sub-menu__icon-arrow">
           <icon name="down" size="14" svg />
         </div>
@@ -69,9 +79,19 @@ const hasChildren = (item: RouteItem) => {
 </script>
 
 <style scoped lang="scss">
+:deep(.el-badge__content) {
+  display: flex !important;
+}
+
 .sub-menu__icon-arrow {
   position: absolute;
   right: 0;
   color: var(--el-text-color-primary) !important;
+}
+
+.menu-box {
+  width: calc(100% - 30px);
+  display: flex;
+  justify-content: space-between;
 }
 </style>

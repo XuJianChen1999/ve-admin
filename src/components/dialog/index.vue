@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-19 18:03:07
- * @LastEditTime: 2026-02-10 17:17:31
+ * @LastEditTime: 2026-02-27 14:42:49
  * @LastEditors: Xujianchen
  * @Description: Dialog组件
 -->
@@ -11,9 +11,8 @@
 
 <script setup lang="ts" name="AppDialog">
 import { ElDialog, ElScrollbar, ElButton } from 'element-plus'
-import type { DialogProps, DialogEmits, DialogExpose, DialogInstance } from './types'
+import type { DialogProps, DialogEmits, DialogInstance } from './types'
 import { RenderHeader, RenderBody, RenderFooter } from './render'
-import useAutoExposed from '@/hooks/useAutoExposed'
 import Icon from '@/components/icon/index.vue'
 import useConfigStore from '@/stores/modules/config'
 
@@ -50,6 +49,10 @@ const modalClass = computed<string | null>(() => {
   return shouldShowModalClass ? modalClassName : null
 })
 
+const changeRef = (exposed: DialogInstance) => {
+  instance!.exposed = { ...exposed, isFullscreen, close }
+}
+
 const close = () => {
   if (!modelValue.value) return
 
@@ -76,12 +79,7 @@ const RenderDialog = () => {
   return h(
     ElDialog,
     {
-      ref: (exposed) =>
-        useAutoExposed<DialogInstance, DialogExpose>(instance, {
-          ...exposed,
-          isFullscreen,
-          close,
-        } as DialogInstance),
+      ref: (exposed) => changeRef(exposed as DialogInstance),
       modelValue: modelValue.value,
       'onUpdate:modelValue': (val: boolean) => {
         if (!val) {

@@ -1,14 +1,14 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-30 09:22:21
- * @LastEditTime: 2026-02-10 16:28:46
+ * @LastEditTime: 2026-02-27 14:36:52
  * @LastEditors: Xujianchen
  * @Description: tinymce编辑器
 -->
 <template>
   <Editor
     :id="id"
-    :ref="(exposed) => useAutoExposed(instance, { ...exposed, getValue, clear, isInit })"
+    :ref="changeRef"
     v-model="modelValue"
     licenseKey="gpl"
     :init="editorConfig"
@@ -23,9 +23,9 @@
 <script setup lang="ts">
 import { ElMessage } from 'element-plus'
 import { ThemeKeys } from '@/constant'
-import type { TinyMCEVueEditor, TinyMCEProps, TinyMCEEmits } from './types'
+import type { ComponentInstance } from 'vue'
+import type { TinyMCEVueEditor, TinyMCEProps, TinyMCEEmits, TinyMCEExposed } from './types'
 import Editor from '@tinymce/tinymce-vue'
-import useAutoExposed from '@/hooks/useAutoExposed'
 import useConfigStore from '@/stores/modules/config'
 
 const modelValue = defineModel<string>({ default: '' })
@@ -171,13 +171,12 @@ const clear = () => {
   emits('clear')
 }
 
-// defineExpose<TinyMCEVueEditor>(
-//   useAutoExpose<{} | TinyMCEVueEditor>(tinymceRef, {
-//     getValue,
-//     clear,
-//     isInit,
-//   })
-// )
+const changeRef = (exposed: any) => {
+  const editor = exposed as TinyMCEVueEditor
+  instance!.exposed = { ...editor, getValue, clear, isInit }
+}
+
+defineExpose({} as ComponentInstance<TinyMCEExposed>)
 </script>
 
 <style lang="scss">

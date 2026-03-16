@@ -15,8 +15,8 @@
     .el-tabs__item {
       border-left: none;
       transition: none;
-      height: 34px;
-      line-height: 34px;
+      height: 30px;
+      line-height: 30px;
       font-size: 12px;
       border-top-left-radius: var(--el-border-radius-base);
       border-top-right-radius: var(--el-border-radius-base);
@@ -55,11 +55,6 @@
   }
 }
 
-:deep(.el-tabs__nav-wrap),
-:deep(.el-tabs__nav-scroll) {
-  overflow: visible !important;
-}
-
 :deep(.el-tabs--top.el-tabs--card > .el-tabs__header .el-tabs__item) {
   &:last-child {
     padding-right: 10px;
@@ -77,18 +72,24 @@
 
 :deep(.el-tabs) {
   width: 100%;
-
+  .el-tabs__nav-wrap {
+    height: 100%;
+  }
   .el-tabs__nav-scroll {
+    display: flex;
+    align-items: self-end;
     width: calc(100% - 40px);
+    height: 100%;
   }
 
   .el-tabs__nav-prev,
   .el-tabs__nav-next {
-    line-height: 34px;
+    height: 100%;
+    line-height: 52px;
   }
 
   .el-tabs__nav-next {
-    right: 34px;
+    right: 32px;
   }
 }
 

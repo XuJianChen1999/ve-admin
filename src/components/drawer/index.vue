@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-13 18:20:21
- * @LastEditTime: 2026-02-10 16:33:21
+ * @LastEditTime: 2026-02-28 08:44:50
  * @LastEditors: Xujianchen
  * @Description: 抽屉组件
 -->
@@ -10,7 +10,7 @@
     <div v-if="modelValue && hasBlur" class="blur-overlay" @click.stop="clickOverlay" />
   </transition>
   <el-drawer
-    :ref="(exposed) => useAutoExposed(instance, { ...exposed, handleClose })"
+    :ref="changeRef"
     v-bind="bindAttrs"
     v-model="modelValue"
     @open="emits('open')"
@@ -36,9 +36,10 @@
 </template>
 
 <script setup lang="ts">
+import type { ComponentInstance } from 'vue'
+import type { DrawerInstance } from 'element-plus/es/components/drawer'
 import { ElDrawer, drawerProps } from 'element-plus'
 import useConfigStore from '@/stores/modules/config'
-import useAutoExposed from '@/hooks/useAutoExposed'
 
 const modelValue = defineModel<boolean>({ default: false })
 const props = defineProps({
@@ -111,6 +112,15 @@ const clickOverlay = () => {
   modelValue.value = false
   emits('close')
 }
+
+const changeRef = (exposed: typeof ElDrawer) => {
+  instance!.exposed = {
+    ...exposed,
+    handleClose,
+  }
+}
+
+defineExpose({} as ComponentInstance<DrawerInstance>)
 </script>
 
 <style>

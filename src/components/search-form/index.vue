@@ -1,9 +1,5 @@
 <template>
-  <el-form
-    :ref="(exposed: FormInstance) => useAutoExposed(instance, exposed)"
-    :model="modelValue"
-    v-bind="formAttrs"
-  >
+  <el-form :ref="changeRef" :model="modelValue" v-bind="formAttrs">
     <el-row :gutter="gutter">
       <slot />
     </el-row>
@@ -11,8 +7,8 @@
 </template>
 
 <script setup lang="ts">
+import type { ComponentInstance } from 'vue'
 import type { FormInstance } from 'element-plus'
-import useAutoExposed from '@/hooks/useAutoExposed'
 
 defineOptions({ inheritAttrs: false })
 const modelValue = defineModel<Record<string, any>>({
@@ -39,5 +35,11 @@ const formAttrs = computed(() => ({
   ...attrs,
 }))
 
+const changeRef = (exposed: FormInstance) => {
+  instance!.exposed = exposed
+}
+
 provide('SEARCH_FORM_LAYOUT', { lg: lg.value })
+
+defineExpose({} as ComponentInstance<FormInstance>)
 </script>

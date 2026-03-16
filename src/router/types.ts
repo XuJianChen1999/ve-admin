@@ -14,46 +14,35 @@ export type ExternalRouteType = (typeof ExternalRouteType)[keyof typeof External
 
 export type RouterMode = 'hash' | 'history'
 
+export interface RouteMetaBadge {
+  isDot?: boolean
+  value?: string
+  type?: 'primary' | 'success' | 'warning' | 'error' | 'info'
+}
+
 export interface RouteMeta extends Record<PropertyKey, unknown> {
-  // 页面标题
-  title?: string
-  // 菜单图标
-  icon?: string | null | undefined
-  // 图标类型
-  iconType?: IconType
-  // 图标大小
-  iconSize?: number
-  // 路由类型
-  type?: ExternalRouteType
-  // 路由地址（外部路由需要）
-  url?: string
-  // 是否固定在标签页
-  isAffix?: boolean
-  // 是否隐藏
-  hidden?: boolean
-  // 是否缓存
-  isKeepAlive?: boolean
-  // 是否全屏
-  fullPage?: boolean
-  // 是否隐藏面包屑
-  hiddenBreadcrumb?: boolean
-  // 面包屑
-  breadcrumb?: any[]
+  title?: string // 页面标题
+  icon?: string | null | undefined // 菜单图标
+  iconType?: IconType // 图标类型
+  iconSize?: number // 图标大小
+  type?: ExternalRouteType // 路由类型
+  url?: string // 路由地址（外部路由需要）
+  isAffix?: boolean // 是否固定在标签页
+  hidden?: boolean // 是否隐藏
+  isKeepAlive?: boolean // 是否缓存
+  fullPage?: boolean // 是否全屏
+  hiddenBreadcrumb?: boolean // 是否隐藏面包屑
+  breadcrumb?: any[] // 面包屑
+  badge?: RouteMetaBadge | null // 菜单徽章
 }
 
 export interface RouteItem {
-  // 路由路径
-  path?: string
-  // 路由名称
-  name?: string
-  // 组件
-  component?: ComponentType
-  // 重定向地址
-  redirect?: string
-  // 子路由
-  children?: RouteItem[] | null | []
-  // 路由元信息
-  meta?: RouteMeta
+  path?: string // 路由路径
+  name?: string // 路由名称
+  component?: ComponentType // 组件
+  redirect?: string // 重定向地址
+  children?: RouteItem[] | null | [] // 子路由
+  meta?: RouteMeta // 路由元信息
 }
 
 export interface RouteBreadcrumbItem {

@@ -48,6 +48,13 @@
 .el-menu {
   border-right: none !important;
 
+  // 普通模式
+  &:not(.el-menu--collapse) {
+    .el-sub-menu__title {
+      padding-right: calc(4px + var(--el-menu-icon-width)) !important;
+    }
+  }
+
   // 垂直菜单
   &--vertical {
     .el-menu-item {
@@ -90,6 +97,9 @@
       &.is-active {
         @include mixin.active-state;
       }
+    }
+    .menu-box {
+      width: 100% !important;
     }
   }
 
@@ -145,9 +155,17 @@
       &.is-active > .el-sub-menu__title {
         @include mixin.active-state(var(--el-color-primary), var(--el-color-white));
       }
+      .el-sub-menu__title {
+        .tippy-title {
+          display: none;
+        }
+      }
     }
     .el-menu-tooltip__trigger {
       justify-content: center;
+    }
+    .el-badge {
+      display: none;
     }
   }
 }
