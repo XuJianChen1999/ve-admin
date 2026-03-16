@@ -54,7 +54,7 @@
             :icon="
               renderIcon({
                 name: 'pushpin',
-                type: IconTypeMap.Svg,
+                svg: true,
               })
             "
             command="pinCurrent"
@@ -92,7 +92,7 @@
 <script setup lang="ts">
 import type { TabsPaneContext } from 'element-plus'
 import type { TabViewItem } from '@/stores/types/tabs-view'
-import { IconTypeMap, SupportLanguages } from '@/constant'
+import { SupportLanguages } from '@/constant'
 import { REDIRECT_HOME_NAME } from '@/constant/router'
 import { ExternalRouteType } from '@/router/types'
 import { useFullscreen } from '@vueuse/core'
@@ -226,6 +226,8 @@ watch(
 @use './fix.scss';
 
 .tabs-view {
+  // width: calc(100% - 40px);
+  // padding: 0 20px;
   width: 100%;
   position: relative;
   border-bottom: 1px solid var(--el-border-color);
