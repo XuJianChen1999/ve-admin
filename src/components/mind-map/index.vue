@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-03-04 16:05:37
- * @LastEditTime: 2026-03-11 18:02:02
+ * @LastEditTime: 2026-03-17 16:21:04
  * @LastEditors: Xujianchen
  * @Description: 思维导图
 -->
@@ -15,7 +15,6 @@
     <div ref="containerRef" class="mind-map__container"></div>
 
     <template v-if="isMounted">
-      // TODO: 后续使用动态组件优化这部分代码
       <context-menu />
       <sidebar-trigger />
       <sidebar-base-style />
@@ -24,6 +23,7 @@
       <sidebar-structure />
       <sidebar-outline />
       <sidebar-setting />
+      <sidebar-shortcut-key />
     </template>
   </div>
 </template>
@@ -42,6 +42,7 @@ import SidebarTheme from '@/components/mind-map/components/sidebar/content/compo
 import SidebarStructure from '@/components/mind-map/components/sidebar/content/components/structure.vue'
 import SidebarOutline from '@/components/mind-map/components/sidebar/content/components/outline.vue'
 import SidebarSetting from '@/components/mind-map/components/sidebar/content/components/setting.vue'
+import SidebarShortcutKey from '@/components/mind-map/components/sidebar/content/components/shortcut-key.vue'
 
 const mindMapData = defineModel<any>('mindMapData', { default: () => ({}) })
 withDefaults(
@@ -94,7 +95,7 @@ provide('getMindMap', getMindMap)
   width: 100%;
   height: 100%;
   border-radius: var(--el-border-radius-base);
-
+  overflow: hidden;
   &__container {
     width: 100%;
     height: 100%;
