@@ -35,4 +35,13 @@
     --el-segmented-item-hover-bg-color: var(--app-icon-hover-bg) !important;
     --el-segmented-item-hover-color: var(--mind-map-dark-color) !important;
   }
+
+  :deep(.el-tree) {
+    --el-tree-node-hover-bg-color: var(--app-icon-hover-bg);
+    background-color: transparent;
+  }
+
+  :deep(.style-layout__title) {
+    color: #fff;
+  }
 }

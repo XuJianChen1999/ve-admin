@@ -69,6 +69,6 @@ const colList = computed(() => {
 .style-item__label {
   white-space: nowrap;
   font-size: 12px;
-  color: var(--el-text-color-regular);
+  color: var(--mind-map-dark-color);
 }
 </style>
