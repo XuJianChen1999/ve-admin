@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-03-04 16:05:37
- * @LastEditTime: 2026-03-17 16:21:04
+ * @LastEditTime: 2026-03-17 18:14:41
  * @LastEditors: Xujianchen
  * @Description: 思维导图
 -->
@@ -9,45 +9,32 @@
   <div
     v-loading="!isMounted"
     :class="['mind-map', { 'mind-map__dark': isDark }]"
-    :style="{ height }"
+    :style="{ height, ...customStyle }"
   >
-    <toolbar v-if="isMounted" />
     <div ref="containerRef" class="mind-map__container"></div>
-
     <template v-if="isMounted">
+      <toolbar />
       <context-menu />
-      <sidebar-trigger />
-      <sidebar-base-style />
-      <sidebar-node-style />
-      <sidebar-theme />
-      <sidebar-structure />
-      <sidebar-outline />
-      <sidebar-setting />
-      <sidebar-shortcut-key />
+      <RenderSidebar />
     </template>
   </div>
 </template>
 
 <script setup lang="ts">
+import type { CSSProperties } from 'vue'
 import { getData } from '@/components/mind-map/utils/data'
+import { RenderSidebar } from '@/components/mind-map/components/sidebar/render'
 import bus from '@/utils/bus'
 import useMindMap from '@/components/mind-map/hooks/useMindMap'
 import useMindMapTheme from '@/components/mind-map/hooks/useMindMapTheme'
 import Toolbar from '@/components/mind-map/components/toolbar/index.vue'
 import ContextMenu from '@/components/mind-map/components/base/context-menu.vue'
-import SidebarTrigger from '@/components/mind-map/components/sidebar/trigger.vue'
-import SidebarBaseStyle from '@/components/mind-map/components/sidebar/content/components/base-style.vue'
-import SidebarNodeStyle from '@/components/mind-map/components/sidebar/content/components/node-style.vue'
-import SidebarTheme from '@/components/mind-map/components/sidebar/content/components/theme.vue'
-import SidebarStructure from '@/components/mind-map/components/sidebar/content/components/structure.vue'
-import SidebarOutline from '@/components/mind-map/components/sidebar/content/components/outline.vue'
-import SidebarSetting from '@/components/mind-map/components/sidebar/content/components/setting.vue'
-import SidebarShortcutKey from '@/components/mind-map/components/sidebar/content/components/shortcut-key.vue'
 
 const mindMapData = defineModel<any>('mindMapData', { default: () => ({}) })
 withDefaults(
   defineProps<{
     height?: number | string
+    customStyle?: CSSProperties
   }>(),
   {
     height: '100%',
