@@ -1,6 +1,6 @@
 <template>
   <div :class="['toolbar-btns', 'file-btn-group', direction, { isDark }]">
-    <div class="toolbar-btn" @click="openLocalFile">
+    <div class="toolbar-btn" @click="createNewLocalFile">
       <icon name="folder-open" svg></icon>
       <span class="text">目录</span>
     </div>
@@ -8,15 +8,15 @@
       <icon name="file-add" svg></icon>
       <span class="text">新建</span>
     </div>
-    <div class="toolbar-btn" @click="saveLocalFile">
+    <div class="toolbar-btn" @click="openLocalFile">
       <icon name="file-text" svg></icon>
       <span class="text">打开</span>
     </div>
-    <div class="toolbar-btn" @click="emits('showImport')">
+    <div class="toolbar-btn" @click="saveLocalFile">
       <icon name="delivered-procedure" svg></icon>
       <span class="text">另存为</span>
     </div>
-    <div class="toolbar-btn" @click="emits('showExport')">
+    <div class="toolbar-btn" @click="emits('showImport')">
       <icon name="import" svg></icon>
       <span class="text">导入</span>
     </div>
@@ -71,6 +71,10 @@ const readFile = async () => {
     })
   }
   fileReader.readAsText(file!)
+}
+
+const createNewLocalFile = async () => {
+  await createLocalFile(exampleData)
 }
 
 // 另存为
