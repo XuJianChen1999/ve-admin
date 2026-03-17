@@ -3,6 +3,7 @@ export interface MindMapLocalConfig {
   openNodeRichText: boolean // 是否开启节点富文本
   useLeftKeySelectionRightKeyDrag: boolean // 鼠标行为
   isShowScrollbar: boolean // 是否显示滚动条
+   enableNodeRichText: boolean // 是否开启节点富文本
 }
 
 export interface MindMapState {

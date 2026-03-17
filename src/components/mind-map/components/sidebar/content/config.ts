@@ -175,3 +175,142 @@ export const lineStyleMap = {
   curve: `<svg width="60" height="26"><path d="M18,14L30,14A12,-9 0 0 1 42,5" fill="none" stroke="#000" stroke-width="2"></path><path d="M18,14L30,14A12,9 0 0 0 42,23" fill="none" stroke="#000" stroke-width="2"></path></svg>`,
   direct: `<svg width="60" height="26"><path d="M18,14L30,14L42,5" fill="none" stroke="#000" stroke-width="2"></path><path d="M18,14L30,14L42,23" fill="none" stroke="#000" stroke-width="2"></path></svg>`,
 }
+
+// 快捷键列表
+export const shortcutKeyList = [
+  {
+    type: '节点操作',
+    list: [
+      {
+        icon: 'format-painter',
+        name: '插入下级节点',
+        value: 'Tab',
+      },
+      {
+        icon: 'control',
+        name: '插入同级节点',
+        value: 'Enter',
+      },
+      {
+        icon: 'fork',
+        name: '插入父节点',
+        value: 'Shift + Tab',
+      },
+      {
+        icon: 'arrow-up',
+        name: '上移节点',
+        value: 'Ctrl + ↑',
+      },
+      {
+        icon: 'arrow-down',
+        name: '下移节点',
+        value: 'Ctrl + ↓',
+      },
+      {
+        icon: 'profile',
+        name: '插入概要',
+        value: 'Ctrl + G',
+      },
+      {
+        icon: 'plus-circle',
+        name: '展开/收起节点',
+        value: '/',
+      },
+      {
+        icon: 'delete',
+        name: '删除节点',
+        value: 'Delete | Backspace',
+      },
+      {
+        icon: 'delete',
+        name: '删除当前节点',
+        value: 'Shift + Backspace',
+      },
+      {
+        icon: 'copy',
+        name: '复制节点',
+        value: 'Ctrl + C',
+      },
+      {
+        icon: 'scissor',
+        name: '剪切节点',
+        value: 'Ctrl + X',
+      },
+      {
+        icon: 'snippets',
+        name: '粘贴节点',
+        value: 'Ctrl + V',
+      },
+      {
+        icon: 'edit',
+        name: '编辑节点',
+        value: 'F2',
+      },
+      {
+        icon: 'enter',
+        name: '文本换行',
+        value: 'Shift + Enter',
+      },
+      {
+        icon: 'next',
+        name: '回退',
+        value: 'Ctrl + Z',
+      },
+      {
+        icon: 'prev',
+        name: '前进',
+        value: 'Ctrl + Y',
+      },
+      {
+        icon: 'check-circle',
+        name: '全选',
+        value: 'Ctrl + A',
+      },
+      {
+        icon: 'check-circle',
+        name: '多选',
+        value: '右键 / Ctrl + 左键',
+      },
+      {
+        icon: 'layout',
+        name: '一键整理布局',
+        value: 'Ctrl + L',
+      },
+      {
+        icon: 'search',
+        name: '搜索',
+        value: 'Ctrl + F',
+      },
+    ],
+  },
+  {
+    type: '画布操作',
+    list: [
+      {
+        icon: 'zoom-in',
+        name: '放大',
+        value: 'Ctrl + +',
+      },
+      {
+        icon: 'zoom-out',
+        name: '缩小',
+        value: 'Ctrl + -',
+      },
+      {
+        icon: 'zoom-in',
+        name: '放大/缩小',
+        value: 'Ctrl + 鼠标滚动',
+      },
+      {
+        icon: 'rollback',
+        name: '回到根节点',
+        value: 'Ctrl + Enter',
+      },
+      {
+        icon: 'retweet',
+        name: '适应画布',
+        value: 'Ctrl + i',
+      },
+    ],
+  },
+]

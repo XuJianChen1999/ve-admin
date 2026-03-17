@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-03-11 17:58:36
- * @LastEditTime: 2026-03-11 18:28:42
+ * @LastEditTime: 2026-03-17 17:17:52
  * @LastEditors: Xujianchen
  * @Description: 侧边栏-设置
 -->
@@ -41,8 +41,10 @@
 </template>
 
 <script setup lang="ts">
+import { manualSave, getData } from '@/components/mind-map/utils/data'
 import useSidebar from '@/components/mind-map/hooks/useSidebar'
 import SidebarContent from '@/components/mind-map/components/sidebar/content/index.vue'
+import useMindMapStore from '@/stores/modules/mind-map'
 
 interface Config {
   isShowWatermark: boolean
@@ -54,7 +56,12 @@ interface Config {
   createNewNodeBehavior: string
 }
 
+const mindMap = inject('mindMap') as any
+
+const mindMapStore = useMindMapStore()
 const { isShow } = useSidebar('setting')
+
+const localConfig = computed(() => mindMapStore.localConfig)
 
 const config = ref<Config>({
   isShowWatermark: false,
@@ -74,6 +81,38 @@ const settingList = [
 
 const handleSettingChange = (key: keyof Config, val: boolean) => {
   ;(config.value[key] as boolean) = val
+  manualSave({ ...localConfig.value, [key]: val })
+  if (key === 'isShowWatermark') {
+    updateWatermarkConfig()
+  } else if (key === 'enableNodeRichText') {
+    enableNodeRichTextChange(val)
+  }
+}
+
+// 水印配置
+const updateWatermarkConfig = () => {
+  const show = config.value.isShowWatermark
+  const mindMapInstance = mindMap.value
+  const data = getData()
+  if (show) {
+    mindMapInstance.watermark.updateWatermark({
+      text: '默认水印文本',
+    })
+  } else {
+    mindMapInstance.watermark.clear()
+  }
+
+  data.watermarkConfig = mindMapInstance.watermark.getWatermarkConfig()
+  manualSave({ ...data })
+}
+
+// 开启富文本编辑器
+const enableNodeRichTextChange = (e: boolean) => {
+  mindMap.value.renderer.textEdit.hideEditTextBox()
+  mindMapStore.setLocalConfig({
+    ...localConfig.value,
+    enableNodeRichText: e,
+  })
 }
 </script>
 

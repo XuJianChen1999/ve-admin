@@ -23,6 +23,7 @@ const useMindMapStore = defineStore(`${baseName}/mind-map`, (): MindMapState => 
     openNodeRichText: true,
     useLeftKeySelectionRightKeyDrag: false,
     isShowScrollbar: false,
+    enableNodeRichText: true,
   })
 
   const setMindMapData = (data: Record<string, any> | null) => {
