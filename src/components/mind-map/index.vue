@@ -86,7 +86,7 @@ provide('getMindMap', getMindMap)
   &__container {
     width: 100%;
     height: 100%;
-    background-color: var(--app-bg-white) !important;
+    background-color: var(--app-bg-white);
     border-radius: var(--el-border-radius-base);
   }
 }

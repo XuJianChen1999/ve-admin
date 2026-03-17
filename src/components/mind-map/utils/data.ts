@@ -39,7 +39,6 @@ const data = {
 export const exampleData = {
   ...data,
   theme: {
-    template: 'classic4',
     config: {},
   },
   layout: 'logicalStructure',

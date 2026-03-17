@@ -73,7 +73,6 @@ const useMindMap = () => {
       data: root,
       fit: false,
       layout,
-      theme: theme.template,
       themeConfig: theme.config,
       nodeTextEditZIndex: 1000,
       nodeNoteTooltipZIndex: 1000,
