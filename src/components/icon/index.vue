@@ -35,7 +35,7 @@ const props = withDefaults(
   }
 )
 const emits = defineEmits<{
-  (e: 'click'): void
+  (e: 'click', event: MouseEvent): void
 }>()
 
 const configStore = useConfigStore()
@@ -78,7 +78,7 @@ const RenderIcon = () => {
       color,
       size,
       style: customStyle.value,
-      onClick: () => emits('click'),
+      onClick: (event: MouseEvent) => emits('click', event),
     },
     { default: () => iconNode }
   )

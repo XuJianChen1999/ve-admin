@@ -1,17 +1,10 @@
-<!--
- * @Author: Xujianchen
- * @Date: 2026-03-09 10:30:01
- * @LastEditTime: 2026-03-11 16:40:03
- * @LastEditors: Xujianchen
- * @Description: 
--->
 <template>
   <div :class="['sidebar-content', { show: visible }]" :style="{ zIndex }" @click.stop>
     <div class="sidebar-content__header flex">
       <slot name="header">
         <span v-if="title">{{ title }}</span>
         <div class="icon-box">
-          <icon class="close" name="close" @click="handleCloseSidebar" />
+          <icon class="close" name="close" @click.stop="handleCloseSidebar" />
         </div>
       </slot>
     </div>
@@ -47,6 +40,7 @@ watch(
 )
 
 const handleCloseSidebar = () => {
+  console.log(123)
   mindMapStore.setActiveSidebar('')
 }
 
