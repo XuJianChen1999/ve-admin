@@ -103,31 +103,39 @@ const RenderDialog = () => {
 </script>
 
 <style lang="scss">
-.el-dialog.is-fullscreen {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-.el-dialog.is-fullscreen .el-dialog__body {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  flex: 1;
+.el-dialog {
+  &.is-fullscreen {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    .el-dialog__body {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      flex: 1;
+    }
+  }
+  &--center {
+    .dialog-header {
+      justify-content: center;
+    }
+  }
 }
 
 .dialog {
   &-header {
+    position: relative;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    padding-top: calc(var(--el-dialog-padding-primary) / 4);
     &__title {
       font-size: 18px;
     }
     &__btns {
-      flex: 1;
+      position: absolute;
+      right: -8px;
       display: flex;
       justify-content: flex-end;
-      margin-right: -8px;
     }
   }
   &-body {

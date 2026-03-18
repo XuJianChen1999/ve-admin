@@ -5,11 +5,12 @@
         <el-button @click="isShow1 = true">普通的</el-button>
         <el-button @click="isShow2 = true">直接全屏</el-button>
         <el-button @click="isShow3 = true">可拖拽</el-button>
-        <el-button @click="isShow4 = true">拖拽超出可视区</el-button>
+        <el-button @click="isShow4 = true">拖拽超出可视区 + 居中</el-button>
         <el-button @click="isShow5 = true">没有全屏按钮</el-button>
         <el-button @click="isShow6 = true">没有关闭按钮</el-button>
         <el-button @click="isShow7 = true">模糊背景</el-button>
         <el-button @click="isShow8 = true">模糊背景不跟随全局配置</el-button>
+        <el-button @click="isShow9 = true">超出高度自动滚动</el-button>
       </el-space>
     </el-card>
 
@@ -48,11 +49,14 @@
     <app-dialog ref="dialogRef" v-model="isShow1" title="普通的" :blur="false" />
     <app-dialog v-model="isShow2" title="直接全屏" fullscreen />
     <app-dialog v-model="isShow3" title="可拖拽" draggable />
-    <app-dialog v-model="isShow4" title="拖拽超出可视区" draggable overflow />
+    <app-dialog v-model="isShow4" title="拖拽超出可视区" draggable overflow center />
     <app-dialog v-model="isShow5" title="没有全屏按钮" :show-fullscreen="false" />
     <app-dialog v-model="isShow6" title="没有关闭按钮" :closeable="false" />
     <app-dialog v-model="isShow7" title="模糊背景" blur />
     <app-dialog v-model="isShow8" :follow-config-blur="false" title="模糊背景不跟随全局配置生效" />
+    <app-dialog v-model="isShow9" title="超出高度自动滚动">
+      <div style="height: 800px">超出高度自动滚动</div>
+    </app-dialog>
     <Modal v-model="modalVisible" title="hook调用" />
 
     <drawer ref="drawerRef" v-model="drawer1" title="普通的" />
@@ -83,6 +87,7 @@ const isShow5 = ref(false)
 const isShow6 = ref(false)
 const isShow7 = ref(false)
 const isShow8 = ref(false)
+const isShow9 = ref(false)
 const drawer1 = ref(false)
 const drawer2 = ref(false)
 const drawer3 = ref(false)
