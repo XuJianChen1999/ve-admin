@@ -20,13 +20,14 @@
   },
   "env": {
     "browser": true,
-    "es2021": true,
+    "es2021": true
   },
   // TODO: 无法识别extends配置的文件，暂时先在这里手动定义
   "globals": {
     "Component": "readonly",
     "ComponentPublicInstance": "readonly",
     "ComputedRef": "readonly",
+    "CSSProperties": "readonly",
     "DirectiveBinding": "readonly",
     "EffectScope": "readonly",
     "ExtractDefaultPropTypes": "readonly",
