@@ -166,7 +166,8 @@ const emits = (event: string, ...args: any[]) => {
 </script>
 
 <style scoped lang="scss">
-@use 'index';
+@use '../../../../styles/toolbar-btn.scss';
+
 .file-btn-group {
   margin-left: 20px;
 }

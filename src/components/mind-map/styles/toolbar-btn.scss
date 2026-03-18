@@ -1,0 +1,75 @@
+.toolbar {
+  &-btns {
+    display: flex;
+    padding: 10px;
+    background-color: var(--app-bg-white);
+    border-radius: var(--el-border-radius-base);
+    box-shadow: var(--app-box-shadow);
+  }
+  &-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    cursor: pointer;
+    margin-right: calc(var(--app-spacing-small) * 2);
+    padding: var(--app-spacing-small) 6px;
+    border-radius: var(--el-border-radius-base);
+    white-space: nowrap;
+    &:hover {
+      background-color: var(--app-icon-hover-bg);
+    }
+    &:last-of-type {
+      margin-right: 0;
+    }
+    &.disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      &:hover {
+        background-color: transparent;
+      }
+      :deep(.svg-icon),
+      :deep(.icon-box),
+      :deep(.el-icon) {
+        cursor: not-allowed;
+      }
+    }
+    .text {
+      margin-top: var(--app-spacing-small);
+      font-size: 12px;
+    }
+  }
+  &.vertical {
+    display: block;
+    width: 120px;
+    flex-wrap: wrap;
+    .toolbar-btn {
+      flex-direction: row;
+      justify-content: flex-start;
+      margin-bottom: 10px;
+      width: 100%;
+      margin-right: 0;
+      &:last-of-type {
+        margin-bottom: 0;
+      }
+
+      .icon {
+        margin-right: 10px;
+      }
+      .text {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  }
+}
+
+.danger {
+  color: var(--el-color-danger);
+  .svg-icon,
+  .el-icon,
+  svg {
+    color: var(--el-color-danger);
+  }
+}

@@ -283,5 +283,5 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped lang="scss">
-@use 'index';
+@use '../../../../styles/toolbar-btn.scss';
 </style>
