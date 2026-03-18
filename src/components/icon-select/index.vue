@@ -22,14 +22,14 @@
       </template>
 
       <template #header v-if="mode === 'select'">
-        <icon-select-content v-model="modelValue" @select="handleSelect" />
+        <icon-select-content v-model="modelValue" mode="select" @select="handleSelect" />
       </template>
 
       <el-option v-show="false" value="" label="" />
     </el-select>
 
     <Modal title="图标选择器" :show-footer="false" @close="handleClose">
-      <icon-select-content v-model="modelValue" @select="handleSelect" />
+      <icon-select-content v-model="modelValue" mode="modal" @select="handleSelect" />
     </Modal>
   </div>
 </template>
