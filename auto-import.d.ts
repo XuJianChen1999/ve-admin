@@ -6,6 +6,8 @@
 // biome-ignore lint: disable
 export {}
 declare global {
+  const ComponentOptions: typeof import('vue').ComponentOptions
+  const CreateAppFunction: typeof import('vue').CreateAppFunction
   const EffectScope: typeof import('vue').EffectScope
   const ElIn: typeof import('element-plus/es').ElIn
   const acceptHMRUpdate: typeof import('pinia').acceptHMRUpdate
