@@ -9,6 +9,7 @@ import vueJsx from '@vitejs/plugin-vue-jsx'
 import oxlint from 'vite-plugin-oxlint'
 import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
+import dependenciesPlugin from './vite/plugins/vite-plugin-deps-map'
 
 // https://cn.vite.dev
 export default defineConfig((command) => {
@@ -16,6 +17,7 @@ export default defineConfig((command) => {
 
   return {
     plugins: [
+      dependenciesPlugin(),
       vue({
         template: {
           compilerOptions: {

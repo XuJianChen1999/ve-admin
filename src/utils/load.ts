@@ -3,12 +3,15 @@ interface ModuleCache {
 }
 declare const window: Window & ModuleCache
 
+// vite插件自动生成的 dependencies 映射, 这里只处理dependencies中的模块
+declare const __depsMap__: Record<string, () => Promise<any>> | undefined
+
 /**
  * @description 动态加载 JS 模块并获取导出对象
  * @param {string} src 脚本地址，支持完整 URL 和 node_modules 路径
  * @returns {Promise<any>} 模块导出对象
  */
-export const loadScript = async (src: string): Promise<any> => {
+export const loadModule = async (src: string): Promise<any> => {
   if (!window.__moduleCache__) {
     window.__moduleCache__ = new Map()
   }
@@ -19,9 +22,14 @@ export const loadScript = async (src: string): Promise<any> => {
   }
 
   const isExternal = src.startsWith('http://') || src.startsWith('https://')
-  // node_modules 路径直接 import
+  // node_modules 路径
   if (!isExternal) {
-    const module = await import(/* @vite-ignore */ src)
+    // 使用插件自动生成的 __depsMap__ 映射
+    const loadModule = __depsMap__?.[src]
+    if (!loadModule) {
+      throw new Error(`Module ${src} not found in dependencies`)
+    }
+    const module = await loadModule()
     const result = module.default ? { default: module.default, ...module } : module
     moduleCache.set(src, result)
     return result

@@ -33,7 +33,7 @@
 <script setup lang="ts">
 import { formulaList } from '@/components/mind-map/config/constant'
 import { message } from '@/app/message'
-import { loadScript } from '@/utils/load'
+import { loadModule } from '@/utils/load'
 import useMindMapStore from '@/stores/modules/mind-map'
 import bus from '@/utils/bus'
 import SidebarContent from '@/components/mind-map/components/sidebar/content/index.vue'
@@ -73,7 +73,7 @@ const confirm = () => {
 }
 
 onMounted(async () => {
-  const katex = await loadScript('https://cdn.jsdelivr.net/npm/katex@0.16.38/dist/katex.mjs')
+  const katex = await loadModule('https://cdn.jsdelivr.net/npm/katex@0.16.38/dist/katex.mjs')
 
   list.value = formulaList.map((item) => ({
     overview: katex.renderToString(item, mindMap.value.formula.getKatexConfig()),
