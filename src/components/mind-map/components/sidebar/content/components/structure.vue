@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-03-11 14:05:52
- * @LastEditTime: 2026-03-11 16:38:03
+ * @LastEditTime: 2026-03-19 05:57:54
  * @LastEditors: Xujianchen
  * @Description: 侧边栏-结构
 -->
@@ -38,7 +38,7 @@ const generateLayoutList = () => {
     (acc, [path, url]) => {
       const fileName = path.split('/').pop()?.replace('.png', '')
       if (fileName) {
-        acc[fileName] = url
+        acc[fileName] = url as string
       }
       return acc
     },
@@ -59,7 +59,7 @@ const toggleLayout = (layoutName: string) => {
 }
 
 const imageModules = import.meta.glob<string>(
-  '../../../../../../assets/images/mindMap/structures/*.png',
+  '../../../../../../assets/mind-map/images/structures/*.png',
   { eager: true, import: 'default' }
 )
 const structureList = generateLayoutList()

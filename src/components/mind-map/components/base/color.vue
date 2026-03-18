@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-03-09 16:12:05
- * @LastEditTime: 2026-03-10 14:26:05
+ * @LastEditTime: 2026-03-19 05:51:40
  * @LastEditors: Xujianchen
  * @Description: 颜色选择器
 -->
@@ -33,8 +33,9 @@
 </template>
 
 <script setup lang="ts">
+import type { CSSProperties } from 'vue'
 import type { Placement } from 'element-plus/es/components/popper'
-import { colorList } from '@/components/mind-map/config/sidebar''
+import { colorList } from '@/components/mind-map/config/sidebar'
 
 const modelValue = defineModel<string>({ default: '' })
 

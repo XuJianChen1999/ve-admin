@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-03-04 16:05:37
- * @LastEditTime: 2026-03-17 18:14:41
+ * @LastEditTime: 2026-03-19 05:52:07
  * @LastEditors: Xujianchen
  * @Description: 思维导图
 -->
@@ -75,7 +75,7 @@ provide('getMindMap', getMindMap)
 </script>
 
 <style scoped lang="scss">
-@use './dark.scss';
+@use './styles/dark.scss';
 
 .mind-map {
   position: relative;
