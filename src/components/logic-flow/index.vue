@@ -116,7 +116,7 @@ defineExpose({
     top: 20px;
     right: 20px;
     z-index: 10;
-    background-color: #fffc;
+    background-color: #fff;
     box-shadow: 0 1px 4px #0003;
     border-radius: var(--el-border-radius-base);
   }
