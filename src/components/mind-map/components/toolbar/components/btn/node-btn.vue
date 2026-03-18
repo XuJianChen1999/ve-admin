@@ -254,8 +254,7 @@ const onPainterEnd = () => {
 
 // 显示节点图标侧边栏
 const showNodeIcon = () => {
-  bus.emit('close_node_icon_toolbar')
-  mindMapStore.setActiveSidebar('nodeIconSidebar')
+  bus.emit('showNodeIcon')
 }
 
 // 打开公式侧边栏

@@ -299,7 +299,7 @@ import {
   supportLineStyleLayoutsMap,
   supportLineRadiusLayouts,
   supportNodeUseLineStyleLayouts,
-} from '@/components/mind-map/constant'
+} from '@/components/mind-map/config/constant'
 import {
   backgroundPositionList,
   backgroundRepeatList,
@@ -310,7 +310,7 @@ import {
   lineStyleMap,
   fontFamilyList,
   fontSizeList,
-} from '@/components/mind-map/components/sidebar/content/config'
+} from '@/components/mind-map/config/sidebar'
 import bus from '@/utils/bus'
 import useSidebar from '@/components/mind-map/hooks/useSidebar'
 import UploadImage from '@/components/upload/image/index.vue'

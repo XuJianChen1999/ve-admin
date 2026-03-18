@@ -65,7 +65,7 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped lang="scss">
-@use '../common.scss';
+@use '../../../../styles/sidebar-content.scss';
 
 :deep(.el-segmented) {
   margin: 20px 20px 0 20px;

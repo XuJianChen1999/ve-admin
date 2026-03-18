@@ -248,7 +248,7 @@ import {
   shapeList,
   shapeListMap,
   gradientList,
-} from '@/components/mind-map/components/sidebar/content/config'
+} from '@/components/mind-map/config/sidebar'
 import useConfigStore from '@/stores/modules/config'
 import bus from '@/utils/bus'
 import useSidebar from '@/components/mind-map/hooks/useSidebar'

@@ -9,6 +9,7 @@
   <link-dialog />
   <note-dialog />
   <tag-dialog />
+  <icon-dialog />
 </template>
 
 <script setup lang="ts">
@@ -19,6 +20,7 @@ import ImageDialog from './components/dialog/image-dialog.vue'
 import LinkDialog from './components/dialog/link-dialog.vue'
 import NoteDialog from './components/dialog/note-dialog.vue'
 import TagDialog from './components/dialog/tag-dialog.vue'
+import IconDialog from './components/dialog/icon-dialog.vue'
 
 const toolbarRef = useTemplateRef<HTMLElement>('toolbarRef')
 

@@ -66,7 +66,7 @@ const structureList = generateLayoutList()
 </script>
 
 <style scoped lang="scss">
-@use '../common.scss';
+@use '../../../../styles/sidebar-content.scss';
 
 :deep(.sidebar-content__body) {
   padding: 0 !important;

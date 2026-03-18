@@ -102,6 +102,8 @@ const useMindMapTheme = () => {
   // 设置暗色模式
   const toggleMindMapDarkMode = (mindMap: any) => {
     const target = mindMapThemeList.find((item: any) => item.value === theme.value)
+    if (!target) return
+
     mindMap.setThemeConfig({ darkMode: target.dark })
     mindMapStore.setIsDark(target.dark)
   }

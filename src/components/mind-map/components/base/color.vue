@@ -34,7 +34,7 @@
 
 <script setup lang="ts">
 import type { Placement } from 'element-plus/es/components/popper'
-import { colorList } from '@/components/mind-map/components/sidebar/content/config'
+import { colorList } from '@/components/mind-map/config/sidebar''
 
 const modelValue = defineModel<string>({ default: '' })
 
