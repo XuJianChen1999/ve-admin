@@ -259,7 +259,7 @@ const showNodeIcon = () => {
 
 // 打开公式侧边栏
 const showFormula = () => {
-  mindMapStore.setActiveSidebar('formulaSidebar')
+  mindMapStore.setActiveSidebar('formula')
 }
 
 const emits = (event: string, ...args: any[]) => {

@@ -103,3 +103,10 @@
   // 确保元素本身可以滚动
   overflow: -moz-scrollbars-none;
 }
+
+// 文字省略号
+@mixin ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
