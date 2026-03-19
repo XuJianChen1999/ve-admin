@@ -77,6 +77,17 @@ export default [
         },
       },
       {
+        path: '/components/dropdown-modal',
+        name: 'components-dropdown-modal',
+        component: '/components/dropdown-modal',
+        meta: {
+          title: '下拉菜单弹窗',
+          titleEn: 'Dropdown Modal',
+          icon: 'down-circle',
+          iconType: 'svg',
+        },
+      },
+      {
         path: '/components/signature',
         name: 'components-signature',
         component: '/components/signature',
