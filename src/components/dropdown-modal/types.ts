@@ -5,8 +5,9 @@ export interface DropdownModalProps {
   offset?: number
   zIndex?: number
   closeOnClickModal?: boolean
-  backgroundColor?: string
+  closeOnOutside?: boolean // 是否点击外部关闭弹窗
   backdrop?: boolean // 是否开启backdrop
+  backgroundColor?: string
 }
 
 export interface DropdownModalEmits {
@@ -19,3 +20,4 @@ export interface DropdownModalExpose {
   close: () => void
 }
 
+export type RectResult = Partial<DOMRect> & { display?: string }

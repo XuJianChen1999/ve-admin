@@ -1,8 +1,14 @@
 import type { CSSProperties } from 'vue'
 import type { DropdownModalProps } from '@/components/dropdown-modal/types'
 import { isHtmlElement, isFunc, isNumber } from '@/utils/type'
+import useConfigStore from '@/stores/modules/config'
+
+const BASE_TOP_OFFSET = 4
 
 const useDropdownModal = (props: DropdownModalProps) => {
+  const configStore = useConfigStore()
+
+  const isMobile = computed(() => configStore.isMobile)
   const maskStyle = computed<CSSProperties>(() => {
     const rect = getRectInfo()
     if (!rect) return { display: 'none' }
@@ -10,7 +16,7 @@ const useDropdownModal = (props: DropdownModalProps) => {
     const { backgroundColor, backdrop, zIndex } = props
     return {
       position: 'fixed',
-      top: `${rect.bottom}px`,
+      top: `${rect.bottom + BASE_TOP_OFFSET}px`,
       left: '0',
       width: '100%',
       height: `calc(100% - ${rect.bottom}px)`,
@@ -26,9 +32,9 @@ const useDropdownModal = (props: DropdownModalProps) => {
     const { width, offset, zIndex } = props
     return {
       position: 'fixed',
-      top: `${rect.bottom + (offset ?? 0)}px`,
+      top: `${rect.bottom + (offset ?? 0) + BASE_TOP_OFFSET}px`,
       left: `${rect.left}px`,
-      width: isNumber(width) ? `${width}px` : width,
+      width: isMobile.value ? '90%' : isNumber(width) ? `${width}px` : width,
       zIndex,
       pointerEvents: 'auto',
     }
@@ -95,7 +101,9 @@ const useDropdownModal = (props: DropdownModalProps) => {
   return {
     maskStyle,
     dropdownStyle,
+    BASE_TOP_OFFSET,
     animate,
+    getRectInfo,
     getTriggerElement,
     getDropdownElement,
   }

@@ -4,7 +4,9 @@
       <div v-if="modelValue" class="dropdown-modal">
         <div ref="markEl" class="dropdown-modal-mask" :style="maskStyle" />
         <div ref="dropdownEl" class="dropdown-modal-content" :style="dropdownStyle" @click.stop>
-          <slot />
+          <el-scrollbar :max-height="maxHeight">
+            <slot />
+          </el-scrollbar>
         </div>
       </div>
     </transition>
@@ -22,15 +24,24 @@ import useDropdownModal from './useDropdownModal'
 const modelValue = defineModel<boolean>({ default: false })
 const props = withDefaults(defineProps<DropdownModalProps>(), {
   width: 'auto',
-  offset: 4,
+  offset: 0,
   zIndex: 2000,
   closeOnClickModal: true,
+  closeOnOutside: true,
   backdrop: false,
   backgroundColor: 'rgba(0, 0, 0, 0.45)',
 })
 const emits = defineEmits<DropdownModalEmits>()
 
-const { maskStyle, dropdownStyle, animate, getDropdownElement } = useDropdownModal(props)
+const { maskStyle, dropdownStyle, BASE_TOP_OFFSET, animate, getRectInfo, getDropdownElement } =
+  useDropdownModal(props)
+
+const maxHeight = computed<string>(() => {
+  const rect = getRectInfo()!
+  const enableMaxHeight = `calc(100vh - ${rect.bottom + (props.offset ?? 0) + BASE_TOP_OFFSET}px - ${BASE_TOP_OFFSET * 3}px)`
+
+  return enableMaxHeight
+})
 
 const close = () => {
   modelValue.value = false
@@ -51,7 +62,7 @@ const handleClickOutside = (e: MouseEvent) => {
     return
   }
 
-  close()
+  props.closeOnOutside && close()
 }
 
 const open = () => {
@@ -84,10 +95,11 @@ defineExpose<DropdownModalExpose>({
   }
   &-content {
     position: absolute;
-    background-color: var(--el-bg-color, #fff);
-    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
-    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--el-bg-color);
     overflow: hidden;
+    -webkit-overflow-scrolling: touch;
   }
 }
 </style>
