@@ -1,140 +1,174 @@
 <template>
-  <div class="icon-select">
-    <el-select
-      ref="selectRef"
-      v-model="modelValue"
-      :disabled="disabled"
-      :clearable="clearable"
-      :placeholder="placeholder"
-      :size="selectSize"
-      :popper-style="{ width: '440px' }"
-      :popper-class="mode === 'select' ? 'custom-icon-select-popper' : ''"
-      @click.capture="handleOpen"
-      @clear="handleClear"
-    >
-      <template #label v-if="modelValue">
-        <slot name="label">
-          <el-space>
-            <icon :name="modelValue" :type="type" />
-            <el-text>{{ modelValue }}</el-text>
-          </el-space>
-        </slot>
+  <el-input
+    v-model="keyword"
+    :prefix-icon="renderIcon({ name: 'search' })"
+    placeholder="搜索图标"
+    clearable
+    @keydown.enter="handleSearch"
+    @clear="handleSearch"
+  >
+    <template #append>
+      <el-button :icon="renderIcon({ name: 'search' })" @click="handleSearch" />
+    </template>
+  </el-input>
+  <el-tabs v-model="active">
+    <el-tab-pane v-for="item in filteredIconList" :key="item.name" :name="item.name" lazy>
+      <template #label>
+        <el-space>
+          {{ item.name }}
+          <el-tag type="warning">{{ item.icons.length }}</el-tag>
+        </el-space>
       </template>
-
-      <template #header v-if="mode === 'select'">
-        <icon-select-content v-model="modelValue" mode="select" @select="handleSelect" />
-      </template>
-
-      <el-option v-show="false" value="" label="" />
-    </el-select>
-
-    <Modal title="图标选择器" :show-footer="false" @close="handleClose">
-      <icon-select-content v-model="modelValue" mode="modal" @select="handleSelect" />
-    </Modal>
-  </div>
+      <el-scrollbar max-height="320px">
+        <div class="icon-select__list" :style="selectStyle">
+          <div
+            v-for="iconItem in item.icons"
+            :key="iconItem.name"
+            :class="['icon-select__list-item', 'flex', { active: iconItem.value === modelValue }]"
+            @click="selectIcon(iconItem)"
+          >
+            <icon :name="iconItem.value" :type="item.name" size="30" />
+          </div>
+        </div>
+      </el-scrollbar>
+    </el-tab-pane>
+  </el-tabs>
 </template>
 
 <script setup lang="ts">
-import type { ElSelect } from 'element-plus'
-import type { ComponentSize } from '@/stores/types/config'
-import type { IconType } from '@/stores/types/config'
+  import type { CSSProperties } from 'vue'
+  import type { IconType } from '@/stores/types/config'
+import { renderIcon } from '@/app/render'
 import { IconTypeMap } from '@/constant'
-import useModal from '@/hooks/useModal'
-import useConfigStore from '@/stores/modules/config'
-import IconSelectContent from './content.vue'
 
-export interface IconSelectItem {
+
+interface IconSelectItem {
   name: string
   value: string
   iconType: IconType
 }
 
 const modelValue = defineModel<string>({ default: '' })
-const props = withDefaults(
-  defineProps<{
-    placeholder?: string
-    iconType?: IconType
-    disabled?: boolean
-    clearable?: boolean
-    mode?: 'modal' | 'select'
-    size?: ComponentSize
-  }>(),
-  {
-    placeholder: '选择图标',
-    iconType: IconTypeMap.ElIcon,
-    disabled: false,
-    clearable: true,
-    mode: 'select',
-    size: 'default',
-  }
-)
+const props = withDefaults(defineProps<{
+  mode?: 'modal' | 'select'
+}>(), {
+  mode: 'select',
+})
 const emits = defineEmits<{
   (e: 'select', item: IconSelectItem): void
-  (e: 'clear'): void
 }>()
 
-const configStore = useConfigStore()
-const { Modal, open, close } = useModal()
-
-const selectRef = ref<InstanceType<typeof ElSelect> | null>(null)
 const keyword = ref<string>('')
-const type = ref<IconType>(props.iconType)
+const active = ref<IconType>(IconTypeMap.ElIcon)
+const iconList = [
+  { name: IconTypeMap.ElIcon, icons: generateIcons(IconTypeMap.ElIcon) },
+  { name: IconTypeMap.Svg, icons: generateIcons(IconTypeMap.Svg) },
+]
 
-const selectSize = computed(() => props.size || configStore.config.size)
+const selectStyle = computed<CSSProperties>(() => {
+  const { mode } = props
 
-const handleOpen = (e: MouseEvent) => {
-  const { mode, disabled } = props
-  if (disabled) return
+  return {
+    'grid-template-columns': `repeat(${mode === 'select' ? 6 : 10}, 1fr)`,
+  }
+})
+const filteredIconList = computed(() => {
+  const search = keyword.value.trim().toLowerCase()
+  if (!search) return iconList
 
-  if (mode === 'modal') {
-    e.preventDefault()
-    e.stopPropagation()
-    selectRef.value?.blur()
-    open()
+  return iconList.map((group) => ({
+    ...group,
+    icons: group.icons.filter(icon => 
+      icon.name.toLowerCase().includes(search) || 
+      icon.value.toLowerCase().includes(search)
+    )
+  }))
+})
+
+const handleSearch = () => {
+  const currentTabIcons = filteredIconList.value.find(
+    item => item.name === active.value
+  )?.icons;
+
+  if (currentTabIcons && currentTabIcons.length === 1) {
+    selectIcon(currentTabIcons[0]!);
   }
 }
 
-const handleSelect = (item: IconSelectItem) => {
-  type.value = item.iconType
+const selectIcon = (item: IconSelectItem) => {
   modelValue.value = item.value
-
   emits('select', item)
-  if (props.mode === 'select') {
-    selectRef.value?.blur()
+}
+
+function generateIcons(iconType: IconType = IconTypeMap.Svg): IconSelectItem[] {
+  let iconList = []
+  if (iconType === IconTypeMap.Svg) {
+    const modules = import.meta.glob('/src/assets/svg/*.svg')
+    iconList = Object.keys(modules).map((key) => {
+      const name = key.replace(/^.*\/(\S+)\..*/, '$1')
+      return {
+        name,
+        value: name,
+        iconType: IconTypeMap.Svg,
+      }
+    })
   } else {
-    close()
+    // 随便写几个el-icon
+    const ElIcons = [
+      'search',
+      'service',
+      'star',
+      'house',
+      'view',
+      'user',
+      'filter',
+      'close',
+      'select',
+      'rank',
+      'back',
+      'arrow-right',
+    ]
+    iconList = ElIcons.map((item) => ({
+      name: item,
+      value: item,
+      iconType: IconTypeMap.ElIcon,
+    }))
   }
-}
 
-const handleClear = () => {
-  modelValue.value = ''
-  emits('clear')
-}
-
-const handleClose = () => {
-  keyword.value = ''
-  close()
+  return iconList
 }
 </script>
 
-<style lang="scss">
-.custom-icon-select-popper {
-  .el-select-dropdown__header {
-    border-bottom: none !important;
-  }
-  .el-select-dropdown__list {
-    display: none;
-  }
-}
-</style>
 <style scoped lang="scss">
 .icon-select {
-  width: 260px;
-  :deep(.el-select-dropdown__header) {
-    border-bottom: none !important;
-  }
-  :deep(.el-select-dropdown__empty) {
-    display: none;
+  &__list {
+    padding: 8px 0 8px 8px;
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(6, 1fr);
+    &-item {
+      width: 50px;
+      height: 50px;
+      border-radius: var(--el-border-radius-base);
+      transition: all 0.1s;
+      box-shadow: 0 0 0 1px #eee;
+      justify-content: center;
+      cursor: pointer;
+      &.active {
+        box-shadow: 0 0 1px 1px var(--el-color-primary);
+        background-color: var(--el-color-primary-light-9);
+        i {
+          color: var(--el-color-primary) !important;
+        }
+      }
+      &:hover {
+        box-shadow: 0 0 1px 1px var(--el-color-primary);
+        background-color: var(--el-color-primary-light-9);
+        i {
+          color: var(--el-color-primary) !important;
+        }
+      }
+    }
   }
 }
 
