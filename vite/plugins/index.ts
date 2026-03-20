@@ -25,18 +25,7 @@ const createVitePlugins = (isBuild: boolean) => {
         configFile: '../../.oxlintrc.json',
       }),
     AutoImport({
-      imports: [
-        'vue',
-        'vue-router',
-        'pinia',
-        {
-          vue: [
-            'CSSProperties',
-            'ComponentCustomProperties',
-            'GlobalComponents',
-          ],
-        },
-      ],
+      imports: ['vue', 'vue-router', 'pinia'],
       include: [/\.[tj]sx?$/, /\.vue$/, /\.vue\?vue/],
       dts: isBuild ? false : '../../auto-import.d.ts',
       resolvers: [ElementPlusResolver()],
@@ -44,8 +33,8 @@ const createVitePlugins = (isBuild: boolean) => {
     Components({
       dts: isBuild ? false : '../../components.d.ts',
       dirs: ['src/components'],
-      extensions: ['vue', 'tsx', 'ts'],
-      include: [/\.vue$/, /\.vue\?vue/, /\.ts$/],
+      extensions: ['vue', 'tsx'],
+      include: [/\.vue$/, /\.vue\?vue/],
       resolvers: [ElementPlusResolver()],
     }),
     createSvgIconsPlugin({
