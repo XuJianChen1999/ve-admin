@@ -39,7 +39,7 @@ const createVitePlugins = (isBuild: boolean) => {
     }),
     createSvgIconsPlugin({
       // eslint-disable-next-line no-undef
-      iconDirs: [resolve(process.cwd(), '../../src/assets/svg')],
+      iconDirs: [resolve(process.cwd(), 'src/assets/svg')],
       symbolId: 'svg-icon-[dir]-[name]',
     }),
     visualizer({
