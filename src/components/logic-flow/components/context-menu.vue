@@ -54,14 +54,14 @@ onMounted(() => {
   ]
 })
 
-const handleCommand = async (command: string) => {
+const handleCommand = async (command: string | number) => {
   if (command === 'handleDelete') {
     handleDelete()
   } else if (command === 'handleCopy') {
     await handleCopy()
     message.success('复制成功', { lightMode: true })
-  } else if (['edit', 'add'].includes(command)) {
-    await handleEditOrAdd(command as keyof ContextMenuEmits)
+  } else if (command === 'edit' || command === 'add') {
+    await handleEditOrAdd(command)
   }
 }
 

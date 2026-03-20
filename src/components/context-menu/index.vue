@@ -28,6 +28,7 @@ export interface ContextMenuItem {
   icon?: string | any
   disabled?: boolean
   divided?: boolean
+  class?: string
 }
 
 export interface ContextMenuExpose<D = any> {
