@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-30 09:22:21
- * @LastEditTime: 2026-02-27 14:36:52
+ * @LastEditTime: 2026-03-20 10:14:41
  * @LastEditors: Xujianchen
  * @Description: tinymce编辑器
 -->
@@ -21,12 +21,14 @@
 </template>
 
 <script setup lang="ts">
+import { defineAsyncComponent } from 'vue'
 import { ElMessage } from 'element-plus'
 import { ThemeKeys } from '@/constant'
 import type { ComponentInstance } from 'vue'
 import type { TinyMCEVueEditor, TinyMCEProps, TinyMCEEmits, TinyMCEExposed } from './types'
-import Editor from '@tinymce/tinymce-vue'
 import useConfigStore from '@/stores/modules/config'
+
+const Editor = defineAsyncComponent(() => import('@tinymce/tinymce-vue'))
 
 const modelValue = defineModel<string>({ default: '' })
 const props = withDefaults(defineProps<TinyMCEProps>(), {

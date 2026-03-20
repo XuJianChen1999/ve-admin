@@ -233,3 +233,8 @@ export const parseExcelTime = (
 
   return time_str
 }
+
+// 转驼峰命名
+export const toCamelCase = (str: string) => {
+  return str.replace(/-([a-z])/g, (_match, letter) => letter.toUpperCase())
+}

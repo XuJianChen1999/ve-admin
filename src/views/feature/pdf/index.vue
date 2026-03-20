@@ -10,12 +10,19 @@
 </template>
 
 <script setup lang="ts">
-import { useVuePdfEmbed } from 'vue-pdf-embed'
+import { defineAsyncComponent } from 'vue'
 
 const VuePdfEmbed = defineAsyncComponent(() => import('vue-pdf-embed'))
-const { doc } = useVuePdfEmbed({
-  source:
-    'https://xiaoxian521.github.io/hyperlink/pdf/Cookie%E5%92%8CSession%E5%8C%BA%E5%88%AB%E7%94%A8%E6%B3%95.pdf',
+
+const doc = ref<any>(null)
+
+onMounted(async () => {
+  const { useVuePdfEmbed } = await import('vue-pdf-embed')
+  const { doc: pdfDoc } = useVuePdfEmbed({
+    source:
+      'https://xiaoxian521.github.io/hyperlink/pdf/Cookie%E5%92%8CSession%E5%8C%BA%E5%88%AB%E7%94%A8%E6%B3%95.pdf',
+  })
+  doc.value = pdfDoc
 })
 
 const pageRefs = ref<HTMLDivElement[]>([])

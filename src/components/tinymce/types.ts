@@ -24,3 +24,8 @@ export interface TinyMCEEmits {
   (e: 'change', payload: TinyMCEEditorPayload): void
   (e: 'clear'): void
 }
+
+export interface TinyMCEExposed {
+  rerender: () => void
+  getEditor: () => any
+}
