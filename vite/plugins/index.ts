@@ -25,7 +25,18 @@ const createVitePlugins = (isBuild: boolean) => {
         configFile: '../../.oxlintrc.json',
       }),
     AutoImport({
-      imports: ['vue', 'vue-router', 'pinia'],
+      imports: [
+        'vue',
+        'vue-router',
+        'pinia',
+        {
+          vue: [
+            'CSSProperties',
+            'ComponentCustomProperties',
+            'GlobalComponents',
+          ],
+        },
+      ],
       include: [/\.[tj]sx?$/, /\.vue$/, /\.vue\?vue/],
       dts: isBuild ? false : '../../auto-import.d.ts',
       resolvers: [ElementPlusResolver()],
