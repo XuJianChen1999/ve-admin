@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-03-11 17:58:36
- * @LastEditTime: 2026-03-17 17:17:52
+ * @LastEditTime: 2026-03-24 10:19:23
  * @LastEditors: Xujianchen
  * @Description: 侧边栏-设置
 -->
@@ -42,6 +42,7 @@
 
 <script setup lang="ts">
 import { manualSave, getData } from '@/components/mind-map/utils/data'
+import bus from '@/utils/bus'
 import useSidebar from '@/components/mind-map/hooks/useSidebar'
 import SidebarContent from '@/components/mind-map/components/sidebar/content/index.vue'
 import useMindMapStore from '@/stores/modules/mind-map'
@@ -51,6 +52,7 @@ interface Config {
   isShowScrollbar: boolean
   enableFreeDrag: boolean
   enableNodeRichText: boolean
+  toggleMiniMap: boolean
   mousewheelZoomActionReverse: boolean
   mousewheelAction: string
   createNewNodeBehavior: string
@@ -68,6 +70,7 @@ const config = ref<Config>({
   isShowScrollbar: false,
   enableFreeDrag: false,
   enableNodeRichText: true,
+  toggleMiniMap: false,
   mousewheelZoomActionReverse: true,
   mousewheelAction: 'zoom',
   createNewNodeBehavior: '', // 创建新节点时的行为
@@ -77,6 +80,7 @@ const settingList = [
   { label: '是否开启节点自由拖拽', value: 'enableFreeDrag' },
   { label: '是否开启节点富文本编辑', value: 'enableNodeRichText' },
   { label: '是否显示滚动条', value: 'isShowScrollbar' },
+  { label: '开启小地图', value: 'toggleMiniMap' },
 ]
 
 const handleSettingChange = (key: keyof Config, val: boolean) => {
@@ -86,6 +90,8 @@ const handleSettingChange = (key: keyof Config, val: boolean) => {
     updateWatermarkConfig()
   } else if (key === 'enableNodeRichText') {
     enableNodeRichTextChange(val)
+  } else if (key === 'toggleMiniMap') {
+    bus.emit('toggleMiniMap', val)
   }
 }
 
@@ -127,6 +133,10 @@ const enableNodeRichTextChange = (e: boolean) => {
   }
 }
 
+.setting {
+  display: flex;
+  flex-direction: column;
+}
 .label {
   font-size: 14px;
   font-weight: 500;
