@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-03-11 17:58:36
- * @LastEditTime: 2026-03-24 10:19:23
+ * @LastEditTime: 2026-03-24 11:30:12
  * @LastEditors: Xujianchen
  * @Description: 侧边栏-设置
 -->
@@ -16,6 +16,79 @@
           >{{ item.label }}</el-checkbox
         >
       </template>
+      <!-- <template v-if="config.isShowWatermark">
+        <el-checkbox label="是否仅在导出时显示"></el-checkbox>
+        <el-input v-model="config.watermarkText" placeholder="请输入水印文本"></el-input>
+        <el-color-picker v-model="config.watermarkColor"></el-color-picker>
+        <el-slider v-model="config.watermarkOpacity"></el-slider>
+        <el-input-number v-model="config.watermark.fontSize" @change="inputChange" :min="0" :max="50" @keydown.native.stop></el-input-number>
+        <el-input-number v-model="config.watermark.fontSize" @change="inputChange" :min="0" :max="50" @keydown.native.stop></el-input-number>
+        <el-input-number v-model="config.watermark.fontSize" @change="inputChange" :min="0" :max="50" @keydown.native.stop></el-input-number>
+        <el-input-number v-model="config.watermark.fontSize" @change="inputChange" :min="0" :max="50" @keydown.native.stop></el-input-number>
+        
+      </template> -->
+      <style-layout v-if="config.isShowWatermark" title="" :size="14" labelWidth="60px">
+        <style-item :cols="[{ label: '导出时显示', lg: 24 }]">
+          <el-checkbox
+            v-model="watermarkConfig.onlyExport"
+            @change="updateWatermarkConfig"
+          ></el-checkbox>
+        </style-item>
+        <style-item :cols="[{ label: '水印文本', lg: 24 }]">
+          <el-input
+            v-model="watermarkConfig.text"
+            placeholder="请输入水印文本"
+            @change="updateWatermarkConfig"
+          ></el-input>
+        </style-item>
+        <style-item :cols="[{ label: '文字颜色', lg: 24 }]">
+          <el-color-picker
+            v-model="watermarkConfig.textStyle.color"
+            @change="updateWatermarkConfig"
+          ></el-color-picker>
+        </style-item>
+        <style-item :cols="[{ label: '文字透明度', lg: 24 }]">
+          <el-slider
+            v-model="watermarkConfig.textStyle.opacity"
+            @change="updateWatermarkConfig"
+          ></el-slider>
+        </style-item>
+        <style-item :cols="[{ label: '文字字号', lg: 24 }]">
+          <el-input-number
+            v-model="watermarkConfig.textStyle.fontSize"
+            :min="0"
+            :max="50"
+            @change="updateWatermarkConfig"
+            @keydown.native.stop
+          ></el-input-number>
+        </style-item>
+        <style-item :cols="[{ label: '旋转角度', lg: 24 }]">
+          <el-input-number
+            v-model="watermarkConfig.angle"
+            :min="0"
+            :max="90"
+            :step="10"
+            @change="updateWatermarkConfig"
+            @keydown.native.stop
+          ></el-input-number>
+        </style-item>
+        <style-item :cols="[{ label: '水印行间距', lg: 24 }]">
+          <el-input-number
+            v-model="watermarkConfig.lineSpacing"
+            :step="10"
+            @change="updateWatermarkConfig"
+            @keydown.native.stop
+          ></el-input-number>
+        </style-item>
+        <style-item :cols="[{ label: '文字间距', lg: 24 }]">
+          <el-input-number
+            v-model="watermarkConfig.textSpacing"
+            :step="10"
+            @change="updateWatermarkConfig"
+            @keydown.native.stop
+          ></el-input-number>
+        </style-item>
+      </style-layout>
       <el-row :gutter="0">
         <el-col :lg="24">
           <el-space>
@@ -45,6 +118,8 @@ import { manualSave, getData } from '@/components/mind-map/utils/data'
 import bus from '@/utils/bus'
 import useSidebar from '@/components/mind-map/hooks/useSidebar'
 import SidebarContent from '@/components/mind-map/components/sidebar/content/index.vue'
+import styleLayout from '@/components/mind-map/components/base/style-layout.vue'
+import styleItem from '@/components/mind-map/components/base/style-item.vue'
 import useMindMapStore from '@/stores/modules/mind-map'
 
 interface Config {
@@ -75,6 +150,18 @@ const config = ref<Config>({
   mousewheelAction: 'zoom',
   createNewNodeBehavior: '', // 创建新节点时的行为
 })
+const watermarkConfig = ref({
+  onlyExport: false,
+  text: '',
+  lineSpacing: 100,
+  textSpacing: 100,
+  angle: 30,
+  textStyle: {
+    color: '',
+    opacity: 0,
+    fontSize: 1,
+  },
+})
 const settingList = [
   { label: '是否显示水印', value: 'isShowWatermark' },
   { label: '是否开启节点自由拖拽', value: 'enableFreeDrag' },
@@ -102,7 +189,7 @@ const updateWatermarkConfig = () => {
   const data = getData()
   if (show) {
     mindMapInstance.watermark.updateWatermark({
-      text: '默认水印文本',
+      ...watermarkConfig.value,
     })
   } else {
     mindMapInstance.watermark.clear()
@@ -131,6 +218,9 @@ const enableNodeRichTextChange = (e: boolean) => {
   .el-space__item:last-child {
     flex-grow: 1;
   }
+}
+:deep(.style-layout) {
+  margin-top: 0;
 }
 
 .setting {

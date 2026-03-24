@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-03-10 08:41:39
- * @LastEditTime: 2026-03-10 10:33:41
+ * @LastEditTime: 2026-03-24 10:42:11
  * @LastEditors: Xujianchen
  * @Description: 样式项包裹容器组件
 -->
@@ -13,9 +13,16 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{
+import { provide } from 'vue'
+
+const props = defineProps<{
   title: string
+  size?: number
+  labelWidth?: string
 }>()
+
+provide('size', props.size)
+provide('labelWidth', props.labelWidth)
 </script>
 
 <style scoped lang="scss">
