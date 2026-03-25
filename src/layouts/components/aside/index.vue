@@ -12,7 +12,7 @@
     :class="[{ 'display-none': config.contentFullScreen }]"
   >
     <div v-if="config.layout !== Layouts.Classic" class="layout-aside__logo">
-      <icon svg size="36" name="vite" follow-theme />
+      <icon svg size="36" name="logo" follow-theme />
       <p v-show="!config.collapsed" class="layout-aside__title">{{ baseName }}</p>
     </div>
     <el-scrollbar>
