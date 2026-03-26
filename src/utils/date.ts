@@ -1,3 +1,4 @@
+import { ref, onMounted, onUnmounted, type Ref } from 'vue'
 import { isYMDFormat, isIosSafari } from '@/utils/regexp'
 import { isString } from '@/utils/type'
 import dayjs from 'dayjs'
@@ -107,4 +108,55 @@ export const isBetween = (date: string, startDate: string, endDate: string): boo
 
   console.log(targetDate.isBetween(start, end))
   return targetDate.isBetween(start, end, null, '[]')
+}
+
+/**
+ * @description 从Date对象获取时分秒
+ * @param {Date} date Date对象
+ * @returns {{ hour: string, minute: string, second: number }} 包含hour、minute、second的对象
+ */
+export const getTimeFromDate = (date: Date): { hour: string; minute: string; second: number } => {
+  return {
+    hour: `${date.getHours()}`.padStart(2, '0'),
+    minute: `${date.getMinutes()}`.padStart(2, '0'),
+    second: date.getSeconds(),
+  }
+}
+
+/**
+ * @description 实时更新当前时间
+ * @returns {{ year: Ref<number|null>, month: Ref<number|null>, week: Ref<string|null>, day: Ref<number|null>, hour: Ref<string>, minute: Ref<string>, second: Ref<number> }} 实时时间状态
+ */
+export const getCurrentTime = (): {
+  hour: Ref<string>
+  minute: Ref<string>
+  second: Ref<number>
+} => {
+  let timer: ReturnType<typeof setInterval> | undefined
+  const hour = ref<string>('00')
+  const minute = ref<string>('00')
+  const second = ref<number>(0)
+
+  const updateTime = () => {
+    const date = new Date()
+    const { hour: h, minute: m, second: s } = getTimeFromDate(date)
+    hour.value = h
+    minute.value = m
+    second.value = s
+  }
+
+  updateTime()
+
+  onMounted(() => {
+    clearInterval(timer)
+    timer = setInterval(() => updateTime(), 1000)
+  })
+
+  onUnmounted(() => clearInterval(timer))
+
+  return {
+    hour,
+    minute,
+    second,
+  }
 }

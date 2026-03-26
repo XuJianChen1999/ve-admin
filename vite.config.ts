@@ -1,11 +1,16 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import { fileURLToPath, URL } from 'node:url'
+import { wrapperEnv } from './vite/build/env'
+import { createProxy } from './vite/proxy'
 import createVitePlugins from './vite/plugins/index'
-import buildConfig from './vite/build'
+import buildConfig from './vite/build/config'
 
 // https://cn.vite.dev
 export default defineConfig((command) => {
   const isBuild = command.mode === 'production'
+  // eslint-disable-next-line no-undef
+  const env = loadEnv(command.mode, process.cwd())
+  const viteEnv = wrapperEnv(env)
 
   return {
     plugins: createVitePlugins(isBuild),
@@ -16,6 +21,10 @@ export default defineConfig((command) => {
       extensions: ['.ts', '.tsx', '.vue'],
     },
     build: buildConfig,
+    server: {
+      cors: true,
+      proxy: createProxy(viteEnv.VITE_PROXY),
+    },
     optimizeDeps: {
       include: ['vue', 'vue-router', 'pinia', 'element-plus', 'dayjs', 'echarts', 'xlsx', 'jszip'],
     },

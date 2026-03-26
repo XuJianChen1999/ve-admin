@@ -19,7 +19,7 @@
       <template v-if="!isMobile">
         <div class="local-time">
           <div class="time">{{ hour }}:{{ minute }}</div>
-          <div class="date">{{ `${year}-${month}-${day}` }}</div>
+          <div class="date">{{ getCurrentDate() }}</div>
         </div>
         <div class="computer-status">
           <span :class="{ offline: !online }" class="network">
@@ -70,8 +70,8 @@
 <script setup lang="ts">
 import { ElMessage } from 'element-plus'
 import { useI18n } from 'vue-i18n'
+import { getCurrentDate, getCurrentTime } from '@/utils/date'
 import useOnline from '@/hooks/useOnline'
-import useTime from '@/hooks/useTime'
 import useLockStore from '@/stores/modules/lock-screen'
 import useUserStore from '@/stores/modules/user'
 import useConfigStore from '@/stores/modules/config'
@@ -81,10 +81,10 @@ const { t } = useI18n()
 const { lockPassword, setLockPassword, toggleLock, verifyLockPassword } = useLockStore()
 const { logout } = useUserStore()
 const { online } = useOnline()
-const { hour, minute, month, day, year } = useTime()
 
 const isShowForm = ref<boolean>(!lockPassword)
 const password = ref<string>('')
+const { hour, minute } = getCurrentTime()
 
 const placeholder = computed(() =>
   t(`layouts.${lockPassword ? 'lockedPasswordPlaceholder' : 'unlockedPasswordPlaceholder'}`)
