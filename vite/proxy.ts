@@ -1,25 +1,21 @@
 import type { ProxyOptions } from 'vite'
 
-type ProxyItem = [string, string]
-
-type ProxyList = ProxyItem[]
-
 type ProxyTargetList = Record<string, ProxyOptions>
 
-export const createProxy = (proxyList: ProxyList = []): ProxyTargetList => {
+export const createProxy = (proxyList: string): ProxyTargetList => {
   const result: ProxyTargetList = {}
-  for (const [prefix, target] of proxyList) {
-    const httpsReg = /^https:\/\//
-    const isHttps = httpsReg.test(target)
+  const processed = JSON.parse(proxyList.replace(/'/g, '"'))
+  for (const [prefix, target] of processed) {
+    const targetUrl = new URL(target)
+    const domain = targetUrl.origin
+    const basePath = targetUrl.pathname
 
-    // https://github.com/http-party/node-http-proxy#options
     result[prefix] = {
-      target: target,
+      target: domain,
       changeOrigin: true,
       ws: true,
-      rewrite: (path) => path.replace(new RegExp(`^${prefix}`), ''),
-      // https is require secure=false
-      ...(isHttps ? { secure: false } : {}),
+      secure: false,
+      rewrite: (path) => path.replace(new RegExp(`^${prefix}`), basePath),
     }
   }
 

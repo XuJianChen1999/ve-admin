@@ -45,6 +45,7 @@
 
 <script setup lang="ts">
 import { baseName } from '@/constant'
+import { login } from '@/api/login'
 import { LoginTypeEnum, type LoginType, type UserInfo } from '@/stores/types/user'
 import useUserStore from '@/stores/modules/user'
 import ToggleTheme from '@/components/config/toggle-theme/index.vue'
@@ -78,6 +79,9 @@ const handleLogin = async (model: UserInfo) => {
           phone: 'phone',
         }
       : model
+  const res = await login({ ...userInfo, loginType: loginType.value })
+  console.log('🚀🚀🚀 --- handleLogin --- res---', res)
+
   await userStore.login({
     userInfo,
     token: `${Math.random().toString(36).substring(2)}-${Date.now()}`,

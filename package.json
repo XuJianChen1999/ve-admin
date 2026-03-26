@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "test": "vite test",
     "build": "vue-tsc -b tsconfig.build.json --noEmit && vite build",
     "preview": "vite preview",
     "lint": "oxlint",
