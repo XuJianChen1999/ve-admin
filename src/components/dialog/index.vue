@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-19 18:03:07
- * @LastEditTime: 2026-02-27 14:42:49
+ * @LastEditTime: 2026-03-27 15:27:58
  * @LastEditors: Xujianchen
  * @Description: Dialog组件
 -->
@@ -40,7 +40,7 @@ const attrs = useAttrs()
 const slots = useSlots()
 const configStore = useConfigStore()
 
-const width = computed<string>(() => `${attrs?.width ?? (configStore.isMobile ? 85 : 40)}%`)
+const width = computed<string>(() => `${configStore.isMobile ? '90%' : (attrs?.width ?? '40%')}`)
 const globalBlur = computed<boolean>(() => configStore.config.isBlur)
 const modalClass = computed<string | null>(() => {
   const { followConfigBlur, blur, modalClass: modalClassName } = props
@@ -88,9 +88,9 @@ const RenderDialog = () => {
       },
       showClose: false,
       fullscreen: isFullscreen.value,
-      width: width.value,
       modalClass: modalClass.value!,
       ...attrs,
+      width: width.value,
       onOpen: () => emits('open'),
     },
     {
@@ -119,6 +119,9 @@ const RenderDialog = () => {
     .dialog-header {
       justify-content: center;
     }
+  }
+  &__header {
+    padding-bottom: calc(var(--el-dialog-padding-primary) + var(--app-spacing-small)) !important;
   }
 }
 

@@ -70,7 +70,9 @@ const RenderTableColumn = (item: ColumnProps) => {
                 {
                   condition: !!item.tag,
                   render: () => (
-                    <el-tag type={getTagType(item, scope)}>{renderCellData(item, scope)}</el-tag>
+                    <el-tag type={getTagType(item, scope)} size={item.tagSize || 'default'}>
+                      {renderCellData(item, scope)}
+                    </el-tag>
                   ),
                 },
               ]

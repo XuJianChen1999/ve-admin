@@ -58,6 +58,7 @@ const props = withDefaults(
     clearable?: boolean
     mode?: 'modal' | 'select'
     size?: ComponentSize
+    width?: string
   }>(),
   {
     placeholder: '选择图标',
@@ -66,6 +67,7 @@ const props = withDefaults(
     clearable: true,
     mode: 'select',
     size: 'default',
+    width: '260px',
   }
 )
 const emits = defineEmits<{
@@ -129,7 +131,7 @@ const handleClose = () => {
 </style>
 <style scoped lang="scss">
 .icon-select {
-  width: 260px;
+  width: v-bind('props.width');
   :deep(.el-select-dropdown__header) {
     border-bottom: none !important;
   }

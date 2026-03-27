@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'vue'
 import type { IconType } from '@/stores/types/config'
 
 // 特殊路由类型
@@ -10,7 +11,7 @@ export const ExternalRouteType = {
 export type ComponentType = Component | Promise<Component> | string | Function
 
 // 外部路由类型
-export type ExternalRouteType = (typeof ExternalRouteType)[keyof typeof ExternalRouteType]
+export type ExternalRoute = (typeof ExternalRouteType)[keyof typeof ExternalRouteType]
 
 export type RouterMode = 'hash' | 'history'
 
@@ -18,6 +19,8 @@ export interface RouteMetaBadge {
   isDot?: boolean
   value?: string
   type?: 'primary' | 'success' | 'warning' | 'error' | 'info'
+  color?: string
+  badgeStyle?: CSSProperties | null
 }
 
 export interface RouteMeta extends Record<PropertyKey, unknown> {
@@ -25,7 +28,7 @@ export interface RouteMeta extends Record<PropertyKey, unknown> {
   icon?: string | null | undefined // 菜单图标
   iconType?: IconType // 图标类型
   iconSize?: number // 图标大小
-  type?: ExternalRouteType // 路由类型
+  type?: ExternalRoute // 路由类型
   url?: string // 路由地址（外部路由需要）
   isAffix?: boolean // 是否固定在标签页
   hidden?: boolean // 是否隐藏

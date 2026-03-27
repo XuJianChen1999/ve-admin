@@ -1,3 +1,4 @@
+import { isArray } from '@/utils/type'
 import type { FieldNamesProps } from './types'
 
 /**
@@ -31,9 +32,9 @@ export const filterEnum = (
   let filterData: { [key: string]: any } = {}
 
   // 判断 enumData 是否为数组
-  if (Array.isArray(enumData)) filterData = findItemNested(enumData, callValue, value, children)
+  if (isArray(enumData)) filterData = findItemNested(enumData, callValue, value, children)
   // 判断是否输出的结果为 tag 类型
-  if (type == 'tag') {
+  if (type === 'tag') {
     return filterData?.tagType ? filterData.tagType : ''
   } else {
     return filterData ? filterData[label] : '--'

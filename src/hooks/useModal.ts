@@ -5,6 +5,7 @@ import useConfigStore from '@/stores/modules/config'
 export type RenderAsType = 'dialog' | 'drawer'
 
 export interface UseModalState {
+  modalData: Ref<any>
   modalRef: Ref<any>
   modalVisible: Ref<boolean>
   Modal: Component
@@ -23,18 +24,37 @@ const useModal = (renderAsType: RenderAsType = 'dialog', props: any = {}): UseMo
 
   const modalRef = ref<any>(null)
   const modalVisible = ref<boolean>(false)
+  const modalData = ref<any>({})
   const ModalComponent = defineAsyncComponent(componentMap[renderAsType])
 
   const modalWidth = computed(() => (configStore.isMobile ? '90%' : ''))
+  const computedProps = computed(() => {
+    const width = modalWidth.value
+    if (renderAsType === 'dialog') {
+      return {
+        ...props,
+        width,
+      }
+    }
+    return {
+      ...props,
+      size: width,
+    }
+  })
 
-  const open = () => {
+  const open = (data: any = {}) => {
     if (modalVisible.value) return
     modalVisible.value = true
+
+    if (data) {
+      modalData.value = data
+    }
   }
 
   const close = () => {
     if (!modalVisible.value) return
     modalVisible.value = false
+    modalData.value = {}
   }
 
   const Modal = defineComponent({
@@ -44,7 +64,7 @@ const useModal = (renderAsType: RenderAsType = 'dialog', props: any = {}): UseMo
         h(
           ModalComponent,
           {
-            ...props,
+            ...computedProps.value,
             ...attrs,
             ref: (el: DialogInstance | InstanceType<typeof ElDrawer>) => {
               if (el) {
@@ -65,6 +85,7 @@ const useModal = (renderAsType: RenderAsType = 'dialog', props: any = {}): UseMo
     modalVisible,
     modalRef,
     modalWidth,
+    modalData,
     open,
     close,
     Modal,

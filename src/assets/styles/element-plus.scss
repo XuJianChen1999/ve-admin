@@ -257,9 +257,34 @@
 
 /* el-table */
 .el-table {
-  --el-table-header-bg-color: #f7f7f7 !important;
+  --el-table-header-bg-color: #fafafa !important;
+  --el-expand-icon-size: 15px;
+
   th.el-table__cell {
     color: var(--el-text-color-primary);
+    font-weight: bold;
+  }
+  &--default {
+    .el-table__cell {
+      padding: 10px 0 !important;
+    }
+  }
+  &__expand-icon {
+    display: inline-block;
+    width: var(--el-expand-icon-size) !important;
+    height: var(--el-expand-icon-size) !important;
+    -webkit-mask: url('@/assets/svg/caret-right.svg') no-repeat center center;
+    -webkit-mask-size: contain;
+    mask: url('@/assets/svg/caret-right.svg') no-repeat center center;
+    mask-size: contain;
+    vertical-align: middle;
+    margin-right: calc(20px - var(--el-expand-icon-size)) !important;
+    color: var(--el-text-color-regular) !important;
+    background-color: var(--el-text-color-regular) !important;
+    i,
+    svg {
+      display: none !important;
+    }
   }
 }
 

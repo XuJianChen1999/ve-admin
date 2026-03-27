@@ -42,6 +42,7 @@ export interface ColumnProps<T extends Record<string, any> = any> extends Partia
 > {
   type?: TypeProps // 列类型
   tag?: boolean | Ref<boolean> // 是否是标签展示
+  tagSize?: string | Ref<string> // 标签大小
   isShow?: boolean | Ref<boolean> // 是否显示在表格当中
   enum?: EnumProps[] | Ref<EnumProps[]> | ((params?: any) => Promise<any>) // 枚举字典
   fieldNames?: FieldNamesProps // 指定 label && value && _children 的 key 值

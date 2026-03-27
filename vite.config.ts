@@ -23,7 +23,7 @@ export default defineConfig((command) => {
     build: buildConfig,
     server: {
       cors: true,
-      proxy: createProxy(viteEnv.VITE_PROXY),
+      proxy: createProxy(viteEnv.VITE_PROXY as unknown as string),
     },
     optimizeDeps: {
       include: ['vue', 'vue-router', 'pinia', 'element-plus', 'dayjs', 'echarts', 'xlsx', 'jszip'],
