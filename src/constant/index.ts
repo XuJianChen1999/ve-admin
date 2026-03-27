@@ -5,7 +5,7 @@
  * @LastEditors: Xujianchen
  * @Description: 全局配置
  */
-export const baseName: string = 'Vue Admin'
+export const baseName: string = 'VE Admin'
 
 // 主题相关
 export const ThemeKeys = {

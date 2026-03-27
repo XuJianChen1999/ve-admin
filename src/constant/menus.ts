@@ -511,8 +511,7 @@ export default [
       icon: 'partition',
       iconType: 'svg',
       badge: {
-        value: '重磅',
-        type: 'primary',
+        value: '导图',
         badgeStyle: {
           background: 'linear-gradient(#e66465, #9198e5)',
           borderRadius: 0,

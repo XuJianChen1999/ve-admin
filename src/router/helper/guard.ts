@@ -1,6 +1,7 @@
 import type { Router, RouteRecordRaw } from 'vue-router'
 import { initDynamicRouter, flatRoutes } from '@/router/helper/utils'
 import { basicRoutes } from '@/router/routes/basic'
+import { baseName } from '@/constant'
 import { LOGIN_NAME, REDIRECT_HOME_NAME, ROUTE_WHITE_LIST } from '@/constant/router'
 import useBProgress from '@/hooks/useBProgress'
 import useAuthStore from '@/stores/modules/auth'
@@ -13,7 +14,7 @@ export const createRouterGuard = (router: Router) => {
     const authStore = useAuthStore()
     const userStore = useUserStore()
 
-    document.title = to.meta.title as string
+    document.title = `${to.meta.title as string} - ${baseName}`
     bp.start()
 
     // 处理登录相关路由
