@@ -496,7 +496,7 @@ export default [
       iconType: 'svg',
       badge: {
         value: '新增',
-        type: 'primary',
+        type: 'success',
       },
     },
     children: [],
@@ -511,8 +511,12 @@ export default [
       icon: 'partition',
       iconType: 'svg',
       badge: {
-        value: '新增',
+        value: '重磅',
         type: 'primary',
+        badgeStyle: {
+          background: 'linear-gradient(#e66465, #9198e5)',
+          borderRadius: 0,
+        },
       },
     },
     children: [],
