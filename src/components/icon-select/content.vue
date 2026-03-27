@@ -36,11 +36,10 @@
 </template>
 
 <script setup lang="ts">
-  import type { CSSProperties } from 'vue'
-  import type { IconType } from '@/stores/types/config'
+import type { CSSProperties } from 'vue'
+import type { IconType } from '@/stores/types/config'
 import { renderIcon } from '@/app/render'
 import { IconTypeMap } from '@/constant'
-
 
 interface IconSelectItem {
   name: string
@@ -49,11 +48,15 @@ interface IconSelectItem {
 }
 
 const modelValue = defineModel<string>({ default: '' })
-const props = withDefaults(defineProps<{
-  mode?: 'modal' | 'select'
-}>(), {
-  mode: 'select',
-})
+const props = withDefaults(
+  defineProps<{
+    mode?: 'modal' | 'select'
+    isMobile?: boolean
+  }>(),
+  {
+    mode: 'select',
+  }
+)
 const emits = defineEmits<{
   (e: 'select', item: IconSelectItem): void
 }>()
@@ -66,10 +69,10 @@ const iconList = [
 ]
 
 const selectStyle = computed<CSSProperties>(() => {
-  const { mode } = props
+  const { mode, isMobile } = props
 
   return {
-    'grid-template-columns': `repeat(${mode === 'select' ? 6 : 10}, 1fr)`,
+    'grid-template-columns': `repeat(${isMobile ? 5 : mode === 'select' ? 6 : 10}, 1fr)`,
   }
 })
 const filteredIconList = computed(() => {
@@ -78,20 +81,18 @@ const filteredIconList = computed(() => {
 
   return iconList.map((group) => ({
     ...group,
-    icons: group.icons.filter(icon => 
-      icon.name.toLowerCase().includes(search) || 
-      icon.value.toLowerCase().includes(search)
-    )
+    icons: group.icons.filter(
+      (icon) =>
+        icon.name.toLowerCase().includes(search) || icon.value.toLowerCase().includes(search)
+    ),
   }))
 })
 
 const handleSearch = () => {
-  const currentTabIcons = filteredIconList.value.find(
-    item => item.name === active.value
-  )?.icons;
+  const currentTabIcons = filteredIconList.value.find((item) => item.name === active.value)?.icons
 
   if (currentTabIcons && currentTabIcons.length === 1) {
-    selectIcon(currentTabIcons[0]!);
+    selectIcon(currentTabIcons[0]!)
   }
 }
 

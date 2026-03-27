@@ -96,7 +96,11 @@
           <el-input v-model="formData.badge.color" placeholder="请输入badge背景色" />
         </el-form-item>
         <el-form-item label="自定义样式">
-          <json-editor v-model="formData.badge.badgeStyle" placeholder="请输入badge自定义样式" />
+          <json-editor
+            v-model="formData.badge.badgeStyle"
+            editable
+            placeholder="请输入badge自定义样式"
+          />
         </el-form-item>
       </template>
     </el-form>
@@ -187,7 +191,11 @@ const open = (data: any = {}) => {
         type: data.meta?.badge?.type || 'primary',
         value: data.meta?.badge?.value || '',
         color: data.meta?.badge?.color || '',
-        badgeStyle: data.meta?.badge?.badgeStyle || null,
+        badgeStyle: data.meta?.badge?.badgeStyle || {
+          fontSize: '这是默认添加的一段数据',
+          fontWeight: '这是默认添加的一段数据',
+          color: '这是默认添加的一段数据',
+        },
       },
     }
   }

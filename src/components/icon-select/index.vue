@@ -7,29 +7,40 @@
       :clearable="clearable"
       :placeholder="placeholder"
       :size="selectSize"
-      :popper-style="{ width: '440px' }"
+      :popper-style="{ width: popperWidth }"
       :popper-class="mode === 'select' ? 'custom-icon-select-popper' : ''"
       @click.capture="handleOpen"
       @clear="handleClear"
     >
       <template #label v-if="modelValue">
         <slot name="label">
-          <el-space>
+          <el-space :size="8">
             <icon :name="modelValue" :type="type" />
-            <el-text>{{ modelValue }}</el-text>
+            <el-text truncated>{{ modelValue }}</el-text>
           </el-space>
         </slot>
       </template>
-
       <template #header v-if="mode === 'select'">
-        <icon-select-content v-model="modelValue" mode="select" @select="handleSelect" />
+        <div :style="{ width: contentWidth }">
+          <icon-select-content
+            v-model="modelValue"
+            :is-mobile="isMobile"
+            mode="select"
+            @select="handleSelect"
+          />
+        </div>
       </template>
 
       <el-option v-show="false" value="" label="" />
     </el-select>
 
     <Modal title="图标选择器" :show-footer="false" @close="handleClose">
-      <icon-select-content v-model="modelValue" mode="modal" @select="handleSelect" />
+      <icon-select-content
+        v-model="modelValue"
+        :is-mobile="isMobile"
+        mode="modal"
+        @select="handleSelect"
+      />
     </Modal>
   </div>
 </template>
@@ -82,7 +93,10 @@ const selectRef = ref<InstanceType<typeof ElSelect> | null>(null)
 const keyword = ref<string>('')
 const type = ref<IconType>(props.iconType)
 
+const isMobile = computed(() => configStore.isMobile)
 const selectSize = computed(() => props.size || configStore.config.size)
+const popperWidth = computed(() => (isMobile.value ? '86%' : '440px'))
+const contentWidth = computed(() => (isMobile.value ? '100%' : '420px'))
 
 const handleOpen = (e: MouseEvent) => {
   const { mode, disabled } = props
