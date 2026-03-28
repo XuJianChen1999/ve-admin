@@ -78,9 +78,12 @@ const handleLogin = async (model: UserInfo) => {
           password: '123456',
           phone: 'phone',
         }
-      : model
-  const res = await login({ ...userInfo, loginType: loginType.value })
-  console.log('🚀🚀🚀 --- handleLogin --- res---', res)
+      : {
+        ...model,
+        username: model.username || '默认用户名',
+      }
+  // const res = await login({ ...userInfo, loginType: loginType.value })
+  // console.log('🚀🚀🚀 --- handleLogin --- res---', res)
 
   await userStore.login({
     userInfo,

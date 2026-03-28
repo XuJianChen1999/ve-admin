@@ -7,7 +7,7 @@
 <script setup lang="ts">
 import type { CSSProperties } from 'vue'
 import QRCode from 'qrcode'
-import logoImg from '@/assets/svg/vite.svg'
+import logoImg from '@/assets/svg/logo.svg'
 
 const modelValue = defineModel<string>({ default: 'sdsafsadfawdas' })
 const props = withDefaults(

@@ -50,7 +50,7 @@ const children = computed(() => slots.default?.() || [])
 const colList = computed(() => {
   const { cols } = props
   // 数字：cols=4
-  if (isNumber(cols) {
+  if (isNumber(cols)) {
     const size = Math.floor(24 / cols)
 
     return Array(cols).fill({ lg: size })
