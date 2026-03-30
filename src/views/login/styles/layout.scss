@@ -13,6 +13,10 @@
     border-radius: 0;
   }
 
+  &.is-right {
+    flex-direction: row-reverse;
+  }
+
   &:not(.is-split) {
     min-width: 600px;
     height: auto;
@@ -39,9 +43,10 @@
     }
 
     h4 {
-      color: var(--el-color-white);
+      color: var(--el-text-color-primary);
       font-size: 24px;
       margin-top: 60px;
+      font-weight: 600;
     }
 
     &:not(.is-split) {

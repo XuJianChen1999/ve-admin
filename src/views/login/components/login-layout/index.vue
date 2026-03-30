@@ -1,15 +1,17 @@
 <template>
-  <div :class="['login-content', { 'is-split': layout !== 'center' }]">
-    <!-- 左侧 Cover -->
-    <div v-if="layout === 'left' && !isMobile" class="login-content__cover">
-      <img src="@/assets/images/login-cover.png" alt="" />
+  <div
+    :class="['login-content', { 'is-split': layout !== 'center', 'is-right': layout === 'right' }]"
+  >
+    <!-- Cover -->
+    <div v-if="(layout === 'left' || layout === 'right') && !isMobile" class="login-content__cover">
       <h4>界面美观的后台管理系统</h4>
+      <img src="@/assets/images/login-cover.png" alt="" />
     </div>
 
     <!-- 表单区域 -->
     <div class="login-content__form">
       <div class="login-content__body">
-        <h3>Welcome to {{ baseName }}👋🏻</h3>
+        <h3>Welcome to {{ baseName }}👏</h3>
         <h5>请在下方进行登录，登录后即可查看系统内容</h5>
         <el-segmented v-model="loginType" :options="options" block />
         <component :is="componentsMap[loginType]" @submit="handleLogin" />
@@ -25,12 +27,6 @@
         </el-space>
         <div class="login-bottom__copyright">Copyright © 2025 {{ baseName }}</div>
       </div>
-    </div>
-
-    <!-- 右侧 Cover -->
-    <div v-if="layout === 'right'" class="login-content__cover">
-      <img src="@/assets/images/login-cover.png" alt="" />
-      <h4>界面美观的后台管理系统</h4>
     </div>
   </div>
 </template>
