@@ -19,5 +19,7 @@ export const createProxy = (proxyList: string): ProxyTargetList => {
     }
   }
 
+  console.log("🚀 ~ createProxy ~ result:", result)
+
   return result
 }
