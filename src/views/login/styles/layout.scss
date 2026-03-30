@@ -1,0 +1,179 @@
+.login-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &.is-split {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+    height: 100%;
+    margin-top: 0;
+    border-radius: 0;
+  }
+
+  &:not(.is-split) {
+    min-width: 600px;
+    height: auto;
+    margin-top: 120px;
+    justify-content: center;
+  }
+
+  &__cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--el-color-primary);
+    background-image: url('@/assets/images/login-cover.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 70% 45%;
+    border-radius: var(--el-border-radius-base);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+    img {
+      width: 60%;
+      height: 46%;
+    }
+
+    h4 {
+      color: var(--el-color-white);
+      font-size: 24px;
+      margin-top: 60px;
+    }
+
+    &:not(.is-split) {
+      width: 450px;
+      border-radius: var(--el-border-radius-base);
+    }
+
+    .is-split & {
+      width: 50%;
+      border-radius: 0;
+      background: none;
+    }
+  }
+
+  &__form {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 80px;
+    background-color: var(--app-bg-white);
+    border-radius: var(--el-border-radius-base);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+    h3 {
+      width: 100%;
+      font-size: 30px;
+      font-weight: bold;
+      text-align: left;
+      color: var(--el-text-color-primary);
+    }
+
+    :deep(.el-segmented) {
+      margin: 20px 0;
+    }
+
+    .is-split & {
+      flex: 1;
+      width: 50%;
+      border-radius: 0;
+    }
+
+    &:not(.is-split) & {
+      width: 400px;
+    }
+  }
+
+  &__body {
+    width: 100%;
+
+    h5 {
+      font-size: 14px;
+      color: var(--el-text-color-placeholder);
+      margin-top: 30px;
+    }
+
+    .is-split & {
+      width: 520px;
+    }
+  }
+
+  &__bottom {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 50px;
+  }
+}
+
+.login-bottom__copyright {
+  color: var(--el-text-color-regular);
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+// Vue Transition 动画 - 仅淡入淡出
+.slide-left-enter-active,
+.slide-left-leave-active,
+.slide-right-enter-active,
+.slide-right-leave-active {
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slide-left-enter-from,
+.slide-left-leave-to,
+.slide-right-enter-from,
+.slide-right-leave-to {
+  opacity: 0;
+}
+
+// 平板适配
+@media screen and (max-width: 1024px) {
+  .login-content {
+    &.is-split {
+      flex-direction: column;
+    }
+
+    &__cover {
+      display: none !important;
+    }
+
+    &__form {
+      width: calc(100% - 300px) !important;
+      flex: 1 !important;
+      padding: 24px 150px;
+      border-radius: 0 !important;
+      margin-top: 60px;
+      h3 {
+        font-size: 24px;
+      }
+    }
+
+    &__body {
+      .is-split & {
+        width: 100%;
+      }
+    }
+
+    &__bottom {
+      margin-top: 16px;
+    }
+  }
+}
+
+// 移动端适配
+@media screen and (max-width: 768px) {
+  .login-content {
+    &__form {
+      width: calc(100% - 32px) !important;
+      padding: 24px 16px;
+    }
+  }
+}

@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-28 09:54:49
- * @LastEditTime: 2026-02-02 15:13:33
+ * @LastEditTime: 2026-03-30 12:07:31
  * @LastEditors: Xujianchen
  * @Description: 其他登录方式
 -->
@@ -56,9 +56,10 @@ const openModal = (item: string) => {
 .login-other {
   position: relative;
   z-index: 2;
+  overflow: hidden;
   flex-direction: column;
   justify-content: center;
-  width: 500px;
+  width: 100%;
   &__divider {
     margin: 20px 0;
   }

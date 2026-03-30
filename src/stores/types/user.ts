@@ -8,6 +8,8 @@ export type UserSexType = 0 | 1 | 2
 
 export type LoginType = (typeof LoginTypeEnum)[keyof typeof LoginTypeEnum]
 
+export type LoginLayoutType = 'left' | 'right' | 'center'
+
 export interface UserInfo {
   username?: string
   password?: string

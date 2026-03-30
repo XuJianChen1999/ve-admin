@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-27 16:37:30
- * @LastEditTime: 2026-01-27 16:52:13
+ * @LastEditTime: 2026-03-30 09:43:50
  * @LastEditors: Xujianchen
  * @Description: 账号密码登录
 -->
@@ -28,7 +28,14 @@
         </template>
       </el-input>
     </el-form-item>
-    <el-checkbox v-model="formData.rememberMe"> 记住密码 </el-checkbox>
+    <div class="flex" style="justify-content: space-between">
+      <el-checkbox v-model="formData.rememberMe"> 记住密码 </el-checkbox>
+      <el-space :size="20">
+        <el-link type="primary" @click="$router.push('/forgetPassword')">忘记密码？</el-link>
+        <el-link type="primary" @click="$router.push('/register')">注册</el-link>
+      </el-space>
+    </div>
+
     <el-form-item>
       <el-button class="login-btn" type="primary" @click="handleLogin">登录</el-button>
     </el-form-item>
