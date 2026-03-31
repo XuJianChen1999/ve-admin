@@ -1,44 +1,54 @@
-import type { UseSSEOptions, UseSSEReturn, UseSSEStatusType, SSEStatusMapType } from '@/hooks/useSSE/types'
-import { message } from '@/app/message'
-import { parseSSEData } from './parse'
-
-const baseURL = '/dev-api'
-const tempToken = '..-xoIjrOQc'
-const SSEStatusMap: SSEStatusMapType = {
-  connecting: {
-    text: '连接中',
-    value: 'connecting',
-  },
-  connected: {
-    text: '已连接',
-    value: 'connected',
-  },
-  open: {
-    text: '连接打开',
-    value: 'open',
-  },
-  closed: {
-    text: '连接关闭',
-    value: 'closed',
-  },
-  error: {
-    text: '连接错误',
-    value: 'error',
-  }
-}
+import type {
+  SSEStatusType,
+  UseSSEOptions,
+  UseSSEReturn,
+  SSEMessageDataType,
+  AskItemType,
+} from '@/hooks/useSSE/types'
+import { SSEStatusMap, SSEStatusEnum, SSEMessageEnum } from '@/hooks/useSSE/types/enum'
+import { createReader } from './helper/reader'
+import { createFetch } from './helper/fetch'
 
 const useSSE = (options: UseSSEOptions): UseSSEReturn => {
-  const status = ref<UseSSEStatusType>('closed')
+  const status = ref<SSEStatusType>(SSEStatusEnum.Closed)
   const error = ref<string | null>(null)
-  const data = ref<string | null>(null)
-  const eventData = ref<any | null>(null)
+  const data = ref<SSEMessageDataType | null>(null)
+  const eventData = ref<SSEMessageDataType[]>([])
+  const currentMessage = ref<SSEMessageDataType | null>(null) // 当前消息对象
+  const messageList = ref<SSEMessageDataType[]>([]) // 所有消息对象列表
+  const askList = ref<AskItemType[]>([]) // 问答列表
   const isConnecting = ref<boolean>(false)
   const isConnected = ref<boolean>(false)
+  const isDone = ref<boolean>(false)
+  const isProcessing = ref<boolean>(false)
   let controller: AbortController | null = null
   let reader: ReadableStreamDefaultReader<Uint8Array> | null = null
+  let stopWatch: (() => void) | null = null
 
-  // 连接SSE，开始请求数据
+  // 监听数据变化，flush: 'sync' 确保同步立即触发
+  const startWatch = () => {
+    stopWatch = watch(
+      () => data.value,
+      (newData) => {
+        if (newData) {
+          isProcessing.value = true
+          currentMessage.value = newData
+          messageList.value.push(newData)
+          isDone.value = !!newData?.data?.finalResponse
+          isProcessing.value = false
+        }
+      },
+      { flush: 'sync' }
+    )
+  }
+
+  // 开始请求数据
   const connect = async (body?: any) => {
+    data.value = null
+    eventData.value = []
+    currentMessage.value = null
+    messageList.value = []
+    startWatch()
     const currentStatus = status.value
     if ([SSEStatusMap.connecting.value, SSEStatusMap.open.value].includes(currentStatus)) {
       return
@@ -51,98 +61,45 @@ const useSSE = (options: UseSSEOptions): UseSSEReturn => {
     controller = new AbortController()
 
     try {
-      const requestBody = body ?? options?.body
-
-      const response = await fetch(baseURL + options.url, {
-        method: 'POST',
-        mode: 'cors',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'text/event-stream',
-          Authorization: `Bearer ${tempToken}`,
-          clientId: '',
-        },
-        body: requestBody ? JSON.stringify(requestBody) : undefined,
+      const { response, reader: fetchReader } = await createFetch({
+        url: options.url,
+        body: body ?? options?.body,
         signal: controller.signal,
       })
-      console.log(response);
 
-      if (!response.ok) {
-        message.error(`连接失败，状态码: ${response.status}`, { lightMode: true })
-        throw new Error(`HTTP error! status: ${response.status}`)
-      }
-
-      status.value = SSEStatusMap.connected.value as UseSSEStatusType
+      status.value = SSEStatusMap.connected.value
       isConnecting.value = false
       isConnected.value = true
 
       options?.callbacks?.onOpen?.(response)
 
-      const stream = response.body
-      if (!stream) {
-        message.error('连接失败，响应体不是可读流', { lightMode: true })
-        throw new Error('Response body is not a readable stream')
-      }
-
-      reader = stream.getReader()
-      const decoder = new TextDecoder()
-      let buffer = ''
+      reader = fetchReader
 
       const onMessage = options?.callbacks?.onMessage?.(response)
-      // 递归读取数据流
-      const read = async () => {
-        try {
-          const { done, value } = await reader!.read()
+      const { read } = createReader({
+        reader,
+        onData: (parsed) => {
+          askList.value.push({ question: body?.message || '', event: SSEMessageEnum.UserAsk })
+          eventData.value.push(parsed)
+          data.value = parsed
+        },
+        onMessage: (messageEvent) => {
+          onMessage?.(messageEvent)
+        },
+        onClose: () => {
+          status.value = SSEStatusEnum.Closed
+          isConnected.value = false
+          options?.callbacks?.onClose?.(new Event('close'))
+        },
+        onError: (errorMsg) => {
+          error.value = errorMsg
+          status.value = SSEStatusEnum.Error
+          isConnected.value = false
+          options?.callbacks?.onError?.(new Event('error'))
+        },
+      })
 
-          if (done) {
-            status.value = 'closed'
-            isConnected.value = false
-            options?.callbacks?.onClose?.(new Event('close'))
-            return
-          }
-
-          buffer += decoder.decode(value, { stream: true })
-
-          const lines = buffer.split('\n')
-          buffer = lines.pop() ?? ''
-
-          const text = lines.join('\n')
-          if (text.trim()) {
-            console.log("原始数据:", JSON.stringify(text))
-            const parsed = parseSSEData(text)
-            if (parsed) {
-              const { event: eventType, data: dataStr, message: msg } = parsed
-
-              // 优先使用 data 字段，否则使用 message 字段
-              const messageContent = dataStr ?? msg
-              data.value = messageContent
-              eventData.value = parsed
-
-              const messageEvent = new MessageEvent(eventType ?? 'message', {
-                data: messageContent
-              })
-              console.log("🚀 ~ read ~ messageEvent:", messageEvent)
-
-              onMessage?.(messageEvent)
-            }
-          }
-
-          read()
-        } catch (err) {
-          if ((err as Error).name === 'AbortError') {
-            status.value = 'closed'
-            isConnected.value = false
-            options?.callbacks?.onClose?.(new Event('close'))
-          } else {
-            error.value = (err as Error).message
-            status.value = 'error'
-            isConnected.value = false
-            options?.callbacks?.onError?.(new Event('error'))
-          }
-        }
-      }
-
-      read()
+      await read()
     } catch (err) {
       if ((err as Error).name !== 'AbortError') {
         error.value = (err as Error).message
@@ -155,6 +112,8 @@ const useSSE = (options: UseSSEOptions): UseSSEReturn => {
   }
 
   const disconnect = () => {
+    stopWatch?.()
+    stopWatch = null
     if (controller) {
       controller.abort()
       controller = null
@@ -166,6 +125,8 @@ const useSSE = (options: UseSSEOptions): UseSSEReturn => {
     status.value = SSEStatusMap.closed.value
     isConnected.value = false
     isConnecting.value = false
+    isProcessing.value = false
+    isDone.value = false
   }
 
   const retry = async () => {
@@ -178,8 +139,13 @@ const useSSE = (options: UseSSEOptions): UseSSEReturn => {
     error,
     isConnecting,
     isConnected,
+    isDone,
+    isProcessing,
     data,
     eventData,
+    currentMessage,
+    messageList,
+    askList,
     SSEStatusMap,
     connect,
     disconnect,

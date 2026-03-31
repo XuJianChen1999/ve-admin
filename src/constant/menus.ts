@@ -18,6 +18,21 @@ export default [
     children: [],
   },
   {
+    path: '/ai',
+    component: '/ai',
+    name: 'ai',
+    meta: {
+      title: 'AI对话',
+      titleEn: 'AI Chat',
+      icon: 'chat-bot',
+      iconType: 'svg',
+      isAffix: false,
+      fullPage: false,
+      iconSize: 20,
+    },
+    children: [],
+  },
+  {
     path: '/components',
     redirect: '/components/modal',
     name: 'components',
@@ -512,6 +527,7 @@ export default [
       iconType: 'svg',
       badge: {
         value: '导图',
+        type: 'primary',
         badgeStyle: {
           background: 'linear-gradient(#e66465, #9198e5)',
           borderRadius: 0,
