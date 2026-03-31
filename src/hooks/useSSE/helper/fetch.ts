@@ -22,7 +22,7 @@ export const createFetch = async (options: FetchOptions): Promise<CreateFetchRet
     ...headers,
   })
   headerObj.set('Authorization', `Bearer ${options.token}`)
-  headerObj.set('clientId', 'xxxxxx')
+  headerObj.set('clientId', '')
 
   const response = await fetch(baseURL + url, {
     method: 'POST',

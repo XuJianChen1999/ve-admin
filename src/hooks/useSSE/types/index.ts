@@ -44,7 +44,7 @@ export interface UseSSEReturn {
   data: Ref<SSEMessageDataType | null> // 最新消息数据
   eventData: Ref<SSEMessageDataType[]> // 完整事件数据
   currentMessage: Ref<SSEMessageDataType | null> // 当前消息对象
-  messageList: Ref<SSEMessageDataType[]> // 所有消息对象列表
+  messageList: Ref<SSEMessageListItem[]> // 所有消息对象列表
   askList: Ref<AskItemType[]> // 问答列表
   SSEStatusMap: typeof SSEStatusMap
   connect: (body?: any) => void
@@ -58,4 +58,18 @@ export type SSEMessageDataType = {
   message: string
   timestamp: string
   data?: any
+}
+
+/* process项数据结构（无data） */
+export type SSEMessageProcessType = {
+  event?: SSEMessageType
+  message: string
+  timestamp: string
+}
+
+/* 消息列表项（带process数组） */
+export type SSEMessageListItem = {
+  id: number
+  message: string
+  process: SSEMessageProcessType[]
 }

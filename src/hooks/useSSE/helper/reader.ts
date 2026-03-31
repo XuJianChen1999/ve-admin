@@ -1,5 +1,5 @@
 import type { ParseSSEDataReturn } from '@/hooks/useSSE/types'
-import { parseSSEData } from '@/hooks/useSSE/helper/parse'
+import { parseSSEData } from './parse'
 
 export interface ReaderOptions {
   reader: ReadableStreamDefaultReader<Uint8Array>
