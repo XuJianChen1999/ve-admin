@@ -1,10 +1,4 @@
-<!--
- * @Author: Xujianchen
- * @Date: 2026-03-30 21:19:12
- * @LastEditors: Xujianchen
- * @LastEditTime: 2026-04-01 08:56:33
- * @Description: ai
--->
+
 <template>
   <div class="log-container">
     <el-button type="primary" @click="handleSend">测试发送--{{ isDone }}</el-button>
@@ -21,7 +15,8 @@
       <!-- AI消息 - 左下方 -->
       <div class="message-list">
         <div v-for="item in messageList" :key="item.id" class="message-item">
-          <div class="message-main">{{ item.message.message }}</div>
+          <!-- <div class="message-main">{{ item.message.message }}</div> -->
+          <markdown v-if="item.message.message" :content="item.message.message" />
           <div v-for="(proc, pIndex) in item.process" :key="pIndex" class="message-process">
             <span class="process-index">{{ pIndex + 1 }}.</span>
             <span class="process-message">{{ proc.message }}</span>
@@ -34,6 +29,7 @@
 
 <script setup lang="ts">
 import useSSE from '@/hooks/useSSE'
+import Markdown from '@/components/markdown/index.vue'
 
 const { messageList, askList, isDone, connect } = useSSE({
   url: '/ai/agent/handle/chat',
