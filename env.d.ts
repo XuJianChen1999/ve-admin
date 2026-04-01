@@ -8,6 +8,13 @@ declare module 'simple-mind-map/src/plugins/*.js' {
   export default content
 }
 
+declare module '@iktakahiro/markdown-it-katex' {
+  import type MarkdownIt from 'markdown-it'
+
+  const plugin: (md: MarkdownIt, options?: any) => void
+  export default plugin
+}
+
 declare module 'simple-mind-map'
 
 declare module 'simple-mind-map/src/*'

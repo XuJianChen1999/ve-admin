@@ -1,0 +1,79 @@
+html.dark {
+  --md-header-bg: #272727;
+  --md-content-bg: #121212;
+
+  /* markdown主体 */
+  .markdown-wrapper {
+    color: var(--el-color-white);
+  }
+  .markdown-body {
+    table {
+      background-color: rgb(20, 20, 20);
+      th {
+        background-color: #1d1d1d;
+      }
+      tr {
+        background-color: var(--md-content-bg);
+      }
+    }
+  }
+
+  /* 代码块 */
+  .code-wrapper {
+    background-color: #1a1a1a;
+  }
+  .code-header {
+    background-color: var(--md-header-bg);
+    span {
+      color: #fafafa;
+      box-shadow: none !important;
+      background-color: transparent !important;
+    }
+  }
+  .code-content :deep(pre) {
+    background-color: transparent;
+  }
+  pre code {
+    text-shadow: none !important;
+  }
+
+  /* mermaid */
+  .mermaid {
+    background-color: var(--md-content-bg);
+    border-radius: var(--border-radius);
+  }
+  .mermaid-toolbar {
+    background-color: #080808 !important;
+  }
+  .mermaid-content {
+    background-color: var(--md-content-bg);
+    .legend text {
+      fill: var(--el-color-white) !important;
+    }
+  }
+  .mermaid-source-code {
+    background-color: var(--md-content-bg);
+    color: var(--el-color-white);
+    border: none;
+  }
+
+  /* shiki */
+  .shiki,
+  .shiki span {
+    background-color: var(--md-content-bg);
+  }
+  .highlight-line {
+    span {
+      background-color: transparent !important;
+    }
+  }
+  .line.highlight-line {
+    background-color: var(--md-header-bg) !important;
+    box-shadow: inset 4px 0 0 var(--color-primary);
+  }
+  .shiki .line.highlight-line::before {
+    opacity: 1;
+    color: var(--color-white);
+    font-weight: bold;
+  }
+}
