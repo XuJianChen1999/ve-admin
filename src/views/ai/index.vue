@@ -2,8 +2,8 @@
  * @Author: Xujianchen
  * @Date: 2026-03-30 21:19:12
  * @LastEditors: Xujianchen
- * @LastEditTime: 2026-03-31 11:55:55
- * @Description: 日志管理
+ * @LastEditTime: 2026-04-01 08:56:33
+ * @Description: ai
 -->
 <template>
   <div class="log-container">
@@ -21,7 +21,7 @@
       <!-- AI消息 - 左下方 -->
       <div class="message-list">
         <div v-for="item in messageList" :key="item.id" class="message-item">
-          <div class="message-main">{{ item.message }}</div>
+          <div class="message-main">{{ item.message.message }}</div>
           <div v-for="(proc, pIndex) in item.process" :key="pIndex" class="message-process">
             <span class="process-index">{{ pIndex + 1 }}.</span>
             <span class="process-message">{{ proc.message }}</span>
@@ -35,11 +35,12 @@
 <script setup lang="ts">
 import useSSE from '@/hooks/useSSE'
 
-const { currentMessage, messageList, askList, isDone, connect } = useSSE({
+const { messageList, askList, isDone, connect } = useSSE({
   url: '/ai/agent/handle/chat',
 })
 
 const handleSend = async () => {
+  // clearAllTypewriters()
   await connect({
     userId: 1,
     message: '如何学习数学',
@@ -93,8 +94,114 @@ const handleSend = async () => {
 }
 
 .message-main {
-  font-weight: bold;
   margin-bottom: 8px;
+
+  :deep(h1) {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 12px 0 8px;
+  }
+
+  :deep(h2) {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 10px 0 6px;
+  }
+
+  :deep(h3) {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 8px 0 4px;
+  }
+
+  :deep(p) {
+    margin: 6px 0;
+    line-height: 1.6;
+  }
+
+  :deep(ul),
+  :deep(ol) {
+    margin: 8px 0;
+    padding-left: 20px;
+
+    li {
+      margin: 4px 0;
+    }
+  }
+
+  :deep(code) {
+    background: #f0f0f0;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Consolas', monospace;
+    font-size: 13px;
+  }
+
+  :deep(pre) {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    padding: 12px;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin: 8px 0;
+
+    code {
+      background: none;
+      padding: 0;
+      color: inherit;
+    }
+  }
+
+  :deep(a) {
+    color: #1890ff;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  :deep(strong) {
+    font-weight: bold;
+  }
+
+  :deep(em) {
+    font-style: italic;
+  }
+
+  :deep(del) {
+    text-decoration: line-through;
+    color: #999;
+  }
+
+  :deep(blockquote) {
+    border-left: 3px solid #ddd;
+    margin: 8px 0;
+    padding-left: 12px;
+    color: #666;
+  }
+
+  :deep(hr) {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 12px 0;
+  }
+
+  :deep(table) {
+    border-collapse: collapse;
+    margin: 8px 0;
+
+    th,
+    td {
+      border: 1px solid #ddd;
+      padding: 6px 12px;
+    }
+
+    th {
+      background: #f5f5f5;
+      font-weight: bold;
+    }
+  }
 }
 
 .message-process {

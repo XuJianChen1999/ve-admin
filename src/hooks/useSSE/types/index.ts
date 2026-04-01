@@ -70,6 +70,6 @@ export type SSEMessageProcessType = {
 /* 消息列表项（带process数组） */
 export type SSEMessageListItem = {
   id: number
-  message: string
+  message: string | any
   process: SSEMessageProcessType[]
 }

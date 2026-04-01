@@ -9,6 +9,7 @@ import type {
 import { SSEStatusMap, SSEStatusEnum, SSEMessageEnum } from '@/hooks/useSSE/types/enum'
 import { createReader } from './helper/reader'
 import { createFetch } from './helper/fetch'
+import { processSSEMessage } from './helper/process'
 
 const useSSE = (options: UseSSEOptions): UseSSEReturn => {
   const status = ref<SSEStatusType>(SSEStatusEnum.Closed)
@@ -17,7 +18,6 @@ const useSSE = (options: UseSSEOptions): UseSSEReturn => {
   const eventData = ref<SSEMessageDataType[]>([])
   const currentMessage = ref<SSEMessageDataType | null>(null) // 当前消息对象
   const messageList = ref<SSEMessageListItem[]>([]) // 所有消息对象列表
-  let messageId = 0 // 累加id
   const askList = ref<AskItemType[]>([]) // 问答列表
   const isConnecting = ref<boolean>(false)
   const isConnected = ref<boolean>(false)
@@ -26,6 +26,8 @@ const useSSE = (options: UseSSEOptions): UseSSEReturn => {
   let controller: AbortController | null = null
   let reader: ReadableStreamDefaultReader<Uint8Array> | null = null
   let stopWatch: (() => void) | null = null
+  let messageId = { value: 0 } // 累加id
+  const processedEventIds = new Set<string>() // 记录已处理的eventId，避免重复
 
   // 监听数据变化，flush: 'sync' 确保同步立即触发
   const startWatch = () => {
@@ -37,29 +39,17 @@ const useSSE = (options: UseSSEOptions): UseSSEReturn => {
           currentMessage.value = newData
 
           const timestamp = new Date().toISOString()
-          if (newData.data) {
-            // 有data时，从eventData获取所有无data的项作为process，然后创建新项
-            const processItems = eventData.value
-              .filter((item) => !item.data)
-              .map((item) => ({
-                event: item.event,
-                message: item.message,
-                timestamp: item.timestamp || timestamp,
-              }))
-            messageList.value.push({
-              id: ++messageId,
-              message: newData.data,
-              process: [...processItems, { event: newData.event, message: newData.message, timestamp }],
-            })
-            // 清空eventData，避免process重复累积
-            eventData.value = []
-          } else {
-            // 无data时，添加到最后一个项的process数组
-            const lastItem = messageList.value[messageList.value.length - 1]
-            if (lastItem) {
-              lastItem.process.push({ event: newData.event, message: newData.message, timestamp })
-            }
-          }
+          // if (newData.data) {
+          //   console.log('🚀🚀🚀 --- startWatch --- newData---', newData)
+          // }
+          processSSEMessage({
+            newData,
+            messageList,
+            eventData,
+            processedEventIds,
+            messageId,
+            timestamp,
+          })
 
           isDone.value = !!newData?.data?.finalResponse
           isProcessing.value = false
@@ -76,8 +66,9 @@ const useSSE = (options: UseSSEOptions): UseSSEReturn => {
     eventData.value = []
     currentMessage.value = null
     messageList.value = []
-    messageId = 0
+    messageId.value = 0
     askList.value = []
+    processedEventIds.clear()
     // 只在发送时添加一次问题
     askList.value.push({ question: body?.message || '', event: SSEMessageEnum.UserAsk })
     startWatch()
@@ -111,6 +102,8 @@ const useSSE = (options: UseSSEOptions): UseSSEReturn => {
       const { read } = createReader({
         reader,
         onData: (parsed) => {
+          console.log('🚀🚀🚀 --- connect --- parsed---', parsed)
+
           eventData.value.push(parsed)
           data.value = parsed
         },
@@ -139,6 +132,9 @@ const useSSE = (options: UseSSEOptions): UseSSEReturn => {
         isConnected.value = false
         options?.callbacks?.onError?.(new Event('error'))
       }
+    } finally {
+      isConnecting.value = false
+      controller = null
     }
   }
 
@@ -158,6 +154,7 @@ const useSSE = (options: UseSSEOptions): UseSSEReturn => {
     isConnecting.value = false
     isProcessing.value = false
     isDone.value = false
+    processedEventIds.clear()
   }
 
   const retry = async () => {
