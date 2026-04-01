@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-28 11:16:33
- * @LastEditTime: 2026-01-29 09:37:28
+ * @LastEditTime: 2026-04-01 21:32:03
  * @LastEditors: Xujianchen
  * @Description: 切换颜色(简单的模板就不用render了)
 -->
@@ -43,8 +43,7 @@ import {
   ElColorPicker as ElColorPickerComponent,
 } from 'element-plus'
 import { ThemeKeys } from '@/constant'
-// import {}
-import useConfigStore from '@/stores/modules/config'
+import { useConfigStore } from '@/stores/modules/config'
 
 type ElDropdownProps = ExtractPropTypes<typeof ElDropdownComponent.props>
 type ColorPickerProps = ExtractPropTypes<typeof ElColorPickerComponent.props>

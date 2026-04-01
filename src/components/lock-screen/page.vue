@@ -71,10 +71,10 @@
 import { ElMessage } from 'element-plus'
 import { useI18n } from 'vue-i18n'
 import { getCurrentDate, getCurrentTime } from '@/utils/date'
-import useOnline from '@/hooks/useOnline'
-import useLockStore from '@/stores/modules/lock-screen'
-import useUserStore from '@/stores/modules/user'
-import useConfigStore from '@/stores/modules/config'
+import { useOnline } from '@/hooks/useOnline'
+import { useLockStore } from '@/stores/modules/lock-screen'
+import { useUserStore } from '@/stores/modules/user'
+import { useConfigStore } from '@/stores/modules/config'
 import Charging from './charging.vue'
 
 const { t } = useI18n()

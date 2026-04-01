@@ -2,7 +2,7 @@ import type { CSSProperties } from 'vue'
 import type { SlideVerifyImgProps } from './types'
 import { addUnit, setProperty } from '@/utils/style'
 
-const useSlideVerify = (props: SlideVerifyImgProps, isPassing: Ref<boolean>) => {
+export const useSlideVerify = (props: SlideVerifyImgProps, isPassing: Ref<boolean>) => {
   const instance = getCurrentInstance()
   const componentName = instance?.type?.name as string
 
@@ -96,4 +96,3 @@ const useSlideVerify = (props: SlideVerifyImgProps, isPassing: Ref<boolean>) => 
   }
 }
 
-export default useSlideVerify

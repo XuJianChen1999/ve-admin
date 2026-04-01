@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-29 10:23:33
- * @LastEditTime: 2026-01-29 11:34:30
+ * @LastEditTime: 2026-04-01 21:32:19
  * @LastEditors: Xujianchen
  * @Description: 切换语言
 -->
@@ -27,10 +27,10 @@
 </template>
 
 <script setup lang="ts">
+import type { SupportLanguagesType } from '@/stores/types/config'
+import { useConfigStore } from '@/stores/modules/config'
 import { useI18n } from 'vue-i18n'
 import { SupportLanguages } from '@/constant'
-import type { SupportLanguagesType } from '@/stores/types/config'
-import useConfigStore from '@/stores/modules/config'
 
 const configStore = useConfigStore()
 const { t } = useI18n()

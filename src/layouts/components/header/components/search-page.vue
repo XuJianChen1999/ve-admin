@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-14 16:17:11
- * @LastEditTime: 2026-02-02 14:17:42
+ * @LastEditTime: 2026-04-01 21:27:56
  * @LastEditors: Xujianchen
  * @Description: 搜索页
 -->
@@ -46,13 +46,13 @@
 </template>
 
 <script setup lang="ts">
-import { ElInput } from 'element-plus'
 import type { RouteItem } from '@/router/types'
 import type { IconType } from '@/stores/types/config'
+import { ElInput } from 'element-plus'
 import { IconTypeMap } from '@/constant'
 import { useDebounceFn } from '@vueuse/core'
-import useModal from '@/hooks/useModal'
-import useAuthStore from '@/stores/modules/auth'
+import { useAuthStore } from '@/stores/modules/auth'
+import { useModal } from '@/hooks/useModal'
 
 withDefaults(
   defineProps<{

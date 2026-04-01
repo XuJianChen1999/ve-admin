@@ -1,6 +1,6 @@
-import { ElDrawer, type DialogInstance } from 'element-plus'
-import type { Component } from 'vue'
-import useConfigStore from '@/stores/modules/config'
+import type { DialogInstance } from 'element-plus'
+import { ElDrawer } from 'element-plus'
+import { useConfigStore } from '@/stores/modules/config'
 
 export type RenderAsType = 'dialog' | 'drawer'
 
@@ -19,7 +19,7 @@ const componentMap: Record<RenderAsType, () => Promise<Component>> = {
   drawer: () => import('@/components/drawer/index.vue'),
 }
 
-const useModal = (renderAsType: RenderAsType = 'dialog', props: any = {}): UseModalState => {
+export const useModal = (renderAsType: RenderAsType = 'dialog', props: any = {}): UseModalState => {
   const configStore = useConfigStore()
 
   const modalRef = ref<any>(null)
@@ -92,4 +92,3 @@ const useModal = (renderAsType: RenderAsType = 'dialog', props: any = {}): UseMo
   }
 }
 
-export default useModal

@@ -44,7 +44,7 @@ import type { TreeNode } from 'element-plus'
 import type { RouteItem } from '@/router/types'
 import type { ColumnProps } from '@/components/table/types'
 import { IconTypeMap } from '@/constant'
-import useAuthStore from '@/stores/modules/auth'
+import { useAuthStore } from '@/stores/modules/auth'
 import DataTable from '@/components/table/index.vue'
 import MenuConfigModal from './menu-config.vue'
 

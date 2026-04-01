@@ -39,7 +39,7 @@
 import type { ComponentInstance } from 'vue'
 import type { DrawerInstance } from 'element-plus/es/components/drawer'
 import { ElDrawer, drawerProps } from 'element-plus'
-import useConfigStore from '@/stores/modules/config'
+import { useConfigStore } from '@/stores/modules/config'
 
 const modelValue = defineModel<boolean>({ default: false })
 const props = defineProps({

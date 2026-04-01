@@ -23,7 +23,7 @@
 <script setup lang="ts">
 import type { RouteBreadcrumbItem } from '@/router/types'
 import { SupportLanguages } from '@/constant'
-import useConfigStore from '@/stores/modules/config'
+import { useConfigStore } from '@/stores/modules/config'
 
 const route = useRoute()
 const configStore = useConfigStore()

@@ -19,7 +19,7 @@ import type {
   DropdownModalEmits,
   DropdownModalExpose,
 } from '@/components/dropdown-modal/types'
-import useDropdownModal from './useDropdownModal'
+import { useDropdownModal } from './useDropdownModal'
 
 const modelValue = defineModel<boolean>({ default: false })
 const props = withDefaults(defineProps<DropdownModalProps>(), {

@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2026-03-30 21:19:12
  * @LastEditors: Xujianchen
- * @LastEditTime: 2026-03-30 22:18:53
+ * @LastEditTime: 2026-04-01 22:07:58
  * @Description: 日志管理
 -->
 <template>
@@ -12,7 +12,7 @@
 </template>
 
 <script setup lang="ts">
-import useSSE from '@/hooks/useSSE'
+import { useSSE } from '@/hooks/useSSE'
 
 const { connect } = useSSE({ url: '/ai/agent/handle/chat' })
 

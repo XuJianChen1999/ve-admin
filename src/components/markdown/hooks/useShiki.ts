@@ -1,17 +1,33 @@
 /*
  * @Author: Xujianchen
  * @Date: 2026-04-01 09:51:43
- * @LastEditTime: 2026-04-01 17:12:07
+ * @LastEditTime: 2026-04-01 21:17:42
  * @LastEditors: Xujianchen
- * @Description:
+ * @Description: Shiki 高亮代码
  */
-import type { RenderShikiOptions, UseShikiReturn } from '@/components/markdown/hooks/shiki/types'
+import type { BaseMarkdownProps, MarkdownThemeKey } from '@/components/markdown/types'
 import ShikiManager from '@/components/markdown/components/code/helper/manager'
+
+/* 渲染 Shiki 选项 */
+export interface RenderShikiOptions extends Omit<BaseMarkdownProps, 'theme'> {
+  enableLineNumbers?: boolean
+  isDark: boolean
+  darkKey?: MarkdownThemeKey
+  lightKey?: MarkdownThemeKey
+}
+
+/* Shiki Return 类型 */
+export interface UseShikiReturn {
+  html: Ref<string>
+  isLoading: Ref<boolean>
+  highlight: (options: RenderShikiOptions) => Promise<void>
+  dispose: () => void
+}
 
 // 全局引用计数，确保 Shiki 实例在所有组件卸载后才销毁
 let referenceCount = 0
 
-const useShiki = (): UseShikiReturn => {
+export const useShiki = (): UseShikiReturn => {
   referenceCount++
 
   const html = ref<string>('')
@@ -59,4 +75,3 @@ const useShiki = (): UseShikiReturn => {
   }
 }
 
-export default useShiki

@@ -11,7 +11,7 @@
 <script setup lang="ts">
 import { breakpointsTailwind, useBreakpoints, useDebounceFn, useEventListener } from '@vueuse/core'
 import { SupportLanguages } from '@/constant'
-import useConfigStore from '@/stores/modules/config'
+import { useConfigStore } from '@/stores/modules/config'
 import zhCn from 'element-plus/es/locale/lang/zh-cn.mjs'
 import en from 'element-plus/es/locale/lang/en.mjs'
 

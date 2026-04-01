@@ -249,9 +249,9 @@ import {
   shapeListMap,
   gradientList,
 } from '@/components/mind-map/config/sidebar'
-import useConfigStore from '@/stores/modules/config'
+import { useConfigStore } from '@/stores/modules/config'
+import { useSidebar } from '@/components/mind-map/hooks/useSidebar'
 import bus from '@/utils/bus'
-import useSidebar from '@/components/mind-map/hooks/useSidebar'
 import SidebarContent from '@/components/mind-map/components/sidebar/content/index.vue'
 import Color from '@/components/mind-map/components/base/color.vue'
 import styleLayout from '@/components/mind-map/components/base/style-layout.vue'

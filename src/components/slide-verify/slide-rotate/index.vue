@@ -57,11 +57,11 @@
 </template>
 
 <script setup lang="ts" name="SlideVerifyRotate">
-import { addUnit } from '@/utils/style'
 import type { CSSProperties } from 'vue'
-import type { SlideVerifyImgProps, SlideVerifyImgEmits } from '../types'
+import type { SlideVerifyImgProps, SlideVerifyImgEmits } from '@/components/slide-verify/types'
+import { addUnit } from '@/utils/style'
 import { defaultRotateProps } from '../default'
-import useSlideVerify from '../useSlideVerify'
+import { useSlideVerify } from '../useSlideVerify'
 
 interface SlideVerifyRotateProps extends SlideVerifyImgProps {
   diffDegree?: number

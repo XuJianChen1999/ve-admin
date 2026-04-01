@@ -37,7 +37,7 @@ import type { LoginType, UserInfo } from '@/stores/types/user'
 import { LoginTypeEnum } from '@/stores/types/user'
 import { baseName } from '@/constant'
 import { login } from '@/api/login'
-import useUserStore from '@/stores/modules/user'
+import { useUserStore } from '@/stores/modules/user'
 import LoginOther from '../login-other/index.vue'
 
 const props = defineProps<{

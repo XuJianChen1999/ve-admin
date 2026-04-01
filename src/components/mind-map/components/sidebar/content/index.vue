@@ -17,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-import useMindMapStore from '@/stores/modules/mind-map'
+import { useMindMapStore } from '@/stores/modules/mind-map'
 import bus from '@/utils/bus'
 
 const props = defineProps<{

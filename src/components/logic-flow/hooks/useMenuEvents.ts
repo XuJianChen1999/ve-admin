@@ -1,10 +1,17 @@
+/*
+ * @Author: Xujianchen
+ * @Date: 2026-03-19 05:46:11
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2026-04-01 21:58:35
+ * @Description: 注册右键菜单事件
+ */
 import { isString } from '@/utils/type'
 import { ElMessageBox } from 'element-plus'
 import type { MessageBoxInputData } from 'element-plus'
 import type { ContextMenuProps, ContextMenuEmits } from '../components/context-menu.vue'
 import type LogicFlow from '@logicflow/core'
 
-interface UseMenuEventsReturn {
+export interface UseMenuEventsReturn {
   handleDelete: () => void
   handleCopy: () => void
   handleEditOrAdd: (command: 'edit' | 'add') => void
@@ -17,7 +24,7 @@ interface UseMenuEventsReturn {
  * @param {Function} emits 事件触发函数
  * @returns {any}
  */
-const useMenuEvents = (props: ContextMenuProps, emits: ContextMenuEmits): UseMenuEventsReturn => {
+export const useMenuEvents = (props: ContextMenuProps, emits: ContextMenuEmits): UseMenuEventsReturn => {
   const lf = inject('lf') as LogicFlow
 
   // 删除

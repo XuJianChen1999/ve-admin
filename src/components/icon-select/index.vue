@@ -50,8 +50,8 @@ import type { ElSelect } from 'element-plus'
 import type { ComponentSize } from '@/stores/types/config'
 import type { IconType } from '@/stores/types/config'
 import { IconTypeMap } from '@/constant'
-import useModal from '@/hooks/useModal'
-import useConfigStore from '@/stores/modules/config'
+import { useModal } from '@/hooks/useModal'
+import { useConfigStore } from '@/stores/modules/config'
 import IconSelectContent from './content.vue'
 
 export interface IconSelectItem {

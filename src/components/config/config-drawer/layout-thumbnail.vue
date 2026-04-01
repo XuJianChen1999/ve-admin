@@ -46,10 +46,10 @@
 </template>
 
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n'
-import { Layouts } from '@/constant'
 import type { LayoutsType } from '@/stores/types/config'
-import useConfigStore from '@/stores/modules/config'
+import { useI18n } from 'vue-i18n'
+import { useConfigStore } from '@/stores/modules/config'
+import { Layouts } from '@/constant'
 
 const { t } = useI18n()
 const configStore = useConfigStore()

@@ -1,16 +1,16 @@
 /*
  * @Author: Xujianchen
  * @Date: 2026-03-05 08:50:08
- * @LastEditTime: 2026-03-11 09:44:29
+ * @LastEditTime: 2026-04-01 21:45:59
  * @LastEditors: Xujianchen
  * @Description: 思维导图配置
  */
+import type { MindMapState, MindMapLocalConfig } from '@/stores/types/mind-map'
 import { baseName } from '@/constant'
 import { STORAGE_MIND_MAP_CONFIG } from '@/constant/storage'
 import { setStorage } from '@/utils/storage'
-import type { MindMapState, MindMapLocalConfig } from '@/stores/types/mind-map'
 
-const useMindMapStore = defineStore(`${baseName}/mind-map`, (): MindMapState => {
+export const useMindMapStore = defineStore(`${baseName}/mind-map`, (): MindMapState => {
   const mindMapData = ref<Record<string, any> | null>(null)
   const isHandleLocalFile = ref<boolean>(false)
   const isOutlineEdit = ref<boolean>(false)
@@ -83,4 +83,3 @@ const useMindMapStore = defineStore(`${baseName}/mind-map`, (): MindMapState => 
   }
 })
 
-export default useMindMapStore

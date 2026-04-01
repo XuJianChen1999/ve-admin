@@ -26,7 +26,7 @@
 
 <script setup lang="ts">
 import type { ColumnSettingProps, ColumnSettingExpose } from './types'
-import useModal from '@/hooks/useModal'
+import { useModal } from '@/hooks/useModal'
 
 defineProps<ColumnSettingProps>()
 

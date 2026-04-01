@@ -18,8 +18,6 @@ export const createProxy = (proxyList: string): ProxyTargetList => {
       rewrite: (path) => path.replace(new RegExp(`^${prefix}`), basePath),
     }
   }
-
-  console.log("🚀 ~ createProxy ~ result:", result)
-
+  
   return result
 }

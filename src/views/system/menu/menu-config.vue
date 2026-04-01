@@ -115,7 +115,7 @@ import type { IconType } from '@/stores/types/config'
 import type { ExternalRoute, RouteMetaBadge } from '@/router/types'
 import { ExternalRouteType } from '@/router/types'
 import { IconTypeMap } from '@/constant'
-import useModal from '@/hooks/useModal'
+import { useModal } from '@/hooks/useModal'
 import IconSelect from '@/components/icon-select/index.vue'
 
 const JsonEditor = defineAsyncComponent(() => import('@/components/json-editor/index.vue'))

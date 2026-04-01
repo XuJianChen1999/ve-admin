@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-15 15:36:52
- * @LastEditTime: 2026-02-02 14:22:30
+ * @LastEditTime: 2026-04-01 21:28:57
  * @LastEditors: Xujianchen
  * @Description: 横向布局
 -->
@@ -58,10 +58,10 @@
 </template>
 
 <script setup lang="ts">
-import { ExternalRouteType } from '@/router/types'
 import type { RouteItem } from '@/router/types'
-import useAuthStore from '@/stores/modules/auth'
-import useConfigStore from '@/stores/modules/config'
+import { ExternalRouteType } from '@/router/types'
+import { useAuthStore } from '@/stores/modules/auth'
+import { useConfigStore } from '@/stores/modules/config'
 import LayoutContent from '@/layouts/components/content/index.vue'
 import LayoutFooter from '@/layouts/components/footer/index.vue'
 import AsideMenu from '@/layouts/components/menu/aside-menu.vue'

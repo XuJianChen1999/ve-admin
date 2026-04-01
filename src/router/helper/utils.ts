@@ -3,8 +3,8 @@ import type { RouteItem } from '@/router/types'
 import type { ComponentType } from '@/router/types'
 import { isString } from '@/utils/type'
 import { LAYOUT_NAME, ERROR_NAME } from '@/constant/router'
+import { useAuthStore } from '@/stores/modules/auth'
 import router from '@/router'
-import useAuthStore from '@/stores/modules/auth'
 
 const modules = import.meta.glob('@/views/**/*.vue')
 const componentMap = Object.keys(modules).reduce(

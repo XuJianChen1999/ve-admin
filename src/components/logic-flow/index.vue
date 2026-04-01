@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-03-03 09:02:41
- * @LastEditTime: 2026-03-04 11:32:20
+ * @LastEditTime: 2026-04-01 21:57:46
  * @LastEditors: Xujianchen
  * @Description: 流程图
 -->
@@ -38,8 +38,8 @@
 <script setup lang="ts">
 import type { CSSProperties } from 'vue'
 import type { LogicFlowProps } from './types'
-import useLogicFlow from './hooks/useLogicFlow'
-import useLogicFlowMenu from './hooks/useLogicFlowMenu'
+import { useLogicFlow}  from './hooks/useLogicFlow'
+import { useLogicFlowMenu } from './hooks/useLogicFlowMenu'
 import NodePanel from './components/node-panel.vue'
 import Control from './components/control.vue'
 import ContextMenu from './components/context-menu.vue'

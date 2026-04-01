@@ -24,9 +24,9 @@
 </template>
 
 <script setup lang="ts">
-import { Layouts } from '@/constant'
 import type { LayoutsType } from '@/stores/types/config'
-import useConfigStore from '@/stores/modules/config'
+import { useConfigStore } from '@/stores/modules/config'
+import { Layouts } from '@/constant'
 import Breadcrumb from '@/layouts/components/header/components/breadcrumb.vue'
 import Toolbar from '@/layouts/components/toolbar/index.vue'
 import TabsView from '@/layouts/components/tabs-view/index.vue'

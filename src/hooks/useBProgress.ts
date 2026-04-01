@@ -1,7 +1,7 @@
 /*
  * @Author: Xujianchen
  * @Date: 2026-01-26 15:59:28
- * @LastEditTime: 2026-02-09 18:13:06
+ * @LastEditTime: 2026-04-01 21:50:24
  * @LastEditors: Xujianchen
  * @Description: 进度条
  */
@@ -35,4 +35,4 @@ const bp = new Proxy(BProgress, {
   },
 }) as unknown as typeof BProgress
 
-export default () => bp
+export const useBProgress = () => bp

@@ -1,7 +1,14 @@
+/*
+ * @Author: Xujianchen
+ * @Date: 2026-02-09 09:31:02
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2026-04-01 21:43:40
+ * @Description: keep-alive组件管理
+ */
 import { baseName } from '@/constant'
 import type { KeepAliveState } from '@/stores/types/keep-alive'
 
-const keepAliveStore = defineStore(`${baseName}__keep-alive`, (): KeepAliveState => {
+export const useKeepAliveStore = defineStore(`${baseName}__keep-alive`, (): KeepAliveState => {
   const keepAliveList = ref<string[]>([])
   const routeVisible = ref<boolean>(true)
 
@@ -41,4 +48,3 @@ const keepAliveStore = defineStore(`${baseName}__keep-alive`, (): KeepAliveState
   }
 })
 
-export default keepAliveStore

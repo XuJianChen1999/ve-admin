@@ -14,7 +14,7 @@
 </template>
 
 <script setup lang="ts">
-import useConfigStore from '@/stores/modules/config'
+import { useConfigStore } from '@/stores/modules/config'
 
 const configStore = useConfigStore()
 

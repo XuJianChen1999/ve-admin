@@ -17,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-import useConfigStore from '@/stores/modules/config'
+import { useConfigStore } from '@/stores/modules/config'
 import Qrcode from '@/components/qrcode/index.vue'
 import SlideVerify from '@/components/slide-verify/slide/index.vue'
 

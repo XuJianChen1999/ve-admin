@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2025-12-30 09:50:46
- * @LastEditTime: 2026-04-01 16:51:30
+ * @LastEditTime: 2026-04-01 21:37:53
  * @LastEditors: Xujianchen
  * @Description: 代码块组件
 -->
@@ -49,8 +49,8 @@
 import type { CodeProps, CodeEmits } from '@/components/markdown/types/code'
 import { MarkdownBlockTypeEnum } from '@/components/markdown/types/enum'
 import { copyToClipboard } from '@/utils/utils'
-import useConfigStore from '@/stores/modules/config'
-import useShiki from '@/components/markdown/hooks/shiki'
+import { useConfigStore } from '@/stores/modules/config'
+import { useShiki } from '@/components/markdown/hooks/useShiki'
 import PreviewCode from './components/preview-code.vue'
 import CodeToolbar from './components/toolbar.vue'
 

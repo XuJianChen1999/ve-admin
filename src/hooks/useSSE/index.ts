@@ -11,7 +11,7 @@ import { createReader } from './helper/reader'
 import { createFetch } from './helper/fetch'
 import { processSSEMessage } from './helper/process'
 
-const useSSE = (options: UseSSEOptions): UseSSEReturn => {
+export const useSSE = (options: UseSSEOptions): UseSSEReturn => {
   const status = ref<SSEStatusType>(SSEStatusEnum.Closed)
   const error = ref<string | null>(null)
   const data = ref<SSEMessageDataType | null>(null)
@@ -181,4 +181,3 @@ const useSSE = (options: UseSSEOptions): UseSSEReturn => {
   }
 }
 
-export default useSSE

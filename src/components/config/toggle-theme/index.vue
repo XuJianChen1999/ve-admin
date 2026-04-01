@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-28 11:16:33
- * @LastEditTime: 2026-02-12 10:13:52
+ * @LastEditTime: 2026-04-01 21:34:14
  * @LastEditors: Xujianchen
  * @Description: 切换主题
 -->
@@ -10,11 +10,12 @@
 </template>
 
 <script setup lang="ts">
-import { IconTypeMap, ThemeKeys } from '@/constant'
 import type { IconType } from '@/stores/types/config'
+import type { ToggleThemeProps, ToggleThemeEmits } from '@/components/config/toggle-theme/types'
+import { IconTypeMap, ThemeKeys } from '@/constant'
 import { renderIcon } from '@/app/render'
-import { ToggleBtnTypeMap, type ToggleThemeProps, type ToggleThemeEmits } from './types'
-import useConfigStore from '@/stores/modules/config'
+import { ToggleBtnTypeMap } from '@/components/config/toggle-theme/types'
+import { useConfigStore } from '@/stores/modules/config'
 
 const props = withDefaults(defineProps<ToggleThemeProps>(), {
   type: ToggleBtnTypeMap.Icon,

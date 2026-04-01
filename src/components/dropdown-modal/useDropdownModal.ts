@@ -1,11 +1,11 @@
 import type { CSSProperties } from 'vue'
 import type { DropdownModalProps } from '@/components/dropdown-modal/types'
 import { isHtmlElement, isFunc, isNumber } from '@/utils/type'
-import useConfigStore from '@/stores/modules/config'
+import { useConfigStore } from '@/stores/modules/config'
 
 const BASE_TOP_OFFSET = 4
 
-const useDropdownModal = (props: DropdownModalProps) => {
+export const useDropdownModal = (props: DropdownModalProps) => {
   const configStore = useConfigStore()
 
   const isMobile = computed(() => configStore.isMobile)
@@ -109,4 +109,3 @@ const useDropdownModal = (props: DropdownModalProps) => {
   }
 }
 
-export default useDropdownModal

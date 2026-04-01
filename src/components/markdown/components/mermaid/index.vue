@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2025-12-30 09:51:49
- * @LastEditTime: 2026-04-01 15:55:34
+ * @LastEditTime: 2026-04-01 21:24:07
  * @LastEditors: Xujianchen
  * @Description: 图表组件
 -->
@@ -40,8 +40,8 @@ import type {
 } from '@/components/markdown/types/mermaid'
 import { useDebounceFn } from '@vueuse/core'
 import { copyToClipboard, downloadSvgAsPng } from '@/utils/utils'
-import useMermaid from '@/components/markdown/hooks/mermaid'
-import useMermaidZoom from '@/components/markdown/hooks/mermaid/useMermaidZoom'
+import { useMermaid } from '@/components/markdown/hooks/useMermaid'
+import { useMermaidZoom } from '@/components/markdown/hooks/useMermaidZoom'
 import MermaidToolbar from './components/toolbar.vue'
 
 const props = withDefaults(defineProps<MermaidProps>(), {

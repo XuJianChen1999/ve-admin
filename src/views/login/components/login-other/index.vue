@@ -36,8 +36,8 @@
 </template>
 
 <script setup lang="ts">
+import { useModal } from '@/hooks/useModal'
 import Qrcode from '@/components/qrcode/index.vue'
-import useModal from '@/hooks/useModal'
 
 const { Modal, modalVisible, modalWidth, open } = useModal()
 

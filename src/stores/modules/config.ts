@@ -18,7 +18,7 @@ import type {
   EffectMapType,
 } from '@/stores/types/config'
 
-const configStore = defineStore(`${baseName}/config`, (): ConfigState => {
+export const useConfigStore = defineStore(`${baseName}/config`, (): ConfigState => {
   const breakpoints = useBreakpoints(breakpointsTailwind)
   const effectHandlers: EffectMapType = {
     isBlur: (val: boolean) => addBlurClass(val),
@@ -96,5 +96,3 @@ const configStore = defineStore(`${baseName}/config`, (): ConfigState => {
     setIsMobile,
   }
 })
-
-export default configStore

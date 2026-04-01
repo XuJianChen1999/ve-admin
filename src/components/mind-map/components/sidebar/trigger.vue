@@ -35,7 +35,7 @@
 </template>
 
 <script setup lang="ts">
-import useMindMapStore from '@/stores/modules/mind-map'
+import { useMindMapStore } from '@/stores/modules/mind-map'
 
 const mindMapStore = useMindMapStore()
 

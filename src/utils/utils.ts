@@ -103,14 +103,9 @@ export const getBrowserLang = (): SupportLanguagesType => {
  */
 export const copyToClipboard = async (text: string) => {
   if (navigator.clipboard && window.isSecureContext) {
-    return navigator.clipboard
+    await navigator.clipboard
       .writeText(text)
-      .then(() => {
-        console.log('复制成功')
-      })
-      .catch((err) => {
-        console.error('复制失败', err)
-      })
+      return true
   } else {
     // 兼容旧版本浏览器
     const textArea = document.createElement('textarea')
@@ -131,8 +126,10 @@ export const copyToClipboard = async (text: string) => {
     try {
       document.execCommand('copy')
       console.log('复制成功')
+      return true
     } catch (err) {
       console.error('复制失败', err)
+      return false
     }
   }
 }

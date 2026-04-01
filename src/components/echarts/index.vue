@@ -4,7 +4,7 @@
 
 <script setup lang="ts">
 import type { EChartsOption } from 'echarts'
-import useEcharts from '@/hooks/useEcharts'
+import {useEcharts } from '@/hooks/useEcharts'
 
 withDefaults(
   defineProps<{

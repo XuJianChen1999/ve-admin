@@ -3,9 +3,9 @@
 </template>
 
 <script setup lang="ts">
-import { Layouts } from '@/constant'
 import type { LayoutsType } from '@/stores/types/config'
-import useConfigStore from '@/stores/modules/config'
+import { useConfigStore } from '@/stores/modules/config'
+import { Layouts } from '@/constant'
 import LayoutDefault from './default/index.vue'
 import LayoutColumns from './columns/index.vue'
 import LayoutClassic from './classic/index.vue'

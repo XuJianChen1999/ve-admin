@@ -61,12 +61,12 @@ import {
   htmlEscape,
   handleInputPasteText,
 } from 'simple-mind-map/src/utils/index.js'
+import { useMindMapStore } from '@/stores/modules/mind-map'
+import { useMindMapTheme } from '@/components/mind-map/hooks/useMindMapTheme'
+import { useSidebar } from '@/components/mind-map/hooks/useSidebar'
+import SidebarContent from '@/components/mind-map/components/sidebar/content/index.vue'
 import bus from '@/utils/bus'
 import Print from '@/utils/print'
-import useMindMapStore from '@/stores/modules/mind-map'
-import useMindMapTheme from '@/components/mind-map/hooks/useMindMapTheme'
-import useSidebar from '@/components/mind-map/hooks/useSidebar'
-import SidebarContent from '@/components/mind-map/components/sidebar/content/index.vue'
 
 const emits = defineEmits<{
   (e: 'scrollTo', offsetTop: number): void

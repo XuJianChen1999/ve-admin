@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-03-03 16:08:13
- * @LastEditTime: 2026-03-04 15:44:28
+ * @LastEditTime: 2026-04-01 21:58:32
  * @LastEditors: Xujianchen
  * @Description: 右键菜单
 -->
@@ -17,8 +17,8 @@
 import type { ContextMenuItem } from '@/components/context-menu/index.vue'
 import { renderIcon } from '@/app/render'
 import { message } from '@/app/message'
+import { useMenuEvents } from '@/components/logic-flow/hooks/useMenuEvents'
 import ContextMenu from '@/components/context-menu/index.vue'
-import useMenuEvents from '../hooks/useMenuEvents'
 
 type ContextMenuInstance = InstanceType<typeof ContextMenu>
 export type ContextMenuProps = {

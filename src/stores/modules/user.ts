@@ -1,11 +1,18 @@
+/*
+ * @Author: Xujianchen
+ * @Date: 2026-02-13 09:48:44
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2026-04-01 21:48:07
+ * @Description: 用户模块
+ */
+import type { UserState, UserInfo, LoginType } from '@/stores/types/user'
 import { ElMessage } from 'element-plus'
 import { baseName } from '@/constant'
 import { LOGIN_NAME, REDIRECT_HOME_NAME } from '@/constant/router'
 import { getToken, getUser, setToken as setLoginToken, setUser } from '@/utils/storage'
-import type { UserState, UserInfo, LoginType } from '@/stores/types/user'
 import router from '@/router'
 
-const userStore = defineStore(`${baseName}__user`, (): UserState => {
+export const useUserStore = defineStore(`${baseName}__user`, (): UserState => {
   const token = ref<string | null>(getToken() || null)
   const userInfo = ref<UserInfo | null>(getUser() || {})
   const loginType = ref<LoginType | null>(null)
@@ -51,4 +58,3 @@ const userStore = defineStore(`${baseName}__user`, (): UserState => {
   }
 })
 
-export default userStore

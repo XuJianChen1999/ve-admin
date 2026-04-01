@@ -38,7 +38,7 @@ const getMd = () => {
   return mdPromise
 }
 
-const useMarkdown = (props: MarkdownProps) => {
+export const useMarkdown = (props: MarkdownProps) => {
   const parsedBlocks = ref<ParseMarkdownBlock[]>([])
 
   // 获取组件
@@ -147,4 +147,3 @@ const useMarkdown = (props: MarkdownProps) => {
   }
 }
 
-export default useMarkdown

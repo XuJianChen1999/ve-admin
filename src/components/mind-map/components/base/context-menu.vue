@@ -107,9 +107,8 @@
 
 <script setup lang="ts">
 import { isArray } from '@/utils/type'
+import { useConfigStore } from '@/stores/modules/config'
 import bus from '@/utils/bus'
-
-import useConfigStore from '@/stores/modules/config'
 
 const configStore = useConfigStore()
 

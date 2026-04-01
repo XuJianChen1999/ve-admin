@@ -13,7 +13,7 @@
 
 <script setup lang="ts">
 import { LOGIN_NAME, NOTFOUND_NAME } from '@/constant/router'
-import useLockStore from '@/stores/modules/lock-screen'
+import { useLockStore } from '@/stores/modules/lock-screen'
 import Page from './page.vue'
 
 const lockStore = useLockStore()

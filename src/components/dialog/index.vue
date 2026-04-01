@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-19 18:03:07
- * @LastEditTime: 2026-03-27 15:27:58
+ * @LastEditTime: 2026-04-01 21:35:15
  * @LastEditors: Xujianchen
  * @Description: Dialog组件
 -->
@@ -10,11 +10,11 @@
 </template>
 
 <script setup lang="ts" name="AppDialog">
+import type { DialogProps, DialogEmits, DialogInstance } from '@/components/dialog/types'
 import { ElDialog, ElScrollbar, ElButton } from 'element-plus'
-import type { DialogProps, DialogEmits, DialogInstance } from './types'
-import { RenderHeader, RenderBody, RenderFooter } from './render'
+import { RenderHeader, RenderBody, RenderFooter } from '@/components/dialog/render'
+import { useConfigStore } from '@/stores/modules/config'
 import Icon from '@/components/icon/index.vue'
-import useConfigStore from '@/stores/modules/config'
 
 defineOptions({ name: 'AppDialog' })
 const modelValue = defineModel<boolean>({ default: false })

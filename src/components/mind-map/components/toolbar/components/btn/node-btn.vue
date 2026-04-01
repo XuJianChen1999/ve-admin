@@ -185,8 +185,8 @@
 </template>
 
 <script setup lang="ts">
-import useConfigStore from '@/stores/modules/config'
-import useMindMapStore from '@/stores/modules/mind-map.ts'
+import { useConfigStore } from '@/stores/modules/config'
+import { useMindMapStore } from '@/stores/modules/mind-map.ts'
 import bus from '@/utils/bus'
 
 const props = withDefaults(

@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-28 08:20:21
- * @LastEditTime: 2026-02-03 15:49:22
+ * @LastEditTime: 2026-04-01 22:03:58
  * @LastEditors: Xujianchen
  * @Description: 普通滑块验证
 -->
@@ -45,11 +45,10 @@
 </template>
 
 <script setup lang="ts" name="SlideVerify">
-import type { CSSProperties } from 'vue'
 import { addUnit } from '@/utils/style'
 import { defaultProps } from '../default'
 import type { SlideVerifyProps, SlideVerifyEmits } from '../types'
-import useSlideVerify from '../useSlideVerify'
+import { useSlideVerify } from '../useSlideVerify'
 
 defineOptions({ name: 'SlideVerify' })
 const isPassing = defineModel<boolean>('isPassing', { default: false })

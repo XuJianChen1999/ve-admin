@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-03-11 17:58:36
- * @LastEditTime: 2026-03-24 11:30:12
+ * @LastEditTime: 2026-04-01 22:02:27
  * @LastEditors: Xujianchen
  * @Description: 侧边栏-设置
 -->
@@ -115,14 +115,14 @@
 
 <script setup lang="ts">
 import { manualSave, getData } from '@/components/mind-map/utils/data'
-import bus from '@/utils/bus'
-import useSidebar from '@/components/mind-map/hooks/useSidebar'
+import { useMindMapStore } from '@/stores/modules/mind-map'
+import { useSidebar } from '@/components/mind-map/hooks/useSidebar'
 import SidebarContent from '@/components/mind-map/components/sidebar/content/index.vue'
 import styleLayout from '@/components/mind-map/components/base/style-layout.vue'
 import styleItem from '@/components/mind-map/components/base/style-item.vue'
-import useMindMapStore from '@/stores/modules/mind-map'
+import bus from '@/utils/bus'
 
-interface Config {
+export interface Config {
   isShowWatermark: boolean
   isShowScrollbar: boolean
   enableFreeDrag: boolean

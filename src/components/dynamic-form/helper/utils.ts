@@ -20,10 +20,10 @@ const componentMap: Record<string, () => Promise<Component>> = {
   'date-picker': ep('ElDatePicker'),
   'color-picker': ep('ElColorPicker'),
   'tree-select': ep('ElTreeSelect'),
-  select: () => import('./components/select/index.vue'),
-  radio: () => import('./components/radio/index.vue'),
-  checkbox: () => import('./components/checkbox/index.vue'),
-  cascader: () => import('./components/cascader/index.vue'),
+  select: () => import('../components/select/index.vue'),
+  radio: () => import('../components/radio/index.vue'),
+  checkbox: () => import('../components/checkbox/index.vue'),
+  cascader: () => import('../components/cascader/index.vue'),
 }
 
 // 获取组件

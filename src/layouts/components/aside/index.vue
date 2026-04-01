@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-13 17:42:29
- * @LastEditTime: 2026-02-02 14:22:55
+ * @LastEditTime: 2026-04-01 21:41:20
  * @LastEditors: Xujianchen
  * @Description: 侧边栏
 -->
@@ -35,9 +35,9 @@
 </template>
 
 <script setup lang="ts">
-import { Layouts, baseName } from '@/constant'
 import type { RouteItem } from '@/router/types'
-import useConfigStore from '@/stores/modules/config'
+import { Layouts, baseName } from '@/constant'
+import { useConfigStore } from '@/stores/modules/config'
 import AsideMenu from '@/layouts/components/menu/aside-menu.vue'
 import MobileMenu from '@/layouts/components/menu/mobile-menu.vue'
 

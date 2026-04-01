@@ -311,13 +311,13 @@ import {
   fontFamilyList,
   fontSizeList,
 } from '@/components/mind-map/config/sidebar'
-import bus from '@/utils/bus'
-import useSidebar from '@/components/mind-map/hooks/useSidebar'
+import { useSidebar } from '@/components/mind-map/hooks/useSidebar'
 import UploadImage from '@/components/upload/image/index.vue'
 import Color from '@/components/mind-map/components/base/color.vue'
 import styleLayout from '@/components/mind-map/components/base/style-layout.vue'
 import StyleItem from '@/components/mind-map/components/base/style-item.vue'
 import SidebarContent from '@/components/mind-map/components/sidebar/content/index.vue'
+import bus from '@/utils/bus'
 
 const mindMap = inject('mindMap') as any
 const mindMapData = inject('mindMapData') as any

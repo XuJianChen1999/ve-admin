@@ -25,8 +25,8 @@
 <script setup lang="ts">
 import type { VNode, Component } from 'vue'
 import type { RouteLocationNormalizedLoaded } from 'vue-router'
-import useConfigStore from '@/stores/modules/config'
-import useKeepAliveStore from '@/stores/modules/keep-alive'
+import { useConfigStore } from '@/stores/modules/config'
+import { useKeepAliveStore } from '@/stores/modules/keep-alive'
 import IframeView from '@/layouts/components/iframe/index.vue'
 
 const configStore = useConfigStore()

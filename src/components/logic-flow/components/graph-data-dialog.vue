@@ -9,7 +9,7 @@
 
 <script setup lang="ts">
 import type LogicFlow from '@logicflow/core'
-import useModal from '@/hooks/useModal'
+import { useModal } from '@/hooks/useModal'
 
 const JsonEditor = defineAsyncComponent(() => import('@/components/json-editor/index.vue'))
 

@@ -44,8 +44,8 @@
 
 <script setup lang="ts">
 import { baseName } from '@/constant'
-import useAuthStore from '@/stores/modules/auth'
-import useConfigStore from '@/stores/modules/config'
+import { useAuthStore } from '@/stores/modules/auth'
+import { useConfigStore } from '@/stores/modules/config'
 import LayoutAside from '@/layouts/components/aside/index.vue'
 import LayoutHeader from '@/layouts/components/header/index.vue'
 import LayoutContent from '@/layouts/components/content/index.vue'

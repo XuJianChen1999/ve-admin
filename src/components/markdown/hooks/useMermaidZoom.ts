@@ -3,7 +3,7 @@ import type {
   MermaidZoomControls,
 } from '@/components/markdown/types/mermaid'
 
-const useMermaidZoom = (options: UseMermaidZoomOptions): MermaidZoomControls => {
+export const useMermaidZoom = (options: UseMermaidZoomOptions): MermaidZoomControls => {
   const { container } = options
   const scale = ref<number>(1)
   const posX = ref<number>(0)
@@ -170,4 +170,3 @@ const useMermaidZoom = (options: UseMermaidZoomOptions): MermaidZoomControls => 
   }
 }
 
-export default useMermaidZoom

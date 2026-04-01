@@ -32,7 +32,7 @@
 
 <script setup lang="ts">
 import { useDebounceFn } from '@vueuse/core'
-import useMindMapStore from '@/stores/modules/mind-map'
+import { useMindMapStore } from '@/stores/modules/mind-map'
 import bus from '@/utils/bus'
 
 const mindMap = inject('mindMap') as any

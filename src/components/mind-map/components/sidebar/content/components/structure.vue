@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-03-11 14:05:52
- * @LastEditTime: 2026-03-19 05:57:54
+ * @LastEditTime: 2026-04-01 22:02:48
  * @LastEditors: Xujianchen
  * @Description: 侧边栏-结构
 -->
@@ -26,8 +26,8 @@
 <script setup lang="ts">
 import { layoutList } from 'simple-mind-map/src/constants/constant.js'
 import { manualSave } from '@/components/mind-map/utils/data'
+import { useSidebar } from '@/components/mind-map/hooks/useSidebar'
 import SidebarContent from '@/components/mind-map/components/sidebar/content/index.vue'
-import useSidebar from '@/components/mind-map/hooks/useSidebar'
 
 const { isShow } = useSidebar('structure')
 

@@ -26,10 +26,9 @@
 
 <script setup lang="ts">
 import type { BaseMarkdownProps } from '@/components/markdown/types'
-
 import { useDebounceFn } from '@vueuse/core'
-import useConfigStore from '@/stores/modules/config'
-import useShiki from '@/components/markdown/hooks/shiki'
+import { useConfigStore } from '@/stores/modules/config'
+import { useShiki } from '@/components/markdown/hooks/useShiki'
 
 const modelValue = defineModel<boolean>({ default: false })
 const props = withDefaults(defineProps<BaseMarkdownProps>(), {

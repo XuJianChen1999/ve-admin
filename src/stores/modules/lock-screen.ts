@@ -1,3 +1,10 @@
+/*
+ * @Author: Xujianchen
+ * @Date: 2026-02-09 09:31:02
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2026-04-01 21:45:00
+ * @Description: 锁屏管理
+ */
 import { useIdle } from '@vueuse/core'
 import { baseName } from '@/constant'
 import { STORAGE_IS_LOCK, STORAGE_LOCK_PASSWORD } from '@/constant/storage'
@@ -7,7 +14,7 @@ import type { LockScreenState } from '@/stores/types/lock-screen'
 
 const DEFAULT_LOCK_TIME = 60 * 60 * 1000
 
-const lockStore = defineStore(`${baseName}__lock-screen`, (): LockScreenState => {
+export const useLockStore = defineStore(`${baseName}__lock-screen`, (): LockScreenState => {
   const route = useRoute()
   const { idle } = useIdle(DEFAULT_LOCK_TIME)
 
@@ -76,4 +83,3 @@ const lockStore = defineStore(`${baseName}__lock-screen`, (): LockScreenState =>
   }
 })
 
-export default lockStore

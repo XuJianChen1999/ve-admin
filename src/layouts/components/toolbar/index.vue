@@ -59,11 +59,10 @@
 
 <script setup lang="ts">
 import { messageConfirm } from '@/app/message'
-import { renderIcon } from '@/app/render'
 import { useFullscreen } from '@vueuse/core'
-import useConfigStore from '@/stores/modules/config'
-import useLockStore from '@/stores/modules/lock-screen'
-import useUserStore from '@/stores/modules/user'
+import { useConfigStore } from '@/stores/modules/config'
+import { useLockStore } from '@/stores/modules/lock-screen'
+import { useUserStore } from '@/stores/modules/user'
 import ConfigDrawer from '@/components/config/config-drawer/index.vue'
 import LockScreen from '@/components/lock-screen/index.vue'
 import ToggleTheme from '@/components/config/toggle-theme/index.vue'

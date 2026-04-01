@@ -47,7 +47,7 @@
 
 <script setup>
 import tinycolor from 'tinycolor2'
-import useConfigStore from '@/stores/modules/config'
+import { useConfigStore } from '@/stores/modules/config'
 
 const configStore = useConfigStore()
 

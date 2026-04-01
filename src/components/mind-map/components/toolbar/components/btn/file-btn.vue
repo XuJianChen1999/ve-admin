@@ -31,8 +31,8 @@
 import { ElLoading, ElNotification } from 'element-plus'
 import { message } from '@/app/message'
 import { exampleData, setData, getData } from '@/components/mind-map/utils/data'
-import useConfigStore from '@/stores/modules/config'
-import useMindMapStore from '@/stores/modules/mind-map'
+import { useConfigStore } from '@/stores/modules/config'
+import { useMindMapStore } from '@/stores/modules/mind-map'
 import bus from '@/utils/bus'
 
 const props = withDefaults(

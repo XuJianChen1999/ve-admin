@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-03-04 16:05:37
- * @LastEditTime: 2026-03-19 05:52:07
+ * @LastEditTime: 2026-04-01 22:02:58
  * @LastEditors: Xujianchen
  * @Description: 思维导图
 -->
@@ -24,9 +24,9 @@
 import type { CSSProperties } from 'vue'
 import { getData } from '@/components/mind-map/utils/data'
 import { RenderSidebar } from '@/components/mind-map/components/sidebar/render'
+import { useMindMap } from '@/components/mind-map/hooks/useMindMap'
+import { useMindMapTheme } from '@/components/mind-map/hooks/useMindMapTheme'
 import bus from '@/utils/bus'
-import useMindMap from '@/components/mind-map/hooks/useMindMap'
-import useMindMapTheme from '@/components/mind-map/hooks/useMindMapTheme'
 import Toolbar from '@/components/mind-map/components/toolbar/index.vue'
 import ContextMenu from '@/components/mind-map/components/base/context-menu.vue'
 

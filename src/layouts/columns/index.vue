@@ -85,11 +85,11 @@
 </template>
 
 <script setup lang="ts">
+import type { RouteItem } from '@/router/types'
 import { addUnit } from '@/utils/style'
 import { REDIRECT_HOME_NAME } from '@/constant/router'
-import type { RouteItem } from '@/router/types'
-import useAuthStore from '@/stores/modules/auth'
-import useConfigStore from '@/stores/modules/config'
+import { useAuthStore } from '@/stores/modules/auth'
+import { useConfigStore } from '@/stores/modules/config'
 import Tippy from '@/components/tippy/index.vue'
 import LayoutHeader from '@/layouts/components/header/index.vue'
 import LayoutContent from '@/layouts/components/content/index.vue'

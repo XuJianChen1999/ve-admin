@@ -1,8 +1,8 @@
-import useConfigStore from '@/stores/modules/config'
 import type LogicFlow from '@logicflow/core'
-import type { LogicFlowProps } from '../types'
+import type { LogicFlowProps } from '@/components/logic-flow/types'
+import { useConfigStore } from '@/stores/modules/config'
 
-interface UseLogicFlowReturn {
+export interface UseLogicFlowReturn {
   lf: Ref<LogicFlow | null>
   render: (config: LogicFlowProps['model']) => void
   toggleTheme: (dark: boolean) => void
@@ -17,7 +17,7 @@ const loadedCss = new Set<string>()
  * @param {Function} onReady 初始化完成回调
  * @returns {UseLogicFlowReturn}
  */
-const useLogicFlow = (
+export const useLogicFlow = (
   container: Ref<HTMLDivElement | null>,
   options: LogicFlowProps,
   onReady?: (lf: LogicFlow) => void
@@ -115,4 +115,3 @@ const useLogicFlow = (
   }
 }
 
-export default useLogicFlow

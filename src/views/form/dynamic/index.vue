@@ -51,14 +51,14 @@
 </template>
 
 <script setup lang="ts">
-import { ElMessage } from 'element-plus'
-import { renderIcon } from '@/app/render'
 import type {
   FormConfig,
   ComponentType,
   DynamicFormInstance,
 } from '@/components/dynamic-form/types'
-import useModal from '@/hooks/useModal'
+import { ElMessage } from 'element-plus'
+import { renderIcon } from '@/app/render'
+import { useModal } from '@/hooks/useModal'
 import DynamicForm from '@/components/dynamic-form/index.vue'
 
 type OptionItem = {

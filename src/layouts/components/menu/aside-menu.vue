@@ -44,7 +44,7 @@
 import type { RouteItem } from '@/router/types'
 import { ExternalRouteType } from '@/router/types'
 import { SupportLanguages } from '@/constant'
-import useConfigStore from '@/stores/modules/config'
+import { useConfigStore } from '@/stores/modules/config'
 import Tippy from '@/components/tippy/index.vue'
 
 const props = withDefaults(

@@ -24,7 +24,7 @@
 
 <script setup lang="ts">
 import { shortcutKeyList } from '@/components/mind-map/config/sidebar'
-import useSidebar from '@/components/mind-map/hooks/useSidebar'
+import { useSidebar } from '@/components/mind-map/hooks/useSidebar'
 import SidebarContent from '@/components/mind-map/components/sidebar/content/index.vue'
 
 const { isShow } = useSidebar('shortcutKey')

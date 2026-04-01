@@ -10,7 +10,6 @@ import {
   DatasetComponent,
   TransformComponent,
 } from 'echarts/components'
-
 import {
   tryOnUnmounted,
   useDebounceFn,
@@ -18,8 +17,8 @@ import {
   useTimeoutFn,
   useWindowSize,
 } from '@vueuse/core'
+import { useConfigStore } from '@/stores/modules/config'
 import * as echarts from 'echarts/core'
-import useConfigStore from '@/stores/modules/config'
 
 echarts.use([
   TitleComponent,
@@ -33,7 +32,7 @@ echarts.use([
   CanvasRenderer,
 ])
 
-const useEcharts = (el: Ref<HTMLDivElement>) => {
+export const useEcharts = (el: Ref<HTMLDivElement>) => {
   let chartInstance: echarts.ECharts | null = null
   let cacheOptions: EChartsOption = {}
   const isActive = ref<boolean>(false)
@@ -191,4 +190,3 @@ const useEcharts = (el: Ref<HTMLDivElement>) => {
   }
 }
 
-export default useEcharts

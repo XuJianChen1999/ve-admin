@@ -3,9 +3,9 @@ import { initDynamicRouter, flatRoutes } from '@/router/helper/utils'
 import { basicRoutes } from '@/router/routes/basic'
 import { baseName } from '@/constant'
 import { LOGIN_NAME, REDIRECT_HOME_NAME, ROUTE_WHITE_LIST } from '@/constant/router'
-import useBProgress from '@/hooks/useBProgress'
-import useAuthStore from '@/stores/modules/auth'
-import useUserStore from '@/stores/modules/user'
+import { useBProgress } from '@/hooks/useBProgress'
+import { useAuthStore } from '@/stores/modules/auth'
+import { useUserStore } from '@/stores/modules/user'
 
 const bp = useBProgress()
 

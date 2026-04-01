@@ -18,7 +18,7 @@
 
 <script setup lang="ts">
 import { isString } from '@/utils/type'
-import { lazyRenderElementPlus } from '../../render'
+import { lazyRenderElementPlus } from '../render'
 
 type CheckboxValue = string | number | boolean
 type ComponentType = 'checkbox' | 'checkbox-button'

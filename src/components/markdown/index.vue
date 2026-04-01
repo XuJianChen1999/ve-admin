@@ -31,9 +31,9 @@
 <script setup lang="ts">
 import type { ThemeType } from '@/stores/types/config'
 import type { MarkdownProps, MarkdownEmits } from '@/components/markdown/types'
-import MarkdownProvider from '@/components/markdown//components/provider/index.vue'
-import useMarkdown from '@/components/markdown/hooks/markdown'
-import userConfigStore from '@/stores/modules/config'
+import { useConfigStore } from '@/stores/modules/config'
+import { useMarkdown } from '@/components/markdown/hooks/useMarkdown'
+import MarkdownProvider from '@/components/markdown/components/provider/index.vue'
 
 const props = withDefaults(defineProps<MarkdownProps>(), {
   content: '',
@@ -46,7 +46,7 @@ const props = withDefaults(defineProps<MarkdownProps>(), {
 const emits = defineEmits<MarkdownEmits>()
 
 const slots = useSlots()
-const configStore = userConfigStore()
+const configStore = useConfigStore()
 const { parsedBlocks, getComponent, getComponentSlots, getComponentProps } = useMarkdown(props)
 
 const bindProps = computed(() => {

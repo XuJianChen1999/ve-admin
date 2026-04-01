@@ -1,9 +1,9 @@
+import type { SupportLanguagesType } from '@/stores/types/config'
 import { useI18n as useVueI18n } from 'vue-i18n'
 import { SupportLanguages } from '@/constant'
-import type { SupportLanguagesType } from '@/stores/types/config'
-import useConfigStore from '@/stores/modules/config'
+import { useConfigStore } from '@/stores/modules/config'
 
-interface UseI18nState {
+export interface UseI18nState {
   locale: Ref<SupportLanguagesType>
   currentLocale: ComputedRef<SupportLanguagesType>
   toggleLocale: (lang: SupportLanguagesType) => Promise<void>
@@ -11,7 +11,7 @@ interface UseI18nState {
   t: (key: string, ...args: any[]) => string
 }
 
-const useI18n = (): UseI18nState => {
+export const useI18n = (): UseI18nState => {
   const { t } = useVueI18n()
   const configStore = useConfigStore()
 
@@ -46,4 +46,3 @@ const useI18n = (): UseI18nState => {
   }
 }
 
-export default useI18n

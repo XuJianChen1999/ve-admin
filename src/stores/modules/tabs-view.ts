@@ -1,12 +1,12 @@
+import type { RouteItem } from '@/router/types'
+import type { TabsViewState, TabViewItem, CloseTabsViewType } from '@/stores/types/tabs-view'
 import { baseName, IconTypeMap } from '@/constant'
 import { REDIRECT_HOME_NAME } from '@/constant/router'
 import { STORAGE_TABS_VIEW } from '@/constant/storage'
 import { setStorage, getStorage } from '@/utils/storage'
 import { getUrlWithParams } from '@/utils/utils'
-import type { RouteItem } from '@/router/types'
-import type { TabsViewState, TabViewItem, CloseTabsViewType } from '@/stores/types/tabs-view'
-import useKeepAliveStore from '@/stores/modules/keep-alive'
-import useAuthStore from '@/stores/modules/auth'
+import { useKeepAliveStore } from '@/stores/modules/keep-alive'
+import { useAuthStore } from '@/stores/modules/auth'
 import router from '@/router'
 
 const getRedirect = (menus: RouteItem[]) => {
@@ -26,7 +26,7 @@ const getRedirect = (menus: RouteItem[]) => {
   }
 }
 
-const tabsViewStore = defineStore(`${baseName}__tabs-view`, (): TabsViewState => {
+export const useTabsViewStore = defineStore(`${baseName}__tabs-view`, (): TabsViewState => {
   const keepAliveStore = useKeepAliveStore()
   const authStore = useAuthStore()
 
@@ -137,4 +137,3 @@ const tabsViewStore = defineStore(`${baseName}__tabs-view`, (): TabsViewState =>
   }
 })
 
-export default tabsViewStore

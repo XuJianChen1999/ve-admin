@@ -48,8 +48,8 @@
 import type { ComponentInstance } from 'vue'
 import type { FormItemRule, FormInstance } from 'element-plus'
 import type { DynamicFormProps, DynamicFormInstance, FormConfig, FormModelType } from './types'
-import { RenderSlot, RenderCustomComponent } from './render'
-import { getComponent, getNestedValue, setNestedValue } from './utils'
+import { RenderSlot, RenderCustomComponent } from './components/render'
+import { getComponent, getNestedValue, setNestedValue } from './helper/utils'
 import { isArray } from '@/utils/type'
 import { toCamelCase } from '@/utils/utils'
 

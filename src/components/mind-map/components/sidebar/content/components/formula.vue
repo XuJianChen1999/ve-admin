@@ -34,10 +34,10 @@
 import { formulaList } from '@/components/mind-map/config/constant'
 import { message } from '@/app/message'
 import { loadModule } from '@/utils/load'
-import useMindMapStore from '@/stores/modules/mind-map'
+import { useMindMapStore } from '@/stores/modules/mind-map'
+import { useSidebar } from '@/components/mind-map/hooks/useSidebar'
 import bus from '@/utils/bus'
 import SidebarContent from '@/components/mind-map/components/sidebar/content/index.vue'
-import useSidebar from '@/components/mind-map/hooks/useSidebar'
 
 type FormulaItem = {
   overview: string

@@ -23,7 +23,7 @@
 
 <script setup lang="ts">
 import VueJsonPretty from 'vue-json-pretty'
-import useConfigStore from '@/stores/modules/config'
+import { useConfigStore } from '@/stores/modules/config'
 import 'vue-json-pretty/lib/styles.css'
 
 export type ModelValueType = string | number | boolean | unknown[] | Record<string, unknown> | null

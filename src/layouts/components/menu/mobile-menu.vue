@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-13 17:22:55
- * @LastEditTime: 2026-02-04 17:09:24
+ * @LastEditTime: 2026-04-01 21:42:04
  * @LastEditors: Xujianchen
  * @Description: 移动端菜单
 -->
@@ -28,9 +28,9 @@
 </template>
 
 <script setup lang="ts">
-import { getProperty } from '@/utils/style'
 import type { RouteItem } from '@/router/types'
-import useConfigStore from '@/stores/modules/config'
+import { getProperty } from '@/utils/style'
+import { useConfigStore } from '@/stores/modules/config'
 import Drawer from '@/components/drawer/index.vue'
 import AsideMenu from '@/layouts/components/menu/aside-menu.vue'
 

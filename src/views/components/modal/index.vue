@@ -72,8 +72,8 @@
 </template>
 
 <script setup lang="ts">
+import { useModal } from '@/hooks/useModal'
 import Drawer from '@/components/drawer/index.vue'
-import useModal from '@/hooks/useModal'
 
 const { Modal, modalVisible, open } = useModal()
 

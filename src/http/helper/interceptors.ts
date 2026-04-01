@@ -1,19 +1,20 @@
 /*
  * @Author: Xujianchen
  * @Date: 2026-03-26 11:00:44
- * @LastEditTime: 2026-03-26 11:05:36
+ * @LastEditTime: 2026-04-01 22:07:23
  * @LastEditors: Xujianchen
  * @Description: 拦截器
  */
 import type { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios'
+import type { Result } from '@/http/interface/response'
+import type { RequestConfig } from '@/http/interface/config'
 import { ElMessage } from 'element-plus'
 import { storeToRefs } from 'pinia'
 import { addPending, removePending } from '@/http/helper/httpCancel'
 import { checkStatus } from '@/http/helper/checkStatus'
-import userStore from '@/stores/modules/user'
+import { useUserStore } from '@/stores/modules/user'
 import axios from 'axios'
-import type { Result } from '@/http/interface/response'
-import type { RequestConfig } from '@/http/interface/config'
+
 
 // 请求拦截器
 export const setupRequestInterceptor = (instance: AxiosInstance): void => {
@@ -21,7 +22,7 @@ export const setupRequestInterceptor = (instance: AxiosInstance): void => {
     (config) => {
       addPending(config)
 
-      const { token } = storeToRefs(userStore())
+      const { token } = storeToRefs(useUserStore())
       if (token.value) {
         config.headers.Authorization = `Bearer ${token.value}`
       }

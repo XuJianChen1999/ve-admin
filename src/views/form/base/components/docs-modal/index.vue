@@ -43,7 +43,7 @@
 
 <script setup lang="ts">
 import { isString } from '@/utils/type'
-import useModal from '@/hooks/useModal'
+import { useModal } from '@/hooks/useModal'
 import DataTable from '@/components/table/index.vue'
 import PropsDesc from './props-desc.vue'
 import SlotsDesc from './slots-desc.vue'

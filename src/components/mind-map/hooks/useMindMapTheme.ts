@@ -1,7 +1,7 @@
 import { messageConfirm } from '@/app/message'
 import { manualSave } from '@/components/mind-map/utils/data'
-import useMindMapStore from '@/stores/modules/mind-map'
-import useConfigStore from '@/stores/modules/config'
+import { useMindMapStore } from '@/stores/modules/mind-map'
+import { useConfigStore } from '@/stores/modules/config'
 import themeList from 'simple-mind-map-plugin-themes/themeList.js'
 import themeImgMap from 'simple-mind-map-plugin-themes/themeImgMap.js'
 
@@ -12,7 +12,7 @@ const mindMapThemeList = themeList.map((item: any) => {
   }
 })
 
-const useMindMapTheme = () => {
+export const useMindMapTheme = () => {
   const mindMapStore = useMindMapStore()
   const configStore = useConfigStore()
 
@@ -123,4 +123,4 @@ const useMindMapTheme = () => {
     toggleMindMapDarkMode,
   }
 }
-export default useMindMapTheme
+

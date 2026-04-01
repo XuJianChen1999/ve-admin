@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-03-10 14:31:01
- * @LastEditTime: 2026-03-11 16:38:08
+ * @LastEditTime: 2026-04-01 22:02:52
  * @LastEditors: Xujianchen
  * @Description: 侧边栏-主题
 -->
@@ -27,8 +27,8 @@
 </template>
 
 <script setup lang="ts">
-import useSidebar from '@/components/mind-map/hooks/useSidebar'
-import useMindMapTheme from '@/components/mind-map/hooks/useMindMapTheme'
+import { useSidebar } from '@/components/mind-map/hooks/useSidebar'
+import { useMindMapTheme } from '@/components/mind-map/hooks/useMindMapTheme'
 import SidebarContent from '@/components/mind-map/components/sidebar/content/index.vue'
 
 const mindMap = inject('mindMap') as any

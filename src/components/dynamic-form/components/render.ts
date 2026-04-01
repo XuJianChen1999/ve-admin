@@ -1,6 +1,6 @@
 import type { FormConfig, FormModelType } from '@/components/dynamic-form/types'
 import { isFunc, isObject } from '@/utils/type'
-import { getNestedValue, setNestedValue } from './utils'
+import { getNestedValue, setNestedValue } from '../helper/utils'
 
 // 渲染动态表单配置的组件插槽
 export const RenderSlot = defineComponent({

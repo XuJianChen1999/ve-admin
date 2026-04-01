@@ -20,7 +20,7 @@
 </template>
 
 <script setup lang="ts">
-import useModal from '@/hooks/useModal'
+import { useModal } from '@/hooks/useModal'
 
 const { Modal, open, close } = useModal()
 

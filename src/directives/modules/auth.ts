@@ -1,13 +1,13 @@
 /*
  * @Author: Xujianchen
  * @Date: 2026-02-13 09:45:10
- * @LastEditTime: 2026-02-13 10:21:55
+ * @LastEditTime: 2026-04-01 21:26:40
  * @LastEditors: Xujianchen
  * @Description: 权限指令
  */
 import type { Directive } from 'vue'
 import { isArray, isObject } from '@/utils/type'
-import useAuthStore from '@/stores/modules/auth'
+import { useAuthStore } from '@/stores/modules/auth'
 
 type AuthBindingValue =
   | string[] // 简写模式：['sys:user:add']

@@ -8,12 +8,12 @@ import {
   setStorageMindMapData,
 } from '@/components/mind-map/utils/data'
 import { hasFileURL, handleClipboardText, loadMindMapPlugin } from '@/components/mind-map/utils'
+import { useMindMapTheme } from '@/components/mind-map/hooks/useMindMapTheme'
+import { useMindMapStore } from '@/stores/modules/mind-map'
 import Themes from 'simple-mind-map-plugin-themes'
-import useMindMapTheme from '@/components/mind-map/hooks/useMindMapTheme'
-import useMindMapStore from '@/stores/modules/mind-map'
 import bus from '@/utils/bus'
 
-const useMindMap = () => {
+export const useMindMap = () => {
   const mindMapStore = useMindMapStore()
   const mindMapTheme = useMindMapTheme()
 
@@ -210,4 +210,3 @@ const useMindMap = () => {
   }
 }
 
-export default useMindMap

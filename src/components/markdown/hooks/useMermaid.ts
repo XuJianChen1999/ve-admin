@@ -2,13 +2,13 @@ import type { MermaidConfig } from 'mermaid'
 import { useThrottleFn } from '@vueuse/core'
 import { isString } from '@/utils/type'
 
-interface UseMermaidOptions {
+export interface UseMermaidOptions {
   id?: string
   theme?: MermaidConfig['theme']
   config?: Partial<MermaidConfig>
 }
 
-interface MdMermaidConfig extends MermaidConfig {
+export interface MdMermaidConfig extends MermaidConfig {
   id: string
 }
 
@@ -37,7 +37,7 @@ const getMermaidContainer = (): HTMLElement => {
   return mermaidContainer
 }
 
-const useMermaid = (content: string | Ref<string>, options: ComputedRef<UseMermaidOptions>) => {
+export const useMermaid = (content: string | Ref<string>, options: ComputedRef<UseMermaidOptions>) => {
   const mermaidConfig = computed<MdMermaidConfig>(() => {
     const optionsValue = options.value
     const dftOptions: UseMermaidOptions = {
@@ -115,4 +115,3 @@ const useMermaid = (content: string | Ref<string>, options: ComputedRef<UseMerma
   }
 }
 
-export default useMermaid

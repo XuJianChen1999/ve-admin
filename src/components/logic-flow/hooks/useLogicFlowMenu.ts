@@ -1,6 +1,6 @@
 import type LogicFlow from '@logicflow/core'
 
-interface MenuConfig {
+export interface MenuConfig {
   visible: boolean
   show: boolean
   pos: {
@@ -10,7 +10,7 @@ interface MenuConfig {
   data: any
 }
 
-interface UseLogicFlowMenuReturn {
+export interface UseLogicFlowMenuReturn {
   menuConfig: Ref<MenuConfig>
   closeMenu: () => void
   openMenu: (e: MouseEvent, data: any) => void
@@ -24,7 +24,7 @@ interface UseLogicFlowMenuReturn {
  * @param {Ref<any>} contextMenuRef 右键菜单组件实例
  * @returns {UseLogicFlowMenuReturn}
  */
-const useLogicFlowMenu = (
+export const useLogicFlowMenu = (
   containerRef: Ref<HTMLElement | null>,
   menuRef: Ref<HTMLElement | null>,
   contextMenuRef: Ref<any>
@@ -116,4 +116,3 @@ const useLogicFlowMenu = (
   }
 }
 
-export default useLogicFlowMenu

@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-28 11:16:33
- * @LastEditTime: 2026-03-19 15:56:49
+ * @LastEditTime: 2026-04-01 21:31:41
  * @LastEditors: Xujianchen
  * @Description: 全局配置弹窗
 -->
@@ -209,10 +209,10 @@
 </template>
 
 <script setup lang="ts">
+import type { ComponentSize, BaseConfigState, LayoutsType } from '@/stores/types/config'
 import { renderIcon } from '@/app/render'
 import { ThemeKeys, Layouts } from '@/constant'
-import type { ComponentSize, BaseConfigState, LayoutsType } from '@/stores/types/config'
-import useConfigStore from '@/stores/modules/config'
+import { useConfigStore } from '@/stores/modules/config'
 import Drawer from '@/components/drawer/index.vue'
 import Tippy from '@/components/tippy/index.vue'
 import ToggleColor from '@/components/config/toggle-color/index.vue'

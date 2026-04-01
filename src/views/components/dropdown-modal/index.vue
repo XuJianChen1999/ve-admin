@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-03-19 10:59:28
- * @LastEditTime: 2026-03-19 17:11:41
+ * @LastEditTime: 2026-04-01 21:42:38
  * @LastEditors: Xujianchen
  * @Description: 下拉菜单弹窗
 -->
@@ -67,8 +67,8 @@
 
 <script setup lang="ts">
 import type { DropdownModalExpose } from '@/components/dropdown-modal/types'
+import { useConfigStore } from '@/stores/modules/config'
 import DropdownModal from '@/components/dropdown-modal/index.vue'
-import useConfigStore from '@/stores/modules/config'
 
 const configStore = useConfigStore()
 

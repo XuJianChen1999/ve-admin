@@ -4,7 +4,7 @@ import type { RouteItem } from '@/router/types'
 import { IconTypeMap } from '@/constant'
 import DefaultMenus from '@/constant/menus'
 
-const authStore = defineStore(`${baseName}__auth`, (): AuthState => {
+export const useAuthStore = defineStore(`${baseName}__auth`, (): AuthState => {
   const routesReady = ref<boolean>(false)
   const menuList = ref<RouteItem[]>([])
   const permissions = ref<string[]>(['sys:user:add', 'sys:user:preview'])
@@ -48,4 +48,3 @@ const authStore = defineStore(`${baseName}__auth`, (): AuthState => {
   }
 })
 
-export default authStore

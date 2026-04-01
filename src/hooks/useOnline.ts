@@ -1,7 +1,7 @@
 /*
  * @Author: Xujianchen
  * @Date: 2026-01-15 16:54:03
- * @LastEditTime: 2026-01-15 18:04:07
+ * @LastEditTime: 2026-04-01 21:54:20
  * @LastEditors: Xujianchen
  * @Description: 网络是否可用
  */
@@ -11,7 +11,7 @@ export interface UseOnlineState {
   online: Ref<boolean>
 }
 
-const useOnline = (): UseOnlineState => {
+export const useOnline = (): UseOnlineState => {
   const online = ref<boolean>(true)
 
   const showStatus = (val: boolean | Event) => {
@@ -35,4 +35,3 @@ const useOnline = (): UseOnlineState => {
   }
 }
 
-export default useOnline

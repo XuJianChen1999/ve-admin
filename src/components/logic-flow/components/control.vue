@@ -43,7 +43,7 @@
 import type LogicFlow from '@logicflow/core'
 import type { ControlItem } from '../types'
 import { message } from '@/app/message'
-import useConfigStore from '@/stores/modules/config'
+import { useConfigStore } from '@/stores/modules/config'
 import GraphDataDialog from './graph-data-dialog.vue'
 
 const props = withDefaults(

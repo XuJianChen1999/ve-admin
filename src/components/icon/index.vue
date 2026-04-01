@@ -3,14 +3,14 @@
 </template>
 
 <script setup lang="ts" name="Icon">
-import { ElIcon } from 'element-plus'
-import { Icon } from '@iconify/vue'
 import type { CSSProperties } from 'vue'
 import type { IconType } from '@/stores/types/config'
+import { ElIcon } from 'element-plus'
+import { Icon } from '@iconify/vue'
 import { IconTypeMap } from '@/constant'
 import { addUnit } from '@/utils/style'
 import { isString } from '@/utils/type'
-import useConfigStore from '@/stores/modules/config'
+import { useConfigStore } from '@/stores/modules/config'
 import SvgIcon from './svg-icon.vue'
 
 defineOptions({ name: 'Icon' })

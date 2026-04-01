@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-02-02 18:20:21
- * @LastEditTime: 2026-02-03 15:31:55
+ * @LastEditTime: 2026-04-01 22:05:02
  * @LastEditors: Xujianchen
  * @Description: 图片滑动验证
 -->
@@ -78,11 +78,11 @@
 </template>
 
 <script setup lang="ts" name="SlideVerifyImg">
-import { addUnit } from '@/utils/style'
 import type { CSSProperties } from 'vue'
-import type { SlideVerifyImgProps, SlideVerifyImgEmits } from '../types'
+import type { SlideVerifyImgProps, SlideVerifyImgEmits } from '@/components/slide-verify/types'
+import { addUnit } from '@/utils/style'
 import { defaultImgProps } from '../default'
-import useSlideVerify from '../useSlideVerify'
+import { useSlideVerify } from '../useSlideVerify'
 
 defineOptions({ name: 'SlideVerifyImg' })
 const isPassing = defineModel<boolean>('isPassing', { default: false })
