@@ -30,7 +30,7 @@ html.dark {
       background-color: transparent !important;
     }
   }
-  .code-content :deep(pre) {
+  .code-content ::deep(pre) {
     background-color: transparent;
   }
   pre code {

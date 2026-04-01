@@ -30,7 +30,7 @@ const setupApp = async () => {
 }
 
 const initStyle = async () => {
-  const configStore = (await import('./stores/modules/config'))?.default()
+  const configStore = (await import('./stores/modules/config'))?.useConfigStore()
 
   togglePrimaryColor(configStore.config[ThemeKeys.PrimaryColorKey])
   setProperty('--el-border-radius-base', `${configStore.config.componentRadius}px`)
