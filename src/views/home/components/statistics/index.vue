@@ -59,10 +59,6 @@ const cards = Object.fromEntries(
 :deep(.el-divider--horizontal) {
   margin: 12px 0 !important;
 }
-:deep(.el-card) {
-  border: none;
-  box-shadow: var(--app-box-shadow);
-}
 :deep(.el-col) {
   margin-bottom: 0 !important;
 }

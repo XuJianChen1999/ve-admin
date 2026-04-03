@@ -14,29 +14,50 @@
         <toggle-theme />
         <toggle-color />
         <toggle-language />
-        <el-dropdown v-if="!isMobile" @command="handleCommand">
-          <div class="icon-box">
-            <icon name="layout" size="20" svg />
-          </div>
-          <template #dropdown>
-            <el-dropdown-menu>
-              <el-dropdown-item :icon="renderIcon({ name: 'pic-left', svg: true })" command="left"
-                >居右</el-dropdown-item
-              >
-              <el-dropdown-item
-                :icon="renderIcon({ name: 'pic-center', svg: true })"
-                command="center"
-                >居中</el-dropdown-item
-              >
-              <el-dropdown-item :icon="renderIcon({ name: 'pic-right', svg: true })" command="right"
-                >居左</el-dropdown-item
-              >
-            </el-dropdown-menu>
-          </template>
-        </el-dropdown>
+        <template v-if="!isMobile">
+          <el-dropdown @command="handleCommand">
+            <div class="icon-box">
+              <icon name="layout" size="20" svg />
+            </div>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item :icon="renderIcon({ name: 'pic-left', svg: true })" command="left"
+                  >居右</el-dropdown-item
+                >
+                <el-dropdown-item
+                  :icon="renderIcon({ name: 'pic-center', svg: true })"
+                  command="center"
+                  >居中</el-dropdown-item
+                >
+                <el-dropdown-item
+                  :icon="renderIcon({ name: 'pic-right', svg: true })"
+                  command="right"
+                  >居左</el-dropdown-item
+                >
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+          <el-dropdown @command="handleCommandColumn">
+            <div class="icon-box">
+              <icon name="smile" size="20" svg />
+            </div>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item
+                  :icon="renderIcon({ name: 'picture', svg: true })"
+                  command="picture"
+                  >图片</el-dropdown-item
+                >
+                <el-dropdown-item :icon="renderIcon({ name: 'eye', svg: true })" command="eye"
+                  >表情</el-dropdown-item
+                >
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+        </template>
       </div>
     </div>
-    <login-layout :layout="loginLayout" :is-mobile="isMobile" />
+    <login-layout :layout="loginLayout" :is-mobile="isMobile" :column-type="columnType" />
   </div>
 </template>
 
@@ -44,7 +65,7 @@
 import type { LoginLayoutType } from '@/stores/types/user'
 import { baseName } from '@/constant'
 import { renderIcon } from '@/app/render'
-import { useConfigStore } from '@/stores/modules/config'
+import useConfigStore from '@/stores/modules/config'
 import ToggleTheme from '@/components/config/toggle-theme/index.vue'
 import ToggleLanguage from '@/components/config/toggle-language/index.vue'
 import ToggleColor from '@/components/config/toggle-color/index.vue'
@@ -55,10 +76,14 @@ const configStore = useConfigStore()
 const isMobile = computed(() => configStore.isMobile)
 
 const loginLayout = ref<LoginLayoutType>('left')
+const columnType = ref<string>('smile')
 
 const handleCommand = (command: LoginLayoutType) => {
-  console.log('🚀🚀🚀 --- handleCommand --- command---', command)
   loginLayout.value = command
+}
+
+const handleCommandColumn = (command: string) => {
+  columnType.value = command
 }
 </script>
 

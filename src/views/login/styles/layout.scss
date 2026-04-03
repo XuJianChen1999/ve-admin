@@ -24,6 +24,16 @@
     justify-content: center;
   }
 
+  &__desc {
+    position: absolute;
+    top: 100px;
+  }
+
+  &__brow {
+    position: absolute;
+    bottom: 160px;
+  }
+
   &__cover {
     display: flex;
     flex-direction: column;
