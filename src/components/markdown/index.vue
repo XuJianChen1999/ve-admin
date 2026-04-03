@@ -1,7 +1,7 @@
 <template>
   <markdown-provider v-bind="bindProps">
     <div class="markdown-wrapper" :style="{ backgroundColor, width, height }">
-      <div class="markdown-box">
+      <div class="markdown-box" ref="boxRef">
         <component
           v-for="(block, index) in parsedBlocks"
           :key="block.id || index"
@@ -31,13 +31,13 @@
 <script setup lang="ts">
 import type { ThemeType } from '@/stores/types/config'
 import type { MarkdownProps, MarkdownEmits } from '@/components/markdown/types'
-import { useConfigStore } from '@/stores/modules/config'
-import { useMarkdown } from '@/components/markdown/hooks/useMarkdown'
-import MarkdownProvider from '@/components/markdown/components/provider/index.vue'
+import MarkdownProvider from '@/components/markdown//components/provider/index.vue'
+import useMarkdown from '@/components/markdown/hooks/markdown'
+import userConfigStore from '@/stores/modules/config'
 
 const props = withDefaults(defineProps<MarkdownProps>(), {
   content: '',
-  isStreaming: false,
+  isStreaming: true,
   theme: 'light',
   width: 'calc(100% - 32px)',
   height: '60vh',
@@ -46,8 +46,22 @@ const props = withDefaults(defineProps<MarkdownProps>(), {
 const emits = defineEmits<MarkdownEmits>()
 
 const slots = useSlots()
-const configStore = useConfigStore()
-const { parsedBlocks, getComponent, getComponentSlots, getComponentProps } = useMarkdown(props)
+const configStore = userConfigStore()
+const { parsedBlocks, getComponent, getComponentSlots, getComponentProps, currentTypingBlockId } = useMarkdown(props)
+
+const boxRef = ref<HTMLElement>()
+
+// 流式打字时自动滚动到底部
+watch(
+  currentTypingBlockId,
+  async () => {
+    if (props.isStreaming && boxRef.value) {
+      await nextTick()
+      boxRef.value.scrollTop = boxRef.value.scrollHeight
+    }
+  },
+  { immediate: false }
+)
 
 const bindProps = computed(() => {
   return {

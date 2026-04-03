@@ -38,8 +38,14 @@ const getMd = () => {
   return mdPromise
 }
 
-export const useMarkdown = (props: MarkdownProps) => {
+const useMarkdown = (props: MarkdownProps) => {
   const parsedBlocks = ref<ParseMarkdownBlock[]>([])
+  // 打字机进度：block id -> 当前显示到的字符位置
+  const typingProgress = new Map<string, number>()
+  const typingTimers: Map<string, ReturnType<typeof setInterval>> = new Map()
+  const TYPING_SPEED = 15
+  // 当前正在打字机效果的block id，用于触发更新
+  const currentTypingBlockId = ref<string>('')
 
   // 获取组件
   const getComponent = (type: string): Component => {
@@ -58,19 +64,32 @@ export const useMarkdown = (props: MarkdownProps) => {
     const blockType = block.type
     const configKey = `${blockType}Config`
     const specificConfig = (p as Record<string, any>)[configKey] || {}
+    const blockId = block.id || `${blockType}-${index}`
 
-    return {
+    // 计算当前block应该显示的content（打字机效果）
+    // 无条件访问 currentTypingBlockId.value 以建立响应式依赖
+    void currentTypingBlockId.value
+    let displayContent = block.content
+    if (props.isStreaming) {
+      const progress = typingProgress.get(blockId) || 0
+      displayContent = block.content.slice(0, progress)
+    }
+
+    const result: Record<string, any> = {
       ...p,
       ...specificConfig,
-      content: block.content,
-      id: block.id || `${blockType}-${index}`,
-      ...(blockType === MarkdownBlockTypeEnum.Code ? { lang: block.lang } : {}),
-      ...(blockType === MarkdownBlockTypeEnum.Html
-        ? {
-            isCursor: p.isStreaming && index === parsedBlocks.value.length - 1,
-          }
-        : {}),
+      content: displayContent,
+      id: block.id || blockId,
     }
+
+    if (blockType === MarkdownBlockTypeEnum.Code) {
+      result.lang = block.lang
+    }
+    if (blockType === MarkdownBlockTypeEnum.Html) {
+      result.isCursor = p.isStreaming && index === parsedBlocks.value.length - 1
+    }
+
+    return result
   }
 
   // 加载css
@@ -129,10 +148,91 @@ export const useMarkdown = (props: MarkdownProps) => {
 
   onMounted(() => loadCss())
 
+  // 对单个block的content进行打字机效果
+  const typeBlockContent = (
+    block: ParseMarkdownBlock,
+    onComplete?: () => void
+  ) => {
+    const blockId = block.id || `block-${Math.random()}`
+    const targetLength = block.content.length
+
+    // 清除该block之前的定时器
+    const existingTimer = typingTimers.get(blockId)
+    if (existingTimer) {
+      clearInterval(existingTimer)
+      typingTimers.delete(blockId)
+    }
+
+    // 将block添加到显示列表（开始打字时显示）
+    const existingIndex = parsedBlocks.value.findIndex((b) => b.id === block.id)
+    if (existingIndex === -1) {
+      parsedBlocks.value.push({ ...block })
+    }
+
+    // 初始化进度为0
+    typingProgress.set(blockId, 0)
+    currentTypingBlockId.value = blockId
+
+    let currentLength = 0
+    const timer = setInterval(() => {
+      currentLength++
+      typingProgress.set(blockId, currentLength)
+      // 改变currentTypingBlockId触发Vue重新渲染
+      currentTypingBlockId.value = blockId + '-' + currentLength
+
+      if (currentLength >= targetLength) {
+        clearInterval(timer)
+        typingTimers.delete(blockId)
+        onComplete?.()
+      }
+    }, TYPING_SPEED)
+
+    typingTimers.set(blockId, timer)
+  }
+
+  // 清除所有打字机定时器
+  const clearAllTypingTimers = () => {
+    typingTimers.forEach((timer) => clearInterval(timer))
+    typingTimers.clear()
+    typingProgress.clear()
+    currentTypingBlockId.value = ''
+  }
+
   watch(
     () => props.content,
     async (content) => {
-      parsedBlocks.value = await parseMarkdown(content!)
+      clearAllTypingTimers()
+
+      if (!content) {
+        parsedBlocks.value = []
+        return
+      }
+
+      // 先完整解析markdown
+      const blocks = await parseMarkdown(content)
+
+      if (!props.isStreaming) {
+        parsedBlocks.value = blocks
+        return
+      }
+
+      // 流式场景：parsedBlocks初始为空，block在开始打字时才添加显示
+      parsedBlocks.value = []
+
+      const typeBlocksSequentially = (index: number) => {
+        if (index >= blocks.length) return
+
+        const targetBlock = blocks[index]
+        if (!targetBlock) return
+
+        typeBlockContent(targetBlock, () => {
+          // 当前block完成后再开始下一个
+          typeBlocksSequentially(index + 1)
+        })
+      }
+
+      // 开始第一个block的打字机效果
+      typeBlocksSequentially(0)
     },
     { immediate: true }
   )
@@ -140,6 +240,7 @@ export const useMarkdown = (props: MarkdownProps) => {
   return {
     md,
     parsedBlocks,
+    currentTypingBlockId,
     getComponent,
     getComponentSlots,
     getComponentProps,
@@ -147,3 +248,4 @@ export const useMarkdown = (props: MarkdownProps) => {
   }
 }
 
+export default useMarkdown

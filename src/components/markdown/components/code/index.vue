@@ -18,7 +18,7 @@
               svg
               :style="{
                 transition: 'transform 0.3s',
-                transform: `rotate(${!isExpand ? 0 : 90}deg)`,
+                transform: `rotate(${!isExpand ? 0 : 45}deg)`,
               }"
             />
           </div>
