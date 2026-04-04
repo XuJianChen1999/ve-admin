@@ -4,7 +4,9 @@
       <span class="title">交易量</span>
       <el-tag type="primary" size="small" effect="light">月</el-tag>
     </div>
-    <div class="statistics-total">93523</div>
+    <div class="statistics-total">
+      <el-statistic :value="outputValue" />
+    </div>
     <Echarts :options="options" height="36px" />
     <el-divider />
     <span class="statistics-bottom">本月同比2.8%</span>
@@ -12,9 +14,11 @@
 </template>
 
 <script setup lang="ts">
+import { useTransition } from '@/hooks/useTransition'
 import * as echarts from 'echarts'
-
 import Echarts from '@/components/echarts/index.vue'
+
+const { outputValue } = useTransition(0, 93523)
 
 const options = {
   grid: {
@@ -61,4 +65,3 @@ const options = {
 }
 </script>
 
-<style scoped lang="scss"></style>

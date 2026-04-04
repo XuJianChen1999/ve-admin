@@ -1,3 +1,10 @@
+<!--
+ * @Author: Xujianchen
+ * @Date: 2026-04-03 20:02:51
+ * @LastEditors: Xujianchen
+ * @LastEditTime: 2026-04-04 10:15:11
+ * @Description: 
+-->
 <template>
   <el-row :gutter="20">
     <el-col
@@ -41,6 +48,7 @@ const cards = Object.fromEntries(
     font-size: 26px;
     margin-top: calc(var(--app-spacing-small) * 3);
     font-weight: 600;
+    
   }
   &-trend {
     display: flex;

@@ -5,13 +5,19 @@
       <el-tag type="success" effect="light" size="small">年</el-tag>
     </div>
     <div class="statistics-total">
-      <el-statistic :value="3745"></el-statistic>
+      <el-statistic :value="outputValue"></el-statistic>
     </div>
     <el-progress :percentage="50" :show-text="false" />
     <el-divider />
     <span class="statistics-bottom">今日新增商品100</span>
   </el-card>
 </template>
+
+<script setup lang="ts">
+import { useTransition } from '@/hooks/useTransition'
+
+const { outputValue } = useTransition(0, 3745)
+</script>
 
 <style scoped>
 :deep(.el-progress) {

@@ -11,6 +11,11 @@ import DataChart from './components/data-chart/index.vue'
 </script>
 
 <style scoped lang="scss">
+:deep(.el-statistic__number) {
+      font-size: 26px;
+      font-weight: 600;
+    }
+
 .home {
   .img-box {
     width: 100%;

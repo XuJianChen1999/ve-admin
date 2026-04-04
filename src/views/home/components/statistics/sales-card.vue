@@ -1,17 +1,14 @@
-<!--
- * @Author: Xujianchen
- * @Date: 2026-03-19 05:46:11
- * @LastEditors: Xujianchen
- * @LastEditTime: 2026-04-04 09:59:33
- * @Description: 
--->
 <template>
   <el-card shadow="never">
     <div class="statistics-header flex">
       <span class="title">销售额度</span>
-      <icon name="question-circle" svg />
+      <el-tooltip content="本月所有类目订单销售额">
+        <icon name="question-circle" svg />
+      </el-tooltip>
     </div>
-    <div class="statistics-total">1538</div>
+    <div class="statistics-total">
+      <el-statistic :value="outputValue" />
+    </div>
     <div class="statistics-trend">
       <div class="flex">
         <span>上月增长12%</span>
@@ -26,3 +23,9 @@
     <span class="statistics-bottom">今日销售￥39.00</span>
   </el-card>
 </template>
+
+<script setup lang="ts">
+import { useTransition } from '@/hooks/useTransition'
+
+const { outputValue } = useTransition(0, 1538)
+</script>

@@ -4,7 +4,9 @@
       <span class="title">访问量</span>
       <el-tag type="danger" size="small" effect="light">日</el-tag>
     </div>
-    <div class="statistics-total">581</div>
+    <div class="statistics-total">
+      <el-statistic :value="outputValue" />
+    </div>
     <Echarts :options="options" height="36px" />
     <el-divider />
     <span class="statistics-bottom">今日访问比率28%</span>
@@ -12,8 +14,11 @@
 </template>
 
 <script setup lang="ts">
+import { useTransition } from '@/hooks/useTransition'
 import * as echarts from 'echarts'
 import Echarts from '@/components/echarts/index.vue'
+
+const { outputValue } = useTransition(0, 581)
 
 const options = {
   grid: {
@@ -60,4 +65,3 @@ const options = {
 }
 </script>
 
-<style scoped lang="scss"></style>
