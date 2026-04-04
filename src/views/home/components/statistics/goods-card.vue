@@ -4,10 +4,12 @@
       <span class="title">商品总进度</span>
       <el-tag type="success" effect="light" size="small">年</el-tag>
     </div>
-    <div class="statistics-total">123</div>
+    <div class="statistics-total">
+      <el-statistic :value="3745"></el-statistic>
+    </div>
     <el-progress :percentage="50" :show-text="false" />
     <el-divider />
-    <span class="statistics-bottom">今日销售￥123</span>
+    <span class="statistics-bottom">今日新增商品100</span>
   </el-card>
 </template>
 

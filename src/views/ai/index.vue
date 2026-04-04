@@ -1,7 +1,7 @@
 
 <template>
   <div class="log-container">
-    <el-button type="primary" @click="handleSend">测试发送--{{ isDone }}</el-button>
+    <el-button type="primary">目前打字机效果有抖动待修复，初步判断是html全量更新导致的重复渲染</el-button>
 
     <!-- 问答区域 -->
     <div class="qa-wrapper">
@@ -87,7 +87,7 @@ _这也是斜体文本_
 ### 代码块
 
 \`\`\`javascript
-const code = "Element-Plus-X";
+const code = "hello world";
 \`\`\`
 
 ### 行内公式
@@ -128,10 +128,6 @@ const handleSend = async () => {
 </script>
 
 <style scoped lang="scss">
-.log-container {
-  padding: 20px;
-}
-
 .qa-wrapper {
   margin-top: 20px;
   display: flex;

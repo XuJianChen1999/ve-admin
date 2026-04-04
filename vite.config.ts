@@ -14,6 +14,9 @@ export default defineConfig((command) => {
 
   return {
     plugins: createVitePlugins(isBuild),
+    define: {
+      __APP_BASE_NAME__: JSON.stringify('VE Admin'),
+    },
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),

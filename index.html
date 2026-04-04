@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/src/assets/svg/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>vue-admin-ts</title>
+    <title>__APP_BASE_NAME__</title>
     <style>
       /* FIXME: 关闭默认动画，否则会出现动画重叠 */
       ::view-transition-new(root),
@@ -42,6 +42,10 @@
   </head>
   <body ontouchstart="">
     <div id="app">
+      <script>
+        document.title = __APP_BASE_NAME__
+        document.querySelector('.loader-text').textContent = __APP_BASE_NAME__
+      </script>
       <style>
         .loader-box {
           position: relative;
@@ -133,7 +137,7 @@
         <div class="loader-wrap">
           <div class="loader"></div>
         </div>
-        <span class="loader-text">Vue Admin</span>
+        <span class="loader-text"></span>
       </div>
     </div>
     <script type="module" src="/src/main.ts"></script>

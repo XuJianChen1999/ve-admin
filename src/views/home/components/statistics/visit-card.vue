@@ -4,10 +4,10 @@
       <span class="title">访问量</span>
       <el-tag type="danger" size="small" effect="light">日</el-tag>
     </div>
-    <div class="statistics-total">123</div>
+    <div class="statistics-total">581</div>
     <Echarts :options="options" height="36px" />
     <el-divider />
-    <span class="statistics-bottom">今日销售￥123</span>
+    <span class="statistics-bottom">今日访问比率28%</span>
   </el-card>
 </template>
 

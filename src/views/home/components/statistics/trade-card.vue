@@ -4,10 +4,10 @@
       <span class="title">交易量</span>
       <el-tag type="primary" size="small" effect="light">月</el-tag>
     </div>
-    <div class="statistics-total">123</div>
+    <div class="statistics-total">93523</div>
     <Echarts :options="options" height="36px" />
     <el-divider />
-    <span class="statistics-bottom">今日销售￥123</span>
+    <span class="statistics-bottom">本月同比2.8%</span>
   </el-card>
 </template>
 

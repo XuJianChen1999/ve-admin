@@ -31,9 +31,10 @@
 <script setup lang="ts">
 import type { ThemeType } from '@/stores/types/config'
 import type { MarkdownProps, MarkdownEmits } from '@/components/markdown/types'
-import MarkdownProvider from '@/components/markdown//components/provider/index.vue'
-import useMarkdown from '@/components/markdown/hooks/markdown'
-import userConfigStore from '@/stores/modules/config'
+import { useMarkdown } from '@/components/markdown/hooks/useMarkdown'
+import { useConfigStore } from '@/stores/modules/config'
+import MarkdownProvider from '@/components/markdown/components/provider/index.vue'
+import 'github-markdown-css/github-markdown.css'
 
 const props = withDefaults(defineProps<MarkdownProps>(), {
   content: '',
@@ -46,7 +47,7 @@ const props = withDefaults(defineProps<MarkdownProps>(), {
 const emits = defineEmits<MarkdownEmits>()
 
 const slots = useSlots()
-const configStore = userConfigStore()
+const configStore = useConfigStore()
 const { parsedBlocks, getComponent, getComponentSlots, getComponentProps, currentTypingBlockId } = useMarkdown(props)
 
 const boxRef = ref<HTMLElement>()

@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-03-30 09:52:21
- * @LastEditTime: 2026-04-01 10:18:44
+ * @LastEditTime: 2026-04-04 09:28:52
  * @LastEditors: Xujianchen
  * @Description: 公式渲染组件
 -->
@@ -11,17 +11,14 @@
 
 <script setup lang="ts">
 import type { KatexProps, KatexExposed } from '@/components/markdown/types/katex'
+import 'katex/dist/katex.min.css'
 
 const props = defineProps<KatexProps>()
 
 const html = ref<string>('')
 
 const render = async (renderContent?: string) => {
-  const [katexModule, _] = await Promise.all([
-    import('katex'),
-    import('katex/dist/katex.min.css'),
-  ])
-  const katex = katexModule.default
+  const katex = (await import('katex')).default
   const content = renderContent || props.content
   try {
     html.value = katex.renderToString(content!, {

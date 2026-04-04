@@ -65,7 +65,7 @@
 import type { LoginLayoutType } from '@/stores/types/user'
 import { baseName } from '@/constant'
 import { renderIcon } from '@/app/render'
-import useConfigStore from '@/stores/modules/config'
+import { useConfigStore } from '@/stores/modules/config'
 import ToggleTheme from '@/components/config/toggle-theme/index.vue'
 import ToggleLanguage from '@/components/config/toggle-language/index.vue'
 import ToggleColor from '@/components/config/toggle-color/index.vue'

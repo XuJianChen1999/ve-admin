@@ -38,7 +38,7 @@ const getMd = () => {
   return mdPromise
 }
 
-const useMarkdown = (props: MarkdownProps) => {
+export const useMarkdown = (props: MarkdownProps) => {
   const parsedBlocks = ref<ParseMarkdownBlock[]>([])
   // 打字机进度：block id -> 当前显示到的字符位置
   const typingProgress = new Map<string, number>()
@@ -92,11 +92,6 @@ const useMarkdown = (props: MarkdownProps) => {
     return result
   }
 
-  // 加载css
-  const loadCss = async () => {
-    await import('github-markdown-css/github-markdown.css')
-  }
-
   // 解析markdown，拆分为不同的块
   const parseMarkdown = async (content: string): Promise<ParseMarkdownBlock[]> => {
     const mdInstance = await getMd()
@@ -145,8 +140,6 @@ const useMarkdown = (props: MarkdownProps) => {
 
     return blocks
   }
-
-  onMounted(() => loadCss())
 
   // 对单个block的content进行打字机效果
   const typeBlockContent = (

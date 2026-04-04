@@ -4,7 +4,7 @@
   >
     <!-- Cover -->
     <div v-if="['left', 'right'].includes(layout) && !isMobile" class="login-content__cover">
-      <h4 class="login-content__desc">界面美观的后台管理系统</h4>
+      <h4 class="login-content__desc" v-show="columnType === 'picture'">界面美观的后台管理系统</h4>
       <img v-if="columnType === 'picture'" src="@/assets/images/login-cover.png" alt="" />
       <div v-else class="login-content__brow">
         <animation-brow
@@ -48,8 +48,7 @@ import type { LoginLayoutType } from '@/stores/types/user'
 import type { LoginType, UserInfo } from '@/stores/types/user'
 import { LoginTypeEnum } from '@/stores/types/user'
 import { baseName } from '@/constant'
-import { login } from '@/api/login'
-import useUserStore from '@/stores/modules/user'
+import { useUserStore } from '@/stores/modules/user'
 import LoginOther from '../login-other/index.vue'
 import AnimationBrow from '../animation-brow/index.vue'
 
@@ -85,7 +84,7 @@ const handleLogin = async (model: UserInfo) => {
           phone: 'phone',
         }
       : { ...model, username: model.username || '用户' }
-  await login({ ...userInfo, loginType: loginType.value })
+  // await login({ ...userInfo, loginType: loginType.value })
   await userStore.login({
     userInfo,
     token: `${Math.random().toString(36).substring(2)}-${Date.now()}`,
