@@ -22,7 +22,7 @@ export interface BaseConfigState {
   // 语言
   lang: SupportLanguagesType
   // 路由切换动画
-  transitionName: string
+  transitionName: 'slide-right' | 'opacity'
   // 布局
   layout: LayoutsType
   // aside宽度

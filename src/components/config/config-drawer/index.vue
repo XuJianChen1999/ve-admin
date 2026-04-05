@@ -100,8 +100,8 @@
           v-model="globalConfig.transitionName"
           @change="(value: string) => handleUpdateConfig('transitionName', value)"
         >
-          <el-radio-button :label="$t('layouts.rightSlide')" value="slide-right" />
-          <el-radio-button :label="$t('layouts.opacity')" value="opacity" />
+          <el-radio-button label="slide-right">{{ $t('layouts.rightSlide') }}</el-radio-button>
+          <el-radio-button label="opacity">{{ $t('layouts.opacity') }}</el-radio-button>
         </el-radio-group>
       </el-form-item>
       <el-form-item>
