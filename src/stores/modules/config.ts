@@ -1,5 +1,5 @@
 import { breakpointsTailwind, useBreakpoints } from '@vueuse/core'
-import { baseName, ThemeKeys, SupportLanguages } from '@/constant'
+import { baseName, Themes, SupportLanguages } from '@/constant'
 import { DefaultConfig } from '@/constant/config'
 import { STORAGE_CONFIG } from '@/constant/storage'
 import { setStorage, getStorage } from '@/utils/storage'
@@ -26,17 +26,17 @@ export const useConfigStore = defineStore(`${baseName}/config`, (): ConfigState 
     isGreyMode: (val: boolean) => toggleWeakOrGreyMode('grey', val),
     isDarkAside: (val: boolean) => addDarkAsideClass(val),
     lang: (val: SupportLanguagesType) => setLanguage(val),
-    [ThemeKeys.PrimaryColorKey]: (val: string) => togglePrimaryColor(val),
-    [ThemeKeys.ThemeKey]: (val: ThemeType, event?: MouseEvent) => toggleTheme(event, val),
+    primaryColor: (val: string) => togglePrimaryColor(val),
+    theme: (val: ThemeType, event?: MouseEvent) => toggleTheme(event, val),
   } satisfies Partial<EffectMapType>
 
   const config = ref<BaseConfigState>(getStorage(STORAGE_CONFIG) || DefaultConfig)
   const isMobile = ref<boolean>(breakpoints.smaller('md').value)
 
-  const isDark = computed<boolean>(() => config.value.theme === ThemeKeys.DarkKey)
+  const isDark = computed<boolean>(() => config.value.theme === Themes.Dark)
   const isEn = computed<boolean>(() => config.value.lang === SupportLanguages.En)
   const popperEffect = computed(
-    (): ThemeType => (!isDark.value ? ThemeKeys.DarkKey : ThemeKeys.LightKey)
+    (): ThemeType => (!isDark.value ? Themes.Dark : Themes.Light)
   )
 
   // 设置配置项
@@ -72,8 +72,8 @@ export const useConfigStore = defineStore(`${baseName}/config`, (): ConfigState 
 
   const resetConfig = (event?: MouseEvent) => {
     setStorage(STORAGE_CONFIG, DefaultConfig)
-    togglePrimaryColor(DefaultConfig[ThemeKeys.PrimaryColorKey])
-    config.value.theme === ThemeKeys.DarkKey && toggleTheme(event, DefaultConfig.theme)
+    togglePrimaryColor(DefaultConfig.primaryColor)
+    config.value.theme === Themes.Dark && toggleTheme(event, DefaultConfig.theme)
     config.value = DefaultConfig
   }
 

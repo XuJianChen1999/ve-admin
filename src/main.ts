@@ -3,7 +3,7 @@ import { setupI18n } from './locales'
 import { setupComponents } from './app/components'
 import { setupPinia } from './stores'
 import { setupDirectives } from './directives'
-import { ThemeKeys } from './constant'
+import { Themes } from './constant'
 import {
   addDarkClass,
   addDarkAsideClass,
@@ -32,9 +32,9 @@ const setupApp = async () => {
 const initStyle = async () => {
   const configStore = (await import('./stores/modules/config'))?.useConfigStore()
 
-  togglePrimaryColor(configStore.config[ThemeKeys.PrimaryColorKey])
+  togglePrimaryColor(configStore.config.primaryColor)
   setProperty('--el-border-radius-base', `${configStore.config.componentRadius}px`)
-  configStore.isDark && addDarkClass(ThemeKeys.DarkKey)
+  configStore.isDark && addDarkClass(Themes.Dark)
   addDarkAsideClass(configStore.config.isDarkAside)
 
   configStore.config.isWeakMode && toggleWeakOrGreyMode('weak', true)

@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-28 11:16:33
- * @LastEditTime: 2026-04-01 21:34:14
+ * @LastEditTime: 2026-04-08 21:04:51
  * @LastEditors: Xujianchen
  * @Description: 切换主题
 -->
@@ -12,7 +12,7 @@
 <script setup lang="ts">
 import type { IconType } from '@/stores/types/config'
 import type { ToggleThemeProps, ToggleThemeEmits } from '@/components/config/toggle-theme/types'
-import { IconTypeMap, ThemeKeys } from '@/constant'
+import { IconTypeMap, Themes } from '@/constant'
 import { renderIcon } from '@/app/render'
 import { ToggleBtnTypeMap } from '@/components/config/toggle-theme/types'
 import { useConfigStore } from '@/stores/modules/config'
@@ -35,8 +35,8 @@ const currentIcon = computed(() => (!isDark.value ? props.darkIcon : props.light
 
 const toggleTheme = (e: MouseEvent) => {
   configStore.setConfig(
-    ThemeKeys.ThemeKey,
-    configStore.isDark ? ThemeKeys.LightKey : ThemeKeys.DarkKey,
+    'theme',
+    configStore.isDark ? Themes.Light : Themes.Dark,
     e
   )
   emits('change', config.value.theme)

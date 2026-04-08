@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-30 09:22:21
- * @LastEditTime: 2026-04-01 21:39:39
+ * @LastEditTime: 2026-04-08 21:14:55
  * @LastEditors: Xujianchen
  * @Description: tinymce编辑器
 -->
@@ -24,7 +24,7 @@
 import type { ComponentInstance } from 'vue'
 import type { TinyMCEVueEditor, TinyMCEProps, TinyMCEEmits, TinyMCEExposed } from '@/components/tinymce/types'
 import { ElMessage } from 'element-plus'
-import { ThemeKeys } from '@/constant'
+import { Themes } from '@/constant'
 import { useConfigStore } from '@/stores/modules/config'
 
 const Editor = defineAsyncComponent(() => import('@tinymce/tinymce-vue'))
@@ -34,7 +34,7 @@ const props = withDefaults(defineProps<TinyMCEProps>(), {
   id: 'tinymce-editor',
   placeholder: '请输入内容',
   height: 500,
-  theme: ThemeKeys.LightKey,
+  theme: Themes.Light,
   initOptions: () => ({
     base_url: '/tinymce',
     suffix: '.min',
@@ -95,7 +95,7 @@ const editorConfig = computed(() => {
   const isDarked = isDark.value
 
   options.skin = isDarked ? 'oxide-dark' : 'oxide'
-  options.content_css = isDarked ? 'dark' : 'default'
+  options.content_css = isDarked ? Themes.Dark : 'default'
   options.license_key = 'gpl'
 
   return options
@@ -113,7 +113,7 @@ watch(isDark, () => handleThemeChange(isDark.value))
 const handleEmit = (eventName: 'init' | 'change', event: any, editor: any) => {
   if (eventName === 'init') {
     isInit.value = true
-    handleThemeChange(props.theme === ThemeKeys.DarkKey)
+    handleThemeChange(props.theme === Themes.Dark)
   }
 
   ;(emits as any)(eventName, { event, editor })
@@ -126,7 +126,7 @@ const handleThemeChange = (isDarked: boolean) => {
 
   const baseURL = tiny.baseURL
   const skinName = isDarked ? 'oxide-dark' : 'oxide'
-  const contentCss = isDarked ? 'dark' : 'default'
+  const contentCss = isDarked ? Themes.Dark : 'default'
   const skinHref = `${baseURL}/skins/ui/${skinName}/skin.min.css`
   let skinLink = document.getElementById('tinymce-skin-proxy') as HTMLLinkElement
 

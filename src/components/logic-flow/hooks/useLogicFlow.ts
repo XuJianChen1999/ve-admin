@@ -1,6 +1,7 @@
 import type LogicFlow from '@logicflow/core'
 import type { LogicFlowProps } from '@/components/logic-flow/types'
 import { useConfigStore } from '@/stores/modules/config'
+import { Themes } from '@/constant'
 
 export interface UseLogicFlowReturn {
   lf: Ref<LogicFlow | null>
@@ -99,7 +100,7 @@ export const useLogicFlow = (
 
     instance.graphModel.setTheme(
       dark ? options.darkTheme! : options.lightTheme!,
-      dark ? 'dark' : 'default'
+      dark ? Themes.Dark : 'default'
     )
   }
 

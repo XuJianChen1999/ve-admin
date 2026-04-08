@@ -1,6 +1,6 @@
-import { SupportLanguages, Layouts, IconTypeMap } from '@/constant'
+import { SupportLanguages, Layouts, IconTypeMap, TransitionName, Themes } from '@/constant'
 
-export type ThemeType = 'light' | 'dark'
+export type ThemeType = (typeof Themes)[keyof typeof Themes]
 
 export type LayoutsType = (typeof Layouts)[keyof typeof Layouts]
 
@@ -9,6 +9,8 @@ export type IconType = (typeof IconTypeMap)[keyof typeof IconTypeMap]
 export type ComponentSize = 'default' | 'small' | 'large'
 
 export type SupportLanguagesType = (typeof SupportLanguages)[keyof typeof SupportLanguages]
+
+export type TransitionNameType = typeof TransitionName[keyof typeof TransitionName]
 
 export interface BaseConfigState {
   // 主色
@@ -22,7 +24,7 @@ export interface BaseConfigState {
   // 语言
   lang: SupportLanguagesType
   // 路由切换动画
-  transitionName: 'slide-right' | 'opacity'
+  transitionName: TransitionNameType
   // 布局
   layout: LayoutsType
   // aside宽度

@@ -18,6 +18,7 @@ import {
   useWindowSize,
 } from '@vueuse/core'
 import { useConfigStore } from '@/stores/modules/config'
+import { Themes } from '@/constant'
 import * as echarts from 'echarts/core'
 
 echarts.use([
@@ -75,7 +76,7 @@ export const useEcharts = (el: Ref<HTMLDivElement>) => {
 
   const initCharts = (t?: ThemeType) => {
     if (!el) return
-    chartInstance = echarts.init(el.value, t || isDark.value ? 'dark' : null)
+    chartInstance = echarts.init(el.value, t || isDark.value ? Themes.Dark : null)
 
     return chartInstance
   }

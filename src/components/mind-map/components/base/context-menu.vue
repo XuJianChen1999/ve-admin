@@ -69,7 +69,7 @@
         <span class="name">移除备注</span>
       </div>
     </template>
-    <template v-if="type === 'svg'">
+    <template v-if="type === IconTypeMap.Svg">
       <div class="item" @click="exec('RETURN_CENTER')">
         <span class="name">回到根节点</span>
         <span class="desc">Ctrl + Enter</span>
@@ -108,6 +108,7 @@
 <script setup lang="ts">
 import { isArray } from '@/utils/type'
 import { useConfigStore } from '@/stores/modules/config'
+import { IconTypeMap } from '@/constant'
 import bus from '@/utils/bus'
 
 const configStore = useConfigStore()
@@ -183,7 +184,7 @@ const hide = () => {
 }
 
 const showCanvasContextMenu = (e: MouseEvent) => {
-  type.value = 'svg'
+  type.value = IconTypeMap.Svg
   pos.value = {
     left: e.clientX + 10,
     top: e.clientY + 10,

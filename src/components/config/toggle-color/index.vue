@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-28 11:16:33
- * @LastEditTime: 2026-04-01 21:32:03
+ * @LastEditTime: 2026-04-08 21:08:57
  * @LastEditors: Xujianchen
  * @Description: 切换颜色(简单的模板就不用render了)
 -->
@@ -13,7 +13,7 @@
     <template #dropdown>
       <el-dropdown-menu>
         <el-dropdown-item disabled>
-          当前：{{ config[ThemeKeys.PrimaryColorKey] }}
+          当前：{{ config.primaryColor }}
         </el-dropdown-item>
         <el-dropdown-item
           v-for="item in predefine"
@@ -42,7 +42,6 @@ import {
   ElDropdown as ElDropdownComponent,
   ElColorPicker as ElColorPickerComponent,
 } from 'element-plus'
-import { ThemeKeys } from '@/constant'
 import { useConfigStore } from '@/stores/modules/config'
 
 type ElDropdownProps = ExtractPropTypes<typeof ElDropdownComponent.props>
@@ -81,7 +80,7 @@ const colorPickerConfig = computed(() => ({
 }))
 
 const handleChange = (item: string) => {
-  configStore.setConfig(ThemeKeys.PrimaryColorKey, item)
+  configStore.setConfig('primaryColor', item)
   modelValue.value = item
   emits('change', item)
 }

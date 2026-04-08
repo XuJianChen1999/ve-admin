@@ -148,7 +148,7 @@ const { Modal, modalVisible, modalData, close } = useModal()
 const formData = ref<MenuFormData>({
   name: '',
   enName: '',
-  iconType: 'svg',
+  iconType: IconTypeMap.Svg,
   iconName: '',
   path: '',
   menuType: 'folder',
@@ -176,7 +176,7 @@ const open = (data: any = {}) => {
     formData.value = {
       name: data.label || data.meta?.title || '',
       enName: data.meta?.enTitle || '',
-      iconType: data.meta?.iconType || 'svg',
+      iconType: data.meta?.iconType || IconTypeMap.Svg,
       iconName: data.meta?.icon || '',
       path: data.path || '',
       componentPath: data.componentPath || '',

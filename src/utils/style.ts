@@ -1,6 +1,6 @@
 import type { ThemeType } from '@/stores/types/config'
 import { STORAGE_CONFIG } from '@/constant/storage'
-import { ThemeKeys } from '@/constant'
+import { Themes } from '@/constant'
 import { setStorage, getStorage } from './storage'
 import { isPrefersReducedMotion } from './utils'
 import { isHexColor } from './regexp'
@@ -87,20 +87,20 @@ export const addDarkAsideClass = (isDarkAside: boolean) => {
 
 // 添加暗黑样式
 export const addDarkClass = (mode: ThemeType) => {
-  const isDark = mode === ThemeKeys.DarkKey
+  const isDark = mode === Themes.Dark
   const root = document.documentElement
-  if (root.classList.contains(ThemeKeys.DarkKey) === isDark) return
+  if (root.classList.contains(Themes.Dark) === isDark) return
 
   const config = getStorage(STORAGE_CONFIG) || {}
   setStorage(STORAGE_CONFIG, { ...config, theme: mode })
-  root.classList.toggle(ThemeKeys.DarkKey, isDark)
-  setProperty('color-scheme', isDark ? ThemeKeys.DarkKey : ThemeKeys.LightKey)
+  root.classList.toggle(Themes.Dark, isDark)
+  setProperty('color-scheme', isDark ? Themes.Dark : Themes.Light)
 }
 
 // 切换暗黑主题, 添加动画
 export const toggleTheme = (event?: MouseEvent, mode?: ThemeType, callback?: () => void) => {
   if (!document.startViewTransition || isPrefersReducedMotion()) {
-    addDarkClass(mode || ThemeKeys.LightKey)
+    addDarkClass(mode || Themes.Light)
     console.warn('该浏览器不支持新特性或者开启了动画减弱')
     return callback?.()
   }
@@ -112,14 +112,14 @@ export const toggleTheme = (event?: MouseEvent, mode?: ThemeType, callback?: () 
     Math.max(y, window.innerHeight - y)
   )
   const transition = document.startViewTransition(async () => {
-    addDarkClass(mode || ThemeKeys.LightKey)
+    addDarkClass(mode || Themes.Light)
     await nextTick()
   })
   const clipPath = [
     `circle(0px at ${addUnit(x)} ${addUnit(y)})`,
     `circle(${addUnit(targetRadius)} at ${addUnit(x)} ${addUnit(y)})`,
   ]
-  const isDark = mode === ThemeKeys.DarkKey
+  const isDark = mode === Themes.Dark
 
   transition.ready.then(() => {
     const animation = document.documentElement.animate(

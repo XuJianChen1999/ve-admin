@@ -2,6 +2,7 @@ import { messageConfirm } from '@/app/message'
 import { manualSave } from '@/components/mind-map/utils/data'
 import { useMindMapStore } from '@/stores/modules/mind-map'
 import { useConfigStore } from '@/stores/modules/config'
+import { Themes } from '@/constant'
 import themeList from 'simple-mind-map-plugin-themes/themeList.js'
 import themeImgMap from 'simple-mind-map-plugin-themes/themeImgMap.js'
 
@@ -38,7 +39,7 @@ export const useMindMapTheme = () => {
       },
       {
         label: '深色',
-        value: 'dark',
+        value: Themes.Dark,
         list: mindMapThemeList.filter((item: any) => item.dark),
       },
       {

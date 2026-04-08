@@ -31,6 +31,7 @@
 <script setup lang="ts">
 import type { ThemeType } from '@/stores/types/config'
 import type { MarkdownProps, MarkdownEmits } from '@/components/markdown/types'
+import { Themes } from '@/constant'
 import { useMarkdown } from '@/components/markdown/hooks/useMarkdown'
 import { useConfigStore } from '@/stores/modules/config'
 import MarkdownProvider from '@/components/markdown/components/provider/index.vue'
@@ -39,7 +40,7 @@ import 'github-markdown-css/github-markdown.css'
 const props = withDefaults(defineProps<MarkdownProps>(), {
   content: '',
   isStreaming: true,
-  theme: 'light',
+  theme: Themes.Light,
   width: 'calc(100% - 32px)',
   height: '60vh',
   backgroundColor: 'var(--el-fill-color-blank)',
@@ -67,7 +68,7 @@ watch(
 const bindProps = computed(() => {
   return {
     ...props,
-    theme: configStore.isDark ? 'dark' : props.theme,
+    theme: configStore.isDark ? Themes.Dark : props.theme,
   }
 })
 </script>

@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2025-12-30 09:50:46
- * @LastEditTime: 2026-04-01 21:37:53
+ * @LastEditTime: 2026-04-08 21:12:09
  * @LastEditors: Xujianchen
  * @Description: 代码块组件
 -->
@@ -48,6 +48,7 @@
 <script setup lang="ts">
 import type { CodeProps, CodeEmits } from '@/components/markdown/types/code'
 import { MarkdownBlockTypeEnum } from '@/components/markdown/types/enum'
+import { Themes } from '@/constant'
 import { copyToClipboard } from '@/utils/utils'
 import { useConfigStore } from '@/stores/modules/config'
 import { useShiki } from '@/components/markdown/hooks/useShiki'
@@ -84,7 +85,7 @@ const onClickNode = (e: MouseEvent) => {
 }
 
 const toggleTheme = (e: MouseEvent) => {
-  const theme = isDark.value ? 'light' : 'dark'
+  const theme = isDark.value ? Themes.Light : Themes.Dark
   configStore.setConfig('theme', theme, e)
   emits('theme-change', theme)
 }

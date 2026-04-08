@@ -3,10 +3,9 @@
  * @Date: 2026-03-18
  * @Description: 文字省略+tooltip指令
  */
-import type { Directive, DirectiveBinding } from 'vue'
-import { h, defineComponent, createApp, type App } from 'vue'
+import type { App, Directive, DirectiveBinding } from 'vue'
 import { ElTooltip } from 'element-plus'
-
+import { Themes } from '@/constant'
 interface TooltipOptions {
   content?: string
   component?: 'tooltip' | 'tippy'
@@ -92,7 +91,7 @@ const vTooltip: Directive<TooltipElement> = {
       import('vue-tippy').then(({ useTippy }) => {
         const tippyInstance = useTippy(wrapper, {
           content,
-          theme: props.theme || 'dark',
+          theme: props.theme || Themes.Dark,
           placement: props.placement || 'top',
           ...props,
         })

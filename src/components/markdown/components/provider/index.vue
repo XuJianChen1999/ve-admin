@@ -6,11 +6,12 @@
 
 <script setup lang="ts">
 import type { MarkdownProps } from '@/components/markdown/types'
-import { type MarkdownContextState } from '@/components/markdown/types/provider'
+import type { MarkdownContextState } from '@/components/markdown/types/provider'
 import { MarkdownContextKey } from '@/components/markdown/types/enum'
+import { Themes } from '@/constant'
 
 const props = withDefaults(defineProps<MarkdownProps>(), {
-  theme: 'light',
+  theme: Themes.Light,
   isStreaming: false,
   content: '',
   width: '850px',

@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-01-28 11:16:33
- * @LastEditTime: 2026-04-01 21:31:41
+ * @LastEditTime: 2026-04-08 21:08:27
  * @LastEditors: Xujianchen
  * @Description: 全局配置弹窗
 -->
@@ -31,14 +31,14 @@
         <toggle-color v-model="globalConfig.primaryColor" component="color-picker" />
       </el-form-item>
       <el-form-item :label="$t('layouts.darkMode')">
-        <div @click="(e) => handleUpdateConfig(ThemeKeys.ThemeKey, globalConfig.theme, e)">
+        <div @click="(e) => handleUpdateConfig('theme', globalConfig.theme, e)">
           <el-switch
             v-model="globalConfig.theme"
             inline-prompt
             active-icon="Moon"
             inactive-icon="Sunny"
-            :active-value="ThemeKeys.DarkKey"
-            :inactive-value="ThemeKeys.LightKey"
+            :active-value="Themes.Dark"
+            :inactive-value="Themes.Light"
           />
         </div>
       </el-form-item>
@@ -100,8 +100,8 @@
           v-model="globalConfig.transitionName"
           @change="(value: string) => handleUpdateConfig('transitionName', value)"
         >
-          <el-radio-button label="slide-right">{{ $t('layouts.rightSlide') }}</el-radio-button>
-          <el-radio-button label="opacity">{{ $t('layouts.opacity') }}</el-radio-button>
+          <el-radio-button :label="TransitionName.SlideRight">{{ $t('layouts.rightSlide') }}</el-radio-button>
+          <el-radio-button :label="TransitionName.Opacity">{{ $t('layouts.opacity') }}</el-radio-button>
         </el-radio-group>
       </el-form-item>
       <el-form-item>
@@ -211,7 +211,7 @@
 <script setup lang="ts">
 import type { ComponentSize, BaseConfigState, LayoutsType } from '@/stores/types/config'
 import { renderIcon } from '@/app/render'
-import { ThemeKeys, Layouts } from '@/constant'
+import { Themes, Layouts, TransitionName } from '@/constant'
 import { useConfigStore } from '@/stores/modules/config'
 import Drawer from '@/components/drawer/index.vue'
 import Tippy from '@/components/tippy/index.vue'
