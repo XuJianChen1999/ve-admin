@@ -1,0 +1,99 @@
+@import 'highlight.js/styles/github.min.css';
+
+.x-markdown-code-highlight {
+  border-radius: var(--el-border-radius-base);
+  overflow: hidden;
+  border: 1px solid var(--el-border-color);
+}
+
+/* 排除 mermaid 组件 */
+.x-markdown-mermaid .x-markdown-code-highlight {
+  border-radius: 0;
+  overflow: visible;
+  border: none;
+}
+
+.x-markdown-code-highlight-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #f5f5f5;
+}
+
+.x-markdown-code-highlight-header-title {
+  font-size: 14px;
+  color: #666;
+  font-family: monospace;
+}
+
+.x-markdown-code-highlight-code {
+  display: inline-block;
+  overflow-x: auto;
+}
+
+.x-markdown-code-highlight-code pre {
+  margin: 0;
+  background: transparent;
+}
+
+.x-markdown-code-highlight-code code {
+  font-family: 'Fira Code', 'Consolas', monospace;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.x-markdown-code-header {
+  justify-content: space-between;
+  background-color: var(--header-bg);
+  padding: calc(var(--app-spacing-small) * 2) 12px;
+  width: calc(100% - 24px);
+}
+
+.x-markdown-codehighlight-header-title {
+  font-size: 14px;
+}
+
+/* highlight.js theme overrides */
+.hljs {
+  background: transparent;
+  padding: 0;
+  line-height: 2.6;
+}
+
+/* 行号样式 - 排除 mermaid 代码 */
+.x-markdown-code-highlight-code {
+  counter-reset: line-counter;
+  padding-left: 0 !important;
+
+  /* mermaid 代码不加行号 */
+  &.x-markdown-code-highlight-code-mermaid {
+    counter-reset: none;
+
+    .line-marker::before {
+      display: none;
+    }
+  }
+}
+
+.line-marker {
+  counter-increment: line-counter;
+  font-size: 16px;
+
+  span {
+    font-size: 16px;
+  }
+  &::before {
+    content: counter(line-counter);
+    display: inline-block;
+    width: 1.5em;
+    height: 20px;
+    padding-right: 0.8em;
+    margin-right: 0.8em;
+    text-align: right;
+    color: var(--line-number-color, #888);
+    border-right: 1px solid var(--line-number-border-color, #e0e0e0);
+    user-select: none;
+    vertical-align: top;
+  }
+}

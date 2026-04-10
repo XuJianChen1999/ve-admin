@@ -1,0 +1,56 @@
+/*
+ * @Author: Xujianchen
+ * @Date: 2026-04-09 18:16:15
+ * @LastEditTime: 2026-04-09 19:20:30
+ * @LastEditors: Xujianchen
+ * @Description: code 组件相关接口
+ */
+import type { CSSProperties } from 'vue'
+
+export type SemanticType = 'root' | 'header' | 'headerTitle' | 'code'
+
+export interface HighlightOptions {
+  language?: string
+  ignoreIllegals?: boolean
+  highlight?: (code: string, lang: string) => string
+}
+
+export interface CodeProps {
+  // 代码语言类型
+  lang?: string
+  // 是否开启语法高亮
+  enableHighlight?: boolean
+  // 代码内容
+  children: string
+  // 是否为块级代码（否则为行内代码）
+  block?: boolean
+  // 头部内容，为 null 时不显示头部
+  header?: boolean | string | (() => string | false) | null
+  // 样式类名的前缀
+  prefixCls?: string
+  // 根节点样式
+  style?: CSSProperties
+  // 额外的 className
+  className?: string
+  // 语法高亮器的额外属性 (highlight.js 配置选项)
+  highlightProps?: Partial<HighlightOptions>
+  // 语义化结构 className
+  classNames?: Partial<Record<SemanticType, string>>
+  // 语义化结构 style
+  styles?: Partial<Record<SemanticType, CSSProperties>>
+  /**
+   * @desc 是否使用轻量模式，根据 lang 自动按需加载语言支持，大幅减少打包体积
+   * @default true
+   * @example
+   * ```vue
+   * <!-- 使用轻量模式（默认，只加载需要的语言，打包体积小） -->
+   * <Code lang="javascript">{{ code }}</Code>
+   *
+   * <!-- 使用全量模式（包含所有语言，打包体积较大） -->
+   * <Code lang="javascript" :prism-light-mode="false">
+   *   {{ code }}
+   * </Code>
+   * ```
+   */
+  prismLightMode?: boolean
+}

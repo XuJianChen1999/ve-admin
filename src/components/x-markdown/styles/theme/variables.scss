@@ -1,0 +1,20 @@
+/* 共享布局变量 - Light/Dark 相同 */
+.x-markdown-light,
+.x-markdown-dark {
+  --primary-color: var(--el-color-primary);
+  --primary-color-hover: var(--el-color-primary-light-9);
+  --font-size: 14px;
+  --border-radius-middle: 6px;
+  --border-radius-small: 4px;
+  --td-th-padding: 10px 12px;
+  --border-font-weight: 600;
+  --margin-block: 0 0 10px 0;
+  --padding-ul-ol: 0 0 0 16px;
+  --margin-ul-ol: 0 0 16px 28px;
+  --margin-li: 0 0 14px 0;
+  --hr-margin: 24px 0;
+  --table-margin: 0 0 24px 0;
+  --margin-pre: 0 0 16px 0;
+  --padding-code: 16px;
+  --xmd-tail-color: var(--text-color);
+}

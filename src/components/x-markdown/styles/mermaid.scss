@@ -1,0 +1,81 @@
+@use '@/assets/styles/mixin.scss' as mixin;
+
+.x-markdown-mermaid {
+  --mermaid-header-bg: var(--color-fill-content, #f5f5f5);
+  --mermaid-header-text: var(--color-text, #333);
+  --mermaid-border: var(--color-border-secondary, #e8e8e8);
+  --mermaid-container-bg: var(--color-bg-container, #fff);
+  --mermaid-padding: var(--padding-sm, 8px);
+
+  border-radius: var(--el-border-radius-base);
+  border: 1px solid var(--el-border-color);
+}
+
+.x-markdown-mermaid-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--mermaid-header-bg);
+  color: var(--mermaid-header-text);
+  padding: var(--mermaid-padding);
+  border-start-start-radius: var(--el-border-radius-base);
+  border-start-end-radius: var(--el-border-radius-base);
+}
+
+.x-markdown-mermaid-graph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  // border: 1px solid var(--el-border-color);
+  border-top: none;
+  padding: var(--mermaid-padding);
+  background: var(--mermaid-container-bg);
+  overflow: auto;
+  // border-end-end-radius: var(--el-border-radius-base);
+  // border-end-start-radius: var(--el-border-radius-base);
+  height: 400px;
+  @include mixin.hide-scrollbar;
+}
+
+.x-markdown-mermaid-graph-hidden {
+  display: none;
+}
+
+.x-markdown-mermaid-graph svg {
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+  width: auto;
+}
+
+.x-markdown-mermaid-code {
+  border-end-end-radius: var(--el-border-radius-base);
+  border-end-start-radius: var(--el-border-radius-base);
+  border-bottom: 1px solid var(--el-border-color);
+  border-inline-start: 1px solid var(--el-border-color);
+  border-inline-end: 1px solid var(--el-border-color);
+  background: var(--mermaid-container-bg);
+  padding-inline: var(--mermaid-padding);
+  padding-block: var(--mermaid-padding);
+  overflow: auto;
+  height: 400px;
+}
+
+.x-markdown-mermaid-code pre,
+.x-markdown-mermaid-code code {
+  white-space: pre;
+  font-size: inherit;
+  font-family: monospace;
+  line-height: 2;
+  border-radius: 0;
+  border: none;
+}
+
+.x-markdown-mermaid-code code[class*='language-'],
+.x-markdown-mermaid-code pre[class*='language-'] {
+  background: none;
+}
+
+.x-markdown-mermaid-rtl {
+  direction: rtl;
+}

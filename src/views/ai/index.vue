@@ -1,7 +1,9 @@
-
 <template>
-  <div class="log-container">
-    <el-button type="primary">目前打字机效果有抖动待修复，初步判断是html全量更新导致的重复渲染</el-button>
+  <div class="ai-container">
+    <el-button type="primary" @click="handleSend">测试发送--{{ isDone }}</el-button>
+    <el-button type="primary" @click="redo"
+      >开始流式输出--{{ isStreaming && index < text.length }}</el-button
+    >
 
     <!-- 问答区域 -->
     <div class="qa-wrapper">
@@ -25,69 +27,59 @@
       </div>
     </div>
 
-    <markdown :content="md" />
+    <!-- Markdown区域 -->
+    <Markdown
+      :content="text.slice(0, index)"
+      :streaming="{
+        enableAnimation: true,
+        hasNextChunk: isStreaming && index < text.length,
+        tail: { content: '▋' },
+      }"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-import { useSSE } from '@/hooks/useSSE'
-import Markdown from '@/components/markdown/index.vue'
+import useSSE from '@/hooks/useSSE'
+import Markdown from '@/components/x-markdown/index.vue'
 
 const { messageList, askList, isDone, connect } = useSSE({
   url: '/ai/agent/handle/chat',
 })
 
-const md = ref(`
-# 一级标题
-## 二级标题
-### 三级标题
-#### 四级标题
-##### 五级标题
-###### 六级标题
-
-**这是粗体文本**  
-__这也是粗体文本__
-
-*这是斜体文本*  
-_这也是斜体文本_
-
-***这是粗斜体文本***
-
-~~这是带删除线的文本~~
-
-- 无序列表项1
-- 无序列表项2
-  - 子列表项2.1
-  - 子列表项2.2
-
-1. 有序列表项1
-2. 有序列表项2
-  1. 子列表项2.1
-  2. 子列表项2.2
-
-[Element-Plus-X](https://element-plus-x.com "Element-Plus-X")
-
-![示例图片](https://element-plus-x.com/logo.png "一张示例图")
-
->这是一段引用文本
->
->> 这是嵌套的引用文本
-
----
-
-| 姓名 | 年龄 | 职业 |
-| ---- | ---- | ---- |
-| 张三 | 25   | 工程师 |
-| 李四 | 30   | 设计师 |
-
+const text = ref(`
 ### 行内代码
 
-用 \`ElmentPlusX\` 表示 行内块代码用 \`\` 语句
+用 \`VE Admin\` 表示 行内块代码用 \`\` 语句
 
 ### 代码块
 
 \`\`\`javascript
-const code = "hello world";
+const word = "hello word";
+
+console.log(word);
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (let i = 0; i < particles.length; i++) {
+    particles[i].update();
+    particles[i].draw();
+    for (let j = i; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      if (distance < 100) {
+        ctx.beginPath();
+        ctx.strokeStyle = 'white';
+        ctx.lineWidth = 0.5;
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animate);
+}
 \`\`\`
 
 ### 行内公式
@@ -110,9 +102,10 @@ pie
     "VR/AR开发" : 5
     "其他" : 15
 \`\`\`
-
-`);
-
+`)
+const index = ref(text.value.length)
+const isStreaming = ref(false)
+const timer = ref<ReturnType<typeof setTimeout> | null>(null)
 
 const handleSend = async () => {
   // clearAllTypewriters()
@@ -124,6 +117,29 @@ const handleSend = async () => {
     stream: '1',
     conversationType: '1',
   })
+}
+
+const startStream = () => {
+  isStreaming.value = true
+  timer.value = setInterval(() => {
+    index.value = Math.min(text.value.length, index.value + 6)
+    if (index.value >= text.value.length) {
+      isStreaming.value = false
+      index.value = text.value.length
+      clearInterval(timer.value!)
+      timer.value = null
+      return
+    }
+  }, 100)
+}
+
+const redo = () => {
+  index.value = 0
+  if (timer.value) {
+    clearInterval(timer.value)
+    timer.value = null
+  }
+  startStream()
 }
 </script>
 
