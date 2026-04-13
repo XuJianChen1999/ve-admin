@@ -9,9 +9,9 @@ import type { CSSProperties, FunctionalComponent } from 'vue'
 import type { MarkedExtension } from 'marked'
 import type { Config } from 'dompurify'
 import type { ThemeType } from '@/stores/types/config'
-import type { StreamStatus, StreamingOption } from '@/components/x-markdown/interface/stream'
-import type { CodeProps } from '@/components/x-markdown/interface/code'
-import type { MermaidProps } from '@/components/x-markdown/interface/mermaid'
+import type { StreamStatus, StreamingOption } from '@/components/x-markdown/types/stream'
+import type { CodeProps } from '@/components/x-markdown/types/code'
+import type { MermaidProps } from '@/components/x-markdown/types/mermaid'
 
 /**
  * @description DOM节点信息（用于markdown解析后的节点）

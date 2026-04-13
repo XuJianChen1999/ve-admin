@@ -1,12 +1,13 @@
 /*
  * @Author: Xujianchen
  * @Date: 2026-04-07 10:08:08
- * @LastEditTime: 2026-04-08 18:06:57
+ * @LastEditTime: 2026-04-13 21:02:49
  * @LastEditors: Xujianchen
  * @Description: Markdown 解析器
  */
-import type { XMarkdownProps } from '@/components/x-markdown/interface'
+import type { XMarkdownProps } from '@/components/x-markdown/types'
 import type { Token, Tokens } from 'marked'
+import { TokenTypeMap } from '@/components/x-markdown/types/enum'
 import { Marked, Renderer } from 'marked'
 import { other, escapeHtml } from '@/components/x-markdown/helper/escape'
 
@@ -96,7 +97,7 @@ export default class Parser {
             isIndentedCode || other.completeFencedCode.test(raw) ? 'done' : 'loading'
 
           // 对于 mermaid 块，渲染为自定义组件标签
-          if (langString === 'mermaid' && !isIndentedCode) {
+          if (langString === TokenTypeMap.Mermaid && !isIndentedCode) {
             const escapedCode = escaped ? code : escapeHtml(code, true)
             return `<mermaid data-block="true" data-state="${streamStatus}">${escapedCode}</mermaid>\n`
           }
@@ -131,7 +132,7 @@ export default class Parser {
           const text =
             'tokens' in token && token.tokens
               ? this.parser.parseInline(token.tokens)
-              : 'text' in token
+              : TokenTypeMap.Text in token
                 ? token.text
                 : ''
 
@@ -276,13 +277,13 @@ export default class Parser {
       }
 
       // 检查是否为有效令牌且包含内容的令牌
-      if (token!.type === 'text') {
-        const textContent = 'text' in token! ? token.text : ''
+      if (token!.type === TokenTypeMap.Text) {
+        const textContent = TokenTypeMap.Text in token! ? token.text : ''
         // 跳过空文本令牌
         if (textContent.trim()) {
           return token!
         }
-      } else if (token!.type === 'html' || token!.type === 'tag') {
+      } else if (token!.type === TokenTypeMap.Html || token!.type === TokenTypeMap.Tag) {
         return token!
       }
     }
@@ -297,7 +298,7 @@ export default class Parser {
     const lastNonEmptyToken = this.findLastNonEmptyToken(tokens)
 
     // 如果最后一个令牌不是文本类型，则不注入尾部，防止不完整的组件之前出现尾部
-    if (!lastNonEmptyToken || lastNonEmptyToken.type !== 'text') {
+    if (!lastNonEmptyToken || lastNonEmptyToken.type !== TokenTypeMap.Text) {
       return null
     }
 

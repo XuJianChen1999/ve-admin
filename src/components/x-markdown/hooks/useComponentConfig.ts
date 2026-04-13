@@ -1,15 +1,16 @@
 /*
  * @Author: Xujianchen
  * @Date: 2026-04-10 10:05:45
- * @LastEditTime: 2026-04-13 16:18:54
+ * @LastEditTime: 2026-04-13 21:37:57
  * @LastEditors: Xujianchen
  * @Description: 获取组件配置
  */
-import {
-  type XComponentConfig,
-  type XComponentsConfig,
-} from '@/components/x-markdown/interface/context'
-import { XProviderContextKey } from '@/components/x-markdown/components/provider/context'
+import type { 
+  XComponentConfig,
+  XComponentsConfig,
+  ProviderProps
+} from '@/components/x-markdown/types/context'
+import { PROVIDER_CONTEXT_KEY } from '@/components/x-markdown/types/enum'
 
 const defaultXComponentStyleConfig: XComponentConfig = {
   classNames: {},
@@ -23,7 +24,7 @@ type MergeXComponentsConfig = XComponentsConfig
 const useComponentConfig = <C extends keyof MergeXComponentsConfig>(
   component: C
 ): Required<MergeXComponentsConfig>[C] & XComponentConfig => {
-  const xProviderContext = inject(XProviderContextKey, {} as any)
+  const xProviderContext = inject(PROVIDER_CONTEXT_KEY, {} as ProviderProps)
 
   return computed(() => {
     const config = unref(xProviderContext[component])

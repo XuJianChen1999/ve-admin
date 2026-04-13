@@ -22,9 +22,10 @@
 </template>
 
 <script setup lang="ts" name="CodeHighlight">
-import type { CodeProps } from '@/components/x-markdown/interface/code'
+import type { CodeProps, CodeExposed } from '@/components/x-markdown/types/code'
 import { clsx } from 'clsx'
 import { registerHighlightLanguages, highlightCode } from '@/components/x-markdown/core/highlight'
+import { ComponentNameMap, TokenTypeMap } from '@/components/x-markdown/types/enum'
 import CodeHeader from '@/components/x-markdown/components/code/components/header/index.vue'
 import CodePreview from '@/components/x-markdown/components/code/components/preview/index.vue'
 import useComponentConfig from '@/components/x-markdown/hooks/useComponentConfig'
@@ -41,7 +42,7 @@ const props = withDefaults(defineProps<CodeProps>(), {
 })
 
 const containerRef = useTemplateRef<HTMLElement>('containerRef')
-const contextConfig = useComponentConfig('codeHighlight')
+const contextConfig = useComponentConfig(ComponentNameMap.CodeHighlight)
 
 const highlightedCode = ref<string>('')
 const isExpand = ref<boolean>(true)
@@ -109,7 +110,7 @@ const mergedStyle = computed(() => ({
 const codeCls = computed(() =>
   clsx(
     `${prefixCls.value}-code`,
-    props.lang === 'mermaid' && `${prefixCls.value}-code-mermaid`,
+    props.lang === TokenTypeMap.Mermaid && `${prefixCls.value}-code-mermaid`,
     contextConfig.classNames?.code,
     props.classNames.code
   )
@@ -119,9 +120,9 @@ const codeStyle = computed(() => ({
   ...props.styles?.code,
 }))
 
-defineExpose({
-  focus: () => {
-    containerRef.value?.focus()
-  },
+defineExpose<CodeExposed>({
+  container: containerRef,
+  highlightCode,
+  handlePreview,
 })
 </script>

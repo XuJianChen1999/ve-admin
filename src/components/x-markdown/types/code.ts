@@ -1,7 +1,7 @@
 /*
  * @Author: Xujianchen
  * @Date: 2026-04-09 18:16:15
- * @LastEditTime: 2026-04-13 15:24:39
+ * @LastEditTime: 2026-04-13 21:42:10
  * @LastEditors: Xujianchen
  * @Description: code 组件相关接口
  */
@@ -10,6 +10,7 @@ import type { ComponentRender } from './index'
 
 export type SemanticType = 'root' | 'header' | 'headerTitle' | 'code'
 
+// 语法高亮器的额外属性 (highlight.js 配置选项)
 export interface HighlightOptions {
   language?: string
   code?: string
@@ -60,4 +61,10 @@ export interface CodeProps {
    * ```
    */
   prismLightMode?: boolean
+}
+
+export interface CodeExposed {
+  container: Ref<HTMLElement | null>
+  highlightCode: (options: HighlightOptions) => string
+  handlePreview: () => void
 }

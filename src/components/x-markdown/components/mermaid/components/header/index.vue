@@ -5,14 +5,14 @@
       v-else
       v-model="renderType"
       :options="[
-        { label: '图表', value: RenderType.Image },
-        { label: '代码', value: RenderType.Code },
+        { label: '图表', value: MermaidRenderMap.Image },
+        { label: '代码', value: MermaidRenderMap.Code },
       ]"
       @change="handleRenderTypeChange"
     />
     <component v-if="renderedToolbar" :is="renderedToolbar" />
     <div v-else class="flex">
-      <template v-if="renderType === RenderType.Image">
+      <template v-if="renderType === MermaidRenderMap.Image">
         <template v-if="actions.enableDownload !== false">
           <div class="icon-box" @click="handleDownload">
             <icon name="download" svg />
@@ -44,8 +44,8 @@
 </template>
 
 <script setup lang="ts">
-import type { MermaidProps } from '@/components/x-markdown/interface/mermaid'
-import { RenderType } from '@/components/x-markdown/interface/mermaid'
+import type { MermaidProps } from '@/components/x-markdown/types/mermaid'
+import { ComponentNameMap, MermaidRenderMap, RENDER_TYPE_KEY } from '@/components/x-markdown/types/enum'
 import { clsx } from 'clsx'
 import { copyToClipboard } from '@/utils/utils'
 import useRender from '@/components/x-markdown/hooks/useRender'
@@ -56,18 +56,20 @@ const props = withDefaults(defineProps<MermaidProps>(), {
   actions: () => ({}),
 })
 const emits = defineEmits<{
-  copy: [code: string]
-  'render-type-change': [value: RenderType]
-  zoomIn: []
-  zoomOut: []
-  reset: []
-  download: []
+  (e: 'copy', code: string): void
+  (e: 'render-type-change', value: MermaidRenderMap): void
+  (e: 'zoomIn'): void
+  (e: 'zoomOut'): void
+  (e: 'reset'): void
+  (e: 'zoomOut'): void
+  (e: 'download'): void
+  (e: 'copy'): void
 }>()
 
-const renderType = inject<Ref<RenderType>>('renderType', ref(RenderType.Image))
+const renderType = inject<Ref<MermaidRenderMap>>(RENDER_TYPE_KEY, ref(MermaidRenderMap.Image))
 
-const contextConfig = useComponentConfig('mermaid')
-const { renderedControl, renderedToolbar } = useRender('mermaid')
+const contextConfig = useComponentConfig(ComponentNameMap.Mermaid)
+const { renderedControl, renderedToolbar } = useRender(ComponentNameMap.Mermaid, props)
 
 const isCopySuccess = ref<boolean>(false)
 
@@ -83,7 +85,7 @@ const handleReset = () => emits('reset')
 const handleDownload = () => emits('download')
 const handleZoomIn = () => emits('zoomIn')
 const handleZoomOut = () => emits('zoomOut')
-const handleRenderTypeChange = (value: RenderType) => emits('render-type-change', value)
+const handleRenderTypeChange = (value: MermaidRenderMap) => emits('render-type-change', value)
 
 const handleCopyCode = async (event: Event) => {
   event.stopPropagation()

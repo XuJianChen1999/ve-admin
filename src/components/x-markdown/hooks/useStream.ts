@@ -1,6 +1,6 @@
-import type { XMarkdownProps } from '@/components/x-markdown/interface'
-import type { StreamCache } from '@/components/x-markdown/interface/stream'
-import { StreamCacheTokenType } from '@/components/x-markdown/interface/stream'
+import type { XMarkdownProps } from '@/components/x-markdown/types'
+import type { StreamCache } from '@/components/x-markdown/types/stream'
+import { StreamCacheTokenType } from '@/components/x-markdown/types/stream'
 import {
   getInitialCache,
   safeEncodeURIComponent,

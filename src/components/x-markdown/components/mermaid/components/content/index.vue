@@ -11,35 +11,36 @@
 </template>
 
 <script setup lang="ts">
-import type { MermaidProps } from '@/components/x-markdown/interface/mermaid'
-import { RenderType } from '@/components/x-markdown/interface/mermaid'
+import type { MermaidProps } from '@/components/x-markdown/types/mermaid'
+import { MermaidRenderMap } from '@/components/x-markdown/types/enum'
 import { clsx } from 'clsx'
 import { useThrottleFn } from '@vueuse/core'
+import { ComponentNameMap, RENDER_TYPE_KEY } from '@/components/x-markdown/types/enum'
 import mermaid from 'mermaid'
 import useComponentConfig from '@/components/x-markdown/hooks/useComponentConfig'
 
 defineOptions({ name: 'MermaidContent' })
-
 const props = withDefaults(defineProps<MermaidProps>(), {
   actions: () => ({}),
 })
 
-const contextConfig = useComponentConfig('mermaid')
+const contextConfig = useComponentConfig(ComponentNameMap.Mermaid)
 const containerRef = ref<HTMLDivElement | null>(null)
 const id = `mermaid-${Math.random().toString(36).slice(2)}-${props.children?.length || 0}`
 
 let wheelHandler: ((e: WheelEvent) => void) | null = null
-const scale = ref(1)
-const position = ref({ x: 0, y: 0 })
-const isDragging = ref(false)
-const lastMousePos = ref({ x: 0, y: 0 })
-const renderType = inject<Ref<RenderType>>('renderType', ref(RenderType.Image))
+const scale = ref<number>(1)
+const position = ref<{ x: number; y: number }>({ x: 0, y: 0 })
+const isDragging = ref<boolean>(false)
+const lastMousePos = ref<{ x: number; y: number }>({ x: 0, y: 0 })
+
+const renderType = inject<Ref<MermaidRenderMap>>(RENDER_TYPE_KEY, ref(MermaidRenderMap.Image))
 
 const graphCls = computed(() =>
   clsx(
     'x-markdown-mermaid-graph',
     contextConfig.classNames?.graph,
-    renderType.value === RenderType.Code && 'x-markdown-mermaid-graph-hidden',
+    renderType.value === MermaidRenderMap.Code && 'x-markdown-mermaid-graph-hidden',
     props.classNames?.graph
   )
 )
@@ -51,7 +52,7 @@ const graphStyle = computed(() => ({
 
 // 渲染 mermaid
 const renderMermaid = useThrottleFn(async () => {
-  if (!props.children || !containerRef.value || renderType.value === RenderType.Code) return
+  if (!props.children || !containerRef.value || renderType.value === MermaidRenderMap.Code) return
 
   try {
     const isValid = await mermaid.parse(props.children, { suppressErrors: true })
@@ -71,7 +72,7 @@ const renderMermaid = useThrottleFn(async () => {
 
 const setupWheelListener = () => {
   const container = containerRef.value
-  if (!container || renderType.value !== RenderType.Image) return
+  if (!container || renderType.value !== MermaidRenderMap.Image) return
 
   const { enableZoom = true } = props.actions
   if (!enableZoom) return
@@ -101,14 +102,14 @@ const cleanupWheelListener = () => {
 }
 
 const handleMouseDown = (e: MouseEvent) => {
-  if (renderType.value !== RenderType.Image) return
+  if (renderType.value !== MermaidRenderMap.Image) return
   e.preventDefault()
   isDragging.value = true
   lastMousePos.value = { x: e.clientX, y: e.clientY }
 }
 
 const handleMouseMove = (e: MouseEvent) => {
-  if (!isDragging.value || renderType.value !== RenderType.Image) return
+  if (!isDragging.value || renderType.value !== MermaidRenderMap.Image) return
   e.preventDefault()
 
   const deltaX = e.clientX - lastMousePos.value.x
@@ -131,7 +132,7 @@ watch([renderType, () => props.actions], () => {
 })
 
 watch([scale, position, renderType, isDragging], () => {
-  if (containerRef.value && renderType.value === RenderType.Image) {
+  if (containerRef.value && renderType.value === MermaidRenderMap.Image) {
     const svg = containerRef.value.querySelector('svg')
     if (svg) {
       svg.style.transform = `scale(${scale.value}) translate(${position.value.x}px, ${position.value.y}px)`
@@ -145,7 +146,7 @@ watch([scale, position, renderType, isDragging], () => {
 watch(
   [() => props.children, renderType, () => props.config],
   async () => {
-    if (renderType.value === RenderType.Code && containerRef.value) {
+    if (renderType.value === MermaidRenderMap.Code && containerRef.value) {
       containerRef.value.innerHTML = ''
     } else {
       await nextTick()

@@ -6,10 +6,10 @@
  * @Description: MarkdownProvider上下文
  */
 import type { CSSProperties } from 'vue'
-import type { AnyObject, ShortcutKeys } from '@/components/x-markdown/interface/extra'
-import type { CodeProps } from '@/components/x-markdown/interface/code'
-import type { MermaidProps } from '@/components/x-markdown/interface/mermaid'
-import type { ComponentRender } from '@/components/x-markdown/interface'
+import type { AnyObject, ShortcutKeys } from '@/components/x-markdown/types/extra'
+import type { CodeProps } from '@/components/x-markdown/types/code'
+import type { MermaidProps } from '@/components/x-markdown/types/mermaid'
+import type { ComponentRender } from '@/components/x-markdown/types'
 
 interface BaseComponentConfig {
   style: CSSProperties

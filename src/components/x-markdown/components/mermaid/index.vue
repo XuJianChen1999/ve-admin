@@ -1,7 +1,7 @@
 <!--
  * @Author: Xujianchen
  * @Date: 2026-04-10 10:05:45
- * @LastEditTime: 2026-04-13 16:17:15
+ * @LastEditTime: 2026-04-13 21:55:02
  * @LastEditors: Xujianchen
  * @Description: 
 -->
@@ -15,7 +15,7 @@
     <mermaid-header
       v-if="header !== null"
       v-bind="props"
-      @copy="$emit('copy', children)"
+      @copy="emits('copy', children)"
       @render-type-change="handleRenderTypeChange"
       @zoom-in="handleZoomIn"
       @zoom-out="handleZoomOut"
@@ -36,8 +36,8 @@
 </template>
 
 <script setup lang="ts" name="Mermaid">
-import type { MermaidProps } from '@/components/x-markdown/interface/mermaid'
-import { RenderType } from '@/components/x-markdown/interface/mermaid'
+import type { MermaidProps } from '@/components/x-markdown/types/mermaid'
+import { ComponentNameMap, MermaidRenderMap, RENDER_TYPE_KEY } from '@/components/x-markdown/types/enum'
 import { clsx } from 'clsx'
 import useComponentConfig from '@/components/x-markdown/hooks/useComponentConfig'
 import MermaidHeader from './components/header/index.vue'
@@ -56,17 +56,16 @@ const props = withDefaults(defineProps<MermaidProps>(), {
   classNames: () => ({}),
   styles: () => ({}),
 })
-
-defineEmits<{
-  copy: [code: string]
+const emits = defineEmits<{
+  (e: 'copy', code: string): void
 }>()
 
-const contextConfig = useComponentConfig('mermaid', props)
+const contextConfig = useComponentConfig(ComponentNameMap.Mermaid)
 
-const renderType = ref<RenderType>(RenderType.Image)
+const renderType = ref<MermaidRenderMap>(MermaidRenderMap.Image)
 const contentRef = ref<InstanceType<typeof MermaidContent> | null>(null)
 
-provide('renderType', renderType)
+provide(RENDER_TYPE_KEY, renderType)
 
 const mergedCls = computed(() =>
   clsx(
@@ -78,7 +77,7 @@ const mergedCls = computed(() =>
   )
 )
 
-const handleRenderTypeChange = (value: RenderType) => {
+const handleRenderTypeChange = (value: MermaidRenderMap) => {
   renderType.value = value
   props.onRenderTypeChange?.(value)
 }
@@ -98,4 +97,11 @@ const handleZoomIn = () => {
 const handleZoomOut = () => {
   contentRef.value?.zoomOut()
 }
+
+defineExpose({
+  reset: handleReset,
+  download: handleDownload,
+  zoomIn: handleZoomIn,
+  zoomOut: handleZoomOut,
+})
 </script>

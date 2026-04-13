@@ -2,7 +2,7 @@ import {
   StreamCacheTokenType,
   type Recognizer,
   type StreamCache,
-} from '@/components/x-markdown/interface/stream'
+} from '@/components/x-markdown/types/stream'
 
 export const STREAM_INCOMPLETE_REGEX = {
   image: [/^!\[[^\]\r\n]{0,1000}$/, /^!\[[^\r\n]{0,1000}\]\(*[^)\r\n]{0,1000}$/],

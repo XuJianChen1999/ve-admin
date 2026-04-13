@@ -1,22 +1,23 @@
 /*
  * @Author: Xujianchen
  * @Date: 2026-04-07 10:08:50
- * @LastEditTime: 2026-04-13 17:58:15
+ * @LastEditTime: 2026-04-13 20:58:16
  * @LastEditors: Xujianchen
  * @Description: Markdown 渲染器
  */
-import DOMPurify from 'dompurify'
 import type { VNode } from 'vue'
 import type { Config } from 'dompurify'
-import type { Element, ChildNode } from 'domhandler'
-import type { XMarkdownProps, ComponentRender } from '@/components/x-markdown/interface'
+import type { Element, ChildNode, DataNode } from 'domhandler'
+import type { XMarkdownProps, ComponentRender } from '@/components/x-markdown/types'
 import { createVNode } from 'vue'
 import { parseDocument, DomUtils } from 'htmlparser2'
 import {
   getTagInstanceId,
   detectUnclosedComponentTags,
 } from '@/components/x-markdown/helper/detectUnclosedComponentTags'
+import { TokenTypeMap } from '@/components/x-markdown/types/enum'
 import AnimationText from '@/components/x-markdown/components/animation-text/index.vue'
+import DOMPurify from 'dompurify'
 
 interface RendererOptions {
   components?: XMarkdownProps['components']
@@ -49,8 +50,8 @@ export default class Renderer {
       const key = `x-markdown-component-${cidRef.current++}`
 
       // 处理文本节点
-      if (domNode.type === 'text') {
-        const data = domNode.data ?? ''
+      if ((domNode.type as string) === TokenTypeMap.Text) {
+        const data = (domNode as DataNode).data ?? ''
         const isValidTextNode = Renderer.NON_WHITESPACE_REGEX.test(data)
         const parentTagName = (domNode.parent as Element)?.name
         const isParentCustomComponent = parentTagName && this.options.components?.[parentTagName]
@@ -88,7 +89,7 @@ export default class Renderer {
           .trim()
         props.className = classes || ''
 
-        if (name === 'code') {
+        if (name === TokenTypeMap.Code) {
           const { 'data-block': block = 'false', 'data-state': codeStreamStatus = 'done' } =
             attribs || {}
           props.block = block === 'true'
@@ -98,9 +99,6 @@ export default class Renderer {
             attribs?.class?.match(/(?:^|\s)language-([^\s]+)/)?.[1] ??
             attribs?.class?.match(/(?:^|\s)lang-([^\s]+)/)?.[1]
           const lang = langFromData || langFromClass
-          if (lang) {
-            props.lang = lang
-          }
           const propMappings = {
             lang,
             children: children ? DomUtils.textContent(children) : undefined,
@@ -113,7 +111,7 @@ export default class Renderer {
               props[key] = value
             }
           })
-        } else if (name === 'mermaid') {
+        } else if (name === TokenTypeMap.Mermaid) {
           // mermaid 组件的 children 必须是字符串
           if (children) {
             props.children = DomUtils.textContent(children)

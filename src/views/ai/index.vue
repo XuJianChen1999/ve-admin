@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2026-03-30 21:19:12
  * @LastEditors: Xujianchen
- * @LastEditTime: 2026-04-13 19:12:27
+ * @LastEditTime: 2026-04-13 20:15:17
  * @Description: 日志管理
 -->
 <template>
@@ -48,7 +48,7 @@
             ElButton,
             { type: 'primary' },
             {
-              default: () => props.lang,
+              default: () => `这是自定义的，语言是--${props.lang}`,
             }
           )
         },
@@ -135,7 +135,7 @@ _这也是斜体文本_
   </div>
 </div>
 
-\<script\>
+<script>
   function addToCart(button) {
     // 防止重复点击
     if (button.disabled) return;
@@ -158,7 +158,7 @@ _这也是斜体文本_
       }, 3000);
     }, 800);
   };
-\<\/script\>
+<script>
 
 <style>
   .product-card {

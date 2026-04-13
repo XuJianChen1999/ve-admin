@@ -34,7 +34,7 @@
 </template>
 
 <script setup lang="ts">
-import type { CodeProps } from '@/components/x-markdown/interface/code'
+import type { CodeProps } from '@/components/x-markdown/types/code'
 import { highlightCode } from '@/components/x-markdown/core/highlight'
 import { useDebounceFn } from '@vueuse/core'
 import { useModal } from '@/hooks/useModal'
@@ -53,7 +53,9 @@ const isLoading = ref<boolean>(false)
 const enablePreview = ref<boolean>(false)
 
 // 监听 activeTab 切换到 preview 或 modal 打开时渲染
-watch([() => props.children, () => activeTab.value, modalVisible], async ([_val, tab, visible]) => {
+watch(
+  [() => props.children, () => activeTab.value, modalVisible], 
+  async ([_val, tab, visible]) => {
   if (tab === 'preview' && visible) {
     await nextTick()
     renderIframe()

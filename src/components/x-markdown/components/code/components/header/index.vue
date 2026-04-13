@@ -53,9 +53,10 @@
 </template>
 
 <script setup lang="ts">
-import type { CodeProps } from '@/components/x-markdown/interface/code'
+import type { CodeProps } from '@/components/x-markdown/types/code'
 import { clsx } from 'clsx'
 import { isFunc } from '@/utils/type'
+import { ComponentNameMap } from '@/components/x-markdown/types/enum'
 import useRender from '@/components/x-markdown/hooks/useRender'
 import useComponentConfig from '@/components/x-markdown/hooks/useComponentConfig'
 
@@ -72,10 +73,11 @@ const emits = defineEmits<{
   (e: 'preview'): void
   (e: 'change-theme', event: MouseEvent): void
   (e: 'copy'): void
+  (e: 'expanded', val: boolean): void
 }>()
 
-const contextConfig = useComponentConfig('codeHighlight')
-const { renderedControl, renderedToolbar } = useRender('codeHighlight', props)
+const contextConfig = useComponentConfig(ComponentNameMap.CodeHighlight)
+const { renderedControl, renderedToolbar } = useRender(ComponentNameMap.CodeHighlight, props)
 
 const copied = ref<boolean>(false)
 
@@ -107,6 +109,7 @@ const renderedHeader = computed(() => {
 
 const handleExpand = () => {
   isExpand.value = !isExpand.value
+  emits('expanded', isExpand.value)
 }
 
 const handleCopy = async () => {
@@ -121,6 +124,4 @@ const handleCopy = async () => {
     console.warn('Copy failed')
   }
 }
-
-defineExpose({ copied })
 </script>

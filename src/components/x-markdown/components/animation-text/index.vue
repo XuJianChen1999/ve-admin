@@ -13,7 +13,7 @@
 
 <script setup lang="ts">
 import type { CSSProperties } from 'vue'
-import type { AnimationConfig } from '@/components/x-markdown/interface/stream'
+import type { AnimationConfig } from '@/components/x-markdown/types/stream'
 
 interface AnimationTextProps {
   text: string

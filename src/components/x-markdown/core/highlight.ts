@@ -1,4 +1,4 @@
-import type { HighlightOptions } from '@/components/x-markdown/interface/code'
+import type { HighlightOptions } from '@/components/x-markdown/types/code'
 import { escapeCodeHtml } from '@/components/x-markdown/helper/escape'
 import { mermaidGrammar } from 'lowlight-mermaid'
 import hljs from 'highlight.js/lib/core'

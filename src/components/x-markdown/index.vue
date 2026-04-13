@@ -11,7 +11,7 @@
 </template>
 
 <script setup lang="ts">
-import type { XMarkdownProps } from '@/components/x-markdown/interface'
+import type { XMarkdownProps } from '@/components/x-markdown/types'
 import { clsx } from 'clsx'
 import { useConfigStore } from '@/stores/modules/config'
 import { resolveTailContent } from '@/components/x-markdown/helper/tail'

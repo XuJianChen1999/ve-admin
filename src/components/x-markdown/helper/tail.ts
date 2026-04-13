@@ -1,4 +1,4 @@
-import type { TailConfig } from '@/components/x-markdown/interface/stream'
+import type { TailConfig } from '@/components/x-markdown/types/stream'
 
 /**
  * Resolve tail content from streaming.tail config
