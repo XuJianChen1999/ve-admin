@@ -21,7 +21,7 @@
   <code-preview :lang="lang" :children="children" ref="previewRef" />
 </template>
 
-<script setup lang="ts" name="CodeHighlighter">
+<script setup lang="ts" name="CodeHighlight">
 import type { CodeProps } from '@/components/x-markdown/interface/code'
 import { clsx } from 'clsx'
 import { registerHighlightLanguages, highlightCode } from '@/components/x-markdown/core/highlight'
@@ -29,7 +29,7 @@ import CodeHeader from '@/components/x-markdown/components/code/components/heade
 import CodePreview from '@/components/x-markdown/components/code/components/preview/index.vue'
 import useComponentConfig from '@/components/x-markdown/hooks/useComponentConfig'
 
-defineOptions({ name: 'CodeHighlighter', inheritAttrs: false })
+defineOptions({ name: 'CodeHighlight', inheritAttrs: false })
 const props = withDefaults(defineProps<CodeProps>(), {
   lang: '',
   block: true,

@@ -42,11 +42,24 @@
         hasNextChunk: isStreaming && index < text.length,
         tail: { content: '▋' },
       }"
+      :code-render="{
+        control: (props: Record<string, unknown>) => {
+          return h(
+            ElButton,
+            { type: 'primary' },
+            {
+              default: () => props.lang,
+            }
+          )
+        },
+      }"
     />
   </div>
 </template>
 
 <script setup lang="ts">
+import { h } from 'vue'
+import { ElButton } from 'element-plus'
 import useSSE from '@/hooks/useSSE'
 import Markdown from '@/components/x-markdown/index.vue'
 

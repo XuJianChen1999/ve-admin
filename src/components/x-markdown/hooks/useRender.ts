@@ -13,26 +13,37 @@ type UseRenderReturn = {
 }
 
 // 渲染code、mermaid中header区域的左右两侧部分
-const renderComponent = (render: ComponentRenderType, key: RenderKey): VNode | null => {
+const renderComponent = (
+  render: ComponentRenderType,
+  key: RenderKey,
+  props?: Record<string, unknown>
+): VNode | null => {
   const component = render?.[key]
   if (!component) return null
 
   // () => VNode
-  if (isFunc(component) && component.length === 0) {
-    return (component as () => VNode)()
+  if (isFunc(component)) {
+    if (component.length === 0) {
+      return (component as () => VNode)()
+    }
+    // (props) => VNode，传递 props
+    return (component as (props: Record<string, unknown>) => VNode)(props || {})
   }
 
   // 组件或函数式组件
-  return h(component as Parameters<typeof h>[0])
+  return h(component as Parameters<typeof h>[0], props)
 }
 
-const useRender = (componentName: RenderComponentName): UseRenderReturn => {
+const useRender = (
+  componentName: RenderComponentName,
+  props?: Record<string, unknown>
+): UseRenderReturn => {
   const contextConfig = useComponentConfig(componentName)
   const renderKey = componentName === 'codeHighlight' ? 'codeRender' : 'mermaidRender'
   const config = contextConfig as { codeRender?: ComponentRender; mermaidRender?: ComponentRender }
 
-  const renderedControl = computed(() => renderComponent(config[renderKey], 'control'))
-  const renderedToolbar = computed(() => renderComponent(config[renderKey], 'toolbar'))
+  const renderedControl = computed(() => renderComponent(config[renderKey], 'control', props))
+  const renderedToolbar = computed(() => renderComponent(config[renderKey], 'toolbar', props))
 
   return {
     renderedControl,

@@ -10,6 +10,8 @@ import type { MarkedExtension } from 'marked'
 import type { Config } from 'dompurify'
 import type { ThemeType } from '@/stores/types/config'
 import type { StreamStatus, StreamingOption } from '@/components/x-markdown/interface/stream'
+import type { CodeProps } from '@/components/x-markdown/interface/code'
+import type { MermaidProps } from '@/components/x-markdown/interface/mermaid'
 
 /**
  * @description DOM节点信息（用于markdown解析后的节点）
@@ -82,6 +84,10 @@ export interface XMarkdownProps {
   theme?: ThemeType
   // 根容器的高度，默认500px
   height?: string
+  // code 组件相关配置
+  codeConfig?: CodeProps
+  // mermaid 组件相关配置
+  mermaidConfig?: MermaidProps
   // 自定义渲染代码块
   codeRender?: ComponentRender
   // 自定义渲染 mermaid

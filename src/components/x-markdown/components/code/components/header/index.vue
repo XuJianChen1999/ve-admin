@@ -10,7 +10,7 @@
         <span v-else :class="`${prefixCls}-header-title`" :style="headerTitleStyle">
           {{ lang }}
         </span>
-        <div class="icon-box" @click="handleExpand">
+        <div v-if="showCollapse" class="icon-box" @click="handleExpand">
           <icon
             name="right"
             size="14"
@@ -75,7 +75,7 @@ const emits = defineEmits<{
 }>()
 
 const contextConfig = useComponentConfig('codeHighlight')
-const { renderedControl, renderedToolbar } = useRender('codeHighlight')
+const { renderedControl, renderedToolbar } = useRender('codeHighlight', props)
 
 const copied = ref<boolean>(false)
 

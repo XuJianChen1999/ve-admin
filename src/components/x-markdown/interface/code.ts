@@ -23,6 +23,8 @@ export interface CodeProps {
   lang?: string
   // 是否开启语法高亮
   enableHighlight?: boolean
+  // 是否展示折叠按钮
+  showCollapse?: boolean
   // 代码内容
   children: string
   // 是否为块级代码（否则为行内代码）

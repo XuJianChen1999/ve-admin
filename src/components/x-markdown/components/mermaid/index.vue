@@ -61,7 +61,7 @@ defineEmits<{
   copy: [code: string]
 }>()
 
-const contextConfig = useComponentConfig('mermaid')
+const contextConfig = useComponentConfig('mermaid', props)
 
 const renderType = ref<RenderType>(RenderType.Image)
 const contentRef = ref<InstanceType<typeof MermaidContent> | null>(null)
