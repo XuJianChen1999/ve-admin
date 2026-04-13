@@ -1,24 +1,26 @@
 <template>
-  <div ref="containerRef" :class="mergedCls" :style="containerStyle">
-    <template v-for="(item, index) in renderedContent || []" :key="index">
-      <component :is="item" v-if="!isString(item)" />
-      <template v-else>{{ item }}</template>
-    </template>
-  </div>
-  <debug-panel v-if="debug" />
+  <provider v-bind="providerProps">
+    <div ref="containerRef" :class="mergedCls" :style="containerStyle">
+      <template v-for="(item, index) in renderedContent || []" :key="index">
+        <component :is="item" v-if="!isString(item)" />
+        <template v-else>{{ item }}</template>
+      </template>
+    </div>
+    <debug-panel v-if="debug" />
+  </provider>
 </template>
 
 <script setup lang="ts">
 import type { XMarkdownProps } from '@/components/x-markdown/interface'
 import { clsx } from 'clsx'
+import useConfigStore from '@/stores/modules/config'
 import { resolveTailContent } from '@/components/x-markdown/helper/tail'
 import { renderKatex, hasKatexContent } from '@/components/x-markdown/plugins/katex/index.tsx'
 import { isString, isObject } from '@/utils/type'
-import { Themes } from '@/constant'
-import { useConfigStore } from '@/stores/modules/config'
+import Parser from '@/components/x-markdown/core/Parser'
+import Renderer from '@/components/x-markdown/core/Renderer'
 import useStreaming from '@/components/x-markdown/hooks/useStream'
-import Parser from '@/components/x-markdown/helper/Parser'
-import Renderer from '@/components/x-markdown/helper/Renderer'
+import Provider from '@/components/x-markdown/components/provider/index.vue'
 import Code from '@/components/x-markdown/components/code/index.vue'
 import Mermaid from '@/components/x-markdown/components/mermaid/index.vue'
 import DebugPanel from '@/components/x-markdown/components/debug-panel/index.vue'
@@ -33,7 +35,7 @@ const { output, processStreaming } = useStreaming({
 })
 
 const displayContent = ref<string>(output.value)
-const markdownTheme = ref(props.theme ?? Themes.Light)
+const markdownTheme = ref(props.theme ?? 'light')
 const TailComponent =
   isObject(props.streaming?.tail) && props.streaming.tail.component
     ? props.streaming.tail.component
@@ -63,14 +65,10 @@ watch(
 )
 watch(
   () => configStore.config.theme,
-  (newVal) => {
-    console.log(newVal)
-    markdownTheme.value = newVal
-  },
+  (newVal) => (markdownTheme.value = newVal),
   { immediate: true }
 )
 
-// const theme = computed(() => props.theme ?? context.theme ?? 'light')
 const tailContent = computed(() => resolveTailContent(props.streaming?.tail))
 const mergedCls = computed(() =>
   clsx('x-markdown', `x-markdown-${markdownTheme.value}`, props.rootClassName, props.className)
@@ -120,6 +118,7 @@ const renderer = computed(
       components: mergedComponents.value,
       dompurifyConfig: props.dompurifyConfig,
       streaming: props.streaming,
+      codeRender: props.codeRender,
     })
 )
 const htmlString = computed(() => {
@@ -130,12 +129,15 @@ const renderedContent = computed(() =>
   htmlString.value ? renderer.value.render(htmlString.value) : null
 )
 const containerStyle = computed(() => ({
-  width: 'calc(100% - 40px)',
   height: props.height || '500px',
-  backgroundColor: 'var(--el-fill-color-blank)',
-  padding: '20px',
-  borderRadius: 'var(--el-border-radius-base)',
   ...props.style,
+}))
+const providerProps = computed(() => ({
+  ...props,
+  theme: markdownTheme.value,
+  mergedCls: mergedCls.value,
+  containerStyle: containerStyle.value,
+  renderedContent: renderedContent.value,
 }))
 </script>
 

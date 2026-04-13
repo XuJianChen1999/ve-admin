@@ -1,17 +1,20 @@
 /*
  * @Author: Xujianchen
  * @Date: 2026-04-09 18:16:15
- * @LastEditTime: 2026-04-09 19:20:30
+ * @LastEditTime: 2026-04-13 15:24:39
  * @LastEditors: Xujianchen
  * @Description: code 组件相关接口
  */
 import type { CSSProperties } from 'vue'
+import type { ComponentRender } from './index'
 
 export type SemanticType = 'root' | 'header' | 'headerTitle' | 'code'
 
 export interface HighlightOptions {
   language?: string
+  code?: string
   ignoreIllegals?: boolean
+  enableHighlight?: boolean
   highlight?: (code: string, lang: string) => string
 }
 
@@ -26,6 +29,8 @@ export interface CodeProps {
   block?: boolean
   // 头部内容，为 null 时不显示头部
   header?: boolean | string | (() => string | false) | null
+  // 自定义渲染
+  codeRender?: ComponentRender
   // 样式类名的前缀
   prefixCls?: string
   // 根节点样式

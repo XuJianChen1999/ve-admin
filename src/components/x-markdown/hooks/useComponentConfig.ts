@@ -1,3 +1,10 @@
+/*
+ * @Author: Xujianchen
+ * @Date: 2026-04-10 10:05:45
+ * @LastEditTime: 2026-04-13 16:18:54
+ * @LastEditors: Xujianchen
+ * @Description: 获取组件配置
+ */
 import {
   type XComponentConfig,
   type XComponentsConfig,
@@ -14,14 +21,18 @@ const defaultXComponentStyleConfig: XComponentConfig = {
 
 type MergeXComponentsConfig = XComponentsConfig
 const useComponentConfig = <C extends keyof MergeXComponentsConfig>(
-  component: C,
+  component: C
 ): Required<MergeXComponentsConfig>[C] & XComponentConfig => {
   const xProviderContext = inject(XProviderContextKey, {} as any)
 
-  return computed(() => ({
-    ...defaultXComponentStyleConfig,
-    ...xProviderContext[component],
-  })).value
+  return computed(() => {
+    const config = unref(xProviderContext[component])
+    return {
+      ...defaultXComponentStyleConfig,
+      ...xProviderContext,
+      ...config,
+    }
+  }).value
 }
 
 export default useComponentConfig

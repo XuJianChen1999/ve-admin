@@ -1,11 +1,11 @@
 /*
  * @Author: Xujianchen
  * @Date: 2026-04-07 09:37:19
- * @LastEditTime: 2026-04-10 11:31:58
+ * @LastEditTime: 2026-04-13 16:48:40
  * @LastEditors: Xujianchen
  * @Description: XMarkdown 组件参数
  */
-import type { CSSProperties } from 'vue'
+import type { CSSProperties, FunctionalComponent } from 'vue'
 import type { MarkedExtension } from 'marked'
 import type { Config } from 'dompurify'
 import type { ThemeType } from '@/stores/types/config'
@@ -22,6 +22,8 @@ export interface DOMNode {
   data?: string
 }
 
+export type ComponentType = Component | FunctionalComponent | (() => VNode)
+
 export type ComponentProps<T extends Record<string, unknown> = Record<string, unknown>> = Record<
   string,
   unknown
@@ -35,6 +37,12 @@ export type ComponentProps<T extends Record<string, unknown> = Record<string, un
   // 是否为块级 code（仅 code 组件）*/
   block?: boolean
 } & T
+
+export interface ComponentRender {
+  control?: ComponentType
+  toolbar?: ComponentType
+  content?: ComponentType
+}
 
 /**
  * @description XMarkdown 组件参数
@@ -74,6 +82,10 @@ export interface XMarkdownProps {
   theme?: ThemeType
   // 根容器的高度，默认500px
   height?: string
+  // 自定义渲染代码块
+  codeRender?: ComponentRender
+  // 自定义渲染 mermaid
+  mermaidRender?: ComponentRender
 }
 
 /**

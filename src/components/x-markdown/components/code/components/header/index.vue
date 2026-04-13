@@ -1,13 +1,13 @@
 <template>
   <template v-if="header !== null && lang">
+    <!-- 自定义渲染 -->
+    <component v-if="renderedHeader" :is="renderedHeader" />
     <!-- 默认 -->
-    <div
-      v-if="!renderedHeader"
-      :class="['x-markdown-code-header', 'flex', headerCls]"
-      :style="headerStyle"
-    >
+    <div v-else :class="['x-markdown-code-header', 'flex', headerCls]" :style="headerStyle">
+      <!-- lang -->
       <div class="flex">
-        <span :class="`${prefixCls}-header-title`" :style="headerTitleStyle">
+        <component v-if="renderedControl" :is="renderedControl" :lang="lang" />
+        <span v-else :class="`${prefixCls}-header-title`" :style="headerTitleStyle">
           {{ lang }}
         </span>
         <div class="icon-box" @click="handleExpand">
@@ -22,25 +22,33 @@
           />
         </div>
       </div>
+      <!-- toolbar -->
       <div class="flex">
-        <el-tooltip content="预览 & 运行代码" placement="top">
-          <div class="icon-box" @click="emits('preview')">
-            <icon svg name="play-square" />
+        <component
+          v-if="renderedToolbar"
+          :is="renderedToolbar"
+          :lang="lang"
+          :copied="copied"
+          @preview="emits('preview')"
+          @copy="handleCopy"
+        />
+        <template v-else>
+          <el-tooltip content="预览 & 运行代码" placement="top">
+            <div class="icon-box" @click="emits('preview')">
+              <icon svg name="play-square" />
+            </div>
+          </el-tooltip>
+          <div :class="['icon-box', { 'copy-success': copied }]">
+            <icon
+              :svg="!copied"
+              :name="copied ? 'check' : 'copy'"
+              :color="copied ? 'var(--color-success)' : ''"
+              @click="handleCopy"
+            />
           </div>
-        </el-tooltip>
-        <div :class="['icon-box', { 'copy-success': copied }]">
-          <icon
-            :svg="!copied"
-            :name="copied ? 'check' : 'copy'"
-            :color="copied ? 'var(--color-success)' : ''"
-            @click="handleCopy"
-          />
-        </div>
+        </template>
       </div>
     </div>
-
-    <!-- 自定义渲染 -->
-    <component v-else :is="renderedHeader" />
   </template>
 </template>
 
@@ -48,6 +56,7 @@
 import type { CodeProps } from '@/components/x-markdown/interface/code'
 import { clsx } from 'clsx'
 import { isFunc } from '@/utils/type'
+import useRender from '@/components/x-markdown/hooks/useRender'
 import useComponentConfig from '@/components/x-markdown/hooks/useComponentConfig'
 
 defineOptions({ name: 'XCodeHeader' })
@@ -65,7 +74,8 @@ const emits = defineEmits<{
   (e: 'copy'): void
 }>()
 
-const contextConfig = useComponentConfig('codeHighlighter')
+const contextConfig = useComponentConfig('codeHighlight')
+const { renderedControl, renderedToolbar } = useRender('codeHighlight')
 
 const copied = ref<boolean>(false)
 

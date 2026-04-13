@@ -1,13 +1,8 @@
-<!--
- * @Author: Xujianchen
- * @Date: 2026-04-10 10:05:45
- * @LastEditTime: 2026-04-10 15:05:44
- * @LastEditors: Xujianchen
- * @Description: 
--->
 <template>
   <div v-if="header !== null" :class="headerCls" :style="headerStyle">
+    <component v-if="renderedControl" :is="renderedControl" />
     <el-segmented
+      v-else
       v-model="renderType"
       :options="[
         { label: '图表', value: RenderType.Image },
@@ -15,7 +10,8 @@
       ]"
       @change="handleRenderTypeChange"
     />
-    <div class="flex">
+    <component v-if="renderedToolbar" :is="renderedToolbar" />
+    <div v-else class="flex">
       <template v-if="renderType === RenderType.Image">
         <template v-if="actions.enableDownload !== false">
           <div class="icon-box" @click="handleDownload">
@@ -52,6 +48,7 @@ import type { MermaidProps } from '@/components/x-markdown/interface/mermaid'
 import { RenderType } from '@/components/x-markdown/interface/mermaid'
 import { clsx } from 'clsx'
 import { copyToClipboard } from '@/utils/utils'
+import useRender from '@/components/x-markdown/hooks/useRender'
 import useComponentConfig from '@/components/x-markdown/hooks/useComponentConfig'
 
 defineOptions({ name: 'MermaidHeader' })
@@ -70,6 +67,7 @@ const emits = defineEmits<{
 const renderType = inject<Ref<RenderType>>('renderType', ref(RenderType.Image))
 
 const contextConfig = useComponentConfig('mermaid')
+const { renderedControl, renderedToolbar } = useRender('mermaid')
 
 const isCopySuccess = ref<boolean>(false)
 

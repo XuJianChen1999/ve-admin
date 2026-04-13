@@ -29,8 +29,11 @@
 
   font-size: var(--font-size);
   line-height: 1.5714285714285714;
-  width: 100%;
+  width: calc(100% - 60px);
+  padding: 20px 30px;
   color: var(--el-text-color-primary);
+  border-radius: var(--el-border-radius-base);
+  background-color: var(--el-fill-color-blank);
   overflow-y: auto;
   scroll-behavior: smooth;
   &::-webkit-scrollbar {

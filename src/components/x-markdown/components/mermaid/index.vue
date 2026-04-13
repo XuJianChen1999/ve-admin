@@ -1,3 +1,10 @@
+<!--
+ * @Author: Xujianchen
+ * @Date: 2026-04-10 10:05:45
+ * @LastEditTime: 2026-04-13 16:17:15
+ * @LastEditors: Xujianchen
+ * @Description: 
+-->
 <template>
   <div
     v-if="children"
@@ -38,7 +45,6 @@ import MermaidContent from './components/content/index.vue'
 import MermaidCodeView from './components/code-view/index.vue'
 
 defineOptions({ name: 'Mermaid' })
-
 const props = withDefaults(defineProps<MermaidProps>(), {
   header: undefined,
   prefixCls: undefined,

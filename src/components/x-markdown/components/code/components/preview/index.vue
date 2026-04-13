@@ -16,7 +16,7 @@
     </template>
     <div
       v-if="activeTab === 'code'"
-      v-html="highlightCode({ code: children, lang: props.lang })"
+      v-html="highlightCode({ code: children, language: props.lang })"
       class="preview-content"
     ></div>
     <template v-else>
@@ -35,11 +35,10 @@
 
 <script setup lang="ts">
 import type { CodeProps } from '@/components/x-markdown/interface/code'
-import { highlightCode } from '@/components/x-markdown/helper/highlight'
+import { highlightCode } from '@/components/x-markdown/core/highlight'
 import { useDebounceFn } from '@vueuse/core'
-import { useModal } from '@/hooks/useModal'
 import DOMPurify from 'dompurify'
-
+import useModal from '@/hooks/useModal'
 
 const props = withDefaults(defineProps<CodeProps>(), {
   children: '',
@@ -53,6 +52,7 @@ const activeTab = ref<string>('preview')
 const isLoading = ref<boolean>(false)
 const enablePreview = ref<boolean>(false)
 
+// 监听 activeTab 切换到 preview 或 modal 打开时渲染
 watch([() => props.children, () => activeTab.value, modalVisible], async ([_val, tab, visible]) => {
   if (tab === 'preview' && visible) {
     await nextTick()
@@ -86,7 +86,6 @@ const doRenderIframe = async () => {
   // 判断 DOMPurify 过滤后是否还有有效内容
   const tempDiv = document.createElement('div')
   tempDiv.innerHTML = sanitizedHtml
-  console.log('🚀🚀🚀 --- doRenderIframe --- sanitizedHtml---', sanitizedHtml)
 
   const meaningfulContent = tempDiv.textContent?.trim() || ''
   if (!meaningfulContent) {

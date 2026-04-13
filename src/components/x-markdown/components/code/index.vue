@@ -24,10 +24,10 @@
 <script setup lang="ts" name="CodeHighlighter">
 import type { CodeProps } from '@/components/x-markdown/interface/code'
 import { clsx } from 'clsx'
-import { registerHighlightLanguages, highlightCode } from '@/components/x-markdown/helper/highlight'
-import useComponentConfig from '@/components/x-markdown/hooks/useComponentConfig'
+import { registerHighlightLanguages, highlightCode } from '@/components/x-markdown/core/highlight'
 import CodeHeader from '@/components/x-markdown/components/code/components/header/index.vue'
 import CodePreview from '@/components/x-markdown/components/code/components/preview/index.vue'
+import useComponentConfig from '@/components/x-markdown/hooks/useComponentConfig'
 
 defineOptions({ name: 'CodeHighlighter', inheritAttrs: false })
 const props = withDefaults(defineProps<CodeProps>(), {
@@ -40,7 +40,7 @@ const props = withDefaults(defineProps<CodeProps>(), {
 })
 
 const containerRef = useTemplateRef<HTMLElement>('containerRef')
-const contextConfig = useComponentConfig('codeHighlighter')
+const contextConfig = useComponentConfig('codeHighlight')
 
 const highlightedCode = ref<string>('')
 const isExpand = ref<boolean>(true)
@@ -54,7 +54,7 @@ const updateHighlight = async () => {
   }
   highlightedCode.value = highlightCode({
     code: props.children!,
-    lang: props.lang,
+    language: props.lang,
     enableHighlight: props.enableHighlight,
   })
 }
@@ -64,7 +64,7 @@ if (props.enableHighlight && props.lang) {
 } else {
   highlightedCode.value = highlightCode({
     code: props.children!,
-    lang: props.lang,
+    language: props.lang,
     enableHighlight: props.enableHighlight,
   })
 }
@@ -84,7 +84,7 @@ watch([() => props.children, () => props.lang, () => props.enableHighlight], () 
   } else {
     highlightedCode.value = highlightCode({
       code: props.children!,
-      lang: props.lang,
+      language: props.lang,
       enableHighlight: props.enableHighlight,
     })
   }
