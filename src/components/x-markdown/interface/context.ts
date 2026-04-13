@@ -1,7 +1,7 @@
 /*
  * @Author: Xujianchen
  * @Date: 2026-04-09 18:19:49
- * @LastEditTime: 2026-04-09 18:22:00
+ * @LastEditTime: 2026-04-13 19:13:55
  * @LastEditors: Xujianchen
  * @Description: MarkdownProvider上下文
  */
@@ -9,6 +9,7 @@ import type { CSSProperties } from 'vue'
 import type { AnyObject, ShortcutKeys } from '@/components/x-markdown/interface/extra'
 import type { CodeProps } from '@/components/x-markdown/interface/code'
 import type { MermaidProps } from '@/components/x-markdown/interface/mermaid'
+import type { ComponentRender } from '@/components/x-markdown/interface'
 
 interface BaseComponentConfig {
   style: CSSProperties
@@ -26,7 +27,7 @@ type ComponentConfig<
 > = Pick<CompProps, PickType>
 
 export interface XComponentsConfig {
-  codeHighlighter?: ComponentConfig<CodeProps>
+  codeHighlight?: ComponentConfig<CodeProps>
   mermaid?: ComponentConfig<MermaidProps>
 }
 
@@ -47,4 +48,7 @@ export interface ProviderProps extends XComponentsConfig {
   welcome?: ComponentConfig<AnyObject>
   fileCard?: ComponentConfig<AnyObject>
   think?: ComponentConfig<AnyObject>
+  // 自定义渲染
+  codeRender?: ComponentRender
+  mermaidRender?: ComponentRender
 }

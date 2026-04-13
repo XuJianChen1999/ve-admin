@@ -2,7 +2,7 @@
  * @Author: Xujianchen
  * @Date: 2026-03-30 21:19:12
  * @LastEditors: Xujianchen
- * @LastEditTime: 2026-04-13 11:45:37
+ * @LastEditTime: 2026-04-13 19:12:27
  * @Description: 日志管理
 -->
 <template>
@@ -60,7 +60,7 @@
 <script setup lang="ts">
 import { h } from 'vue'
 import { ElButton } from 'element-plus'
-import useSSE from '@/hooks/useSSE'
+import { useSSE } from '@/hooks/useSSE'
 import Markdown from '@/components/x-markdown/index.vue'
 
 const { messageList, askList, isDone, connect } = useSSE({

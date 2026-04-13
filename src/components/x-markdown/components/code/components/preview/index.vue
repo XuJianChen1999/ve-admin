@@ -37,8 +37,8 @@
 import type { CodeProps } from '@/components/x-markdown/interface/code'
 import { highlightCode } from '@/components/x-markdown/core/highlight'
 import { useDebounceFn } from '@vueuse/core'
+import { useModal } from '@/hooks/useModal'
 import DOMPurify from 'dompurify'
-import useModal from '@/hooks/useModal'
 
 const props = withDefaults(defineProps<CodeProps>(), {
   children: '',

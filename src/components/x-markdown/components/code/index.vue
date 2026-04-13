@@ -37,6 +37,7 @@ const props = withDefaults(defineProps<CodeProps>(), {
   styles: () => ({}),
   prismLightMode: true,
   enableHighlight: true,
+  showCollapse: true,
 })
 
 const containerRef = useTemplateRef<HTMLElement>('containerRef')

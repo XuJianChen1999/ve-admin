@@ -98,6 +98,9 @@ export default class Renderer {
             attribs?.class?.match(/(?:^|\s)language-([^\s]+)/)?.[1] ??
             attribs?.class?.match(/(?:^|\s)lang-([^\s]+)/)?.[1]
           const lang = langFromData || langFromClass
+          if (lang) {
+            props.lang = lang
+          }
           const propMappings = {
             lang,
             children: children ? DomUtils.textContent(children) : undefined,

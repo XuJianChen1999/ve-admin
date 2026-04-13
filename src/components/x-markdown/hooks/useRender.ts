@@ -2,7 +2,7 @@ import type { ComponentRender } from '@/components/x-markdown/interface'
 import type { VNode } from 'vue'
 import { h } from 'vue'
 import { isFunc } from '@/utils/type'
-import useComponentConfig from '@/components/x-markdown/hooks/useComponentConfig'
+import { XProviderContextKey } from '@/components/x-markdown/components/provider/context'
 
 type RenderKey = 'control' | 'toolbar'
 type RenderComponentName = 'codeHighlight' | 'mermaid'
@@ -38,12 +38,13 @@ const useRender = (
   componentName: RenderComponentName,
   props?: Record<string, unknown>
 ): UseRenderReturn => {
-  const contextConfig = useComponentConfig(componentName)
+  const xProviderContext = inject(XProviderContextKey, {} as any)
   const renderKey = componentName === 'codeHighlight' ? 'codeRender' : 'mermaidRender'
-  const config = contextConfig as { codeRender?: ComponentRender; mermaidRender?: ComponentRender }
+  const render = xProviderContext[renderKey] as ComponentRenderType
+  console.log("🚀 ~ useRender ~ render:", render)
 
-  const renderedControl = computed(() => renderComponent(config[renderKey], 'control', props))
-  const renderedToolbar = computed(() => renderComponent(config[renderKey], 'toolbar', props))
+  const renderedControl = computed(() => renderComponent(render, 'control', props))
+  const renderedToolbar = computed(() => renderComponent(render, 'toolbar', props))
 
   return {
     renderedControl,

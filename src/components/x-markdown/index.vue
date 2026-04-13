@@ -13,7 +13,7 @@
 <script setup lang="ts">
 import type { XMarkdownProps } from '@/components/x-markdown/interface'
 import { clsx } from 'clsx'
-import useConfigStore from '@/stores/modules/config'
+import { useConfigStore } from '@/stores/modules/config'
 import { resolveTailContent } from '@/components/x-markdown/helper/tail'
 import { renderKatex, hasKatexContent } from '@/components/x-markdown/plugins/katex/index.tsx'
 import { isString, isObject } from '@/utils/type'
