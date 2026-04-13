@@ -22,7 +22,21 @@
           />
         </div>
       </div>
-      <code-toolbar :copied="copied" @copy="handleCopy" />
+      <div class="flex">
+        <el-tooltip content="预览 & 运行代码" placement="top">
+          <div class="icon-box" @click="emits('preview')">
+            <icon svg name="play-square" />
+          </div>
+        </el-tooltip>
+        <div :class="['icon-box', { 'copy-success': copied }]">
+          <icon
+            :svg="!copied"
+            :name="copied ? 'check' : 'copy'"
+            :color="copied ? 'var(--color-success)' : ''"
+            @click="handleCopy"
+          />
+        </div>
+      </div>
     </div>
 
     <!-- 自定义渲染 -->
@@ -35,7 +49,6 @@ import type { CodeProps } from '@/components/x-markdown/interface/code'
 import { clsx } from 'clsx'
 import { isFunc } from '@/utils/type'
 import useComponentConfig from '@/components/x-markdown/hooks/useComponentConfig'
-import CodeToolbar from '@/components/x-markdown/components/code/components/toolbar/index.vue'
 
 defineOptions({ name: 'XCodeHeader' })
 const isExpand = defineModel<boolean>('isExpand')
@@ -46,6 +59,11 @@ const props = withDefaults(defineProps<CodeProps>(), {
   prismLightMode: true,
   enableHighlight: true,
 })
+const emits = defineEmits<{
+  (e: 'preview'): void
+  (e: 'change-theme', event: MouseEvent): void
+  (e: 'copy'): void
+}>()
 
 const contextConfig = useComponentConfig('codeHighlighter')
 
@@ -85,6 +103,7 @@ const handleCopy = async () => {
   try {
     await navigator.clipboard.writeText(props.children)
     copied.value = true
+    emits('copy')
     setTimeout(() => {
       copied.value = false
     }, 2000)

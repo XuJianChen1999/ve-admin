@@ -10,30 +10,30 @@
 
 <script setup lang="ts">
 import type { XMarkdownProps } from '@/components/x-markdown/interface'
-import type { ProviderProps } from '@/components/x-markdown/interface/context'
 import { clsx } from 'clsx'
 import { resolveTailContent } from '@/components/x-markdown/helper/tail'
-import { XProviderContextKey } from '@/components/x-markdown/components/provider/context'
 import { renderKatex, hasKatexContent } from '@/components/x-markdown/plugins/katex/index.tsx'
 import { isString, isObject } from '@/utils/type'
+import { Themes } from '@/constant'
+import { useConfigStore } from '@/stores/modules/config'
+import useStreaming from '@/components/x-markdown/hooks/useStream'
 import Parser from '@/components/x-markdown/helper/Parser'
 import Renderer from '@/components/x-markdown/helper/Renderer'
-import useStreaming from '@/components/x-markdown/hooks/useStream'
 import Code from '@/components/x-markdown/components/code/index.vue'
 import Mermaid from '@/components/x-markdown/components/mermaid/index.vue'
 import DebugPanel from '@/components/x-markdown/components/debug-panel/index.vue'
 
 const props = defineProps<XMarkdownProps>()
 
+const configStore = useConfigStore()
 const containerRef = useTemplateRef<HTMLDivElement>('containerRef')
 const { output, processStreaming } = useStreaming({
   streaming: props.streaming,
   components: props.components,
 })
 
-const context = inject(XProviderContextKey, { theme: 'light' } as ProviderProps)
-
 const displayContent = ref<string>(output.value)
+const markdownTheme = ref(props.theme ?? Themes.Light)
 const TailComponent =
   isObject(props.streaming?.tail) && props.streaming.tail.component
     ? props.streaming.tail.component
@@ -61,11 +61,19 @@ watch(
   },
   { immediate: true }
 )
+watch(
+  () => configStore.config.theme,
+  (newVal) => {
+    console.log(newVal)
+    markdownTheme.value = newVal
+  },
+  { immediate: true }
+)
 
-const theme = computed(() => props.theme ?? context.theme ?? 'light')
+// const theme = computed(() => props.theme ?? context.theme ?? 'light')
 const tailContent = computed(() => resolveTailContent(props.streaming?.tail))
 const mergedCls = computed(() =>
-  clsx('x-markdown', `x-markdown-${theme.value}`, props.rootClassName, props.className)
+  clsx('x-markdown', `x-markdown-${markdownTheme.value}`, props.rootClassName, props.className)
 )
 const shouldShowTail = computed(() => !!props.streaming?.hasNextChunk && tailContent.value)
 const mergedComponents = computed(() => {
@@ -122,10 +130,10 @@ const renderedContent = computed(() =>
   htmlString.value ? renderer.value.render(htmlString.value) : null
 )
 const containerStyle = computed(() => ({
-  width: 'calc(100% - 32px)',
+  width: 'calc(100% - 40px)',
   height: props.height || '500px',
   backgroundColor: 'var(--el-fill-color-blank)',
-  padding: '16px',
+  padding: '20px',
   borderRadius: 'var(--el-border-radius-base)',
   ...props.style,
 }))

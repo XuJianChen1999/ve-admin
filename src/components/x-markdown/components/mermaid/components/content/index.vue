@@ -44,6 +44,7 @@ const graphCls = computed(() =>
   )
 )
 const graphStyle = computed(() => ({
+  height: '500px',
   ...contextConfig.styles?.graph,
   ...props.styles?.graph,
 }))

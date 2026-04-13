@@ -1,5 +1,48 @@
 import { mermaidGrammar } from 'lowlight-mermaid'
 import hljs from 'highlight.js/lib/core'
+import { escapeCodeHtml } from './escape'
+
+export interface HighlightCodeOptions {
+  code: string
+  lang: string
+  enableHighlight?: boolean
+}
+
+export const highlightCode = (options: HighlightCodeOptions): string => {
+  const { code, lang, enableHighlight = true } = options
+  const normalCode = escapeCodeHtml(code)
+
+  if (!code) {
+    return normalCode
+  }
+
+  // 如果不需要高亮，直接返回转义后的原始代码
+  if (!enableHighlight || !lang) {
+    return normalCode
+  }
+
+  try {
+    if (!hljs.getLanguage(lang)) {
+      return normalCode
+    }
+
+    const trimmedCode = code.replace(/\n$/, '')
+    const result = hljs.highlight(trimmedCode, { language: lang, ignoreIllegals: true })
+
+    // mermaid 语言不添加 line-marker（不显示行号）
+    if (lang === 'mermaid') {
+      return result.value
+    }
+
+    // 按行分割，添加 line-marker class 用于行号显示
+    return result.value
+      .split('\n')
+      .map((line) => `<span class="line-marker">${line}</span>`)
+      .join('\n')
+  } catch {
+    return normalCode
+  }
+}
 
 type LanguageModule = keyof typeof languageModules
 

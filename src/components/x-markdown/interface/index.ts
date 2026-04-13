@@ -8,6 +8,7 @@
 import type { CSSProperties } from 'vue'
 import type { MarkedExtension } from 'marked'
 import type { Config } from 'dompurify'
+import type { ThemeType } from '@/stores/types/config'
 import type { StreamStatus, StreamingOption } from '@/components/x-markdown/interface/stream'
 
 /**
@@ -70,7 +71,7 @@ export interface XMarkdownProps {
   // 是否启用调试模式，显示性能监控浮层，包含 FPS、内存占用、渲染时间等关键指标
   debug?: boolean
   // 主题风格，可选 'light' | 'dark'，默认 'light'
-  theme?: 'light' | 'dark'
+  theme?: ThemeType
   // 根容器的高度，默认500px
   height?: string
 }

@@ -1,7 +1,12 @@
 <template>
   <!-- 块级代码（有语言或明确标记为block） -->
   <div v-if="block && children" ref="containerRef" :class="mergedCls" :style="mergedStyle">
-    <code-header v-if="children" v-bind="props" v-model:isExpand="isExpand" />
+    <code-header
+      v-if="children"
+      v-bind="props"
+      v-model:isExpand="isExpand"
+      @preview="handlePreview"
+    />
     <span v-show="isExpand" :class="codeCls" :style="codeStyle">
       <code v-html="highlightedCode"></code>
     </span>
@@ -11,18 +16,20 @@
   <code v-else>
     <span v-html="highlightedCode"></span>
   </code>
+
+  <!-- 预览 & 运行代码 -->
+  <code-preview :lang="lang" :children="children" ref="previewRef" />
 </template>
 
 <script setup lang="ts" name="CodeHighlighter">
 import type { CodeProps } from '@/components/x-markdown/interface/code'
 import { clsx } from 'clsx'
-import { escapeCodeHtml } from '@/components/x-markdown/helper/escape'
-import { registerHighlightLanguages } from '@/components/x-markdown/helper/highlight'
-import hljs from 'highlight.js/lib/core'
-import CodeHeader from '@/components/x-markdown/components/code/components/header/index.vue'
+import { registerHighlightLanguages, highlightCode } from '@/components/x-markdown/helper/highlight'
 import useComponentConfig from '@/components/x-markdown/hooks/useComponentConfig'
+import CodeHeader from '@/components/x-markdown/components/code/components/header/index.vue'
+import CodePreview from '@/components/x-markdown/components/code/components/preview/index.vue'
 
-defineOptions({ name: 'CodeHighlighter' })
+defineOptions({ name: 'CodeHighlighter', inheritAttrs: false })
 const props = withDefaults(defineProps<CodeProps>(), {
   lang: '',
   block: true,
@@ -37,54 +44,29 @@ const contextConfig = useComponentConfig('codeHighlighter')
 
 const highlightedCode = ref<string>('')
 const isExpand = ref<boolean>(true)
+const previewRef = ref<typeof CodePreview | null>(null)
 let hljsReady = false
-
-const highlightCode = () => {
-  const { children, lang, enableHighlight } = props
-  const normalCode = escapeCodeHtml(children!)
-  if (!children) {
-    return normalCode
-  }
-
-  // 如果不需要高亮，直接返回转义后的原始代码
-  if (!enableHighlight || !lang) {
-    return normalCode
-  }
-
-  try {
-    // FIXME: 流式输出时 lang 可能不完整（如 'javas' 而非 'javascript'），需要验证语言是否已注册
-    if (!hljs.getLanguage(lang)) {
-      return normalCode
-    }
-
-    const code = children.replace(/\n$/, '')
-    const result = hljs.highlight(code, { language: lang, ignoreIllegals: true })
-    // 按行分割，添加 line-marker class 用于行号显示
-    // mermaid 语言不添加 line-marker（不显示行号）
-    if (lang === 'mermaid') {
-      return result.value
-    }
-    return result.value
-      .split('\n')
-      .map((line) => `<span class="line-marker">${line}</span>`)
-      .join('\n')
-  } catch {
-    return normalCode
-  }
-}
 
 const updateHighlight = async () => {
   if (props.enableHighlight && props.lang && !hljsReady) {
     await registerHighlightLanguages()
     hljsReady = true
   }
-  highlightedCode.value = highlightCode()
+  highlightedCode.value = highlightCode({
+    code: props.children!,
+    lang: props.lang,
+    enableHighlight: props.enableHighlight,
+  })
 }
 
 if (props.enableHighlight && props.lang) {
   updateHighlight()
 } else {
-  highlightedCode.value = highlightCode()
+  highlightedCode.value = highlightCode({
+    code: props.children!,
+    lang: props.lang,
+    enableHighlight: props.enableHighlight,
+  })
 }
 
 const getPrefixCls = (suffix: string, customizePrefixCls?: string) => {
@@ -92,11 +74,19 @@ const getPrefixCls = (suffix: string, customizePrefixCls?: string) => {
   return `x-markdown-${suffix}`
 }
 
+const handlePreview = () => {
+  previewRef.value?.open()
+}
+
 watch([() => props.children, () => props.lang, () => props.enableHighlight], () => {
   if (props.enableHighlight && props.lang) {
     updateHighlight()
   } else {
-    highlightedCode.value = highlightCode()
+    highlightedCode.value = highlightCode({
+      code: props.children!,
+      lang: props.lang,
+      enableHighlight: props.enableHighlight,
+    })
   }
 })
 

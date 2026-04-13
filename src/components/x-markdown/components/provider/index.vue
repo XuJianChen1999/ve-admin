@@ -2,17 +2,21 @@
   <slot v-bind="$attrs" />
 </template>
 
-<script setup lang="ts" name="Provider">
+<script setup lang="ts" name="MarkdownProvider">
 import type { ProviderProps } from '@/components/x-markdown/interface/context'
+import { useConfigStore } from '@/stores/modules/config'
 import { XProviderContextKey } from './context'
 
-defineOptions({ name: 'Provider' })
+defineOptions({ name: 'MarkdownProvider' })
 const props = withDefaults(defineProps<ProviderProps>(), {
-  theme: 'light',
   locale: undefined,
   iconPrefixCls: undefined,
   csp: undefined,
 })
 
-provide(XProviderContextKey, props)
+const configStore = useConfigStore()
+
+const theme = computed(() => props.theme ?? configStore.config.theme)
+
+provide(XProviderContextKey, { ...props, theme: theme.value })
 </script>

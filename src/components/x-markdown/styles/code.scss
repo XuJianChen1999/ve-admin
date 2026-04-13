@@ -23,7 +23,7 @@
 
 .x-markdown-code-highlight-header-title {
   font-size: 14px;
-  color: #666;
+  color: var(--el-text-color-primary);
   font-family: monospace;
 }
 
@@ -69,7 +69,6 @@
   /* mermaid 代码不加行号 */
   &.x-markdown-code-highlight-code-mermaid {
     counter-reset: none;
-
     .line-marker::before {
       display: none;
     }
@@ -86,8 +85,7 @@
   &::before {
     content: counter(line-counter);
     display: inline-block;
-    width: 1.5em;
-    height: 20px;
+    width: 40px;
     padding-right: 0.8em;
     margin-right: 0.8em;
     text-align: right;

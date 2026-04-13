@@ -2,7 +2,7 @@
 .x-markdown-light,
 .x-markdown-dark {
   --primary-color: var(--el-color-primary);
-  --primary-color-hover: var(--el-color-primary-light-9);
+  --primary-color-hover: var(--el-color-primary-light-2);
   --font-size: 14px;
   --border-radius-middle: 6px;
   --border-radius-small: 4px;
@@ -16,5 +16,5 @@
   --table-margin: 0 0 24px 0;
   --margin-pre: 0 0 16px 0;
   --padding-code: 16px;
-  --xmd-tail-color: var(--text-color);
+  --xmd-tail-color: var(--el-text-color-primary);
 }
