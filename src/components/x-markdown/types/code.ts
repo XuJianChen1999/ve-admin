@@ -1,7 +1,7 @@
 /*
  * @Author: Xujianchen
  * @Date: 2026-04-09 18:16:15
- * @LastEditTime: 2026-04-13 21:42:10
+ * @LastEditTime: 2026-04-14 17:45:36
  * @LastEditors: Xujianchen
  * @Description: code 组件相关接口
  */
@@ -15,11 +15,14 @@ export interface HighlightOptions {
   language?: string
   code?: string
   ignoreIllegals?: boolean
-  enableHighlight?: boolean
+  enableHighlight?: boolean // 是否开启语法高亮
+  enableLineNumbers?: boolean // 是否开启行号
   highlight?: (code: string, lang: string) => string
 }
 
 export interface CodeProps {
+  // 实例索引（用于父组件收集实例）
+  instanceIndex?: number
   // 代码语言类型
   lang?: string
   // 是否开启语法高亮
@@ -61,6 +64,12 @@ export interface CodeProps {
    * ```
    */
   prismLightMode?: boolean
+}
+
+export interface CodeEmits {
+  (e: 'preview'): void
+  (e: 'copy', payload: string): void
+  (e: 'expand', payload: boolean): void
 }
 
 export interface CodeExposed {

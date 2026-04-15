@@ -2,7 +2,11 @@
   <provider v-bind="providerProps">
     <div ref="containerRef" :class="mergedCls" :style="containerStyle">
       <template v-for="(item, index) in renderedContent || []" :key="index">
-        <component :is="item" v-if="!isString(item)" />
+        <component
+          v-if="!isString(item)"
+          :is="item"
+          :ref="(el: any) => setComponentRef(item, index, el)"
+        />
         <template v-else>{{ item }}</template>
       </template>
     </div>
@@ -11,27 +15,82 @@
 </template>
 
 <script setup lang="ts">
-import type { XMarkdownProps } from '@/components/x-markdown/types'
+import type { XMarkdownProps, XMarkdownEmits } from '@/components/x-markdown/types'
 import { clsx } from 'clsx'
 import { useConfigStore } from '@/stores/modules/config'
 import { resolveTailContent } from '@/components/x-markdown/helper/tail'
 import { renderKatex, hasKatexContent } from '@/components/x-markdown/plugins/katex/index.tsx'
 import { isString, isObject } from '@/utils/type'
+import { useStream } from '@/components/x-markdown/hooks/useStream'
+import { useEmitBus } from '@/components/x-markdown/hooks/useEmitBus'
+import { COMPONENTS_INSTANCE } from '@/components/x-markdown/types/enum'
+import {
+  CODE_COPY,
+  CODE_PREVIEW,
+  CODE_EXPAND,
+  MERMAID_COPY,
+  MERMAID_RENDER_TYPE_CHANGE,
+  MERMAID_ZOOM_IN,
+  MERMAID_ZOOM_OUT,
+  MERMAID_RESET,
+  MERMAID_DOWNLOAD,
+} from '@/components/x-markdown/types/emit'
 import Parser from '@/components/x-markdown/core/Parser'
 import Renderer from '@/components/x-markdown/core/Renderer'
-import useStreaming from '@/components/x-markdown/hooks/useStream'
 import Provider from '@/components/x-markdown/components/provider/index.vue'
 import Code from '@/components/x-markdown/components/code/index.vue'
 import Mermaid from '@/components/x-markdown/components/mermaid/index.vue'
 import DebugPanel from '@/components/x-markdown/components/debug-panel/index.vue'
 
 const props = defineProps<XMarkdownProps>()
+const emits = defineEmits<XMarkdownEmits>()
 
 const configStore = useConfigStore()
 const containerRef = useTemplateRef<HTMLDivElement>('containerRef')
-const { output, processStreaming } = useStreaming({
+
+// 组件实例映射 - 使用 shallowRef 避免深度响应式
+const codeInstances = shallowRef<Record<string | number, any>>({})
+const mermaidInstances = shallowRef<Record<string | number, any>>({})
+
+// 注册子组件实例
+const registerComponentInstance = (name: string, index: number, instance: any) => {
+  if (name === 'CodeHighlight') {
+    codeInstances.value[index] = instance
+  } else if (name === 'Mermaid') {
+    mermaidInstances.value[index] = instance
+  }
+}
+
+// 收集组件实例（通过 ref）
+const setComponentRef = (_: VNode, index: number, el: any) => {
+  if (!el) return
+  // 如果 el.$ 存在，说明是组件实例
+  if (el.$) {
+    const name = el.$.type?.name
+    if (name === 'CodeHighlight') {
+      codeInstances.value[index] = el.$.exposed || el
+    } else if (name === 'Mermaid') {
+      mermaidInstances.value[index] = el.$.exposed || el
+    }
+  }
+}
+
+const { output, processStreaming } = useStream({
   streaming: props.streaming,
   components: props.components,
+})
+const { onBatch } = useEmitBus(emits as any)
+
+onBatch({
+  [CODE_COPY]: (code) => emits('copy', code),
+  [CODE_PREVIEW]: () => emits('preview'),
+  [CODE_EXPAND]: (value: boolean) => emits('expand', value),
+  [MERMAID_COPY]: (code) => emits('copy', code),
+  [MERMAID_RENDER_TYPE_CHANGE]: (value) => emits('render-type-change', value),
+  [MERMAID_ZOOM_IN]: () => emits('zoom-in'),
+  [MERMAID_ZOOM_OUT]: () => emits('zoom-out'),
+  [MERMAID_RESET]: () => emits('reset'),
+  [MERMAID_DOWNLOAD]: () => emits('download'),
 })
 
 const displayContent = ref<string>(output.value)
@@ -139,6 +198,14 @@ const providerProps = computed(() => ({
   containerStyle: containerStyle.value,
   renderedContent: renderedContent.value,
 }))
+
+// 提供给子组件的注册函数
+provide(COMPONENTS_INSTANCE, registerComponentInstance)
+
+defineExpose({
+  codeInstances: codeInstances.value,
+  mermaidInstances: mermaidInstances.value,
+})
 </script>
 
 <style lang="scss">

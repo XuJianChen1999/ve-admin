@@ -71,11 +71,13 @@ export default class Renderer {
 
       if (renderElement) {
         cidRef.tagIndexes[name] = (cidRef.tagIndexes[name] ?? 0) + 1
-        const streamStatus = unclosedTags?.has(getTagInstanceId(name, cidRef.tagIndexes[name]))
+        const instanceIndex = cidRef.tagIndexes[name]
+        const streamStatus = unclosedTags?.has(getTagInstanceId(name, instanceIndex))
           ? 'loading'
           : 'done'
         const props: Record<string, unknown> = {
           streamStatus,
+          instanceIndex,
           key,
           ...attribs,
           ...(attribs?.disabled !== undefined && { disabled: true }),

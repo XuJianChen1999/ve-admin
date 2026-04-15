@@ -10,14 +10,14 @@
   />
 </template>
 
-<script setup lang="ts">
+<script setup lang="ts" name="MermaidContent">
 import type { MermaidProps } from '@/components/x-markdown/types/mermaid'
 import { MermaidRenderMap } from '@/components/x-markdown/types/enum'
 import { clsx } from 'clsx'
 import { useThrottleFn } from '@vueuse/core'
+import { useComponentConfig } from '@/components/x-markdown/hooks/useComponentConfig'
 import { ComponentNameMap, RENDER_TYPE_KEY } from '@/components/x-markdown/types/enum'
 import mermaid from 'mermaid'
-import useComponentConfig from '@/components/x-markdown/hooks/useComponentConfig'
 
 defineOptions({ name: 'MermaidContent' })
 const props = withDefaults(defineProps<MermaidProps>(), {
@@ -156,6 +156,48 @@ watch(
   { immediate: true }
 )
 
+const handleDownload = () => {
+  const svgElement = containerRef.value?.querySelector('svg')
+  if (!svgElement) return
+
+  const svgString = new XMLSerializer().serializeToString(svgElement)
+  const canvas = document.createElement('canvas')
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return
+
+  const { width, height } = svgElement.getBoundingClientRect()
+  const dpr = window.devicePixelRatio || 1
+
+  canvas.width = width * dpr
+  canvas.height = height * dpr
+  canvas.style.width = `${width}px`
+  canvas.style.height = `${height}px`
+  ctx.scale(dpr, dpr)
+
+  const img = new Image()
+  img.onload = () => {
+    ctx.drawImage(img, 0, 0, width, height)
+    const link = document.createElement('a')
+    link.download = `${Date.now()}.png`
+    link.href = canvas.toDataURL('image/png', 1)
+    link.click()
+  }
+  img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgString)}`
+}
+
+const handleZoomIn = () => {
+  scale.value = Math.min(scale.value + 0.2, 3)
+}
+
+const handleZoomOut = () => {
+  scale.value = Math.max(scale.value - 0.2, 0.5)
+}
+
+const handleReset = () => {
+  scale.value = 1
+  position.value = { x: 0, y: 0 }
+}
+
 onMounted(() => {
   mermaid.initialize({
     startOnLoad: false,
@@ -167,50 +209,16 @@ onMounted(() => {
   renderMermaid()
   setupWheelListener()
 })
-
 onUnmounted(() => cleanupWheelListener())
 
 defineExpose({
-  containerRef,
+  contentEl: containerRef,
   scale,
   position,
-  reset: () => {
-    scale.value = 1
-    position.value = { x: 0, y: 0 }
-  },
-  download: async () => {
-    const svgElement = containerRef.value?.querySelector('svg')
-    if (!svgElement) return
-
-    const svgString = new XMLSerializer().serializeToString(svgElement)
-    const canvas = document.createElement('canvas')
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return
-
-    const { width, height } = svgElement.getBoundingClientRect()
-    const dpr = window.devicePixelRatio || 1
-
-    canvas.width = width * dpr
-    canvas.height = height * dpr
-    canvas.style.width = `${width}px`
-    canvas.style.height = `${height}px`
-    ctx.scale(dpr, dpr)
-
-    const img = new Image()
-    img.onload = () => {
-      ctx.drawImage(img, 0, 0, width, height)
-      const link = document.createElement('a')
-      link.download = `${Date.now()}.png`
-      link.href = canvas.toDataURL('image/png', 1)
-      link.click()
-    }
-    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgString)}`
-  },
-  zoomIn: () => {
-    scale.value = Math.min(scale.value + 0.2, 3)
-  },
-  zoomOut: () => {
-    scale.value = Math.max(scale.value - 0.2, 0.5)
-  },
+  reset: handleReset,
+  download: handleDownload,
+  zoomIn: handleZoomIn,
+  zoomOut: handleZoomOut,
+  renderMermaid,
 })
 </script>

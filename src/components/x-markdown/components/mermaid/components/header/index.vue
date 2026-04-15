@@ -8,25 +8,28 @@
         { label: '图表', value: MermaidRenderMap.Image },
         { label: '代码', value: MermaidRenderMap.Code },
       ]"
-      @change="handleRenderTypeChange"
+      @change="notify(MERMAID_RENDER_TYPE_CHANGE, renderType)"
     />
     <component v-if="renderedToolbar" :is="renderedToolbar" />
     <div v-else class="flex">
       <template v-if="renderType === MermaidRenderMap.Image">
         <template v-if="actions.enableDownload !== false">
-          <div class="icon-box" @click="handleDownload">
+          <div class="icon-box" @click="notify(MERMAID_DOWNLOAD)">
             <icon name="download" svg />
           </div>
           <el-divider direction="vertical"></el-divider>
         </template>
-        <div v-if="actions.enableZoom !== false" class="icon-box" @click="handleZoomIn">
+        <div class="icon-box" @click="handleFullscreen">
+          <icon :name="isFullscreen ? 'fullscreen-exit' : 'fullscreen'" svg />
+        </div>
+        <div v-if="actions.enableZoom !== false" class="icon-box" @click="notify(MERMAID_ZOOM_IN)">
           <icon name="zoom-in" svg />
         </div>
-        <div v-if="actions.enableZoom !== false" class="icon-box" @click="handleZoomOut">
+        <div v-if="actions.enableZoom !== false" class="icon-box" @click="notify(MERMAID_ZOOM_OUT)">
           <icon name="zoom-out" svg />
         </div>
-        <div v-if="actions.enableZoom !== false" class="icon-box" @click="handleReset">
-          <icon name="aim" />
+        <div v-if="actions.enableZoom !== false" class="icon-box" @click="notify(MERMAID_RESET)">
+          <icon name="aim" size="16" />
         </div>
       </template>
       <template v-else>
@@ -43,28 +46,33 @@
   </div>
 </template>
 
-<script setup lang="ts">
-import type { MermaidProps } from '@/components/x-markdown/types/mermaid'
-import { ComponentNameMap, MermaidRenderMap, RENDER_TYPE_KEY } from '@/components/x-markdown/types/enum'
+<script setup lang="ts" name="MermaidHeader">
+import type { MermaidProps, MermaidEmits } from '@/components/x-markdown/types/mermaid'
+import {
+  ComponentNameMap,
+  MermaidRenderMap,
+  RENDER_TYPE_KEY,
+} from '@/components/x-markdown/types/enum'
 import { clsx } from 'clsx'
-import { copyToClipboard } from '@/utils/utils'
-import useRender from '@/components/x-markdown/hooks/useRender'
-import useComponentConfig from '@/components/x-markdown/hooks/useComponentConfig'
+import { copyToClipboard, toggleFullScreen } from '@/utils/utils'
+import { useRender } from '@/components/x-markdown/hooks/useRender'
+import { useComponentConfig } from '@/components/x-markdown/hooks/useComponentConfig'
+import { notify } from '@/components/x-markdown/hooks/useEmitBus'
+import {
+  MERMAID_COPY,
+  MERMAID_RENDER_TYPE_CHANGE,
+  MERMAID_ZOOM_IN,
+  MERMAID_ZOOM_OUT,
+  MERMAID_RESET,
+  MERMAID_DOWNLOAD,
+  MERMAID_FULLSCREEN,
+} from '@/components/x-markdown/types/emit'
 
 defineOptions({ name: 'MermaidHeader' })
 const props = withDefaults(defineProps<MermaidProps>(), {
   actions: () => ({}),
 })
-const emits = defineEmits<{
-  (e: 'copy', code: string): void
-  (e: 'render-type-change', value: MermaidRenderMap): void
-  (e: 'zoomIn'): void
-  (e: 'zoomOut'): void
-  (e: 'reset'): void
-  (e: 'zoomOut'): void
-  (e: 'download'): void
-  (e: 'copy'): void
-}>()
+const emits = defineEmits<MermaidEmits>()
 
 const renderType = inject<Ref<MermaidRenderMap>>(RENDER_TYPE_KEY, ref(MermaidRenderMap.Image))
 
@@ -72,6 +80,7 @@ const contextConfig = useComponentConfig(ComponentNameMap.Mermaid)
 const { renderedControl, renderedToolbar } = useRender(ComponentNameMap.Mermaid, props)
 
 const isCopySuccess = ref<boolean>(false)
+const isFullscreen = ref<boolean>(false)
 
 const headerCls = computed(() =>
   clsx('x-markdown-mermaid-header', contextConfig.classNames?.header, props.classNames?.header)
@@ -81,11 +90,13 @@ const headerStyle = computed(() => ({
   ...props.styles?.header,
 }))
 
-const handleReset = () => emits('reset')
-const handleDownload = () => emits('download')
-const handleZoomIn = () => emits('zoomIn')
-const handleZoomOut = () => emits('zoomOut')
-const handleRenderTypeChange = (value: MermaidRenderMap) => emits('render-type-change', value)
+const handleFullscreen = () => {
+  isFullscreen.value = !isFullscreen.value
+  notify(MERMAID_FULLSCREEN, isFullscreen.value)
+  const target = document.querySelector('.x-markdown-mermaid')
+
+  target && toggleFullScreen(target as HTMLElement)
+}
 
 const handleCopyCode = async (event: Event) => {
   event.stopPropagation()
@@ -101,10 +112,14 @@ const handleCopyCode = async (event: Event) => {
       isCopySuccess.value = false
     }, 1500)
 
-    emits('copy', content)
+    notify(MERMAID_COPY, content)
   } catch (err) {
     console.error('Failed to copy code: ', err)
-    emits('copy', '')
+    notify(MERMAID_COPY, '')
   }
 }
+
+defineExpose({
+  handleFullscreen,
+})
 </script>

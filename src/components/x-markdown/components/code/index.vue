@@ -6,6 +6,7 @@
       v-bind="props"
       v-model:isExpand="isExpand"
       @preview="handlePreview"
+      @expand="handleExpand"
     />
     <span v-show="isExpand" :class="codeCls" :style="codeStyle">
       <code v-html="highlightedCode"></code>
@@ -22,13 +23,19 @@
 </template>
 
 <script setup lang="ts" name="CodeHighlight">
-import type { CodeProps, CodeExposed } from '@/components/x-markdown/types/code'
+import type { CodeProps, CodeEmits, CodeExposed } from '@/components/x-markdown/types/code'
 import { clsx } from 'clsx'
 import { registerHighlightLanguages, highlightCode } from '@/components/x-markdown/core/highlight'
-import { ComponentNameMap, TokenTypeMap } from '@/components/x-markdown/types/enum'
+import {
+  ComponentNameMap,
+  TokenTypeMap,
+  COMPONENTS_INSTANCE,
+} from '@/components/x-markdown/types/enum'
+import { CODE_EXPAND } from '@/components/x-markdown/types/emit'
+import { useComponentConfig } from '@/components/x-markdown/hooks/useComponentConfig'
+import { useEmitBus } from '@/components/x-markdown/hooks/useEmitBus'
 import CodeHeader from '@/components/x-markdown/components/code/components/header/index.vue'
 import CodePreview from '@/components/x-markdown/components/code/components/preview/index.vue'
-import useComponentConfig from '@/components/x-markdown/hooks/useComponentConfig'
 
 defineOptions({ name: 'CodeHighlight', inheritAttrs: false })
 const props = withDefaults(defineProps<CodeProps>(), {
@@ -40,9 +47,24 @@ const props = withDefaults(defineProps<CodeProps>(), {
   enableHighlight: true,
   showCollapse: true,
 })
+const emits = defineEmits<CodeEmits>()
 
 const containerRef = useTemplateRef<HTMLElement>('containerRef')
 const contextConfig = useComponentConfig(ComponentNameMap.CodeHighlight)
+const { dispatch } = useEmitBus()
+
+// 注册实例到父组件
+const registerInstance = inject<(name: string, index: number, instance: any) => void>(COMPONENTS_INSTANCE)
+
+onMounted(() => {
+  if (registerInstance && props.instanceIndex !== undefined) {
+    registerInstance('CodeHighlight', props.instanceIndex, {
+      container: containerRef,
+      highlightCode,
+      handlePreview,
+    })
+  }
+})
 
 const highlightedCode = ref<string>('')
 const isExpand = ref<boolean>(true)
@@ -78,6 +100,11 @@ const getPrefixCls = (suffix: string, customizePrefixCls?: string) => {
 
 const handlePreview = () => {
   previewRef.value?.open()
+}
+
+const handleExpand = (value: boolean) => {
+  emits(CODE_EXPAND, value)
+  dispatch(CODE_EXPAND, value)
 }
 
 watch([() => props.children, () => props.lang, () => props.enableHighlight], () => {

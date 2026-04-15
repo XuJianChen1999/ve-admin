@@ -21,6 +21,7 @@
     ></div>
     <template v-else>
       <iframe
+        v-loading="isLoading"
         ref="iframeRef"
         sandbox="allow-scripts"
         style="border: 0; width: 100%; height: 79.5vh"
@@ -53,9 +54,7 @@ const isLoading = ref<boolean>(false)
 const enablePreview = ref<boolean>(false)
 
 // 监听 activeTab 切换到 preview 或 modal 打开时渲染
-watch(
-  [() => props.children, () => activeTab.value, modalVisible], 
-  async ([_val, tab, visible]) => {
+watch([() => props.children, () => activeTab.value, modalVisible], async ([_val, tab, visible]) => {
   if (tab === 'preview' && visible) {
     await nextTick()
     renderIframe()
@@ -96,7 +95,6 @@ const doRenderIframe = async () => {
   }
 
   // 判断是否有可渲染的 HTML 标签，例如纯js补预览
-  console.log(isRealHTML(sanitizedHtml))
   if (!isRealHTML(sanitizedHtml)) {
     enablePreview.value = false
     throw new Error('预览内容仅包含纯文本或无有效 HTML 结构，无法预览')

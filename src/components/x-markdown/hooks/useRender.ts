@@ -35,12 +35,13 @@ const renderComponent = (
   return h(component as Parameters<typeof h>[0], props)
 }
 
-const useRender = (
+export const useRender = (
   componentName: RenderComponentName,
   props?: Record<string, unknown>
 ): UseRenderReturn => {
   const xProviderContext = inject(PROVIDER_CONTEXT_KEY, {} as ProviderProps)
-  const renderKey = componentName === ComponentNameMap.CodeHighlight ? 'codeRender' : 'mermaidRender'
+  const renderKey =
+    componentName === ComponentNameMap.CodeHighlight ? 'codeRender' : 'mermaidRender'
   const render = xProviderContext[renderKey] as ComponentRenderType
 
   const renderedControl = computed(() => renderComponent(render, 'control', props))

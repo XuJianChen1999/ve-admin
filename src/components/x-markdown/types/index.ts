@@ -1,7 +1,7 @@
 /*
  * @Author: Xujianchen
  * @Date: 2026-04-07 09:37:19
- * @LastEditTime: 2026-04-13 16:48:40
+ * @LastEditTime: 2026-04-15 14:10:46
  * @LastEditors: Xujianchen
  * @Description: XMarkdown 组件参数
  */
@@ -9,9 +9,16 @@ import type { CSSProperties, FunctionalComponent } from 'vue'
 import type { MarkedExtension } from 'marked'
 import type { Config } from 'dompurify'
 import type { ThemeType } from '@/stores/types/config'
-import type { StreamStatus, StreamingOption } from '@/components/x-markdown/types/stream'
-import type { CodeProps } from '@/components/x-markdown/types/code'
-import type { MermaidProps } from '@/components/x-markdown/types/mermaid'
+import type {
+  StreamStatus,
+  StreamingOption,
+} from '@/components/x-markdown/types/stream'
+import type { CodeProps, CodeEmits, CodeExposed } from '@/components/x-markdown/types/code'
+import type {
+  MermaidProps,
+  MermaidEmits,
+  MermaidExposed,
+} from '@/components/x-markdown/types/mermaid'
 
 /**
  * @description DOM节点信息（用于markdown解析后的节点）
@@ -92,6 +99,13 @@ export interface XMarkdownProps {
   codeRender?: ComponentRender
   // 自定义渲染 mermaid
   mermaidRender?: ComponentRender
+}
+
+export interface XMarkdownEmits extends CodeEmits, MermaidEmits {}
+
+export interface XMarkdownExposed {
+  codeInstances: Record<string | number, CodeExposed>
+  mermaidInstances: Record<string | number, MermaidExposed>
 }
 
 /**
