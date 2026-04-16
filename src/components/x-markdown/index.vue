@@ -18,12 +18,13 @@
 import type { XMarkdownProps, XMarkdownEmits } from '@/components/x-markdown/types'
 import { clsx } from 'clsx'
 import { useConfigStore } from '@/stores/modules/config'
+import { Themes } from '@/constant/index'
 import { resolveTailContent } from '@/components/x-markdown/helper/tail'
 import { renderKatex, hasKatexContent } from '@/components/x-markdown/plugins/katex/index.tsx'
 import { isString, isObject } from '@/utils/type'
 import { useStream } from '@/components/x-markdown/hooks/useStream'
 import { useEmitBus } from '@/components/x-markdown/hooks/useEmitBus'
-import { COMPONENTS_INSTANCE } from '@/components/x-markdown/types/enum'
+import { COMPONENTS_INSTANCE, ComponentNameMap } from '@/components/x-markdown/types/enum'
 import {
   CODE_COPY,
   CODE_PREVIEW,
@@ -35,6 +36,7 @@ import {
   MERMAID_RESET,
   MERMAID_DOWNLOAD,
 } from '@/components/x-markdown/types/emit'
+import { imageSkeleton, linkSkeleton, tableSkeleton } from '@/components/x-markdown/core/skeleton'
 import Parser from '@/components/x-markdown/core/Parser'
 import Renderer from '@/components/x-markdown/core/Renderer'
 import Provider from '@/components/x-markdown/components/provider/index.vue'
@@ -45,18 +47,30 @@ import DebugPanel from '@/components/x-markdown/components/debug-panel/index.vue
 const props = defineProps<XMarkdownProps>()
 const emits = defineEmits<XMarkdownEmits>()
 
-const configStore = useConfigStore()
-const containerRef = useTemplateRef<HTMLDivElement>('containerRef')
-
 // 组件实例映射 - 使用 shallowRef 避免深度响应式
 const codeInstances = shallowRef<Record<string | number, any>>({})
 const mermaidInstances = shallowRef<Record<string | number, any>>({})
+const defaultComponents = {
+  code: markRaw(Code),
+  mermaid: markRaw(Mermaid),
+  'link-skeleton': linkSkeleton,
+  'image-skeleton': imageSkeleton,
+  'table-skeleton': tableSkeleton,
+}
+
+const configStore = useConfigStore()
+const containerRef = useTemplateRef<HTMLDivElement>('containerRef')
+const { output, processStreaming } = useStream({
+  streaming: props.streaming,
+  components: defaultComponents,
+})
+const { onBatch } = useEmitBus(emits as any)
 
 // 注册子组件实例
 const registerComponentInstance = (name: string, index: number, instance: any) => {
-  if (name === 'CodeHighlight') {
+  if (name === ComponentNameMap.CodeHighlight) {
     codeInstances.value[index] = instance
-  } else if (name === 'Mermaid') {
+  } else if (name === ComponentNameMap.Mermaid) {
     mermaidInstances.value[index] = instance
   }
 }
@@ -67,19 +81,13 @@ const setComponentRef = (_: VNode, index: number, el: any) => {
   // 如果 el.$ 存在，说明是组件实例
   if (el.$) {
     const name = el.$.type?.name
-    if (name === 'CodeHighlight') {
+    if (name === ComponentNameMap.CodeHighlight) {
       codeInstances.value[index] = el.$.exposed || el
-    } else if (name === 'Mermaid') {
+    } else if (name === ComponentNameMap.Mermaid) {
       mermaidInstances.value[index] = el.$.exposed || el
     }
   }
 }
-
-const { output, processStreaming } = useStream({
-  streaming: props.streaming,
-  components: props.components,
-})
-const { onBatch } = useEmitBus(emits as any)
 
 onBatch({
   [CODE_COPY]: (code) => emits('copy', code),
@@ -94,15 +102,11 @@ onBatch({
 })
 
 const displayContent = ref<string>(output.value)
-const markdownTheme = ref(props.theme ?? 'light')
+const markdownTheme = ref(props.theme ?? Themes.Light)
 const TailComponent =
   isObject(props.streaming?.tail) && props.streaming.tail.component
     ? props.streaming.tail.component
     : undefined
-const defaultComponents = {
-  code: markRaw(Code),
-  mermaid: markRaw(Mermaid),
-}
 
 watch(
   [() => props.content, () => props.streaming?.hasNextChunk],

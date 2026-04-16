@@ -1,188 +1,129 @@
 <template>
-  <Modal v-model="modalVisible" title="代码预览" size="50%">
-    <template #header>
-      <div class="preview-header flex">
-        <el-segmented
-          v-model="activeTab"
-          :options="[
-            { label: '代码', value: 'code' },
-            { label: '预览', value: 'preview' },
-          ]"
-        />
-        <div class="icon-box" @click="close">
-          <icon name="close" />
+  <template v-if="header !== null && lang">
+    <!-- 自定义渲染 -->
+    <component v-if="renderedHeader" :is="renderedHeader" />
+    <!-- 默认 -->
+    <div v-else :class="['x-markdown-code-header', 'flex', headerCls]" :style="headerStyle">
+      <!-- lang -->
+      <div class="flex">
+        <component v-if="renderedControl" :is="renderedControl" :lang="lang" />
+        <span v-else :class="`${prefixCls}-header-title`" :style="headerTitleStyle">
+          {{ lang }}
+        </span>
+        <div v-if="showCollapse" class="icon-box" @click="handleExpand">
+          <icon
+            name="right"
+            size="14"
+            svg
+            :style="{
+              transition: 'transform 0.3s',
+              transform: `rotate(${!isExpand ? 0 : 45}deg)`,
+            }"
+          />
         </div>
       </div>
-    </template>
-    <div
-      v-if="activeTab === 'code'"
-      v-html="highlightCode({ code: children, language: props.lang })"
-      class="preview-content"
-    ></div>
-    <template v-else>
-      <iframe
-        v-loading="isLoading"
-        ref="iframeRef"
-        sandbox="allow-scripts"
-        style="border: 0; width: 100%; height: 79.5vh"
-      />
-      <div v-if="!enablePreview" class="preview-error flex">
-        <icon name="500" svg size="180" />
-        <span>传入的代码是纯脚本或逻辑代码，无法实际预览</span>
+      <!-- toolbar -->
+      <div class="flex">
+        <component
+          v-if="renderedToolbar"
+          :is="renderedToolbar"
+          :lang="lang"
+          :copied="copied"
+          @code-preview="handlePreview"
+          @copy="notify(CODE_COPY, props.children)"
+        />
+        <template v-else>
+          <el-tooltip content="预览 & 运行代码" placement="top">
+            <div class="icon-box" @click="handlePreview">
+              <icon svg name="play-square" />
+            </div>
+          </el-tooltip>
+          <div :class="['icon-box', { 'copy-success': copied }]">
+            <icon
+              :svg="!copied"
+              :name="copied ? 'check' : 'copy'"
+              :color="copied ? 'var(--color-success)' : ''"
+              @click="handleCopy"
+            />
+          </div>
+        </template>
       </div>
-    </template>
-  </Modal>
+    </div>
+  </template>
 </template>
 
 <script setup lang="ts">
-import type { CodeProps } from '@/components/x-markdown/types/code'
-import { highlightCode } from '@/components/x-markdown/core/highlight'
-import { useDebounceFn } from '@vueuse/core'
-import { useModal } from '@/hooks/useModal'
-import DOMPurify from 'dompurify'
+import type { CodeProps, CodeEmits } from '@/components/x-markdown/types/code'
+import { clsx } from 'clsx'
+import { isFunc } from '@/utils/type'
+import { ComponentNameMap } from '@/components/x-markdown/types/enum'
+import { notify } from '@/components/x-markdown/hooks/useEmitBus'
+import { CODE_PREVIEW, CODE_COPY } from '@/components/x-markdown/types/emit'
+import { useRender } from '@/components/x-markdown/hooks/useRender'
+import { useComponentConfig } from '@/components/x-markdown/hooks/useComponentConfig'
 
+defineOptions({ name: 'CodeHeader' })
+const isExpand = defineModel<boolean>('isExpand')
 const props = withDefaults(defineProps<CodeProps>(), {
-  children: '',
-  lang: 'text',
+  lang: '',
+  classNames: () => ({}),
+  styles: () => ({}),
+  prismLightMode: true,
+  enableHighlight: true,
+})
+const emits = defineEmits<CodeEmits>()
+
+const contextConfig = useComponentConfig(ComponentNameMap.CodeHighlight)
+const { renderedControl, renderedToolbar } = useRender(ComponentNameMap.CodeHighlight, props)
+
+const copied = ref<boolean>(false)
+
+const prefixCls = computed(() => getPrefixCls('code-highlight', props.prefixCls))
+const headerCls = computed(() =>
+  clsx(`${prefixCls.value}-header`, contextConfig.classNames?.header, props.classNames.header)
+)
+const headerStyle = computed(() => ({
+  ...contextConfig.styles?.header,
+  ...props.styles?.header,
+}))
+const headerTitleStyle = computed(() => ({
+  ...contextConfig.styles?.headerTitle,
+  ...props.styles?.headerTitle,
+}))
+
+// 获取前缀类名
+const getPrefixCls = (suffix: string, customizePrefixCls?: string) => {
+  if (customizePrefixCls) return customizePrefixCls
+  return `x-markdown-${suffix}`
+}
+
+// 渲染header
+const renderedHeader = computed(() => {
+  const { header } = props
+  if (!header) return null
+  return isFunc(header) ? header() : header
 })
 
-const iframeRef = useTemplateRef<HTMLIFrameElement>('iframeRef')
-const { Modal, modalVisible, open, close } = useModal('drawer')
+const handleExpand = () => {
+  isExpand.value = !isExpand.value
+  emits('expand', isExpand.value)
+}
 
-const activeTab = ref<string>('preview')
-const isLoading = ref<boolean>(false)
-const enablePreview = ref<boolean>(false)
+const handlePreview = () => {
+  emits(CODE_PREVIEW)
+  notify(CODE_PREVIEW)
+}
 
-// 监听 activeTab 切换到 preview 或 modal 打开时渲染
-watch([() => props.children, () => activeTab.value, modalVisible], async ([_val, tab, visible]) => {
-  if (tab === 'preview' && visible) {
-    await nextTick()
-    renderIframe()
-  }
-})
-
-const renderIframe = useDebounceFn(async () => {
-  doRenderIframe()
-}, 300)
-
-const doRenderIframe = async () => {
-  const iframe = iframeRef.value
-  if (!iframe) return
-
-  const rawHtml = props.children || ''
-  if (!rawHtml.trim()) {
-    enablePreview.value = false
-    throw new Error('预览内容为空，无法进行预览')
-  }
-
-  isLoading.value = true
-  let sanitizedHtml = rawHtml
-  // 安全模式过滤
-  sanitizedHtml = DOMPurify.sanitize(rawHtml, {
-    WHOLE_DOCUMENT: true,
-    FORBID_TAGS: ['script', 'iframe', 'object', 'embed'],
-    FORBID_ATTR: ['onerror', 'onclick', 'onload', 'style'],
-  })
-
-  // 判断 DOMPurify 过滤后是否还有有效内容
-  const tempDiv = document.createElement('div')
-  tempDiv.innerHTML = sanitizedHtml
-
-  const meaningfulContent = tempDiv.textContent?.trim() || ''
-  if (!meaningfulContent) {
-    enablePreview.value = false
-    throw new Error('预览内容被安全策略过滤，无法进行预览')
-  }
-
-  // 判断是否有可渲染的 HTML 标签，例如纯js补预览
-  if (!isRealHTML(sanitizedHtml)) {
-    enablePreview.value = false
-    throw new Error('预览内容仅包含纯文本或无有效 HTML 结构，无法预览')
-  }
-
-  // 检查 <head> 中是否有 UTF-8 charset
-  let finalHtml = sanitizedHtml
-  const hasHead = /<head[^>]*>/i.test(sanitizedHtml)
-  const hasUtf8Meta = /<head[^>]*>[\s\S]*?<meta\s[^>]*charset=["']?utf-8["']?/i.test(sanitizedHtml)
-  if (hasHead) {
-    if (!hasUtf8Meta) {
-      finalHtml = sanitizedHtml.replace(/<head[^>]*>/i, (match) => `${match}<meta charset="UTF-8">`)
-    }
-  } else {
-    // 没有 <head>，插入 <head><meta charset="UTF-8"></head> 到 <html> 或最前
-    if (/<html[^>]*>/i.test(sanitizedHtml)) {
-      finalHtml = sanitizedHtml.replace(
-        /<html[^>]*>/i,
-        (match) => `${match}<head><meta charset="UTF-8"></head>`
-      )
-    } else {
-      // 甚至没有 <html>，包一层完整结构
-      finalHtml = `
-        <!DOCTYPE html>
-        <html>
-          <head><meta charset="UTF-8"></head>
-          <body>${sanitizedHtml}</body>
-        </html>
-      `
-    }
-  }
-
-  const blob = new Blob([finalHtml], { type: 'text/html' })
-  if (iframe.src && iframe.src.startsWith('blob:')) {
-    URL.revokeObjectURL(iframe.src)
-  }
-
-  iframe.src = URL.createObjectURL(blob)
-  enablePreview.value = true
-  const onLoad = () => {
+const handleCopy = async () => {
+  try {
+    await navigator.clipboard.writeText(props.children)
+    copied.value = true
+    notify(CODE_COPY, props.children)
     setTimeout(() => {
-      isLoading.value = false
-    }, 300)
-    iframe.removeEventListener('load', onLoad)
+      copied.value = false
+    }, 2000)
+  } catch {
+    console.warn('Copy failed')
   }
-  iframe.addEventListener('load', onLoad)
 }
-
-const isRealHTML = (str: string): boolean => {
-  const parser = new DOMParser()
-  const doc = parser.parseFromString(str, 'text/html')
-
-  return Array.from(doc.body.childNodes).some((node) => node.nodeType === 1)
-}
-
-defineExpose<{
-  open: () => void
-  close: () => void
-}>({
-  open,
-  close,
-})
 </script>
-
-<style scoped lang="scss">
-.preview {
-  position: relative;
-  &-header {
-    width: 100%;
-    justify-content: space-between;
-  }
-  &-content {
-    height: 80vh;
-    overflow-y: scroll;
-  }
-  &-error {
-    position: absolute;
-    flex-direction: column;
-    justify-content: center;
-    top: 10vh;
-    z-index: 19;
-    width: 100%;
-    height: 80vh;
-    font-size: 14px;
-    color: var(--el-color-warning);
-    span {
-      margin-top: 30px;
-    }
-  }
-}
-</style>

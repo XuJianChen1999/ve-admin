@@ -39,7 +39,6 @@ import {
   MERMAID_ZOOM_OUT,
   MERMAID_RESET,
   MERMAID_DOWNLOAD,
-  MERMAID_FULLSCREEN,
 } from '@/components/x-markdown/types/emit'
 import MermaidHeader from './components/header/index.vue'
 import MermaidContent from './components/content/index.vue'
@@ -73,7 +72,7 @@ const registerInstance =
   inject<(name: string, index: number, instance: any) => void>(COMPONENTS_INSTANCE)
 onMounted(() => {
   if (registerInstance && props.instanceIndex !== undefined) {
-    registerInstance('Mermaid', props.instanceIndex, {
+    registerInstance(ComponentNameMap.Mermaid, props.instanceIndex, {
       contentEl: contentRef.value?.contentEl ?? null,
       scale: contentRef.value?.scale ?? 1,
       position: contentRef.value?.position ?? { x: 0, y: 0 },
@@ -96,7 +95,6 @@ onBatch({
   [MERMAID_ZOOM_OUT]: () => handleZoomOut(),
   [MERMAID_RESET]: () => handleReset(),
   [MERMAID_DOWNLOAD]: () => handleDownload(),
-  [MERMAID_FULLSCREEN]: () => handleFullscreen(),
 })
 
 const mergedCls = computed(() =>

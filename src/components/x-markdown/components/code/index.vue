@@ -5,7 +5,7 @@
       v-if="children"
       v-bind="props"
       v-model:isExpand="isExpand"
-      @preview="handlePreview"
+      @code-preview="handlePreview"
       @expand="handleExpand"
     />
     <span v-show="isExpand" :class="codeCls" :style="codeStyle">
@@ -19,7 +19,7 @@
   </code>
 
   <!-- 预览 & 运行代码 -->
-  <code-preview :lang="lang" :children="children" ref="previewRef" />
+  <code-preview ref="previewRef" :lang="lang" :children="children" />
 </template>
 
 <script setup lang="ts" name="CodeHighlight">
@@ -54,11 +54,11 @@ const contextConfig = useComponentConfig(ComponentNameMap.CodeHighlight)
 const { dispatch } = useEmitBus()
 
 // 注册实例到父组件
-const registerInstance = inject<(name: string, index: number, instance: any) => void>(COMPONENTS_INSTANCE)
-
+const registerInstance =
+  inject<(name: string, index: number, instance: any) => void>(COMPONENTS_INSTANCE)
 onMounted(() => {
   if (registerInstance && props.instanceIndex !== undefined) {
-    registerInstance('CodeHighlight', props.instanceIndex, {
+    registerInstance(ComponentNameMap.CodeHighlight, props.instanceIndex, {
       container: containerRef,
       highlightCode,
       handlePreview,
@@ -99,6 +99,8 @@ const getPrefixCls = (suffix: string, customizePrefixCls?: string) => {
 }
 
 const handlePreview = () => {
+  console.log(previewRef.value)
+
   previewRef.value?.open()
 }
 

@@ -1,7 +1,7 @@
 /*
  * @Author: Xujianchen
  * @Date: 2026-04-09 18:16:15
- * @LastEditTime: 2026-04-14 17:45:36
+ * @LastEditTime: 2026-04-16 10:30:24
  * @LastEditors: Xujianchen
  * @Description: code 组件相关接口
  */
@@ -67,7 +67,7 @@ export interface CodeProps {
 }
 
 export interface CodeEmits {
-  (e: 'preview'): void
+  (e: 'code-preview'): void
   (e: 'copy', payload: string): void
   (e: 'expand', payload: boolean): void
 }

@@ -9,7 +9,7 @@ import {
   commitCache,
 } from '@/components/x-markdown/helper/stream'
 
-const useStream = (config?: {
+export const useStream = (config?: {
   streaming: XMarkdownProps['streaming']
   components?: XMarkdownProps['components']
 }) => {
@@ -18,8 +18,11 @@ const useStream = (config?: {
 
   const streaming = config?.streaming
   const components = config?.components || {}
-  // const enableCache = streaming?.hasNextChunk
-  const incompleteMarkdownComponentMap = streaming?.incompleteMarkdownComponentMap || {}
+  const incompleteMarkdownComponentMap = streaming?.incompleteMarkdownComponentMap || {
+    link: 'link-skeleton',
+    image: 'image-skeleton',
+    table: 'table-skeleton',
+  }
 
   const handleIncompleteMarkdown = (cacheVal: StreamCache): string | undefined => {
     const { token, pending } = cacheVal

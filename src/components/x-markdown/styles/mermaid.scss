@@ -4,15 +4,16 @@
   --mermaid-padding: var(--padding-sm, 8px);
   height: fit-content;
   border-radius: var(--el-border-radius-base);
-  border: 1px solid var(--el-border-color);
+  border: 1px solid var(--x-markdown-border-color);
   overflow: hidden;
+  background-color: inherit;
 }
 
 .x-markdown-mermaid-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--header-bg);
+  background: var(--x-markdown-header-bg);
   color: var(--mermaid-header-text);
   padding: var(--mermaid-padding);
   border-start-start-radius: var(--el-border-radius-base);
@@ -44,9 +45,9 @@
 .x-markdown-mermaid-code {
   border-end-end-radius: var(--el-border-radius-base);
   border-end-start-radius: var(--el-border-radius-base);
-  border-bottom: 1px solid var(--el-border-color);
-  border-inline-start: 1px solid var(--el-border-color);
-  border-inline-end: 1px solid var(--el-border-color);
+  border-bottom: 1px solid var(--x-markdown-border-color);
+  border-inline-start: 1px solid var(--x-markdown-border-color);
+  border-inline-end: 1px solid var(--x-markdown-border-color);
   background: var(--mermaid-container-bg);
   padding-inline: var(--mermaid-padding);
   padding-block: var(--mermaid-padding);
@@ -74,5 +75,5 @@
 }
 
 svg text {
-  fill: var(--heading-color) !important;
+  fill: var(--x-markdown-heading-color) !important;
 }

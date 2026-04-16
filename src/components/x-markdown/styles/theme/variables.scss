@@ -3,18 +3,18 @@
 .x-markdown-dark {
   --primary-color: var(--el-color-primary);
   --primary-color-hover: var(--el-color-primary-light-2);
-  --font-size: 14px;
-  --border-radius-middle: 6px;
-  --border-radius-small: 4px;
-  --td-th-padding: 10px 12px;
-  --border-font-weight: 600;
-  --margin-block: 0 0 10px 0;
-  --padding-ul-ol: 0 0 0 16px;
-  --margin-ul-ol: 0 0 16px 28px;
-  --margin-li: 0 0 14px 0;
-  --hr-margin: 24px 0;
-  --table-margin: 0 0 24px 0;
-  --margin-pre: 0 0 16px 0;
-  --padding-code: 16px;
-  --xmd-tail-color: var(--el-text-color-primary);
+  --x-markdown-font-size: 14px;
+  --x-markdown-border-radius-middle: 6px;
+  --x-markdown-border-border-radius-small: 4px;
+  --x-markdown-td-th-padding: 10px 12px;
+  --x-markdown-border-font-weight: 600;
+  --x-markdown-margin-block: 0 0 10px 0;
+  --x-markdown-padding-ul-ol: 0 0 0 16px;
+  --x-markdown-margin-ul-ol: 0 0 16px 28px;
+  --x-markdown-margin-li: 0 0 14px 0;
+  --x-markdown-hr-margin: 24px 0;
+  --x-markdown-table-margin: 0 0 24px 0;
+  --x-markdown-margin-pre: 0 0 16px 0;
+  --x-markdown-padding-code: 16px;
+  --x-markdown-xmd-tail-color: var(--x-markdown-text-color-primary);
 }

@@ -3,7 +3,7 @@
 .x-markdown-code-highlight {
   border-radius: var(--el-border-radius-base);
   overflow: hidden;
-  border: 1px solid var(--el-border-color);
+  border: 1px solid var(--x-markdown-border-color);
 }
 
 /* 排除 mermaid 组件 */
@@ -23,7 +23,7 @@
 
 .x-markdown-code-highlight-header-title {
   font-size: 14px;
-  color: var(--el-text-color-primary);
+  color: var(--x-markdown-text-color-primary);
   font-family: monospace;
 }
 
@@ -45,12 +45,12 @@
 
 .x-markdown-code-header {
   justify-content: space-between;
-  background-color: var(--header-bg);
+  background-color: var(--x-markdown-header-bg);
   padding: calc(var(--app-spacing-small) * 2) 12px;
   width: calc(100% - 24px);
 }
 
-.x-markdown-codehighlight-header-title {
+.x-markdown-code-highlight-header-title {
   font-size: 14px;
 }
 
@@ -89,8 +89,8 @@
     padding-right: 0.8em;
     margin-right: 0.8em;
     text-align: right;
-    color: var(--line-number-color, #888);
-    border-right: 1px solid var(--line-number-border-color, #e0e0e0);
+    color: var(--x-markdown-line-number-color, #888);
+    border-right: 1px solid var(--x-markdown-line-number-border-color, #e0e0e0);
     user-select: none;
     vertical-align: top;
   }
