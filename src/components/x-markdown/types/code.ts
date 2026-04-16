@@ -1,7 +1,7 @@
 /*
  * @Author: Xujianchen
  * @Date: 2026-04-09 18:16:15
- * @LastEditTime: 2026-04-16 10:30:24
+ * @LastEditTime: 2026-04-16 17:56:41
  * @LastEditors: Xujianchen
  * @Description: code 组件相关接口
  */
@@ -49,6 +49,10 @@ export interface CodeProps {
   classNames?: Partial<Record<SemanticType, string>>
   // 语义化结构 style
   styles?: Partial<Record<SemanticType, CSSProperties>>
+  // inline code style
+  inlineCodeStyle?: CSSProperties
+  // block code最大可滚动高度
+  blockCodeMaxHeight?: string | number
   /**
    * @desc 是否使用轻量模式，根据 lang 自动按需加载语言支持，大幅减少打包体积
    * @default true

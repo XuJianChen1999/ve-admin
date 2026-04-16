@@ -9,6 +9,16 @@
         />
         <template v-else>{{ item }}</template>
       </template>
+      <div
+        v-show="showBackTop"
+        :style="{
+          bottom: `calc(${containerStyle.height} / 2 - 30px)`,
+        }"
+        class="x-markdown-back-top flex"
+        @click="scrollToTop"
+      >
+        <icon name="arrow-up" svg color="#fff" />
+      </div>
     </div>
     <debug-panel v-if="debug" />
   </provider>
@@ -60,6 +70,20 @@ const defaultComponents = {
 
 const configStore = useConfigStore()
 const containerRef = useTemplateRef<HTMLDivElement>('containerRef')
+
+const showBackTop = ref(false)
+const scrollToTop = () => {
+  containerRef.value?.scrollTo({ top: 0, behavior: 'smooth' })
+}
+const handleScroll = () => {
+  showBackTop.value = (containerRef.value?.scrollTop ?? 0) > 200
+}
+onMounted(() => {
+  containerRef.value?.addEventListener('scroll', handleScroll)
+})
+onUnmounted(() => {
+  containerRef.value?.removeEventListener('scroll', handleScroll)
+})
 const { output, processStreaming } = useStream({
   streaming: props.streaming,
   components: defaultComponents,
@@ -91,14 +115,14 @@ const setComponentRef = (_: VNode, index: number, el: any) => {
 
 onBatch({
   [CODE_COPY]: (code) => emits('copy', code),
-  [CODE_PREVIEW]: () => emits('preview'),
-  [CODE_EXPAND]: (value: boolean) => emits('expand', value),
+  [CODE_PREVIEW]: () => emits(CODE_PREVIEW),
+  [CODE_EXPAND]: (value: boolean) => emits(CODE_EXPAND, value),
   [MERMAID_COPY]: (code) => emits('copy', code),
-  [MERMAID_RENDER_TYPE_CHANGE]: (value) => emits('render-type-change', value),
-  [MERMAID_ZOOM_IN]: () => emits('zoom-in'),
-  [MERMAID_ZOOM_OUT]: () => emits('zoom-out'),
-  [MERMAID_RESET]: () => emits('reset'),
-  [MERMAID_DOWNLOAD]: () => emits('download'),
+  [MERMAID_RENDER_TYPE_CHANGE]: (value) => emits(MERMAID_RENDER_TYPE_CHANGE, value),
+  [MERMAID_ZOOM_IN]: () => emits(MERMAID_ZOOM_IN),
+  [MERMAID_ZOOM_OUT]: () => emits(MERMAID_ZOOM_OUT),
+  [MERMAID_RESET]: () => emits(MERMAID_RESET),
+  [MERMAID_DOWNLOAD]: () => emits(MERMAID_DOWNLOAD),
 })
 
 const displayContent = ref<string>(output.value)

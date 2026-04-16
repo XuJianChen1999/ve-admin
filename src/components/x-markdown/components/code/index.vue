@@ -8,14 +8,16 @@
       @code-preview="handlePreview"
       @expand="handleExpand"
     />
-    <span v-show="isExpand" :class="codeCls" :style="codeStyle">
-      <code v-html="highlightedCode"></code>
-    </span>
+    <div v-show="isExpand" :class="codeCls" :style="codeStyle">
+      <el-scrollbar :max-height="blockCodeMaxHeight">
+        <code v-html="highlightedCode"></code>
+      </el-scrollbar>
+    </div>
   </div>
 
   <!-- 行内代码 -->
   <code v-else>
-    <span v-html="highlightedCode"></span>
+    <span :style="inlineCodeStyle" v-html="highlightedCode"></span>
   </code>
 
   <!-- 预览 & 运行代码 -->
@@ -43,9 +45,13 @@ const props = withDefaults(defineProps<CodeProps>(), {
   block: true,
   classNames: () => ({}),
   styles: () => ({}),
+  inlineCodeStyle: () => ({
+    color: 'var(--el-color-primary)',
+  }),
   prismLightMode: true,
   enableHighlight: true,
   showCollapse: true,
+  blockCodeMaxHeight: 300,
 })
 const emits = defineEmits<CodeEmits>()
 

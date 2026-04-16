@@ -27,6 +27,7 @@
   --x-markdown-hr-margin: 1.5em 0;
   --x-markdown-table-margin: 1em 0;
 
+  position: relative;
   font-size: var(--x-markdown-font-size);
   line-height: 1.5714285714285714;
   width: calc(100% - 60px);
@@ -240,4 +241,17 @@ xmd-tail {
   .el-icon {
     color: var(--el-color-success);
   }
+}
+
+.x-markdown-back-top {
+  position: fixed;
+  right: 35px;
+  z-index: 1000;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--el-color-primary);
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  box-shadow: 0 2px 12px 0 var(--el-color-primary);
 }
